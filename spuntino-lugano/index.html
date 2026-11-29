@@ -104,7 +104,7 @@ section{position:relative}
 .events h2 em{color:var(--brick)}
 .feat{display:grid;grid-template-columns:.85fr 1.15fr;gap:0;margin:56px 0 90px;background:var(--ink);color:var(--cream);border-radius:28px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(21,18,15,.5)}
 .feat .pic{position:relative;min-height:440px;background:#5e1512}
-.feat .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feat .pic{background:#560101}.feat .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .feat .txt{padding:clamp(30px,5vw,64px);display:flex;flex-direction:column;justify-content:center;background:radial-gradient(120% 90% at 100% 0%,rgba(180,83,46,.35),transparent 60%)}
 .feat .tag{align-self:flex-start;background:var(--brick);color:#fff;font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;padding:8px 12px;border-radius:99px}
 .feat h3{font-size:clamp(38px,4.4vw,62px);margin:22px 0 10px}
@@ -283,7 +283,7 @@ section{position:relative}
  .moments{grid-template-columns:repeat(4,78%);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:0 20px 10px;scrollbar-width:none}
  .moments::-webkit-scrollbar{display:none}.m{scroll-snap-align:start}
  .fm,.fm.big{grid-column:span 12}
- .feat .pic{min-height:0;aspect-ratio:4/4.4}
+ .feat .pic{min-height:0;aspect-ratio:944/1667}
  .archive{grid-template-columns:1fr}
  .tl{grid-template-columns:1fr;gap:0}.tl::before{left:7px;right:auto;top:0;bottom:0;width:1px;height:auto}
  .tl li{padding:0 0 26px 36px}.tl li::before{top:2px}
@@ -381,8 +381,8 @@ section{position:relative}
   </div>
   <div class="moments">
    <article class="m rv" data-k="0"><img src="img/colazione.webp" alt="Cappuccino e cornetto sul bancone" data-i-alt="a_col" loading="lazy"><div class="t"><span class="hr" data-i="m0h">Mattino</span><h3 data-i="m0t">Colazione</h3><p data-i="m0p">Espresso, cappuccino e dolci freschi fatti in casa, per partire bene.</p></div></article>
-   <article class="m rv" data-k="1"><img src="img/tataki.webp" alt="Tataki di tonno in crosta di sesamo con rucola" data-i-alt="a_pra" loading="lazy"><div class="t"><span class="hr" data-i="m1h">Mezzogiorno</span><h3 data-i="m1t">Pranzo</h3><p data-i="m1p">Una pausa pranzo vera, con piatti freschi e fatti al momento.</p></div></article>
-   <article class="m rv" data-k="2"><img src="img/tagliere.webp" alt="Taglieri con salumi, formaggi e spritz in terrazza" data-i-alt="a_ape" loading="lazy"><div class="t"><span class="hr" data-i="m2h">Tardo pomeriggio</span><h3 data-i="m2t">Aperitivo &amp; tapas</h3><p data-i="m2p">Spritz, taglieri e tapas da condividere, dentro o in terrazza.</p></div></article>
+   <article class="m rv" data-k="1"><img src="img/pasta.webp" alt="Piatto di pasta con formaggio fresco e pomodori secchi" data-i-alt="a_pas" loading="lazy"><div class="t"><span class="hr" data-i="m1h">Mezzogiorno</span><h3 data-i="m1t">Pranzo</h3><p data-i="m1p">Una pausa pranzo vera, con piatti freschi e fatti al momento.</p></div></article>
+   <article class="m rv" data-k="2"><img src="img/buffet.webp" style="object-position:72% 50%" alt="Buffet di finger food e candele davanti al murale" data-i-alt="a_bf2" loading="lazy"><div class="t"><span class="hr" data-i="m2h">Tardo pomeriggio</span><h3 data-i="m2t">Aperitivo &amp; tapas</h3><p data-i="m2p">Spritz, taglieri e tapas da condividere, dentro o in terrazza.</p></div></article>
    <article class="m rv" data-k="3"><img src="img/vino.webp" alt="Vino bianco versato nei calici" data-i-alt="a_ser" loading="lazy"><div class="t"><span class="hr" data-i="m3h">Sera</span><h3 data-i="m3t">Wine &amp; cocktail</h3><p data-i="m3p">Una carta di vini italiani e svizzeri, cocktail classici e after dinner fino a mezzanotte.</p></div></article>
   </div>
  </div>
@@ -646,7 +646,7 @@ tipi:['Birthday','Company event','Standing dinner','Other'],moms:['Breakfast','L
 hWe:'On weekends we only open for events: pick a weekday, or write in the notes.',hDate:'Pick a date.',hName:'Write your name.',hPast:'That date has already passed.',
 msgHi:'Hi Spuntino 2.0! 👋',msg:{tavolo:"I'd like to book a table",evento:"I'd like to book for an event",privato:"I'd like to organise a private party, could you send me a quote?",fondue:"I'd like to book the all-you-can-eat fondue chinoise"},
 lbl:{ev:'Event',tipo:'Type',mom:'Moment',date:'Date',time:'Time',ppl:'Guests',name:'Name',note:'Notes'},msgEnd:'Thank you!',
-a_hero:'A table set in front of the Spuntino 2.0 mural, in the evening',a_col:'Cappuccino and croissant on the counter',a_pra:'Sesame-crusted tuna tataki with rocket',a_ape:'Sharing boards and spritz on the terrace',a_ser:'White wine poured into glasses',a_nat:'Spuntino 2.0 Christmas Aperitivo poster',a_dj:"DJ's hands on the decks at Morning Clubbing",a_cin:"Open-air cinema below Mario Botta's building, with deckchairs and hay bales",a_bru:'Sunday Brunch 2.0 poster with pancakes',a_buf:'Buffet with candles, breadsticks and finger food in front of the mural',a_coc:'Cocktail served at the bar',a_spi:'Draught beer and wine poured at the bar',a_mur:'Table set in front of the black, white and gold mural',a_ter:"Spuntino 2.0's terrace in the courtyard of Mario Botta's building"}
+a_pas:'Pasta with fresh cheese and sun-dried tomatoes',a_bf2:'Finger-food buffet and candles in front of the mural',a_hero:'A table set in front of the Spuntino 2.0 mural, in the evening',a_col:'Cappuccino and croissant on the counter',a_pra:'Sesame-crusted tuna tataki with rocket',a_ape:'Sharing boards and spritz on the terrace',a_ser:'White wine poured into glasses',a_nat:'Spuntino 2.0 Christmas Aperitivo poster',a_dj:"DJ's hands on the decks at Morning Clubbing",a_cin:"Open-air cinema below Mario Botta's building, with deckchairs and hay bales",a_bru:'Sunday Brunch 2.0 poster with pancakes',a_buf:'Buffet with candles, breadsticks and finger food in front of the mural',a_coc:'Cocktail served at the bar',a_spi:'Draught beer and wine poured at the bar',a_mur:'Table set in front of the black, white and gold mural',a_ter:"Spuntino 2.0's terrace in the courtyard of Mario Botta's building"}
 };
 const D_=(it,en)=>({it,en});
 const FOOD=[
