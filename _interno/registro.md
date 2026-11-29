@@ -155,3 +155,11 @@ Nessun sito trovato per tutte le altre. "The Jungle Club" (thejungleclub.ch) è 
 - Prezzi dal sito attuale (confermati da Jacopo). FOTO: tutte loro, scaricate dal loro sito tramite il workflow GitHub "fetch-assets" (.github/workflows/fetch.yml: scarica immagini da pagine/URL dentro _fetch/, poi da cancellare) e scelte una per una; hero = cala con i loro kayak (TU-PROPIA-RUTA). Niente foto del team.
 - Da confermare: Quicksilver 675 (500 €/giorno vs 490 €, 150 vs 225 CV); prezzi Trimarchi per mese (250/325/340/300?); Voraz 140 € per quale fascia; prezzi patrón per opzione; punto di partenza kayak transparente; date Vuelta guidata; team nuovo/storia.
 - 19.11.2026 Sports & Kayak: SEÑAL 35 % (scelta Jacopo). Flusso: modulo → WhatsApp (messaggio include señal) → schermata "Solicitud enviada" con 3 passi + politica (>24 h señal rimborsata; <24 h o no-show trattenuta; maltempo rimborso totale) → pagamento con Stripe Payment Link (prezzo libero). Costante PAY_LINK in index.html VUOTA: da incollare quando loro aprono Stripe; finché è vuota il sito dice che il link arriva su WhatsApp. FAQ e "Cómo funciona" aggiornati. Noleggio kayak libero: niente señal.
+
+## 29.11.2026 — Spuntino 2.0, Via Maggio 1 Lugano (CLIENTE, rifacimento sito) — BOZZA
+- Sito attuale: spuntino2-0.ch (Lovable). Buchi: mappa punta a Via al Chioso 2, orari 7–21 (IG dice 7–24), menu solo drink, eventi assenti, nessuna storia.
+- Contatti: fisso 091 971 05 02, WhatsApp 076 384 28 36 (dal sito attuale), spuntino2.0@gmail.com, IG @spuntino2.0. Gestione: Alessia ed Eduardo (fratelli).
+- Scelte Jacopo: orari Lun–Ven 7–24; prenotazioni WA per tavolo/evento/festa privata/fondue chinoise; lingue IT+EN; il menu cibo lo manda lui (foto).
+- Anteprima: /spuntino-lugano/ — cerchio a pennello del logo che si "dipinge", quadrante "adesso allo Spuntino", eventi con countdown Natale 23.12 17:00, carta drink completa dalla carta attuale.
+- Foto: da Instagram (solo senza volti riconoscibili; cinema = folla lontana) + sito attuale.
+- DA FARE: inserire menu cucina appena arrivano le foto (tab "Cucina", array DR[4]).

@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spuntino 2.0 · Snack bar, tapas &amp; eventi · Via Maggio 1, Lugano</title>
+<meta name="description" content="Spuntino 2.0, Lugano-Cassarate. Colazione, pranzo, aperitivo, tapas ed eventi ai piedi dell'edificio di Mario Botta. Prenota in un attimo su WhatsApp.">
+<meta name="theme-color" content="#15120f">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{--ink:#15120f;--ink2:#211c18;--brick:#b4532e;--brick2:#8c3c20;--gold:#d8a64c;--cream:#f3ebdf;--paper:#faf6ef;--mute:#8f857a;--line:rgba(243,235,223,.14);
+--serif:'Fraunces',Georgia,serif;--sans:'Josefin Sans',system-ui,sans-serif;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--ink);color:var(--cream);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.eyebrow{font:600 12px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:22px;height:22px;background:url(img/cerchio.png) center/contain no-repeat;opacity:.9;flex:none}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.05}
+h2{font-size:clamp(38px,5.4vw,72px);margin:.35em 0 .3em}
+h2 em,h1 em{font-style:italic;color:var(--gold)}
+.lead{font-size:clamp(17px,1.5vw,20px);color:rgba(243,235,223,.78);max-width:56ch}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;font:600 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;transition:transform .25s,background .25s,color .25s}
+.btn svg{width:18px;height:18px}
+.btn-wa{background:var(--brick);color:#fff}.btn-wa:hover{background:var(--brick2);transform:translateY(-2px)}
+.btn-ghost{border:1px solid rgba(243,235,223,.4)}.btn-ghost:hover{background:var(--cream);color:var(--ink)}
+section{position:relative}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(21,18,15,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:26px;height:74px}
+.nav .wm{height:30px;width:auto}
+.nav ul{display:flex;gap:28px;list-style:none;margin-left:auto;font:400 13px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.nav ul a{opacity:.8;transition:opacity .2s}.nav ul a:hover{opacity:1;color:var(--gold)}
+.status{display:flex;align-items:center;gap:8px;font:400 12px/1 var(--sans);letter-spacing:.1em;padding:8px 12px;border:1px solid var(--line);border-radius:99px;white-space:nowrap}
+.status i{width:8px;height:8px;border-radius:50%;background:#6fbf73;box-shadow:0 0 0 0 rgba(111,191,115,.6);animation:pulse 2s infinite}
+.status.closed i{background:#c9785b;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(111,191,115,0)}100%{box-shadow:0 0 0 0 rgba(111,191,115,0)}}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;font:600 11px/1 var(--sans);letter-spacing:.12em}
+.lang button{padding:8px 10px;opacity:.6}.lang button[aria-pressed=true]{background:var(--cream);color:var(--ink);opacity:1}
+.nav .btn{padding:12px 18px}
+.burger{display:none;width:42px;height:42px;margin-left:auto;align-items:center;justify-content:center}
+.burger span{width:22px;height:1.5px;background:var(--cream);position:relative;display:block}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:22px;height:1.5px;background:var(--cream)}
+.burger span::before{top:-7px}.burger span::after{top:7px}
+
+/* HERO */
+.hero{min-height:100svh;display:grid;place-items:center;overflow:hidden;isolation:isolate;padding:110px 0 120px}
+.hero .bg{position:absolute;inset:0;z-index:-2}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform:scale(1.12);animation:slowzoom 18s ease-out forwards;filter:saturate(1.05)}
+@keyframes slowzoom{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 60% at 50% 55%,rgba(21,18,15,.55),rgba(21,18,15,.82) 80%),linear-gradient(180deg,rgba(21,18,15,.55),transparent 30%,transparent 60%,var(--ink))}
+.hero-in{text-align:center;display:flex;flex-direction:column;align-items:center}
+.paint{width:min(340px,62vw);aspect-ratio:1;position:relative;filter:drop-shadow(0 30px 60px rgba(0,0,0,.45))}
+.paint img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.paint .stroke{-webkit-mask:conic-gradient(from -90deg,#000 var(--a),transparent 0);mask:conic-gradient(from -90deg,#000 var(--a),transparent 0);animation:draw 1.9s cubic-bezier(.65,.05,.3,1) .3s forwards}
+@keyframes draw{to{--a:360deg}}
+.paint .word{opacity:0;animation:fadein 1s ease 1.9s forwards}
+@keyframes fadein{to{opacity:1}}
+.hero h1,.hero .lead{text-shadow:0 2px 24px rgba(0,0,0,.6)}.hero h1{font-size:clamp(40px,6vw,88px);margin-top:34px;max-width:18ch}
+.hero .lead{margin:18px auto 34px;text-align:center}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.hero .h-anim{opacity:0;transform:translateY(20px);animation:up 1s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.ticker{position:absolute;left:0;right:0;bottom:0;border-top:1px solid var(--line);background:rgba(21,18,15,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ticker a{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:16px 20px;font:400 14px/1.3 var(--sans);letter-spacing:.08em;text-align:center}
+.ticker b{color:var(--gold);font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:11px;border:1px solid var(--gold);padding:6px 9px;border-radius:99px}
+.ticker .cd{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--cream)}
+
+/* GIORNATA */
+.day{padding:140px 0 120px;background:linear-gradient(180deg,var(--ink),#1d1814)}
+.day-head{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:end;margin-bottom:60px}
+.dial{display:flex;align-items:center;gap:22px;justify-self:end}
+.dial-c{width:150px;height:150px;position:relative;flex:none}
+.dial-c img{width:100%;height:100%;opacity:.92}
+.dial-c svg{position:absolute;inset:0}
+.dial-t{font:400 13px/1.5 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.dial-t strong{display:block;font:italic 400 30px/1.1 var(--serif);letter-spacing:0;text-transform:none;color:var(--cream);margin:6px 0}
+.moments{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.m{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4.3;isolation:isolate;cursor:default}
+.m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.m:hover img{transform:scale(1.06)}
+.m::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(21,18,15,0) 35%,rgba(21,18,15,.88))}
+.m .t{position:absolute;left:22px;right:22px;bottom:22px}
+.m .hr{font:600 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.m h3{font-size:34px;margin:10px 0 8px}
+.m p{font-size:15px;line-height:1.5;color:rgba(243,235,223,.8)}
+.m.now{outline:2px solid var(--gold);outline-offset:-2px}
+.m.now::before{content:attr(data-now);position:absolute;top:16px;left:16px;z-index:2;background:var(--gold);color:var(--ink);font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:8px 11px;border-radius:99px}
+
+/* EVENTI */
+.events{padding:130px 0;background:var(--paper);color:var(--ink)}
+.events .eyebrow{color:var(--brick)}.events .eyebrow::before{filter:brightness(0);opacity:.8}
+.events .lead{color:#5d544b}
+.events h2 em{color:var(--brick)}
+.feat{display:grid;grid-template-columns:.85fr 1.15fr;gap:0;margin:56px 0 90px;background:var(--ink);color:var(--cream);border-radius:28px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(21,18,15,.5)}
+.feat .pic{position:relative;min-height:440px;background:#5e1512}
+.feat .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feat .txt{padding:clamp(30px,5vw,64px);display:flex;flex-direction:column;justify-content:center;background:radial-gradient(120% 90% at 100% 0%,rgba(180,83,46,.35),transparent 60%)}
+.feat .tag{align-self:flex-start;background:var(--brick);color:#fff;font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;padding:8px 12px;border-radius:99px}
+.feat h3{font-size:clamp(38px,4.4vw,62px);margin:22px 0 10px}
+.feat .when{font:400 15px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.feat p{margin:16px 0 28px;color:rgba(243,235,223,.8);max-width:46ch}
+.count{display:flex;gap:12px;margin-bottom:30px}
+.count div{min-width:74px;padding:12px 8px;border:1px solid var(--line);border-radius:14px;text-align:center}
+.count b{display:block;font:400 34px/1 var(--serif)}
+.count span{font:400 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.formats-h{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px}
+.formats-h h3{font-size:clamp(30px,3.4vw,46px)}
+.formats{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.fm{grid-column:span 4;background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;border:1px solid #ece3d6;transition:transform .35s,box-shadow .35s}
+.fm:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(21,18,15,.35)}
+.fm.big{grid-column:span 6}
+.fm .ph{aspect-ratio:4/3;overflow:hidden;position:relative}
+.fm.big .ph{aspect-ratio:16/10}
+.fm .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.fm:hover .ph img{transform:scale(1.05)}
+.fm .ph .when{position:absolute;left:14px;bottom:14px;background:rgba(21,18,15,.82);color:var(--cream);font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:8px 11px;border-radius:99px;backdrop-filter:blur(6px)}
+.fm .bd{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+.fm h4{font:400 30px/1.05 var(--serif);margin-bottom:10px}
+.fm p{font-size:15.5px;color:#5d544b;flex:1}
+.fm ul{list-style:none;margin:6px 0 0;font-size:15px;color:#5d544b}
+.fm ul li{padding:7px 0;border-top:1px dashed #e3d8c8;display:flex;gap:10px}
+.fm ul li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brick);margin-top:7px;flex:none}
+.fm .go{margin-top:18px;align-self:flex-start;font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--brick);display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid currentColor}
+.fm .go:hover{color:var(--ink)}
+.fm.plain{background:var(--ink);color:var(--cream);border:0;position:relative}
+.fm.plain .bd{padding:34px 30px}
+.fm.plain p,.fm.plain ul{color:rgba(243,235,223,.78)}
+.fm.plain ul li{border-color:var(--line)}
+.fm.plain .go{color:var(--gold)}
+.fm.plain .ring{width:120px;height:120px;margin-bottom:22px;background:url(img/cerchio.png) center/contain no-repeat;display:grid;place-items:center;color:var(--ink);font:italic 400 18px/1.05 var(--serif);text-align:center}
+.archive{margin-top:80px;border-top:1px solid #e3d8c8;padding-top:40px;display:grid;grid-template-columns:240px 1fr;gap:40px}
+.archive h4{font:400 28px/1.1 var(--serif)}
+.archive p{color:#5d544b;font-size:15px;margin-top:10px}
+.tl{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:#d8cbb8}
+.tl li{position:relative;padding:30px 14px 0 0;font-size:14.5px;color:#5d544b}
+.tl li::before{content:"";position:absolute;top:2px;left:0;width:15px;height:15px;border-radius:50%;background:var(--paper);border:2px solid var(--brick)}
+.tl li.up::before{background:var(--brick);box-shadow:0 0 0 6px rgba(180,83,46,.18)}
+.tl b{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--brick);margin-bottom:6px}
+.tl strong{display:block;font:400 19px/1.2 var(--serif);color:var(--ink);margin-bottom:4px}
+
+/* MENU */
+.menu{padding:130px 0;background:var(--ink2);overflow:hidden}
+.menu-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
+.menu-side{position:sticky;top:110px}
+.menu-side .stack{position:relative;margin-top:40px;height:420px}
+.menu-side .stack img{position:absolute;border-radius:16px;object-fit:cover;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.menu-side .stack img:nth-child(1){width:62%;height:78%;left:0;top:0;transform:rotate(-4deg)}
+.menu-side .stack img:nth-child(2){width:56%;height:70%;right:0;bottom:0;transform:rotate(3deg)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px;position:sticky;top:74px;z-index:5;background:var(--ink2);padding:14px 0}
+.tabs button{padding:11px 18px;border:1px solid var(--line);border-radius:99px;font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;opacity:.75;transition:all .25s}
+.tabs button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:var(--ink);opacity:1}
+.cat{margin-bottom:46px}
+.cat h3{font:italic 400 32px/1 var(--serif);color:var(--gold);margin-bottom:6px;display:flex;align-items:baseline;gap:14px}
+.cat h3 small{font:400 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);font-style:normal}
+.row{display:flex;align-items:baseline;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.row .n{font-size:17px}
+.row .n small{display:block;font-size:13.5px;color:var(--mute);margin-top:2px}
+.row .d{flex:1;border-bottom:1px dotted rgba(243,235,223,.22);transform:translateY(-5px)}
+.row .p{font:400 19px/1 var(--serif);white-space:nowrap}
+.pending{border:1px dashed rgba(216,166,76,.5);border-radius:20px;padding:34px;background:rgba(216,166,76,.05)}
+.pending h3{font:italic 400 30px/1.1 var(--serif);color:var(--gold);margin-bottom:12px}
+.pending p{color:rgba(243,235,223,.75)}
+.pending .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.pending .chips span{padding:10px 14px;border-radius:99px;background:rgba(243,235,223,.07);font-size:14px}
+.menu-note{font-size:13.5px;color:var(--mute);margin-top:8px}
+
+/* STORIA */
+.story{padding:140px 0;background:var(--ink);overflow:hidden}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.story .pics{position:relative;height:640px}
+.story .pics img{position:absolute;object-fit:cover;border-radius:20px}
+.story .pics .a{width:78%;height:66%;left:0;top:0}
+.story .pics .b{width:56%;height:52%;right:0;bottom:0;border:8px solid var(--ink)}
+.story .pics .seal{position:absolute;left:50%;top:58%;width:130px;height:130px;transform:translate(-80%,-50%) rotate(-8deg);z-index:2;filter:drop-shadow(0 16px 30px rgba(0,0,0,.5));animation:spin 40s linear infinite}
+@keyframes spin{to{transform:translate(-80%,-50%) rotate(352deg)}}
+.chapters{margin-top:36px;display:grid;gap:0}
+.ch{display:grid;grid-template-columns:110px 1fr;gap:22px;padding:22px 0;border-top:1px solid var(--line)}
+.ch b{font:italic 400 30px/1 var(--serif);color:var(--gold)}
+.ch h4{font:600 13px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
+.ch p{color:rgba(243,235,223,.75);font-size:16px}
+.bricks{height:56px;background:repeating-linear-gradient(180deg,var(--brick) 0 6px,var(--brick2) 6px 8px);opacity:.9;position:relative}
+.bricks::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink),transparent 20%,transparent 80%,var(--ink))}
+
+/* PRENOTA */
+.book{padding:130px 0;background:radial-gradient(90% 70% at 0% 0%,rgba(180,83,46,.28),transparent 60%),var(--ink2)}
+.book-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start}
+.how{list-style:none;margin-top:34px;display:grid;gap:18px;counter-reset:s}
+.how li{display:grid;grid-template-columns:46px 1fr;gap:16px;align-items:start;color:rgba(243,235,223,.8)}
+.how li::before{counter-increment:s;content:counter(s);width:46px;height:46px;display:grid;place-items:center;background:url(img/cerchio.png) center/contain no-repeat;color:var(--ink);font:italic 400 20px/1 var(--serif)}
+.how b{display:block;color:var(--cream);font-weight:600;letter-spacing:.04em}
+.card{background:var(--paper);color:var(--ink);border-radius:28px;padding:clamp(24px,4vw,44px);box-shadow:0 50px 100px -50px rgba(0,0,0,.8)}
+.what{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:26px}
+.what button{border:1.5px solid #e3d8c8;border-radius:16px;padding:16px 10px 14px;text-align:center;font:600 12px/1.25 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#5d544b;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:10px}
+.what button svg{width:26px;height:26px;color:var(--brick)}
+.what button[aria-pressed=true]{border-color:var(--brick);background:#fff;color:var(--ink);box-shadow:0 10px 24px -14px rgba(180,83,46,.7)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{display:flex;flex-direction:column;gap:7px}
+.f.full{grid-column:1/-1}
+.f label{font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#7a6f63}
+.f input,.f select,.f textarea{font:400 16px/1.3 var(--sans);color:var(--ink);background:#fff;border:1.5px solid #e3d8c8;border-radius:12px;padding:14px;width:100%;outline:0;transition:border-color .2s}
+.f textarea{resize:vertical;min-height:84px}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--brick)}
+.stepper{display:flex;align-items:center;border:1.5px solid #e3d8c8;border-radius:12px;background:#fff;overflow:hidden}
+.stepper button{width:50px;height:50px;font-size:22px;color:var(--brick)}
+.stepper output{flex:1;text-align:center;font:400 22px/1 var(--serif)}
+.hint{font-size:13.5px;color:#a0532f;min-height:1.2em;grid-column:1/-1}
+.card .btn-wa{width:100%;justify-content:center;margin-top:18px;padding:19px}
+.card .small{font-size:13px;color:#7a6f63;text-align:center;margin-top:12px}
+.hide{display:none!important}
+.done{text-align:center;padding:20px 0}
+.done .ok{width:90px;height:90px;margin:0 auto 18px;background:url(img/cerchio.png) center/contain no-repeat;display:grid;place-items:center;color:var(--brick)}
+.done h3{font-size:36px;margin-bottom:10px}
+.done p{color:#5d544b;max-width:40ch;margin:0 auto 20px}
+.done pre{white-space:pre-wrap;text-align:left;background:#fff;border:1px solid #e3d8c8;border-radius:14px;padding:16px;font:400 14px/1.5 var(--sans);color:#5d544b;margin-bottom:18px}
+
+/* DOVE */
+.where{padding:130px 0 0;background:var(--ink)}
+.where-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.hours{list-style:none;margin-top:30px}
+.hours li{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.hours li.today{color:var(--gold)}
+.hours li.today span:first-child::after{content:attr(data-t);margin-left:10px;font:600 10px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--gold);padding:4px 7px;border-radius:99px;vertical-align:2px}
+.contact{display:grid;gap:12px;margin-top:30px}
+.contact a{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;transition:background .2s}
+.contact a:hover{background:rgba(243,235,223,.06)}
+.contact svg{width:22px;height:22px;color:var(--gold);flex:none}
+.contact small{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.map{border-radius:24px;overflow:hidden;min-height:460px;position:relative;border:1px solid var(--line)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.5) contrast(1.05) sepia(.15)}
+.foot{margin-top:120px;border-top:1px solid var(--line);padding:50px 0 120px}
+.foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.foot img{height:110px;width:auto}
+.foot p{color:var(--mute);font-size:14px}
+.soc{display:flex;gap:10px}
+.soc a{width:46px;height:46px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center}
+.soc svg{width:20px;height:20px}
+
+/* MOBILE BAR + DRAWER */
+.mbar{display:none}
+.drawer{position:fixed;inset:0;z-index:60;background:var(--ink);display:flex;flex-direction:column;padding:24px 24px 40px;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.drawer.open{transform:none}
+.drawer .top{display:flex;justify-content:space-between;align-items:center}
+.drawer nav{display:flex;flex-direction:column;gap:6px;margin:40px 0 auto}
+.drawer nav a{font:400 46px/1.15 var(--serif)}
+.drawer nav a:nth-child(even){font-style:italic;color:var(--gold)}
+.x{width:44px;height:44px;font-size:30px;line-height:1}
+
+@media (max-width:1020px){
+ .nav ul,.nav .status,.nav .btn{display:none}.burger{display:flex}.nav .lang{margin-left:auto}.burger{margin-left:6px}
+ .day-head,.menu-grid,.story-grid,.book-grid,.where-grid,.feat{grid-template-columns:1fr}
+ .dial{justify-self:start}
+ .moments{grid-template-columns:repeat(4,78%);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:0 20px 10px;scrollbar-width:none}
+ .moments::-webkit-scrollbar{display:none}.m{scroll-snap-align:start}
+ .fm,.fm.big{grid-column:span 12}
+ .feat .pic{min-height:0;aspect-ratio:4/4.4}
+ .archive{grid-template-columns:1fr}
+ .tl{grid-template-columns:1fr;gap:0}.tl::before{left:7px;right:auto;top:0;bottom:0;width:1px;height:auto}
+ .tl li{padding:0 0 26px 36px}.tl li::before{top:2px}
+ .menu-side{position:static}.menu-side .stack{height:300px}
+ .story .pics{height:460px}
+ .formats-h{flex-direction:column;align-items:flex-start}
+ .mbar{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:8px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;background:rgba(21,18,15,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;padding:8px;transform:translateY(140%);transition:transform .4s}
+ .mbar.show{transform:none}
+ .mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:600 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:9px 4px;border-radius:14px}
+ .mbar a svg{width:20px;height:20px}
+ .mbar a.wa{background:var(--brick);flex-direction:row;gap:8px;font-size:12px}
+}
+@media (max-width:560px){
+ body{font-size:16px}
+ .hero::after{background:radial-gradient(90% 60% at 50% 45%,rgba(21,18,15,.45),rgba(21,18,15,.85) 85%),linear-gradient(180deg,rgba(21,18,15,.6),rgba(21,18,15,.35) 30%,rgba(21,18,15,.55) 60%,var(--ink))}
+ .paint{width:52vw}
+ .what{grid-template-columns:1fr 1fr}
+ .fgrid{grid-template-columns:1fr}
+ .day,.events,.menu,.story,.book{padding:96px 0}
+ .count div{min-width:0;flex:1}
+ .ticker a{font-size:13px;gap:8px 12px}
+ .hero{padding-bottom:150px}
+ .story .pics .seal{width:96px;height:96px}
+ .ch{grid-template-columns:80px 1fr;gap:14px}
+ .ch b{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.paint .stroke{--a:360deg}.paint .word,.hero .h-anim,.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+ <div class="wrap">
+  <a href="#top" aria-label="Spuntino 2.0"><img class="wm" src="img/wordmark-light.png" alt="Spuntino 2.0 snack bar" width="464" height="130"></a>
+  <ul>
+   <li><a href="#giornata" data-i="n1">La giornata</a></li>
+   <li><a href="#eventi" data-i="n2">Eventi</a></li>
+   <li><a href="#menu" data-i="n3">Menu</a></li>
+   <li><a href="#storia" data-i="n4">Chi siamo</a></li>
+   <li><a href="#dove" data-i="n5">Dove</a></li>
+  </ul>
+  <span class="status" id="status"><i></i><span id="statusT">—</span></span>
+  <div class="lang" role="group" aria-label="Lingua / Language"><button type="button" data-l="it" aria-pressed="true">IT</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+  <a class="btn btn-wa" href="#prenota" data-i="cta">Prenota</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span></button>
+ </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+ <div class="top"><img src="img/wordmark-light.png" alt="Spuntino 2.0" style="height:28px;width:auto"><button class="x" id="close" aria-label="Chiudi">×</button></div>
+ <nav>
+  <a href="#giornata" data-i="n1">La giornata</a>
+  <a href="#eventi" data-i="n2">Eventi</a>
+  <a href="#menu" data-i="n3">Menu</a>
+  <a href="#storia" data-i="n4">Chi siamo</a>
+  <a href="#prenota" data-i="cta">Prenota</a>
+  <a href="#dove" data-i="n5">Dove</a>
+ </nav>
+ <span class="status" id="status2"><i></i><span id="statusT2">—</span></span>
+</div>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+ <div class="bg"><img src="img/murale-tavola.webp" alt="Tavola apparecchiata davanti al murale dello Spuntino 2.0, la sera" data-i-alt="a_hero"></div>
+ <div class="hero-in wrap">
+  <div class="paint" aria-hidden="true">
+   <img class="stroke" src="img/cerchio.png" alt="">
+   <img class="word" src="img/logo.png" alt="">
+  </div>
+  <h1 class="h-anim" style="animation-delay:2.1s" data-i="h1">Dal primo caffè <em>all'ultimo brindisi.</em></h1>
+  <p class="lead h-anim" style="animation-delay:2.3s" data-i="hl">Colazione, pranzo, aperitivo, tapas ed eventi ai piedi dell'edificio in mattoni rossi di Mario Botta, a Cassarate. Aperti dal lunedì al venerdì, dalle 7 a mezzanotte.</p>
+  <div class="ctas h-anim" style="animation-delay:2.5s">
+   <a class="btn btn-wa" href="#prenota"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15l-1.4 5 5.2-1.4A10 10 0 1 0 12 2z"/></svg><span data-i="c1">Prenota su WhatsApp</span></a>
+   <a class="btn btn-ghost" href="#eventi" data-i="c2">Scopri gli eventi</a>
+  </div>
+ </div>
+ <div class="ticker" id="ticker"><a href="#eventi"><b data-i="tk1">Prossimo evento</b><span id="tkName">Aperitivo di Natale · mercoledì 23 dicembre, dalle 17:00</span><span class="cd" id="tkCd"></span></a></div>
+</section>
+
+<!-- GIORNATA -->
+<section class="day" id="giornata">
+ <div class="wrap">
+  <div class="day-head">
+   <div class="rv">
+    <p class="eyebrow" data-i="d0">Dalle 7 a mezzanotte</p>
+    <h2 data-i="d1">Una giornata intera, <em>quattro momenti.</em></h2>
+    <p class="lead" data-i="d2">Un salotto accogliente come quello di casa: il caffè e i dolci fatti in casa del mattino, la pausa pranzo, l'aperitivo con le tapas, la sera tra vino e cocktail.</p>
+   </div>
+   <div class="dial rv">
+    <div class="dial-c"><img src="img/cerchio.png" alt=""><svg viewBox="0 0 100 100" aria-hidden="true"><g id="hand" style="transform-origin:50px 50px;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)"><line x1="50" y1="50" x2="50" y2="20" stroke="#15120f" stroke-width="2.4" stroke-linecap="round"/><circle cx="50" cy="50" r="3.6" fill="#b4532e"/></g></svg></div>
+    <div class="dial-t"><span data-i="d3">Adesso allo Spuntino</span><strong id="nowName">—</strong><span id="nowTime"></span></div>
+   </div>
+  </div>
+  <div class="moments">
+   <article class="m rv" data-k="0"><img src="img/colazione.webp" alt="Cappuccino e cornetto sul bancone" data-i-alt="a_col" loading="lazy"><div class="t"><span class="hr" data-i="m0h">Mattino</span><h3 data-i="m0t">Colazione</h3><p data-i="m0p">Espresso, cappuccino e dolci freschi fatti in casa, per partire bene.</p></div></article>
+   <article class="m rv" data-k="1"><img src="img/tataki.webp" alt="Tataki di tonno in crosta di sesamo con rucola" data-i-alt="a_pra" loading="lazy"><div class="t"><span class="hr" data-i="m1h">Mezzogiorno</span><h3 data-i="m1t">Pranzo</h3><p data-i="m1p">Una pausa pranzo vera, con piatti freschi e fatti al momento.</p></div></article>
+   <article class="m rv" data-k="2"><img src="img/tagliere.webp" alt="Taglieri con salumi, formaggi e spritz in terrazza" data-i-alt="a_ape" loading="lazy"><div class="t"><span class="hr" data-i="m2h">Tardo pomeriggio</span><h3 data-i="m2t">Aperitivo &amp; tapas</h3><p data-i="m2p">Spritz, taglieri e tapas da condividere, dentro o in terrazza.</p></div></article>
+   <article class="m rv" data-k="3"><img src="img/vino.webp" alt="Vino bianco versato nei calici" data-i-alt="a_ser" loading="lazy"><div class="t"><span class="hr" data-i="m3h">Sera</span><h3 data-i="m3t">Wine &amp; cocktail</h3><p data-i="m3p">Una carta di vini italiani e svizzeri, cocktail classici e after dinner fino a mezzanotte.</p></div></article>
+  </div>
+ </div>
+</section>
+
+<!-- EVENTI -->
+<section class="events" id="eventi">
+ <div class="wrap">
+  <div class="rv">
+   <p class="eyebrow" data-i="e0">Eventi allo Spuntino</p>
+   <h2 data-i="e1">Qui succede sempre <em>qualcosa.</em></h2>
+   <p class="lead" data-i="e2">DJ set la domenica mattina, brunch, cinema sotto le stelle, buffet delle feste. Ecco cosa c'è in programma e i format che ritornano.</p>
+  </div>
+
+  <article class="feat rv" id="feat">
+   <div class="pic"><img src="img/natale.webp" alt="Locandina dell'Aperitivo di Natale dello Spuntino 2.0" data-i-alt="a_nat" loading="lazy"></div>
+   <div class="txt">
+    <span class="tag" data-i="f0">In programma</span>
+    <h3 data-i="f1">Aperitivo di Natale</h3>
+    <p class="when" data-i="f2">Mercoledì 23 dicembre 2026 · dalle 17:00</p>
+    <p data-i="f3">Natale è alle porte e la voglia di condivisione è tanta: un ricco buffet natalizio offerto a tutti gli amici e i clienti, per brindare e farsi gli auguri insieme.</p>
+    <div class="count" id="count"><div><b id="cD">0</b><span data-i="cd1">giorni</span></div><div><b id="cH">0</b><span data-i="cd2">ore</span></div><div><b id="cM">0</b><span data-i="cd3">minuti</span></div></div>
+    <a class="btn btn-wa" href="#prenota" data-book="evento" data-ev="natale" style="align-self:flex-start"><span data-i="f4">Avvisaci che vieni</span></a>
+   </div>
+  </article>
+
+  <div class="formats-h rv"><h3 data-i="g0">I format che ritornano</h3><p class="lead" style="color:#5d544b" data-i="g1">Le nuove date escono su Instagram: da qui le prenoti in un clic.</p></div>
+  <div class="formats">
+   <article class="fm big rv">
+    <div class="ph"><img src="img/dj.webp" alt="Mani di un DJ sulla console durante il Morning Clubbing" data-i-alt="a_dj" loading="lazy"><span class="when" data-i="w1">Domenica · dalle 10:00</span></div>
+    <div class="bd"><h4>Morning Clubbing</h4><p data-i="p1">Si balla come se fosse notte, ma con il sole. DJ set dal mattino, con breakfast &amp; lunch. Le prime due edizioni: 8 e 22 marzo 2026.</p><a class="go" href="#prenota" data-book="evento" data-ev="morning" data-i="go">Prenota il posto →</a></div>
+   </article>
+   <article class="fm big rv">
+    <div class="ph"><img src="img/cinema-botta.webp" alt="Cinema all'aperto sotto l'edificio di Mario Botta, con sdraio e balle di fieno" data-i-alt="a_cin" loading="lazy"><span class="when" data-i="w2">Estate · dalle 19:00</span></div>
+    <div class="bd"><h4 data-i="t2">Cinema sotto le stelle</h4><p data-i="p2">Con Cinema Alchemico: aperitivo, DJ set e cortometraggi sulle sdraio, al chiaro di luna. La prima, "Serata Miraggi", il 24 luglio 2026.</p><a class="go" href="#prenota" data-book="evento" data-ev="cinema" data-i="go2">Avvisami per la prossima →</a></div>
+   </article>
+   <article class="fm rv">
+    <div class="ph"><img style="object-position:50% 8%" src="img/brunch.webp" alt="Locandina del Sunday Brunch 2.0 con pancake" data-i-alt="a_bru" loading="lazy"><span class="when" data-i="w3">Domenica · 10:30–15:00</span></div>
+    <div class="bd"><h4>Sunday Brunch 2.0</h4><p data-i="p3">Piatti freschi e fatti al momento, musica, buona compagnia e ottimo vino. Brunch, bubbles &amp; sun.</p><a class="go" href="#prenota" data-book="evento" data-ev="brunch" data-i="go">Prenota il posto →</a></div>
+   </article>
+   <article class="fm plain rv">
+    <div class="bd"><div class="ring" data-i="ring">a<br>volontà</div><h4>Fondue chinoise</h4><ul><li data-i="fc1">Il nostro manzo marinato</li><li data-i="fc2">Manzo classico</li><li data-i="fc3">Cervo</li><li data-i="fc4">Salse fatte in casa e contorni</li></ul><a class="go" href="#prenota" data-book="fondue" data-i="go3">Prenota la chinoise →</a></div>
+   </article>
+   <article class="fm rv">
+    <div class="ph"><img src="img/buffet-candele.webp" alt="Buffet con candele, grissini e finger food davanti al murale" data-i-alt="a_buf" loading="lazy"><span class="when" data-i="w5">Su richiesta</span></div>
+    <div class="bd"><h4 data-i="t5">Il tuo evento privato</h4><p data-i="p5">Compleanni, standing dinner, eventi aziendali: il locale, il murale e il buffet sono vostri.</p><a class="go" href="#prenota" data-book="privato" data-i="go4">Chiedi un preventivo →</a></div>
+   </article>
+  </div>
+
+  <div class="archive rv">
+   <div><h4 data-i="ar0">Il 2026 dello Spuntino</h4><p data-i="ar1">Dagli scatti di @mattia_polico, sul nostro Instagram.</p></div>
+   <ol class="tl">
+    <li><b data-i="tl1d">8 marzo</b><strong>Morning Clubbing #1</strong><span data-i="tl1">DJ set dal mattino</span></li>
+    <li><b data-i="tl2d">22 marzo</b><strong>Morning Clubbing #2</strong><span data-i="tl2">Il ritorno</span></li>
+    <li><b data-i="tl3d">31 maggio</b><strong>Sunday Brunch 2.0</strong><span data-i="tl3">Brunch, bubbles &amp; sun</span></li>
+    <li><b data-i="tl4d">24 luglio</b><strong>Serata Miraggi</strong><span data-i="tl4">Cinema all'aperto con Cinema Alchemico</span></li>
+    <li class="up"><b data-i="tl5d">23 dicembre</b><strong data-i="f1">Aperitivo di Natale</strong><span data-i="tl5">Buffet natalizio offerto</span></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+ <div class="wrap menu-grid">
+  <div class="menu-side rv">
+   <p class="eyebrow" data-i="mn0">Wine &amp; tapas</p>
+   <h2 data-i="mn1">Il <em>menu.</em></h2>
+   <p class="lead" data-i="mn2">Bollicine, vini italiani al calice, birre alla spina, cocktail e caffetteria. Prezzi in franchi svizzeri.</p>
+   <div class="stack"><img src="img/cocktail.webp" alt="Cocktail servito al bancone" data-i-alt="a_coc" loading="lazy"><img src="img/spina.webp" alt="Birra alla spina e vino versati al bancone" data-i-alt="a_spi" loading="lazy"></div>
+  </div>
+  <div class="rv">
+   <div class="tabs" role="tablist" id="tabs"></div>
+   <div id="menuBody"></div>
+   <p class="menu-note" data-i="mnote">Prezzi in CHF, IVA inclusa. Per allergie e intolleranze chiedi pure allo staff.</p>
+  </div>
+ </div>
+</section>
+
+<!-- STORIA -->
+<div class="bricks" aria-hidden="true"></div>
+<section class="story" id="storia">
+ <div class="wrap story-grid">
+  <div class="pics rv">
+   <img class="a" src="img/murale-tavola.webp" alt="Tavola apparecchiata davanti al murale in bianco, nero e oro" data-i-alt="a_mur" loading="lazy">
+   <img class="b" src="img/terrazza-giorno.webp" alt="La terrazza dello Spuntino 2.0 nel cortile dell'edificio di Mario Botta" data-i-alt="a_ter" loading="lazy">
+   <img class="seal" src="img/logo.png" alt="" aria-hidden="true">
+  </div>
+  <div class="rv">
+   <p class="eyebrow" data-i="s0">Chi siamo</p>
+   <h2 data-i="s1">Una storia di famiglia, <em>versione 2.0.</em></h2>
+   <p class="lead" data-i="s2">Lo Spuntino è nato in via Pelli e per quasi vent'anni l'hanno portato avanti due fratelli: mamma e zio. Oggi tocca a un'altra coppia di fratelli, e la filosofia è sempre la stessa: far sentire ogni ospite a casa.</p>
+   <div class="chapters">
+    <div class="ch"><b data-i="ch1y">Via Pelli</b><div><h4 data-i="ch1t">Le origini</h4><p data-i="ch1p">Quasi vent'anni di Spuntino a conduzione familiare, nel centro di Lugano.</p></div></div>
+    <div class="ch"><b>2016</b><div><h4 data-i="ch2t">Via Maggio 1</h4><p data-i="ch2p">Il trasloco a Cassarate, nel cortile dell'edificio di Mario Botta: nasce lo Spuntino 2.0, con la terrazza e il grande murale.</p></div></div>
+    <div class="ch"><b>2026</b><div><h4 data-i="ch3t">Alessia &amp; Eduardo</h4><p data-i="ch3p">Alessia, l'anima del locale, dal bancone: un ottimo espresso, un buon pasto, un aperitivo sfizioso e qualche sorriso. Con lei il fratello Eduardo, dopo quattro anni nel suo locale e due stagioni nell'alta hôtellerie di Gstaad.</p></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- PRENOTA -->
+<section class="book" id="prenota">
+ <div class="wrap book-grid">
+  <div class="rv">
+   <p class="eyebrow" data-i="b0">Prenota</p>
+   <h2 data-i="b1">Niente telefonate. <em>Un messaggio e sei dei nostri.</em></h2>
+   <p class="lead" data-i="b2">Scegli cosa vuoi prenotare, compila due campi e ti apriamo WhatsApp con il messaggio già pronto.</p>
+   <ol class="how">
+    <li><div><b data-i="h1t">Scegli</b><span data-i="h1p">Tavolo, evento, festa privata o fondue chinoise.</span></div></li>
+    <li><div><b data-i="h2t">Invia</b><span data-i="h2p">WhatsApp si apre con tutti i dettagli: premi Invia.</span></div></li>
+    <li><div><b data-i="h3t">Conferma</b><span data-i="h3p">Lo staff ti risponde in chat e conferma la prenotazione.</span></div></li>
+   </ol>
+  </div>
+  <div class="card rv" id="card">
+   <div id="form">
+    <div class="what" role="group" aria-label="Cosa vuoi prenotare">
+     <button type="button" data-w="tavolo" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9h18M5 9v11M19 9v11M8 9V5h8v4"/></svg><span data-i="wt">Tavolo</span></button>
+     <button type="button" data-w="evento" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span data-i="we">Evento</span></button>
+     <button type="button" data-w="privato" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 21h16M5 21v-8h14v8M12 13V9M12 6.5c-1-1.2 0-3 0-3s1 1.8 0 3z"/></svg><span data-i="wp">Festa privata</span></button>
+     <button type="button" data-w="fondue" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 11h16a8 8 0 0 1-16 0zM8 7l2 4M16 4l-3 7M12 3v8"/></svg><span data-i="wf">Fondue chinoise</span></button>
+    </div>
+    <div class="fgrid">
+     <div class="f full" id="fEv"><label for="ev" data-i="lev">Quale evento</label><select id="ev"></select></div>
+     <div class="f full" id="fTipo"><label for="tipo" data-i="ltipo">Tipo di festa</label><select id="tipo"></select></div>
+     <div class="f full" id="fMom"><label for="mom" data-i="lmom">Momento</label><select id="mom"></select></div>
+     <div class="f" id="fDate"><label for="date" data-i="ldate">Data</label><input type="date" id="date"></div>
+     <div class="f" id="fTime"><label for="time" data-i="ltime">Ora</label><select id="time"></select></div>
+     <div class="f" id="fPpl"><label data-i="lppl">Persone</label><div class="stepper"><button type="button" id="minus" aria-label="−">−</button><output id="ppl">2</output><button type="button" id="plus" aria-label="+">+</button></div></div>
+     <div class="f" id="fName"><label for="name" data-i="lname">Nome</label><input id="name" autocomplete="name" placeholder="Mario Rossi"></div>
+     <div class="f full"><label for="note" data-i="lnote">Note (facoltativo)</label><textarea id="note" data-i-placeholder="pnote" placeholder="Terrazza, seggiolone, allergie, una sorpresa…"></textarea></div>
+     <p class="hint" id="hint"></p>
+    </div>
+    <button class="btn btn-wa" id="send" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15l-1.4 5 5.2-1.4A10 10 0 1 0 12 2z"/></svg><span data-i="send">Invia su WhatsApp</span></button>
+    <p class="small" data-i="small">La prenotazione è confermata quando lo staff ti risponde in chat.</p>
+   </div>
+   <div class="done hide" id="done">
+    <div class="ok"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+    <h3 data-i="dn1">Quasi fatto!</h3>
+    <p data-i="dn2">Ti abbiamo aperto WhatsApp con il messaggio pronto: premi Invia. Ti rispondiamo in chat per confermare.</p>
+    <pre id="preview"></pre>
+    <a class="btn btn-wa" id="again" href="#" target="_blank" rel="noopener" data-i="dn3">Riapri WhatsApp</a>
+    <p class="small"><a href="#" id="back" style="text-decoration:underline" data-i="dn4">Nuova prenotazione</a></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- DOVE -->
+<section class="where" id="dove">
+ <div class="wrap where-grid">
+  <div class="rv">
+   <p class="eyebrow" data-i="v0">Dove siamo</p>
+   <h2>Via Maggio 1, <em>Lugano.</em></h2>
+   <p class="lead" data-i="v1">A Cassarate, nel cortile dell'edificio in mattoni rossi di Mario Botta, con la terrazza sulla piazzetta.</p>
+   <ul class="hours" id="hours"></ul>
+   <div class="contact">
+    <a href="https://wa.me/41763842836" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15l-1.4 5 5.2-1.4A10 10 0 1 0 12 2z"/></svg><span><small>WhatsApp</small>+41 76 384 28 36</span></a>
+    <a href="tel:+41919710502"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><small data-i="tel">Telefono</small>091 971 05 02</span></a>
+    <a href="mailto:spuntino2.0@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><small>E-mail</small>spuntino2.0@gmail.com</span></a>
+   </div>
+  </div>
+  <div class="map rv"><iframe title="Mappa Spuntino 2.0" loading="lazy" src="https://www.google.com/maps?q=Spuntino%202.0%2C%20Via%20Maggio%201%2C%206900%20Lugano&output=embed"></iframe></div>
+ </div>
+ <footer class="foot">
+  <div class="wrap">
+   <img src="img/logo.png" alt="Spuntino 2.0 snack bar">
+   <p>Spuntino 2.0 · Via Maggio 1 · 6900 Lugano<br><span data-i="ft">Breakfast, lunch, aperitivi, tapas &amp; smile</span></p>
+   <div class="soc">
+    <a href="https://www.instagram.com/spuntino2.0/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+    <a href="https://www.facebook.com/p/Spuntino-20-100028098984609/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z"/></svg></a>
+    <a href="https://www.google.com/maps/search/?api=1&query=Spuntino+2.0+Via+Maggio+1+6900+Lugano" target="_blank" rel="noopener" aria-label="Google Maps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></a>
+   </div>
+  </div>
+ </footer>
+</section>
+</main>
+
+<nav class="mbar" id="mbar">
+ <a href="tel:+41919710502"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span data-i="mb1">Chiama</span></a>
+ <a href="#eventi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i="n2">Eventi</span></a>
+ <a class="wa" href="#prenota"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15l-1.4 5 5.2-1.4A10 10 0 1 0 12 2z"/></svg><span data-i="cta">Prenota</span></a>
+</nav>
+
+<script>
+const WA='41763842836';
+const T={
+it:{n1:'La giornata',n2:'Eventi',n3:'Menu',n4:'Chi siamo',n5:'Dove',cta:'Prenota',c1:'Prenota su WhatsApp',c2:'Scopri gli eventi',tk1:'Prossimo evento',
+open:'Aperto · chiude alle 24',closed:'Chiuso · riapre ',closedT:'domani alle 7',closedM:'lunedì alle 7',
+d0:'Dalle 7 a mezzanotte',d3:'Adesso allo Spuntino',nowClosed:'Siamo chiusi',nowLbl:'Adesso',
+mom:['Colazione','Pranzo','Aperitivo & tapas','Wine & cocktail'],
+days:['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'],today:'Oggi',chiuso:'Chiuso · aperture per eventi',
+cd1:'giorni',cd2:'ore',cd3:'minuti',tkName:'Aperitivo di Natale · mercoledì 23 dicembre, dalle 17:00',tkLeft:n=>n===1?'manca 1 giorno':'mancano '+n+' giorni',tkToday:'è oggi!',
+tabs:['Bollicine & vini','Cocktail','Birre','Bibite & caffè','Cucina'],
+pendT:'La carta della cucina sta per arrivare',pendP:'Stiamo aggiornando il menu dei piatti. Nel frattempo ti raccontiamo cosa trovi:',pendC:['Colazione con dolci fatti in casa','Pranzo con piatti freschi','Tapas & taglieri','Fondue chinoise a volontà'],
+evs:{natale:'Aperitivo di Natale · 23 dicembre',morning:'Morning Clubbing (prossima data)',brunch:'Sunday Brunch 2.0 (prossima data)',cinema:'Cinema sotto le stelle (prossima data)',altro:'Altro evento'},
+tipi:['Compleanno','Evento aziendale','Standing dinner','Altro'],
+moms:['Colazione','Pranzo','Aperitivo','Cena'],
+hWe:'Sabato e domenica apriamo solo per gli eventi: scegli un giorno dal lunedì al venerdì, oppure scrivi nelle note.',hDate:'Scegli una data.',hName:'Scrivi il tuo nome.',hPast:'La data è già passata.',
+msgHi:'Ciao Spuntino 2.0! 👋',msg:{tavolo:'Vorrei prenotare un tavolo',evento:'Vorrei prenotare per un evento',privato:'Vorrei organizzare una festa privata, potete farmi un preventivo?',fondue:'Vorrei prenotare la fondue chinoise a volontà'},
+lbl:{ev:'Evento',tipo:'Tipo',mom:'Momento',date:'Data',time:'Ora',ppl:'Persone',name:'Nome',note:'Note'},msgEnd:'Grazie!',
+},
+en:{n1:'The day',n2:'Events',n3:'Menu',n4:'About us',n5:'Find us',cta:'Book',c1:'Book on WhatsApp',c2:'See the events',tk1:'Next event',
+h1:'From the first coffee <em>to the last toast.</em>',hl:"Breakfast, lunch, aperitivo, tapas and events at the foot of Mario Botta's red-brick building in Cassarate. Open Monday to Friday, 7am to midnight.",
+open:'Open · closes at midnight',closed:'Closed · reopens ',closedT:'tomorrow at 7am',closedM:'Monday at 7am',
+d0:'From 7am to midnight',d1:'One whole day, <em>four moments.</em>',d2:'A living room as cosy as your own: morning coffee with homemade pastries, a proper lunch break, aperitivo with tapas, evenings with wine and cocktails.',d3:'Right now at Spuntino',nowClosed:"We're closed",nowLbl:'Now',
+m0h:'Morning',m0t:'Breakfast',m0p:'Espresso, cappuccino and fresh homemade pastries to start the day right.',m1h:'Midday',m1t:'Lunch',m1p:'A real lunch break, with fresh dishes made to order.',m2h:'Late afternoon',m2t:'Aperitivo &amp; tapas',m2p:'Spritz, sharing boards and tapas, inside or on the terrace.',m3h:'Evening',m3t:'Wine &amp; cocktails',m3p:'Italian and Swiss wines, classic cocktails and after-dinner drinks until midnight.',
+mom:['Breakfast','Lunch','Aperitivo & tapas','Wine & cocktails'],
+e0:'Events at Spuntino',e1:'There\'s always <em>something on.</em>',e2:'Sunday-morning DJ sets, brunch, cinema under the stars, festive buffets. Here\'s what\'s coming up and the formats that keep coming back.',
+f0:'Coming up',f1:'Christmas Aperitivo',f2:'Wednesday 23 December 2026 · from 5pm',f3:'Christmas is around the corner and it\'s time to share: a generous Christmas buffet, on the house, for all our friends and guests, to raise a glass together.',f4:'Let us know you\'re coming',
+cd1:'days',cd2:'hours',cd3:'minutes',tkName:'Christmas Aperitivo · Wednesday 23 December, from 5pm',tkLeft:n=>n===1?'1 day to go':n+' days to go',tkToday:"it's today!",
+g0:'The formats that keep coming back',g1:'New dates are announced on Instagram: book them here in one click.',
+w1:'Sunday · from 10am',p1:'Dance like it\'s night, but with the sun out. DJ sets from the morning, with breakfast &amp; lunch. The first two editions: 8 and 22 March 2026.',go:'Book your spot →',
+w2:'Summer · from 7pm',t2:'Cinema under the stars',p2:'With Cinema Alchemico: aperitivo, DJ set and short films on deckchairs under the moonlight. The first one, "Serata Miraggi", on 24 July 2026.',go2:'Tell me about the next one →',
+w3:'Sunday · 10:30am–3pm',p3:'Fresh dishes made to order, music, good company and great wine. Brunch, bubbles &amp; sun.',
+ring:'all you<br>can eat',fc1:'Our marinated beef',fc2:'Classic beef',fc3:'Venison',fc4:'Homemade sauces and sides',go3:'Book the chinoise →',
+w5:'On request',t5:'Your private event',p5:'Birthdays, standing dinners, company events: the venue, the mural and the buffet are yours.',go4:'Ask for a quote →',
+ar0:'Spuntino\'s 2026',ar1:'Shot by @mattia_polico, on our Instagram.',tl1d:'8 March',tl1:'DJ sets from the morning',tl2d:'22 March',tl2:'The comeback',tl3d:'31 May',tl3:'Brunch, bubbles &amp; sun',tl4d:'24 July',tl4:'Open-air cinema with Cinema Alchemico',tl5d:'23 December',tl5:'Christmas buffet on the house',
+mn0:'Wine &amp; tapas',mn1:'The <em>menu.</em>',mn2:'Bubbles, Italian wines by the glass, draught beer, cocktails and coffee. Prices in Swiss francs.',mnote:'Prices in CHF, VAT included. For allergies and intolerances, just ask our staff.',
+tabs:['Bubbles & wine','Cocktails','Beer','Soft drinks & coffee','Kitchen'],
+pendT:'The kitchen menu is on its way',pendP:'We\'re updating our food menu. In the meantime, here\'s what you\'ll find:',pendC:['Breakfast with homemade pastries','Lunch with fresh dishes','Tapas & sharing boards','All-you-can-eat fondue chinoise'],
+s0:'About us',s1:'A family story, <em>version 2.0.</em>',s2:'Spuntino was born in Via Pelli and for almost twenty years it was run by two siblings: mum and uncle. Today another pair of siblings carries it on, with the same philosophy: making every guest feel at home.',
+ch1y:'Via Pelli',ch1t:'Where it began',ch1p:'Almost twenty years of family-run Spuntino in the centre of Lugano.',ch2t:'Via Maggio 1',ch2p:'The move to Cassarate, into the courtyard of Mario Botta\'s building: Spuntino 2.0 is born, with the terrace and the big mural.',ch3t:'Alessia &amp; Eduardo',ch3p:'Alessia, the soul of the place, behind the bar: a great espresso, a good meal, a tasty aperitivo and a few smiles. With her, her brother Eduardo, after four years running his own place and two seasons in Gstaad\'s luxury hospitality.',
+b0:'Book',b1:'No phone calls. <em>One message and you\'re in.</em>',b2:'Choose what you want to book, fill in two fields and we open WhatsApp with your message ready to go.',
+h1t:'Choose',h1p:'Table, event, private party or fondue chinoise.',h2t:'Send',h2p:'WhatsApp opens with all the details: just tap Send.',h3t:'Confirmed',h3p:'Our staff replies in the chat to confirm.',
+wt:'Table',we:'Event',wp:'Private party',wf:'Fondue chinoise',lev:'Which event',ltipo:'Type of party',lmom:'Moment',ldate:'Date',ltime:'Time',lppl:'Guests',lname:'Name',lnote:'Notes (optional)',pnote:'Terrace, high chair, allergies, a surprise…',
+send:'Send on WhatsApp',small:'Your booking is confirmed once our staff replies in the chat.',dn1:'Almost done!',dn2:'We opened WhatsApp with your message ready: tap Send. We\'ll reply in the chat to confirm.',dn3:'Reopen WhatsApp',dn4:'New booking',
+v0:'Find us',v1:'In Cassarate, in the courtyard of Mario Botta\'s red-brick building, with the terrace on the little square.',tel:'Phone',ft:'Breakfast, lunch, aperitivi, tapas &amp; smile',mb1:'Call',
+days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],today:'Today',chiuso:'Closed · open for events',
+evs:{natale:'Christmas Aperitivo · 23 December',morning:'Morning Clubbing (next date)',brunch:'Sunday Brunch 2.0 (next date)',cinema:'Cinema under the stars (next date)',altro:'Other event'},
+tipi:['Birthday','Company event','Standing dinner','Other'],moms:['Breakfast','Lunch','Aperitivo','Dinner'],
+hWe:'On weekends we only open for events: pick a weekday, or write in the notes.',hDate:'Pick a date.',hName:'Write your name.',hPast:'That date has already passed.',
+msgHi:'Hi Spuntino 2.0! 👋',msg:{tavolo:"I'd like to book a table",evento:"I'd like to book for an event",privato:"I'd like to organise a private party, could you send me a quote?",fondue:"I'd like to book the all-you-can-eat fondue chinoise"},
+lbl:{ev:'Event',tipo:'Type',mom:'Moment',date:'Date',time:'Time',ppl:'Guests',name:'Name',note:'Notes'},msgEnd:'Thank you!',
+a_hero:'A table set in front of the Spuntino 2.0 mural, in the evening',a_col:'Cappuccino and croissant on the counter',a_pra:'Sesame-crusted tuna tataki with rocket',a_ape:'Sharing boards and spritz on the terrace',a_ser:'White wine poured into glasses',a_nat:'Spuntino 2.0 Christmas Aperitivo poster',a_dj:"DJ's hands on the decks at Morning Clubbing",a_cin:"Open-air cinema below Mario Botta's building, with deckchairs and hay bales",a_bru:'Sunday Brunch 2.0 poster with pancakes',a_buf:'Buffet with candles, breadsticks and finger food in front of the mural',a_coc:'Cocktail served at the bar',a_spi:'Draught beer and wine poured at the bar',a_mur:'Table set in front of the black, white and gold mural',a_ter:"Spuntino 2.0's terrace in the courtyard of Mario Botta's building"}
+};
+/* DRINK MENU — dalla carta attuale */
+const DR=[
+ [{h:{it:'Le bollicine',en:'Sparkling'},r:[['La Tordera, Alnè Prosecco Extra Dry Treviso DOC','8.–'],['Frecciarossa Franciacorta Blanc de Blancs DOCG','10.–'],['Slavcek, Viktorija Metodo Classico Brut Nat.','13.–']]},
+  {h:{it:'I bianchi',en:'White'},r:[['Sguardi di Terra, Scarpùscia Lugana BIO DOC','8.–'],['Sankt Pauls, Chardonnay Südtirol DOC','8.–'],['Tomassetti, Mietitore Trebbiano Marche Bianco IGT','9.–'],['La Piffaudiere, Sauvignon AOC','9.–'],['Cantine Sturm, Ribolla Gialla Collio DOC','8.–'],['Stefano Antonucci, Verdicchio dei Castelli di Jesi DOC','7.–']]},
+  {h:{it:'I rossi',en:'Red'},r:[["Zaccagnini, Il Tralcetto Montepulciano d'Abruzzo DOC",'7.–'],["Ca'Vendri, Ripasso della Valpolicella Superiore DOC",'8.–'],['Altare, Dolcetto Dogliani DOCG','9.–'],['Capezzana, Barco Reale di Carmignano DOC','9.–']]}],
+ [{h:{it:'Aperitivi',en:'Aperitivi'},r:[['Aperol Spritz','12.–'],['Campari Spritz','13.–'],['Americano','13.–'],['Negroni / Negroni Sbagliato','13.–']]},
+  {h:{it:'After dinner',en:'After dinner'},r:[['Gin Tonic / Gin Lemon','13.–'],['Mojito','13.–'],['Paloma','13.–'],['Old Fashioned','13.–'],['Espresso Martini','14.–']]}],
+ [{h:{it:'Alla spina',en:'On draught'},r:[['Birra Moretti 0.2','4.–'],['Birra Moretti 0.3','4.50'],['Birra Moretti 0.5','6.–']]},
+  {h:{it:'In bottiglia',en:'Bottled'},r:[['Hittinger ambrata 33cl','6.50'],['Erdinger Weiss Bier 50cl','7.–'],['La Morobiotta Artigianale 33cl','8.–'],[{it:'Birra analcolica / Birra gluten free',en:'Alcohol-free / gluten-free beer'},'6.50']]}],
+ [{h:{it:'Bibite',en:'Soft drinks'},r:[[{it:'Acqua naturale o frizzante Valser 33cl',en:'Valser still or sparkling water 33cl'},'4.50'],['Coca Cola / Coca Zero / Chinotto 33cl','4.50'],['Gazzosa Coldesina Limone / Mandarino 35cl','4.50'],['Kinley Tonica / Ginger Ale / Ginger Beer 20cl','4.50'],['Ramseier Süessmost 33cl','4.50']]},
+  {h:{it:'Caffetteria',en:'Coffee bar'},r:[['Espresso','2.–'],['Macchiato','2.–'],['Cappuccino','4.–'],[{it:'Decaffeinato',en:'Decaf'},'2.80'],[{it:'Ginseng dolce / amaro',en:'Ginseng sweet / bitter'},'3.50'],[{it:'Succo di frutta',en:'Fruit juice'},'4.–'],[{it:'Spremuta di arancia',en:'Fresh orange juice'},'6.–']]}],
+ null
+];
+let L='it';try{const q=new URLSearchParams(location.search).get('lang');L=q||localStorage.getItem('sp-lang')||'it'}catch(e){}
+if(!T[L])L='it';
+const IT0={};document.querySelectorAll('[data-i]').forEach(e=>IT0[e.dataset.i]=e.innerHTML);
+const ALT0=new Map();document.querySelectorAll('[data-i-alt]').forEach(e=>ALT0.set(e,e.alt));
+const tx=k=>(T[L][k]!==undefined?T[L][k]:T.it[k]);
+const $=s=>document.querySelector(s);
+let tab=0;
+function setLang(l){L=l;try{localStorage.setItem('sp-lang',l)}catch(e){}
+ document.documentElement.lang=l;
+ document.querySelectorAll('[data-i]').forEach(e=>{const k=e.dataset.i;const v=l==='it'?IT0[k]:T.en[k];if(v!==undefined&&typeof v==='string')e.innerHTML=v});
+ document.querySelectorAll('[data-i-alt]').forEach(e=>{e.alt=l==='it'?ALT0.get(e):(T.en[e.dataset.iAlt]||ALT0.get(e))});
+ document.querySelectorAll('[data-i-placeholder]').forEach(e=>{e.placeholder=l==='it'?'Terrazza, seggiolone, allergie, una sorpresa…':T.en.pnote});
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ document.querySelectorAll('.m.now').forEach(m=>m.dataset.now=tx('nowLbl'));
+ renderMenu();renderHours();renderStatus();fillSelects();tick();
+}
+function renderMenu(){
+ const tabs=$('#tabs');tabs.innerHTML=tx('tabs').map((t,i)=>`<button role="tab" aria-selected="${i===tab}" data-t="${i}">${t}</button>`).join('');
+ tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=+b.dataset.t;renderMenu()});
+ const b=$('#menuBody');const D=DR[tab];
+ if(!D){b.innerHTML=`<div class="pending"><h3>${tx('pendT')}</h3><p>${tx('pendP')}</p><div class="chips">${tx('pendC').map(c=>'<span>'+c+'</span>').join('')}</div></div>`;return}
+ b.innerHTML=D.map(c=>`<div class="cat"><h3>${c.h[L]||c.h.it}</h3>${c.r.map(r=>`<div class="row"><span class="n">${typeof r[0]==='object'?r[0][L]:r[0]}</span><span class="d"></span><span class="p">${r[1]}</span></div>`).join('')}</div>`).join('');
+}
+/* ORARI: lun–ven 7–24 */
+function zh(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),h:+g('hour')%24,m:+g('minute')}}
+function isOpen(z){return z.d>=1&&z.d<=5&&z.h>=7}
+function renderStatus(){const z=zh();const o=isOpen(z);
+ const wd=z.d>=1&&z.d<=5;const txt=o?tx('open'):tx('closed')+(wd?(L==='it'?'alle 7':'at 7am'):tx('closedM'));
+ ['#status','#status2'].forEach(s=>$(s).classList.toggle('closed',!o));$('#statusT').textContent=txt;$('#statusT2').textContent=txt;
+ // dial
+ const k=!o?-1:z.h<11?0:z.h<15?1:z.h<19?2:3;
+ const ang=((z.h+z.m/60)%12)/12*360;$('#hand').style.transform=`rotate(${ang}deg)`;
+ $('#nowName').textContent=k<0?tx('nowClosed'):tx('mom')[k];
+ $('#nowTime').textContent=String(z.h).padStart(2,'0')+':'+String(z.m).padStart(2,'0');
+ document.querySelectorAll('.m').forEach(m=>{const on=+m.dataset.k===k;m.classList.toggle('now',on);if(on)m.dataset.now=tx('nowLbl')});
+}
+function renderHours(){const z=zh();const D=tx('days');const order=[1,2,3,4,5,6,0];
+ $('#hours').innerHTML=order.map(d=>`<li class="${d===z.d?'today':''}"><span data-t="${tx('today')}">${D[d]}</span><span>${d>=1&&d<=5?'07:00 – 24:00':tx('chiuso')}</span></li>`).join('');}
+/* COUNTDOWN natale 23.12.2026 17:00 CET */
+const EV=new Date('2026-12-23T17:00:00+01:00');
+function tick(){const ms=EV-new Date();
+ if(ms<=-6*3600e3){$('#feat').classList.add('hide');$('#ticker').classList.add('hide');return}
+ const x=Math.max(0,ms);const d=Math.floor(x/864e5),h=Math.floor(x%864e5/36e5),m=Math.floor(x%36e5/6e4);
+ $('#cD').textContent=d;$('#cH').textContent=h;$('#cM').textContent=m;
+ $('#tkName').textContent=tx('tkName');$('#tkCd').textContent=ms<=0||d===0?tx('tkToday'):tx('tkLeft')(d+ (h>0?1:0));}
+setInterval(tick,30000);
+/* BOOKING */
+let W='tavolo',P=2,EVSEL=null;
+function fillSelects(){
+ const ev=$('#ev'),cur=ev.value||EVSEL;const evs=tx('evs');const keys=(new Date()<EV?['natale']:[]).concat(['morning','brunch','cinema','altro']);
+ ev.innerHTML=keys.map(k=>`<option value="${k}">${evs[k]}</option>`).join('');if(cur&&keys.includes(cur))ev.value=cur;
+ const tp=$('#tipo'),ti=tp.selectedIndex;tp.innerHTML=tx('tipi').map((t,i)=>`<option value="${i}">${t}</option>`).join('');if(ti>0)tp.selectedIndex=ti;
+ const mo=$('#mom'),mi=mo.selectedIndex;mo.innerHTML=tx('moms').map((t,i)=>`<option value="${i}">${t}</option>`).join('');if(mi>0)mo.selectedIndex=mi;
+ fillTimes();
+}
+const RANGES=[[7,11],[11.5,14.5],[17,20],[19,23.5]];
+function fillTimes(){const t=$('#time'),cur=t.value;let r=[7,23.5];
+ if(W==='tavolo')r=RANGES[Math.max(0,$('#mom').selectedIndex)];else if(W==='fondue')r=[18,22];else if(W==='privato')r=[7,23];
+ let o='';for(let h=r[0];h<=r[1];h+=.5){const s=String(Math.floor(h)).padStart(2,'0')+':'+(h%1?'30':'00');o+=`<option>${s}</option>`}t.innerHTML=o;
+ if([...t.options].some(x=>x.value===cur))t.value=cur;else if(W==='tavolo'&&$('#mom').selectedIndex===2)t.value='18:00';else if(W==='fondue')t.value='19:30';}
+function setW(w){W=w;document.querySelectorAll('.what button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w));
+ $('#fEv').classList.toggle('hide',w!=='evento');$('#fTipo').classList.toggle('hide',w!=='privato');$('#fMom').classList.toggle('hide',w!=='tavolo');
+ const isNat=w==='evento'&&$('#ev').value==='natale';$('#fDate').classList.toggle('hide',w==='evento');$('#fTime').classList.toggle('hide',w==='evento');
+ if(w==='privato'&&P<8)setP(15);else if(w!=='privato'&&P>30)setP(2);
+ fillTimes();$('#hint').textContent='';}
+function setP(n){P=Math.max(1,Math.min(W==='privato'?200:40,n));$('#ppl').textContent=P}
+$('#minus').onclick=()=>setP(P-(W==='privato'?5:1));$('#plus').onclick=()=>setP(P+(W==='privato'?5:1));
+document.querySelectorAll('.what button').forEach(b=>b.onclick=()=>setW(b.dataset.w));
+$('#mom').onchange=fillTimes;
+const today=new Date();const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+$('#date').min=iso(today);
+function nextWeekday(){const d=new Date();if(zh().h>=22)d.setDate(d.getDate()+1);while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()+1);return iso(d)}
+$('#date').value=nextWeekday();
+$('#date').onchange=()=>{const v=$('#date').value;if(!v)return;const d=new Date(v+'T12:00');$('#hint').textContent=(W!=='privato'&&(d.getDay()===0||d.getDay()===6))?tx('hWe'):''};
+document.querySelectorAll('[data-book]').forEach(a=>a.addEventListener('click',()=>{setW(a.dataset.book);if(a.dataset.ev){EVSEL=a.dataset.ev;$('#ev').value=a.dataset.ev}}));
+function fmtDate(v){const d=new Date(v+'T12:00');return d.toLocaleDateString(L==='it'?'it-CH':'en-GB',{weekday:'long',day:'numeric',month:'long'})}
+let lastURL='';
+$('#send').onclick=()=>{
+ const name=$('#name').value.trim();const v=$('#date').value;const h=$('#hint');
+ if(W!=='evento'){if(!v){h.textContent=tx('hDate');return}if(new Date(v+'T23:59')<new Date()){h.textContent=tx('hPast');return}}
+ if(!name){h.textContent=tx('hName');$('#name').focus();return}
+ const lb=tx('lbl');const mm=tx('msg')[W];const lines=[tx('msgHi'),mm+(mm.endsWith('?')?'':':'),''];
+ if(W==='evento')lines.push('• '+lb.ev+': '+tx('evs')[$('#ev').value]);
+ if(W==='privato')lines.push('• '+lb.tipo+': '+tx('tipi')[$('#tipo').selectedIndex]);
+ if(W==='tavolo')lines.push('• '+lb.mom+': '+tx('moms')[$('#mom').selectedIndex]);
+ if(W!=='evento'){lines.push('• '+lb.date+': '+fmtDate(v));lines.push('• '+lb.time+': '+$('#time').value)}
+ lines.push('• '+lb.ppl+': '+P);lines.push('• '+lb.name+': '+name);
+ const n=$('#note').value.trim();if(n)lines.push('• '+lb.note+': '+n);
+ lines.push('',tx('msgEnd'));
+ const msg=lines.join('\n');lastURL='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+ window.open(lastURL,'_blank','noopener');
+ $('#preview').textContent=msg;$('#again').href=lastURL;$('#form').classList.add('hide');$('#done').classList.remove('hide');
+};
+$('#back').onclick=e=>{e.preventDefault();$('#done').classList.add('hide');$('#form').classList.remove('hide')};
+/* NAV, DRAWER, REVEAL */
+const nav=$('#nav'),mbar=$('#mbar');
+addEventListener('scroll',()=>{const y=scrollY;nav.classList.toggle('solid',y>40);mbar.classList.toggle('show',y>innerHeight*.6)},{passive:true});
+const dr=$('#drawer');$('#burger').onclick=()=>{dr.classList.add('open');dr.setAttribute('aria-hidden','false')};
+const cl=()=>{dr.classList.remove('open');dr.setAttribute('aria-hidden','true')};$('#close').onclick=cl;dr.querySelectorAll('nav a').forEach(a=>a.onclick=cl);
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.parentElement.classList.contains('moments')||el.parentElement.classList.contains('formats')?(i%4)*0.08:0)+'s';io.observe(el)});
+setW('tavolo');setLang(L);setInterval(renderStatus,60000);
+</script>
+</body>
+</html>
