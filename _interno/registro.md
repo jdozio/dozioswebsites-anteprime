@@ -162,4 +162,4 @@ Nessun sito trovato per tutte le altre. "The Jungle Club" (thejungleclub.ch) è 
 - Scelte Jacopo: orari Lun–Ven 7–24; prenotazioni WA per tavolo/evento/festa privata/fondue chinoise; lingue IT+EN; il menu cibo lo manda lui (foto).
 - Anteprima: /spuntino-lugano/ — cerchio a pennello del logo che si "dipinge", quadrante "adesso allo Spuntino", eventi con countdown Natale 23.12 17:00, carta drink completa dalla carta attuale.
 - Foto: da Instagram (solo senza volti riconoscibili; cinema = folla lontana) + sito attuale.
-- DA FARE: inserire menu cucina appena arrivano le foto (tab "Cucina", array DR[4]).
+- 29.11: inserito Menu 2.0 cucina (highlight IG del 20 ottobre) in 4 schede + sezione "La famiglia": Alessia ed Eduardo Archidiacono (foto fornite da Jacopo, scontornate) e Gennaro, il barboncino mascotte.

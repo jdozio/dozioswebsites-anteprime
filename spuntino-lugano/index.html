@@ -174,6 +174,7 @@ section{position:relative}
 .pending p{color:rgba(243,235,223,.75)}
 .pending .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .pending .chips span{padding:10px 14px;border-radius:99px;background:rgba(243,235,223,.07);font-size:14px}
+.cat .cd{color:var(--mute);font-size:15px;margin:4px 0 6px}.cat .cn{font-size:14px;color:var(--gold);margin-top:12px;opacity:.9}.row .n small{max-width:52ch}
 .menu-note{font-size:13.5px;color:var(--mute);margin-top:8px}
 
 /* STORIA */
@@ -192,6 +193,24 @@ section{position:relative}
 .ch p{color:rgba(243,235,223,.75);font-size:16px}
 .bricks{height:56px;background:repeating-linear-gradient(180deg,var(--brick) 0 6px,var(--brick2) 6px 8px);opacity:.9;position:relative}
 .bricks::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink),transparent 20%,transparent 80%,var(--ink))}
+
+
+/* FAMIGLIA */
+.fam{padding:130px 0 140px;background:var(--paper);color:var(--ink)}
+.fam .eyebrow{color:var(--brick)}.fam .eyebrow::before{filter:brightness(0);opacity:.8}
+.fam h2 em{color:var(--brick)}.fam .lead{color:#5d544b}
+.people{display:grid;grid-template-columns:1fr 1fr .8fr;gap:34px;margin-top:64px;align-items:end}
+.pp{text-align:center}
+.pp .por{position:relative;aspect-ratio:1;margin:0 auto 26px;width:100%;max-width:400px}
+.pp .por::before{content:"";position:absolute;inset:6% 4% 0;background:var(--c,var(--brick));-webkit-mask:url(img/cerchio.png) center/contain no-repeat;mask:url(img/cerchio.png) center/contain no-repeat;transform:rotate(var(--r,0deg));transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.pp:hover .por::before{transform:rotate(calc(var(--r,0deg) + 25deg)) scale(1.03)}
+.pp .por img{position:relative;width:100%;height:100%;object-fit:contain;object-position:50% 100%;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent);filter:drop-shadow(0 18px 24px rgba(21,18,15,.18))}
+.pp h3{font-size:34px}
+.pp .role{display:block;font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--brick);margin:10px 0 14px}
+.pp p{color:#5d544b;font-size:15.5px;max-width:36ch;margin:0 auto}
+.pp.dog .por{max-width:300px}
+.pp.dog h3{font-style:italic}
+@media (max-width:1020px){.people{grid-template-columns:1fr;gap:60px}.pp .por{max-width:340px}}
 
 /* PRENOTA */
 .book{padding:130px 0;background:radial-gradient(90% 70% at 0% 0%,rgba(180,83,46,.28),transparent 60%),var(--ink2)}
@@ -268,7 +287,8 @@ section{position:relative}
  .archive{grid-template-columns:1fr}
  .tl{grid-template-columns:1fr;gap:0}.tl::before{left:7px;right:auto;top:0;bottom:0;width:1px;height:auto}
  .tl li{padding:0 0 26px 36px}.tl li::before{top:2px}
- .menu-side{position:static}.menu-side .stack{height:300px}
+ .menu-side{position:static}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:14px 20px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none}.menu-side .stack{height:300px}
  .story .pics{height:460px}
  .formats-h{flex-direction:column;align-items:flex-start}
  .mbar{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:8px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;background:rgba(21,18,15,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;padding:8px;transform:translateY(140%);transition:transform .4s}
@@ -429,10 +449,10 @@ section{position:relative}
 <section class="menu" id="menu">
  <div class="wrap menu-grid">
   <div class="menu-side rv">
-   <p class="eyebrow" data-i="mn0">Wine &amp; tapas</p>
+   <p class="eyebrow" data-i="mn0">Menu 2.0</p>
    <h2 data-i="mn1">Il <em>menu.</em></h2>
-   <p class="lead" data-i="mn2">Bollicine, vini italiani al calice, birre alla spina, cocktail e caffetteria. Prezzi in franchi svizzeri.</p>
-   <div class="stack"><img src="img/cocktail.webp" alt="Cocktail servito al bancone" data-i-alt="a_coc" loading="lazy"><img src="img/spina.webp" alt="Birra alla spina e vino versati al bancone" data-i-alt="a_spi" loading="lazy"></div>
+   <p class="lead" data-i="mn2">Primi, secondi, poke bowl, insalatone, panuozzi e pinse fatti in casa, dolci. E poi bollicine, vini al calice, birre alla spina, cocktail e caffetteria.</p>
+   <div class="stack"><img src="img/cocktail.webp" alt="Cocktail servito al bancone" data-i-alt="a_coc" loading="lazy"><img src="img/tataki.webp" alt="Tataki di tonno in crosta di sesamo con rucola" data-i-alt="a_pra" loading="lazy"></div>
   </div>
   <div class="rv">
    <div class="tabs" role="tablist" id="tabs"></div>
@@ -458,8 +478,36 @@ section{position:relative}
    <div class="chapters">
     <div class="ch"><b data-i="ch1y">Via Pelli</b><div><h4 data-i="ch1t">Le origini</h4><p data-i="ch1p">Quasi vent'anni di Spuntino a conduzione familiare, nel centro di Lugano.</p></div></div>
     <div class="ch"><b>2016</b><div><h4 data-i="ch2t">Via Maggio 1</h4><p data-i="ch2p">Il trasloco a Cassarate, nel cortile dell'edificio di Mario Botta: nasce lo Spuntino 2.0, con la terrazza e il grande murale.</p></div></div>
-    <div class="ch"><b>2026</b><div><h4 data-i="ch3t">Alessia &amp; Eduardo</h4><p data-i="ch3p">Alessia, l'anima del locale, dal bancone: un ottimo espresso, un buon pasto, un aperitivo sfizioso e qualche sorriso. Con lei il fratello Eduardo, dopo quattro anni nel suo locale e due stagioni nell'alta hôtellerie di Gstaad.</p></div></div>
+    <div class="ch"><b>2026</b><div><h4 data-i="ch3t">Alessia &amp; Eduardo</h4><p data-i="ch3p">La nuova generazione: due fratelli che portano avanti la storia di famiglia, con la stessa voglia di far sentire tutti a casa.</p></div></div>
    </div>
+  </div>
+ </div>
+</section>
+
+<!-- FAMIGLIA -->
+<section class="fam" id="famiglia">
+ <div class="wrap">
+  <div class="rv" style="text-align:center;display:flex;flex-direction:column;align-items:center">
+   <p class="eyebrow" data-i="fa0">La famiglia</p>
+   <h2 data-i="fa1">Chi ti accoglie <em>allo Spuntino.</em></h2>
+   <p class="lead" data-i="fa2">Due fratelli dietro al bancone, e un padrone di casa a quattro zampe.</p>
+  </div>
+  <div class="people">
+   <article class="pp rv" style="--c:#b4532e;--r:-6deg">
+    <div class="por"><img src="img/alessia.webp" alt="Alessia Archidiacono" loading="lazy"></div>
+    <h3>Alessia Archidiacono</h3><span class="role" data-i="ro1">L'anima dello Spuntino</span>
+    <p data-i="pa1">Per lei il bar è il cuore del locale: un ottimo espresso, un buon pasto, un aperitivo sfizioso e, soprattutto, qualche sorriso.</p>
+   </article>
+   <article class="pp rv" style="--c:#d8a64c;--r:8deg">
+    <div class="por"><img src="img/eduardo.webp" alt="Eduardo Archidiacono" loading="lazy"></div>
+    <h3>Eduardo Archidiacono</h3><span class="role" data-i="ro2">Il fratello, di ritorno in famiglia</span>
+    <p data-i="pa2">Quattro anni alla guida del suo locale e due stagioni invernali nell'alta hôtellerie di Gstaad. Allo Spuntino porta novità, esperienza e dinamismo.</p>
+   </article>
+   <article class="pp dog rv" style="--c:#15120f;--r:-14deg">
+    <div class="por"><img src="img/gennaro.webp" alt="Gennaro, il barboncino mascotte dello Spuntino 2.0" data-i-alt="a_gen" loading="lazy"></div>
+    <h3>Gennaro</h3><span class="role" data-i="ro3">La mascotte</span>
+    <p data-i="pa3">Il padrone di casa a quattro zampe dello Spuntino 2.0.</p>
+   </article>
   </div>
  </div>
 </section>
@@ -556,7 +604,7 @@ d0:'Dalle 7 a mezzanotte',d3:'Adesso allo Spuntino',nowClosed:'Siamo chiusi',now
 mom:['Colazione','Pranzo','Aperitivo & tapas','Wine & cocktail'],
 days:['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'],today:'Oggi',chiuso:'Chiuso · aperture per eventi',
 cd1:'giorni',cd2:'ore',cd3:'minuti',tkName:'Aperitivo di Natale · mercoledì 23 dicembre, dalle 17:00',tkLeft:n=>n===1?'manca 1 giorno':'mancano '+n+' giorni',tkToday:'è oggi!',
-tabs:['Bollicine & vini','Cocktail','Birre','Bibite & caffè','Cucina'],
+tabs:['Cucina','Bowl & insalatone','Panuozzi & pinse','Dolci','Bollicine & vini','Cocktail','Birre','Bibite & caffè'],
 pendT:'La carta della cucina sta per arrivare',pendP:'Stiamo aggiornando il menu dei piatti. Nel frattempo ti raccontiamo cosa trovi:',pendC:['Colazione con dolci fatti in casa','Pranzo con piatti freschi','Tapas & taglieri','Fondue chinoise a volontà'],
 evs:{natale:'Aperitivo di Natale · 23 dicembre',morning:'Morning Clubbing (prossima data)',brunch:'Sunday Brunch 2.0 (prossima data)',cinema:'Cinema sotto le stelle (prossima data)',altro:'Altro evento'},
 tipi:['Compleanno','Evento aziendale','Standing dinner','Altro'],
@@ -581,11 +629,12 @@ w3:'Sunday · 10:30am–3pm',p3:'Fresh dishes made to order, music, good company
 ring:'all you<br>can eat',fc1:'Our marinated beef',fc2:'Classic beef',fc3:'Venison',fc4:'Homemade sauces and sides',go3:'Book the chinoise →',
 w5:'On request',t5:'Your private event',p5:'Birthdays, standing dinners, company events: the venue, the mural and the buffet are yours.',go4:'Ask for a quote →',
 ar0:'Spuntino\'s 2026',ar1:'Shot by @mattia_polico, on our Instagram.',tl1d:'8 March',tl1:'DJ sets from the morning',tl2d:'22 March',tl2:'The comeback',tl3d:'31 May',tl3:'Brunch, bubbles &amp; sun',tl4d:'24 July',tl4:'Open-air cinema with Cinema Alchemico',tl5d:'23 December',tl5:'Christmas buffet on the house',
-mn0:'Wine &amp; tapas',mn1:'The <em>menu.</em>',mn2:'Bubbles, Italian wines by the glass, draught beer, cocktails and coffee. Prices in Swiss francs.',mnote:'Prices in CHF, VAT included. For allergies and intolerances, just ask our staff.',
-tabs:['Bubbles & wine','Cocktails','Beer','Soft drinks & coffee','Kitchen'],
+mn0:'Menu 2.0',mn1:'The <em>menu.</em>',mn2:'Pasta, mains, poke bowls, big salads, homemade panuozzi and pinsa, desserts. Plus bubbles, wine by the glass, draught beer, cocktails and coffee.',mnote:'Prices in CHF, VAT included. For allergies and intolerances, just ask our staff.',
+tabs:['Kitchen','Bowls & salads','Panuozzi & pinsa','Desserts','Bubbles & wine','Cocktails','Beer','Soft drinks & coffee'],
 pendT:'The kitchen menu is on its way',pendP:'We\'re updating our food menu. In the meantime, here\'s what you\'ll find:',pendC:['Breakfast with homemade pastries','Lunch with fresh dishes','Tapas & sharing boards','All-you-can-eat fondue chinoise'],
 s0:'About us',s1:'A family story, <em>version 2.0.</em>',s2:'Spuntino was born in Via Pelli and for almost twenty years it was run by two siblings: mum and uncle. Today another pair of siblings carries it on, with the same philosophy: making every guest feel at home.',
-ch1y:'Via Pelli',ch1t:'Where it began',ch1p:'Almost twenty years of family-run Spuntino in the centre of Lugano.',ch2t:'Via Maggio 1',ch2p:'The move to Cassarate, into the courtyard of Mario Botta\'s building: Spuntino 2.0 is born, with the terrace and the big mural.',ch3t:'Alessia &amp; Eduardo',ch3p:'Alessia, the soul of the place, behind the bar: a great espresso, a good meal, a tasty aperitivo and a few smiles. With her, her brother Eduardo, after four years running his own place and two seasons in Gstaad\'s luxury hospitality.',
+ch1y:'Via Pelli',ch1t:'Where it began',ch1p:'Almost twenty years of family-run Spuntino in the centre of Lugano.',ch2t:'Via Maggio 1',ch2p:'The move to Cassarate, into the courtyard of Mario Botta\'s building: Spuntino 2.0 is born, with the terrace and the big mural.',ch3t:'Alessia &amp; Eduardo',ch3p:'The new generation: two siblings carrying the family story forward, with the same wish to make everyone feel at home.',
+fa0:'The family',fa1:'Who welcomes you <em>at Spuntino.</em>',fa2:'Two siblings behind the bar, and a four-legged host.',ro1:'The soul of Spuntino',pa1:'For her the bar is the heart of the place: a great espresso, a good meal, a tasty aperitivo and, above all, a few smiles.',ro2:'The brother, back in the family',pa2:'Four years running his own place and two winter seasons in Gstaad\'s luxury hospitality. He brings new ideas, experience and energy to Spuntino.',ro3:'The mascot',pa3:'Spuntino 2.0\'s four-legged host.',a_gen:'Gennaro, the poodle mascot of Spuntino 2.0',
 b0:'Book',b1:'No phone calls. <em>One message and you\'re in.</em>',b2:'Choose what you want to book, fill in two fields and we open WhatsApp with your message ready to go.',
 h1t:'Choose',h1p:'Table, event, private party or fondue chinoise.',h2t:'Send',h2p:'WhatsApp opens with all the details: just tap Send.',h3t:'Confirmed',h3p:'Our staff replies in the chat to confirm.',
 wt:'Table',we:'Event',wp:'Private party',wf:'Fondue chinoise',lev:'Which event',ltipo:'Type of party',lmom:'Moment',ldate:'Date',ltime:'Time',lppl:'Guests',lname:'Name',lnote:'Notes (optional)',pnote:'Terrace, high chair, allergies, a surprise…',
@@ -599,6 +648,18 @@ msgHi:'Hi Spuntino 2.0! 👋',msg:{tavolo:"I'd like to book a table",evento:"I'd
 lbl:{ev:'Event',tipo:'Type',mom:'Moment',date:'Date',time:'Time',ppl:'Guests',name:'Name',note:'Notes'},msgEnd:'Thank you!',
 a_hero:'A table set in front of the Spuntino 2.0 mural, in the evening',a_col:'Cappuccino and croissant on the counter',a_pra:'Sesame-crusted tuna tataki with rocket',a_ape:'Sharing boards and spritz on the terrace',a_ser:'White wine poured into glasses',a_nat:'Spuntino 2.0 Christmas Aperitivo poster',a_dj:"DJ's hands on the decks at Morning Clubbing",a_cin:"Open-air cinema below Mario Botta's building, with deckchairs and hay bales",a_bru:'Sunday Brunch 2.0 poster with pancakes',a_buf:'Buffet with candles, breadsticks and finger food in front of the mural',a_coc:'Cocktail served at the bar',a_spi:'Draught beer and wine poured at the bar',a_mur:'Table set in front of the black, white and gold mural',a_ter:"Spuntino 2.0's terrace in the courtyard of Mario Botta's building"}
 };
+const D_=(it,en)=>({it,en});
+const FOOD=[
+ [{h:D_('Primi piatti','Pasta & soups'),r:[['Pappardelle al ragù di selvaggina','19.00',D_('','with game ragù')],['Strozzapreti con broccoli e luganighetta','18.00',D_('','with broccoli and luganighetta sausage')],['Paccheri Cacio e Pepe','17.00'],['Paccheri alla Gricia','18.00'],[D_('Vellutata di zucca','Pumpkin velouté'),'16.00',D_('con formaggio cremoso e crostini di pane','with creamy cheese and croutons')]],n:D_('Su richiesta, anche pasta senza glutine.','Gluten-free pasta available on request.')},
+  {h:D_('Secondi piatti','Mains'),r:[[D_('Riso saltato e piselli','Stir-fried rice and peas'),'19.00',D_('con tagliata di pollo impanato e salsa teriyaki','with sliced breaded chicken and teriyaki sauce')],[D_('Tartare di manzo (150 g)','Beef tartare (150 g)'),'22.00',D_('servita con pane tostato, burro e contorno a scelta: patatine fritte, verdure grill, riso o insalata mista','served with toast, butter and a side of your choice: fries, grilled vegetables, rice or mixed salad')],[D_('Paillard di manzo ai ferri','Grilled beef paillard'),'21.00',D_('con contorno di patate al forno','with roast potatoes')],[D_('Crostone di polenta','Polenta crostone'),'17.00',D_("con uovo all'occhio di bue e contorno di zucca al forno",'with a fried egg and roast pumpkin')]]}],
+ [{h:D_('Poke bowl','Poke bowl'),d:D_('Base di riso jasmine, avocado, alghe wakame, edamame, cavolo viola, semi di sesamo e salsa soya. Ingredienti a scelta tra:','Jasmine rice base, avocado, wakame seaweed, edamame, red cabbage, sesame seeds and soy sauce. Choose your topping:'),r:[[D_('Norvegese','Norwegian'),'21.00',D_('salmone affumicato servito con mayo al wasabi','smoked salmon with wasabi mayo')],['Power','18.00',D_('pollo alla griglia servito con mayo al pepe','grilled chicken with pepper mayo')],[D_('Vegetariano','Vegetarian'),'17.00',D_('ceci, zucca al forno e mayo al sesamo','chickpeas, roast pumpkin and sesame mayo')]]},
+  {h:D_('Insalatone','Big salads'),r:[[D_('Invernale','Winter'),'20.00',D_('insalata verde, radicchio, porcini trifolati, zucca al forno, noci e fonduta di grana','green salad, radicchio, sautéed porcini, roast pumpkin, walnuts and grana fondue')],['Caesar','19.00',D_('insalata mista con pollo alla piastra, noci, scaglie di grana, crostini di pane e salsa francese','mixed salad with grilled chicken, walnuts, grana shavings, croutons and French dressing')],[D_('Nizzarda','Niçoise'),'19.00',D_('insalata mista con tonno, acciughe, uovo sodo, fagiolini e capperi','mixed salad with tuna, anchovies, boiled egg, green beans and capers')]],n:D_('Supplementi: scaglie di grana, pomodoro, rucola, Philadelphia, avocado… CHF 1.00 l\'uno · mozzarella di bufala campana, salmone affumicato, porcini trifolati… CHF 3.00 l\'uno.','Extras: grana shavings, tomato, rocket, Philadelphia, avocado… CHF 1.00 each · buffalo mozzarella, smoked salmon, sautéed porcini… CHF 3.00 each.')}],
+ [{h:D_("Spuntino's panuozzi","Spuntino's panuozzi"),d:D_('Panuozzo fatto in casa con…','Homemade panuozzo with…'),r:[[D_('Zucca & porcini','Pumpkin & porcini'),'16.00',D_('zucca al forno, caprino e porcini trifolati','roast pumpkin, goat cheese and sautéed porcini')],['Bresaola','19.00',D_('bresaola della Valtellina, rucola, fonduta di grana e mayo ai porcini','Valtellina bresaola, rocket, grana fondue and porcini mayo')],[D_('Tartare','Tartare'),'18.00',D_('tartare di manzo (150 g), radicchio, scaglie di grana e mayo al pepe','beef tartare (150 g), radicchio, grana shavings and pepper mayo')],['Burger','22.00',D_('hamburger, cheddar, insalata, pomodori, bacon e salsa rosa, servito con patatine fritte','burger, cheddar, lettuce, tomato, bacon and cocktail sauce, served with fries')]],n:D_('Contorno a scelta: patatine fritte, insalata verde/mista o verdure grill, + CHF 4.','Side of your choice: fries, green/mixed salad or grilled vegetables, + CHF 4.')},
+  {h:D_('Toast','Toast'),r:[[D_('Maxi toast classico','Classic maxi toast'),'10.00',D_('prosciutto cotto e formaggio','ham and cheese')],[D_('Maxi toast farcito','Loaded maxi toast'),'12.00',D_("prosciutto cotto, formaggio e verdure mix sott'olio",'ham, cheese and mixed vegetables in oil')],[D_('Maxi toast vegetariano','Veggie maxi toast'),'13.00',D_('verdure grigliate e formaggio','grilled vegetables and cheese')],[D_('Maxi toast salmone','Salmon maxi toast'),'15.00',D_('salmone affumicato, avocado e Philadelphia','smoked salmon, avocado and Philadelphia')]],n:D_('Contorno a scelta: patatine fritte, insalata verde/mista o verdure grill, + CHF 4.','Side of your choice: fries, green/mixed salad or grilled vegetables, + CHF 4.')},
+  {h:D_('Pinse Spuntino','Spuntino pinsa'),r:[['Campana','19.00',D_('pomodoro, mozzarella di bufala campana e basilico','tomato, buffalo mozzarella and basil')],['Margherita','14.00',D_('pomodoro, mozzarella e basilico','tomato, mozzarella and basil')],['Focaccia 2.0','19.00',D_('bianca con taleggio, zucca al forno, porcini e noci','white, with taleggio, roast pumpkin, porcini and walnuts')]],n:D_('Impasto senza glutine disponibile, + CHF 3.00.','Gluten-free dough available, + CHF 3.00.')},
+  {h:D_('Focapinse','Focapinsa'),r:[[D_('Classica','Classic'),'15.00',D_('prosciutto cotto e mozzarella','ham and mozzarella')],['Crudo','17.00',D_('prosciutto crudo e mozzarella','prosciutto crudo and mozzarella')],[D_('Vegetariana','Vegetarian'),'15.00',D_('ceci, zucca al forno e mayo al sesamo','chickpeas, roast pumpkin and sesame mayo')]]}],
+ [{h:D_('Golosità','Sweet things'),r:[[D_('Affogato','Affogato'),'6.50',D_('gelato alla vaniglia affogato nel nostro caffè','vanilla ice cream drowned in our coffee')],[D_('Sorbetto al limone','Lemon sorbet'),'6.50'],[D_('Sgroppino','Sgroppino'),'8.00',D_('al limone con vodka','lemon with vodka')],[D_('Brownie','Brownie'),'7.00',D_('al cioccolato fondente e farina di mandorle · ½ porzione CHF 4.00','dark chocolate and almond flour · ½ portion CHF 4.00')],[D_('Le nostre torte fatte in casa','Our homemade cakes'),'da 5.50',D_('secondo disponibilità','subject to availability')]]}]
+];
 /* DRINK MENU — dalla carta attuale */
 const DR=[
  [{h:{it:'Le bollicine',en:'Sparkling'},r:[['La Tordera, Alnè Prosecco Extra Dry Treviso DOC','8.–'],['Frecciarossa Franciacorta Blanc de Blancs DOCG','10.–'],['Slavcek, Viktorija Metodo Classico Brut Nat.','13.–']]},
@@ -610,8 +671,8 @@ const DR=[
   {h:{it:'In bottiglia',en:'Bottled'},r:[['Hittinger ambrata 33cl','6.50'],['Erdinger Weiss Bier 50cl','7.–'],['La Morobiotta Artigianale 33cl','8.–'],[{it:'Birra analcolica / Birra gluten free',en:'Alcohol-free / gluten-free beer'},'6.50']]}],
  [{h:{it:'Bibite',en:'Soft drinks'},r:[[{it:'Acqua naturale o frizzante Valser 33cl',en:'Valser still or sparkling water 33cl'},'4.50'],['Coca Cola / Coca Zero / Chinotto 33cl','4.50'],['Gazzosa Coldesina Limone / Mandarino 35cl','4.50'],['Kinley Tonica / Ginger Ale / Ginger Beer 20cl','4.50'],['Ramseier Süessmost 33cl','4.50']]},
   {h:{it:'Caffetteria',en:'Coffee bar'},r:[['Espresso','2.–'],['Macchiato','2.–'],['Cappuccino','4.–'],[{it:'Decaffeinato',en:'Decaf'},'2.80'],[{it:'Ginseng dolce / amaro',en:'Ginseng sweet / bitter'},'3.50'],[{it:'Succo di frutta',en:'Fruit juice'},'4.–'],[{it:'Spremuta di arancia',en:'Fresh orange juice'},'6.–']]}],
- null
 ];
+const MENU=FOOD.concat(DR);
 let L='it';try{const q=new URLSearchParams(location.search).get('lang');L=q||localStorage.getItem('sp-lang')||'it'}catch(e){}
 if(!T[L])L='it';
 const IT0={};document.querySelectorAll('[data-i]').forEach(e=>IT0[e.dataset.i]=e.innerHTML);
@@ -631,9 +692,10 @@ function setLang(l){L=l;try{localStorage.setItem('sp-lang',l)}catch(e){}
 function renderMenu(){
  const tabs=$('#tabs');tabs.innerHTML=tx('tabs').map((t,i)=>`<button role="tab" aria-selected="${i===tab}" data-t="${i}">${t}</button>`).join('');
  tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=+b.dataset.t;renderMenu()});
- const b=$('#menuBody');const D=DR[tab];
+ const b=$('#menuBody');const D=MENU[tab];
  if(!D){b.innerHTML=`<div class="pending"><h3>${tx('pendT')}</h3><p>${tx('pendP')}</p><div class="chips">${tx('pendC').map(c=>'<span>'+c+'</span>').join('')}</div></div>`;return}
- b.innerHTML=D.map(c=>`<div class="cat"><h3>${c.h[L]||c.h.it}</h3>${c.r.map(r=>`<div class="row"><span class="n">${typeof r[0]==='object'?r[0][L]:r[0]}</span><span class="d"></span><span class="p">${r[1]}</span></div>`).join('')}</div>`).join('');
+ const t=v=>v==null?'':typeof v==='object'?(v[L]||v.it):v;
+ b.innerHTML=D.map(c=>`<div class="cat"><h3>${t(c.h)}</h3>${c.d?`<p class="cd">${t(c.d)}</p>`:''}${c.r.map(r=>{const ds=t(r[2]);return `<div class="row"><span class="n">${t(r[0])}${ds?`<small>${ds}</small>`:''}</span><span class="d"></span><span class="p">${r[1]}</span></div>`}).join('')}${c.n?`<p class="cn">${t(c.n)}</p>`:''}</div>`).join('');
 }
 /* ORARI: lun–ven 7–24 */
 function zh(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),h:+g('hour')%24,m:+g('minute')}}
