@@ -1,0 +1,5 @@
+https://raw.githubusercontent.com/google/fonts/main/ofl/fraunces/Fraunces%5BSOFT,WONK,opsz,wght%5D.ttf
+https://raw.githubusercontent.com/google/fonts/main/ofl/josefinsans/JosefinSans%5Bwght%5D.ttf
+https://raw.githubusercontent.com/google/fonts/main/ofl/monoton/Monoton-Regular.ttf
+https://raw.githubusercontent.com/google/fonts/main/ofl/righteous/Righteous-Regular.ttf
+https://raw.githubusercontent.com/google/fonts/main/ofl/sacramento/Sacramento-Regular.ttf
