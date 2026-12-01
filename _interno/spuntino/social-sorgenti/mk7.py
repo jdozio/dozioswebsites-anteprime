@@ -20,7 +20,7 @@ def page(img, body, dark=False, pos='center', grade=''):
 .frame{{position:absolute;inset:56px;border:2px solid {col};opacity:.85}}
 .edge{{position:absolute;left:56px;right:56px;display:flex;justify-content:space-between;font:600 20px/1 'Josefin Sans';letter-spacing:.3em;color:{'#8c3c20' if dark else '#d8a64c'}}}
 </style></head><body><div class="bg" style="background-image:url({img});background-position:{pos}"></div>
-<div class="grade" style="background:{grade or 'transparent'}"></div>{body}<div class="grain" style="opacity:.14"></div></body></html>'''
+<div class="grade" style="background:{grade or 'transparent'}"></div>{body}<img class="stamp" src="logo.png" style="width:124px;right:84px;bottom:84px"><div class="grain" style="opacity:.14"></div></body></html>'''
 def blob(l,t,w,h): return f'<img class="blob" src="cerchio-oro.png" style="left:{l}px;top:{t}px;width:{w}px;height:{h}px">'
 def edges(top, bot):
   f = lambda a: ''.join(f'<span>{x}</span>' for x in a)

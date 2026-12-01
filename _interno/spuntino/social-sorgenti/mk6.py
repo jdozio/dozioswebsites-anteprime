@@ -9,7 +9,7 @@ HEAD = '''<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet
 .sc{font-family:'Sacramento'}
 .js{font-family:'Josefin Sans';text-transform:uppercase}
 </style></head><body><div class="bg" style="background-image:url(g1.png)"></div>'''
-END = '<div class="grain" style="opacity:.14"></div></body></html>'
+END = '<img class="stamp" src="logo.png" style="width:124px;right:84px;bottom:84px"><div class="grain" style="opacity:.14"></div></body></html>'
 CIRCLE = lambda x,y,w,c,r=0: f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{w*765/798:.0f}px;background:{c};-webkit-mask:url(cerchio.png) center/contain no-repeat;transform:rotate({r}deg)"></div>'
 P = {}
 # A — IL CERCHIO: il numero e' il gancio, cerchiato a mano col pennello del logo; il marchio firma in fondo.
