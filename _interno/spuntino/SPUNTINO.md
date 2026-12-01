@@ -262,3 +262,18 @@ Style: 1970s European editorial advertising photograph, shot on 35mm film (Kodak
   - locandina di Natale;
   - foto originali dei titolari e di Gennaro.
 - `_interno/registro.md`: la sezione "29.11.2026 — Spuntino 2.0".
+
+## 6. Aggiornamento 1.12.2026 sera — nuove composizioni
+- **Cartella delle grafiche nuove:** `spuntino-lugano/spuntino-2.0/` → https://jdozio.github.io/dozioswebsites-anteprime/spuntino-lugano/spuntino-2.0/
+  - Ogni grafica ha un file separato per il post e uno per la storia (`NN-soggetto-composizione-post.jpg` / `-storia.jpg`).
+  - Da ora tutte le grafiche nuove vanno lì. Le vecchie restano nella pagina `social/`.
+- **4 impaginazioni** (tutte col logo in basso a destra):
+  - P = stile Pinard (`mk5.py`, `mk8.py`);
+  - A = Cerchio: macchia oro a pennello con il dato chiave;
+  - B = Editoriale: testata in alto, frase in Fraunces;
+  - C = Pellicola: cornice e scritte sul bordo come un negativo.
+  - Script `mk6.py` (mezzanotte) e `mk7.py` (Gennaro, fondue, brunch, aperitivo).
+- **Storie:** `mkstory.py` riusa l'HTML dei post.
+  - Sfondi allungati in 9:16 con LaMa (`*-ext.png`).
+  - Testi spostati di 185px in alto e 230px in basso; logo a 300px dal fondo.
+- **Da confermare:** gli orari del brunch 10:30–15:00 vengono da un solo evento (31.5).
