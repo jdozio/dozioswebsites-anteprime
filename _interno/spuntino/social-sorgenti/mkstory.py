@@ -8,7 +8,7 @@ CSS = '''<style>body{height:1920px!important}
 .edge{margin-top:200px!important}
 .bg{background-size:1188px auto!important;background-position:-54px -128px!important}
 .stamp{bottom:300px!important}.fadeb{position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(0deg,#15120f 0,#15120f 40px,rgba(21,18,15,0))}</style></head>'''
-SUB = [('url(g1.png)','url(g1-ext.png)'),('url(g5.png)','url(g5-ext.png)'),('url(n2f.png)','url(n2f-ext.png)'),('url(n3.png)','url(n3-ext.png)'),('url(vino.webp)','url(vino-ext.png)')]
+SUB = [('url(g1.png)','url(g1-ext.png)'),('url(g5.png)','url(g5-ext.png)'),('url(n2f.png)','url(n2f-ext.png)'),('url(n3.png)','url(n3-ext.png)'),('url(vino.webp)','url(vino-ext.png)'),('url(natale1.png)','url(natale1-ext.png)'),('url(natale2.png)','url(natale2-ext.png)')]
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); pg = await b.new_page(viewport={'width':1080,'height':1920})
