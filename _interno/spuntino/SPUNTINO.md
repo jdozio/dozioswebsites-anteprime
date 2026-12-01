@@ -26,6 +26,10 @@
 - Le cose da salvare o inoltrare vanno messe online nella pagina download, oltre che allegate: da telefono gli allegati della chat non si possono salvare né inoltrare.
   Pagina download: https://jdozio.github.io/dozioswebsites-anteprime/spuntino-lugano/social/
 
+### Regola fissa per post e storie (dal 1.12.2026)
+- Ogni nuova foto/grafica si consegna in **4 impaginazioni** (P stile Pinard, A Cerchio, B Editoriale, C Pellicola), **ognuna in post e in storia = 8 file separati**, col logo.
+- I file vanno nella cartella `spuntino-lugano/spuntino-2.0/` (vedi sezione 6) e si allegano anche in chat.
+
 ### Tecnica
 - **Deploy:**
   - `git pull -q --rebase origin main` prima di ogni push;
