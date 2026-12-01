@@ -17,6 +17,7 @@ def page(img, body, dark=False, pos='center', grade=''):
 .vert{{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}}
 .rule{{border-top:1.5px solid {col}}}
 .row{{display:flex;justify-content:space-between}}
+.row[style*="bottom"]{{right:250px!important}}
 .frame{{position:absolute;inset:56px;border:2px solid {col};opacity:.85}}
 .edge{{position:absolute;left:56px;right:56px;display:flex;justify-content:space-between;font:600 20px/1 'Josefin Sans';letter-spacing:.3em;color:{'#8c3c20' if dark else '#d8a64c'}}}
 </style></head><body><div class="bg" style="background-image:url({img});background-position:{pos}"></div>

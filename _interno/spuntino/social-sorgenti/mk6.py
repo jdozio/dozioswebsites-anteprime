@@ -25,7 +25,7 @@ P['g1-B-editoriale'] = HEAD + '''<div class="grade" style="background:linear-gra
 <div class="t js" style="left:90px;right:90px;top:200px;display:flex;justify-content:space-between;font:400 22px/1 'Josefin Sans';letter-spacing:.3em;border-top:1.5px solid #f3ebdf;padding-top:16px"><span>LUGANO</span><span>CASSARATE</span><span>VIA MAGGIO 1</span></div>
 <div class="t fr" style="left:90px;bottom:340px;font-size:128px;line-height:.98">Aperti fino<br>a mezzanotte.</div>
 <div class="t sc" style="left:96px;bottom:222px;font-size:68px;color:#d8a64c">dal primo caffè all'ultimo brindisi</div>
-<div class="t js" style="left:90px;right:90px;bottom:120px;display:flex;justify-content:space-between;font:600 30px/1 'Josefin Sans';letter-spacing:.16em;border-top:1.5px solid rgba(243,235,223,.6);padding-top:22px"><span>LUN – VEN</span><span>07:00 – 24:00</span></div>''' + END
+<div class="t js" style="left:90px;right:250px;bottom:120px;display:flex;justify-content:space-between;font:600 30px/1 'Josefin Sans';letter-spacing:.16em;border-top:1.5px solid rgba(243,235,223,.6);padding-top:22px"><span>LUN – VEN</span><span>07:00 – 24:00</span></div>''' + END
 # C — PELLICOLA: cornice e scritte sul bordo come un negativo anni '70; marchio in verticale, frase al centro.
 P['g1-C-pellicola'] = HEAD + '''<div class="grade" style="background:linear-gradient(90deg,rgba(15,8,4,.6),transparent 45%)"></div>
 <div style="position:absolute;inset:56px;border:2px solid rgba(243,235,223,.85)"></div>
