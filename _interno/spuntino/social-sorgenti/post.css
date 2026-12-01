@@ -1,0 +1,12 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden;position:relative;color:#f3ebdf;font-family:'Josefin Sans';background:#15120f}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.grade{position:absolute;inset:0}
+.grain{position:absolute;inset:0;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ttl{position:absolute;left:84px;top:96px;font:400 176px/.86 'Righteous';letter-spacing:-.01em;text-transform:uppercase;color:#f3ebdf;text-shadow:0 4px 40px rgba(0,0,0,.25)}
+.ttl small{font-size:.55em;vertical-align:.62em;margin-left:.08em;color:#d8a64c}
+.scr{position:absolute;left:92px;font:400 104px/.95 'Sacramento';color:#f3ebdf;transform:rotate(-6deg);transform-origin:left}
+.scr svg{display:block;margin-top:-6px}
+.info{position:absolute;left:92px;font:600 34px/1.35 'Josefin Sans';letter-spacing:.1em}
+.addr{position:absolute;left:92px;font:400 27px/1.45 'Josefin Sans';letter-spacing:.2em;text-transform:uppercase;opacity:.92}
+.stamp{position:absolute;right:70px;bottom:66px;width:150px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.35))}

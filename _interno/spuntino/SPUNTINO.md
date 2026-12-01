@@ -1,0 +1,264 @@
+# SPUNTINO 2.0 — dossier completo (passaggio a nuova chat)
+
+> Leggi tutto questo file prima di fare qualsiasi cosa sullo Spuntino.
+> Contiene tutto quello che è stato fatto, deciso e studiato.
+> Aggiornato al 1.12.2026.
+
+## 0. Come lavorare (regole di Jacopo, valgono sempre)
+
+### Chi è Jacopo e dove si lavora
+- Jacopo Dozio vende siti web a piccole attività.
+- Le anteprime stanno nel repo `jdozio/dozioswebsites-anteprime` e sono pubblicate su GitHub Pages: https://jdozio.github.io/dozioswebsites-anteprime/<slug>/
+- Con Jacopo si parla in italiano. I messaggi alle attività vanno firmati "Jacopo Dozio", con tono formale e umano.
+
+### Contenuti
+- **Mai dati inventati.** Prezzi solo se pubblicati dal locale. Per orari e date che non sono certi, segnalare che vanno confermati.
+- **Foto:**
+  - niente persone riconoscibili e niente minori;
+  - eccezione: le foto dei titolari, che Jacopo ha fornito apposta;
+  - ogni foto deve corrispondere alla sua didascalia.
+- **Livello di qualità:** quello dei siti Jungle, LEFTY e Antonioli. Ogni sito ha un elemento firma.
+- Controllare sempre su mobile e desktop.
+
+### Modo di lavorare
+- Chiedere quando una richiesta è ambigua.
+- **Attenzione ai crediti.** Le modifiche piccole vanno fatte al volo, limitate a quello che chiede, senza giri inutili.
+- Le cose da salvare o inoltrare vanno messe online nella pagina download, oltre che allegate: da telefono gli allegati della chat non si possono salvare né inoltrare.
+  Pagina download: https://jdozio.github.io/dozioswebsites-anteprime/spuntino-lugano/social/
+
+### Tecnica
+- **Deploy:**
+  - `git pull -q --rebase origin main` prima di ogni push;
+  - attendere il deploy con `gh run list`;
+  - in fondo al commit vanno le righe di attribuzione indicate dalla chat.
+- **Rete:** il container non raggiunge internet. Download e font passano dai workflow GitHub Actions del repo:
+  - `fetch.yml` (input `urls`, `dir`): scarica in `_fetch/<dir>`;
+  - `cutout.yml` (`items` "nome|url"): scontorno rembg in `_fetch/cut/`;
+  - `inpaint.yml` (`img`, `mask`, `out`): LaMa, per togliere oggetti dalle foto. La maschera è bianca dove si toglie.
+  - Dopo l'uso, cancellare `_fetch/`.
+- **Browser** (app desktop collegata):
+  - Instagram senza login mostra solo gli ultimi 12 post e non apre gli highlight;
+  - Facebook chiede il login.
+- **Test in locale:** `python3 -m http.server 8766` dalla radice del repo, poi screenshot con Playwright a 1440×900 e 390×844.
+
+## 1. Il cliente
+
+### Dati del locale
+- **Nome e indirizzo:** Spuntino 2.0, Via Maggio 1, 6900 Lugano (Cassarate).
+  - Si trova nel cortile dell'edificio in mattoni rossi di Mario Botta. Loro usano l'hashtag #palazzobotta.
+- **Titolari:** Alessia ed Eduardo Archidiacono, fratelli.
+  - Alessia, "l'anima dello Spuntino": per lei il bar è il cuore del locale.
+  - Eduardo è il fratello minore: 4 anni con un suo locale e 2 stagioni invernali nell'alta hôtellerie di Gstaad. Porta novità, esperienza e dinamismo.
+  - **Mascotte:** Gennaro, barboncino color albicocca.
+- **Storia:** quasi 20 anni in via Pelli a Lugano, gestito da mamma e zio (due fratelli). Dal 2016 in Via Maggio 1.
+- **Contatti:**
+  - fisso 091 971 05 02;
+  - WhatsApp +41 76 384 28 36, preso dal vecchio sito (DA CONFERMARE col cliente);
+  - spuntino2.0@gmail.com;
+  - IG @spuntino2.0;
+  - FB https://www.facebook.com/p/Spuntino-20-100028098984609/
+- **Orari** (scelti da Jacopo): lun–ven 07:00–24:00. Sabato e domenica chiuso, salvo eventi.
+- **Bio IG:** "Breakfast, Lunch, Aperitivi, tapas & Smile".
+- **Fotografo dei loro eventi:** @mattia_polico.
+
+### Vecchio sito
+spuntino2-0.ch, fatto con Lovable. I buchi trovati:
+- la mappa punta a "Via al Chioso 2";
+- orari 7–21, mentre su IG sono 7–24;
+- menu solo con le bevande;
+- nessuna sezione eventi;
+- nessuna storia.
+
+### Eventi (solo fatti reali, dai post IG)
+- **Morning Clubbing:** domenica dalle 10, DJ set più breakfast & lunch. Edizione 1 l'8.3.2026, edizione 2 il 22.3.2026. DJ: @theo_official_music, @michael.pnt, @_chechuz.
+- **Sunday Brunch 2.0:** domenica 31.5.2026, 10:30–15:00. "Brunch, bubbles & sun". Prenotazione al 091 971 05 02.
+- **Serata Miraggi** con @cinemalchemico (fondatrice @stellabossari): cinema all'aperto il 24.7.2026, aperitivo e DJ dalle 19.
+- **Fondue chinoise a volontà:** manzo marinato, manzo classico, cervo, salse fatte in casa, contorni.
+- **Feste private:** compleanni, standing dinner, eventi aziendali (c'è un highlight "Audi-Event").
+- **Aperitivo di Natale:** mercoledì 23.12.2026 dalle 17, buffet natalizio offerto. La locandina ufficiale è in `riferimenti/locandina-natale.png`.
+
+### Richiesta originale di Jacopo
+Sito su misura, livello Antonioli. Ogni elemento (colori, immagini, animazioni) deve essere coerente col locale e valorizzare il loro lavoro. Inoltre:
+- prenotazione automatica via WhatsApp (non vogliono più rispondere alle telefonate);
+- tutto facile da trovare;
+- sezione eventi;
+- menu aggiornato;
+- foto prese da Instagram.
+
+### Risposte di Jacopo alle domande
+- **Menu:** l'ha mandato lui; gli screenshot sono in `riferimenti/menu-cucina-*.png`.
+- **Orari:** 7–24.
+- **Prenotazioni:** tavolo, eventi, festa privata e fondue chinoise.
+- **Lingue:** italiano e inglese.
+
+## 2. Il sito — `/spuntino-lugano/` (file unico `index.html`)
+
+Link: https://jdozio.github.io/dozioswebsites-anteprime/spuntino-lugano/
+
+**Esito:** il cliente ha detto che gli piace. Nei prossimi giorni manderà le modifiche (testi, foto, info) e foto nuove per sostituire quelle del sito.
+
+### Stile
+- **Palette:**
+  - inchiostro #15120f;
+  - mattone #b4532e / #8c3c20;
+  - oro #d8a64c;
+  - crema #f3ebdf;
+  - carta #faf6ef.
+- **Font:** Fraunces per i titoli, Josefin Sans per il testo (richiama il logo).
+- **Elemento firma:** il cerchio a pennello del logo (`img/cerchio.png`). In apertura si "dipinge" con un conic mask, poi torna negli eyebrow, nei numeri e nel sigillo che ruota.
+
+### Sezioni, in ordine
+1. **Nav:**
+   - pillola "Aperto/Chiuso", calcolata sull'ora di Zurigo;
+   - selettore IT/EN;
+   - tasto Prenota;
+   - drawer su mobile.
+2. **Hero:**
+   - foto del murale (`murale-tavola.webp`);
+   - cerchio dipinto più logo;
+   - titolo "Dal primo caffè all'ultimo brindisi";
+   - ticker in basso con il prossimo evento e il conto alla rovescia di Natale.
+3. **La giornata:**
+   - quattro momenti:
+     - Colazione: `colazione.webp`;
+     - Pranzo: `pasta.webp`, oggi è lo screenshot di Jacopo, appena arriva il link del post si sostituisce con l'originale;
+     - Aperitivo: `buffet.webp`;
+     - Sera: `vino.webp`;
+   - un quadrante "Adesso allo Spuntino" con la lancetta sull'ora attuale.
+4. **Eventi:**
+   - evento in evidenza: Aperitivo di Natale con la locandina ufficiale (`img/natale.webp`, mostrata intera) e il conto alla rovescia. Sparisce da solo 6 ore dopo il 23.12 alle 17;
+   - format che ritornano: Morning Clubbing, Cinema sotto le stelle, Sunday Brunch, Fondue chinoise, Evento privato;
+   - timeline del 2026.
+5. **Menu:**
+   - schede: Cucina, Bowl & insalatone, Panuozzi & pinse, Dolci, Bollicine & vini, Cocktail, Birre, Bibite & caffè;
+   - tutto con i prezzi dalle loro carte (array JS `FOOD` e `DR`);
+   - piccole correzioni: "Teryaki" diventato "teriyaki"; tolto l'asterisco su "Pollo*" perché non spiegato (CHIEDERE cosa significa).
+6. **Chi siamo:**
+   - storia in capitoli: via Pelli, 2016, 2026;
+   - una striscia "mattoni" separa la sezione.
+7. **La famiglia** (sfondo chiaro):
+   - Alessia, Eduardo e Gennaro, scontornati, ognuno su un cerchio a pennello di colore diverso (mattone, oro, nero);
+   - i testi sono solo fatti reali.
+8. **Prenota:**
+   - scelte: Tavolo, Evento, Festa privata, Fondue chinoise;
+   - campi: momento, data, ora, persone, nome, note;
+   - apre `wa.me/41763842836` con il messaggio già pronto in IT o EN, poi mostra una schermata di conferma;
+   - nel weekend avvisa che si apre solo per eventi.
+9. **Dove:**
+   - orari con "oggi" evidenziato;
+   - WhatsApp, telefono, e-mail;
+   - mappa Google su Via Maggio 1.
+10. **Footer e barra mobile fissa:** Chiama, Eventi, Prenota.
+
+### Foto del sito
+Tutte in `spuntino-lugano/img/`. Vengono da IG e dal vecchio sito, solo scatti senza volti.
+- Eccezione: `cinema-botta.webp`, dove si vede il pubblico da lontano (CHIEDERE se va bene).
+- Scartate tutte le foto della festa dei 18 anni che mostrano persone.
+
+### Da confermare col cliente
+- Il numero WhatsApp.
+- Cosa significa l'asterisco su "Pollo".
+- La foto del cinema col pubblico.
+- Il link del post IG della pasta, per avere la foto originale.
+
+## 3. Grafiche Instagram (stile Bar Pinard)
+
+Il cliente ha chiesto grafiche per IG (aperitivi, fondue, ecc.) nello stile di **Bar Pinard, Lugano**.
+- Riferimenti: SOLO i 3 post di Pinard mandati da Jacopo. Non sono nel repo perché materiale di terzi, sotto la descrizione.
+- Pagina download: https://jdozio.github.io/dozioswebsites-anteprime/spuntino-lugano/social/
+
+### Analisi dei 3 post Pinard
+| Post | Funzione | Luce | Colori | Trucco |
+|---|---|---|---|---|
+| Vetro bagnato di notte, bokeh ambra e rosso | Atmosfera: "siamo aperti" | Notte | Ambra, nero | Non mostra il locale, lo fa immaginare |
+| Toast più vino bianco sul baule di una Mercedes 230E crema | Prodotto | Sole basso e duro | Crema, oro, rosa | Cibo dove non te l'aspetti |
+| Uomo con bottiglia dal finestrino di un taxi, fondo rosso pieno | Personaggio e ironia | Sole pieno | Rosso, bianco, verde acqua | Campagna "teatrale" (era un personaggio famoso: NON imitare) |
+
+**Cosa hanno in comune:**
+- testo sempre uguale: nome grande in un font geometrico anni '70 color crema in alto a sinistra, poi una riga in corsivo sottile con sottolineatura, poi orari e indirizzo piccoli e spaziati;
+- un solo soggetto, in basso a destra;
+- in alto a sinistra sempre vuoto;
+- effetto pellicola anni '70.
+
+**Lezione chiave di Jacopo:** ogni post deve essere un **mondo diverso**, che rappresenta il posto e stupisce. Non vanno fatti tre post con lo stesso muro, la stessa luce e lo stesso tavolino.
+
+### Sistema grafico Spuntino (fisso)
+- Formati: post 1080×1350 (4:5) e storia 1080×1920.
+- **Titolo:**
+  - "SPUNTINO / 2.0" in Righteous, color crema #f3ebdf;
+  - post: 176px, top 96, left 84;
+  - storie: 190px, top 235 (sotto il nome utente IG).
+- **Corsivo:** Sacramento circa 104px, ruotato di -6°, con una sottolineatura SVG a mano.
+- **Info:** Josefin Sans 600, maiuscolo spaziato. **Indirizzo:** Josefin 400 spaziato.
+- **Timbro:** logo Spuntino (`logo.png`) in basso a destra.
+  - Nelle storie sta a 330px dal fondo, sopra la barra di Instagram.
+  - Nella storia della fondue va a sinistra, sotto il testo.
+- Grana leggera e text-shadow morbido.
+- Su sfondo chiaro il testo diventa marrone scuro #3b1a0b (vedi il post del morning clubbing).
+- Jacopo vuole gli elementi ben spaziati e non troppo in basso.
+
+### File fatti (sorgenti in `_interno/spuntino/social-sorgenti/`, output in `spuntino-lugano/social/`)
+- **Prime prove con le foto IG** (`mk.py`): aperitivo (`vino`), morning (`dj`), fondue (fondo mattone con segnaposto), brand (`insegna` sfocata). A Jacopo è piaciuto soprattutto il brand, a cui poi è stato aggiunto il logo.
+- **Serie finale** (`mk2.py`), con immagini generate da ChatGPT su prompt nostri:
+  - `g1` Aperti fino a mezzanotte: vetro bagnato;
+  - `n2f` Fondue chinoise sotto la neve:
+    - salsa gialla tolta con LaMa e `mask2.png`, più grana aggiunta;
+    - titolo 170px, top 195, con la "O" centrata sotto il lampadario (richiesta di Jacopo);
+    - "Prenota su WhatsApp" in oro #e9b866;
+    - nessuna scritta sopra la sedia;
+  - `n3` Sunday brunch: torre di pancake su fondo azzurro;
+  - `n4` Morning clubbing: palla da discoteca al mattino, testo scuro;
+  - `g5` Gennaro su fondo rosso: "il padrone di casa".
+  - Le vecchie versioni `g2`, `g3`, `g4` (fondue, brunch e morning contro il muro di mattoni) sono state SCARTATE perché troppo simili tra loro.
+- **Storie** (`mk4.py`): brand, aperitivo, fondue. Per ora solo queste tre, come richiesto.
+- **Per rigenerare:**
+  - copiare `social-sorgenti/` in `/home/claude/ig/` e i font da `_interno/spuntino/fonts/` in `~/.fonts`, poi `fc-cache -f`;
+  - lanciare `python3 mk2.py` o `mk4.py` (gli script usano il percorso `file:///home/claude/ig/`).
+
+### Prompt ChatGPT
+Il prompt base va incollato sempre prima di ogni prompt specifico. Nei prompt c'è "no text", perché il testo lo aggiungiamo noi.
+
+**Prompt base:**
+```
+Style: 1970s European editorial advertising photograph, shot on 35mm film (Kodak Portra 400), visible fine grain, warm and slightly faded colours, hard direct sunlight with crisp long shadows (unless night scene). One single hero subject placed in the lower-right half. The top-left 45% of the frame must stay calm and empty for a headline. Realistic, natural, slightly imperfect, not glossy. Vertical 4:5. No text, no logos, no brand names, no recognisable people, no lake or mountain views.
+```
+
+**Regole:**
+- niente lago né viste: dallo Spuntino non si vedono e i clienti se ne accorgono;
+- le immagini generate vanno usate per i post d'atmosfera o concettuali;
+- i post sul menu vanno fatti con le foto vere quando arrivano.
+
+**Idee ancora da produrre:**
+- **"Niente telefonate":** telefono a rotella crema con la cornetta staccata, cappuccino accanto, sul muretto di mattoni, sole radente. Testo: "prenota su WhatsApp".
+- **Panuozzo trofeo:** una mano che solleva il panuozzo tagliato (bresaola, rucola, grana), fondo rosso mattone pieno, ombra netta, solo mano e avambraccio.
+
+**Prompt delle immagini già fatte:**
+- **Fondue sotto la neve:** pentola di rame che fuma su un tavolino di marmo all'aperto mentre nevica, carne cruda e salse, vino rosso, un lampione caldo, notte blu.
+- **Brunch:** torre di 12 pancake su un'alzatina crema, cappuccino, fondo azzurro pastello, sole duro.
+- **Morning:** palla da discoteca sul bancone di legno con cappuccino e cornetto, sole del mattino e riflessi.
+- **Mezzanotte:** vetro appannato di notte, luci ambra sfocate, insegna rotonda luminosa, bokeh rosso.
+- **Gennaro:** "this exact apricot toy poodle", con la foto vera allegata, su una sedia di vimini da bistrot, tazzina su un tavolino di marmo, fondo rosso pieno.
+
+### Indicazioni per le foto vere del cliente
+- **Per i post:**
+  - in verticale, telefono a 1x, senza flash;
+  - un piatto più un bicchiere, sul muretto o contro i mattoni, sole del tardo pomeriggio;
+  - parte in alto a sinistra vuota;
+  - al massimo si vedono mani.
+- **Per il sito:**
+  - in orizzontale: terrazza vuota, bancone, sala con murale, insegna accesa la sera;
+  - piatti anche ripresi dall'alto;
+  - eventi senza primi piani di clienti.
+
+## 4. Prossimi passi
+1. Ricevere da Jacopo le modifiche del cliente e le foto nuove, poi aggiornare il sito.
+2. Impaginare le foto nuove nello schema IG. Fare le altre storie se piacciono.
+3. Far confermare al cliente: numero WhatsApp, "Pollo*", foto del cinema, orari di brunch e morning e prossime date.
+4. Prodotti futuri, se richiesti: "Niente telefonate", "Panuozzo trofeo", storie per tutti i post.
+
+## 5. Riferimenti nel repo
+- `_interno/spuntino/riferimenti/`:
+  - menu della cucina (2 screenshot);
+  - locandina di Natale;
+  - foto originali dei titolari e di Gennaro.
+- `_interno/registro.md`: la sezione "29.11.2026 — Spuntino 2.0".
