@@ -64,4 +64,4 @@ async def main():
     for k, h in P.items():
       open(k+'.html','w').write(h); await pg.goto(D+k+'.html'); await pg.wait_for_timeout(600); await pg.screenshot(path=k+'.png')
     await b.close()
-asyncio.run(main())
+if __name__ == "__main__": asyncio.run(main())
