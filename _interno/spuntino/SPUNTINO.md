@@ -26,6 +26,14 @@
 - Le cose da salvare o inoltrare vanno messe online nella pagina download, oltre che allegate: da telefono gli allegati della chat non si possono salvare né inoltrare.
   Pagina download: https://jdozio.github.io/dozioswebsites-anteprime/spuntino-lugano/social/
 
+### Regole sulle immagini (dal 2.12.2026, dopo l'errore delle storie)
+- **Mai tagliare, allungare, sfocare o ritoccare un'immagine senza dirlo prima a Jacopo**, spiegando cosa cambia e mostrando un'anteprima. Decide lui.
+- Le storie 9:16 fatte il 1.12 sono venute male: fondo allungato con LaMa e sfumatura scura in basso.
+  - Vanno rifatte con le foto allungate da ChatGPT. Pacchetto: originali + "PROMPT - leggimi.txt".
+- Da ora ogni soggetto si genera in ChatGPT in **due formati**: 4:5 per il post e 9:16 per la storia.
+- Passare sempre i file scaricati originali, mai screenshot. Io non ricomprimo gli originali.
+- La foto dei calici (vino.webp) è vera: non allungarla con l'AI. Chiedere al cliente lo scatto verticale o cambiare foto.
+
 ### Regola fissa per post e storie (dal 1.12.2026)
 - Ogni nuova foto/grafica si consegna in **4 impaginazioni** (P stile Pinard, A Cerchio, B Editoriale, C Pellicola), **ognuna in post e in storia = 8 file separati**, col logo.
 - I file vanno nella cartella `spuntino-lugano/spuntino-2.0/` (vedi sezione 6) e si allegano anche in chat.
