@@ -281,3 +281,23 @@ Style: 1970s European editorial advertising photograph, shot on 35mm film (Kodak
   - Sfondi allungati in 9:16 con LaMa (`*-ext.png`).
   - Testi spostati di 185px in alto e 230px in basso; logo a 300px dal fondo.
 - **Da confermare:** gli orari del brunch 10:30–15:00 vengono da un solo evento (31.5).
+
+## 7. Gestione Instagram + piatto del giorno (dal 2.12.2026) — DA DEFINIRE
+**Idea di Jacopo:**
+- Gestire l'IG del locale.
+- La domenica Jacopo mi dà i piatti della settimana. Io preparo le storie "piatto del giorno" (stessa grafica fissa; cambiano data, nome, ingredienti, prezzo) e le metto nella cartella Spuntino 2.0. Le pubblica lui.
+- Promozioni ed eventi da un calendario di date.
+- Sul sito: piatto del giorno in prima pagina, scorrevole sui giorni della settimana (da oggi fino a domenica, più i precedenti).
+- Sul sito: sezione takeaway.
+
+**Grafica attuale** (story Canva, crema): "PIATTO DEL GIORNO" in pennello, data, nome piatto, descrizione, prezzo, "Take Away con bevanda inclusa", logo, "Spuntino 2.0 Via Maggio 1 Lugano, 091 971 05 02". Esempio: mer 2.12, PULLED PORK 2.0, panuozzo con pulled pork, cavolo marinato e patatine fritte, 21.00 CHF. Nella nostra versione va aggiunto "consulta il sito".
+
+**Domande ancora aperte (da riproporre a Jacopo):**
+1. Prezzo: uguale per mangiare lì e takeaway? Sul sito va scritto?
+2. Giorni: il piatto del giorno c'è solo lun–ven o anche nel weekend?
+3. Takeaway: come si ordina (WhatsApp? al banco?), cosa c'è oltre al piatto del giorno, orari di ritiro.
+4. Il cliente sa che Jacopo gestisce l'account e Jacopo ha già accesso? (cambia il tono dei testi)
+5. Musica per storie di eventi: io suggerisco titolo e artista, che Jacopo sceglie nella libreria IG (la musica IG si aggiunge solo nell'app).
+6. Promemoria mattutino: attività programmata con notifica e storia del giorno?
+
+**Nota:** il telefono 091 971 05 02 è sulla grafica ufficiale del cliente.
