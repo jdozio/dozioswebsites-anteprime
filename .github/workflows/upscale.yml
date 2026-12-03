@@ -1,0 +1,40 @@
+name: upscale
+on:
+  workflow_dispatch:
+    inputs:
+      imgs: {description: 'image paths, space separated', required: true}
+permissions: {contents: write}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install --index-url https://download.pytorch.org/whl/cpu torch && pip install spandrel pillow numpy
+      - run: curl -sL -o x2.pth https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth
+      - run: |
+          python - <<'PY'
+          import torch, numpy as np
+          from PIL import Image
+          from spandrel import ModelLoader
+          m = ModelLoader().load_from_file("x2.pth").model.eval()
+          torch.set_num_threads(4)
+          T = 256; P = 16
+          for path in "${{ inputs.imgs }}".split():
+              im = np.asarray(Image.open(path).convert("RGB")).astype(np.float32) / 255
+              H, W, _ = im.shape; out = np.zeros((H*2, W*2, 3), np.float32)
+              x = torch.from_numpy(im).permute(2, 0, 1)[None]
+              for y0 in range(0, H, T):
+                  for x0 in range(0, W, T):
+                      ya, xa = max(y0-P, 0), max(x0-P, 0); yb, xb = min(y0+T+P, H), min(x0+T+P, W)
+                      with torch.no_grad(): r = m(x[:, :, ya:yb, xa:xb])[0].permute(1, 2, 0).numpy()
+                      ty, tx = (y0-ya)*2, (x0-xa)*2; h, w = min(T, H-y0)*2, min(T, W-x0)*2
+                      out[y0*2:y0*2+h, x0*2:x0*2+w] = r[ty:ty+h, tx:tx+w]
+              Image.fromarray((out.clip(0, 1)*255).round().astype(np.uint8)).save(path.rsplit(".", 1)[0] + "-x2.png")
+              print("ok", path)
+          PY
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add -A _fetch; git commit -m "upscale result"; git pull --rebase; git push
