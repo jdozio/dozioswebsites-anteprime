@@ -346,3 +346,10 @@ Style: 1970s European editorial advertising photograph, shot on 35mm film (Kodak
 - Stile "RivaEst" (`mkriva.py`): still-life a un colore con sfondo sfumato, parola-oggetto, info piccole agli angoli, logo in alto al centro. Prime prove: Fondue (bordeaux/rame), Aperitivo di Natale (verde/oro), Morning Clubbing (giallo/specchi).
 - Il Morning Clubbing non ha ancora una data nuova.
 - **Cartella:** ci metto qualcosa solo quando lo dice Jacopo.
+
+## 10. Come si chiedono i contenuti (deciso il 3.12.2026, sostituisce i flussi precedenti)
+- Jacopo chiede per tipo: "N storie promozionali per X, Y, Z" oppure "N post promozionali per…".
+- Io do **un prompt per ogni contenuto, già pensato per quel formato**: storia 9:16 oppure post 4:5. Niente più doppio formato dalla stessa foto, niente ritagli tra formati.
+- Arrivano le foto → impagino nelle versioni (con logo) → anteprima a Jacopo → in cartella **solo quando lo dice lui**.
+- La cartella `spuntino-2.0` è numerata in continuo (badge "N · POST" / "N · STORIA"); i contenuti nuovi proseguono la numerazione (dal 29).
+- Ingranditore AI: non usarlo di default (differenza invisibile al telefono, ~6 min); solo se Jacopo lo chiede.
