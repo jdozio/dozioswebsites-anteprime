@@ -363,3 +363,22 @@ Style: 1970s European editorial advertising photograph, shot on 35mm film (Kodak
 - Prove stile RivaEst (fondue, natale, morning) fatte, non in cartella; Jacopo le ha trovate troppo ingrandite nel post.
 - Piatto del giorno: grafica da scegliere tra le 5 opzioni. Domande aperte in sezione 7.
 - Weekend 5–6.12: Jacopo parla col cliente (modifiche sito, gestione IG, @ di Alessia ed Eduardo).
+
+## 11. I DUE METODI: "PINARD" e "PALLANZA" (deciso il 3.12.2026, sempre separati)
+Quando Jacopo dice "stile Pinard" o "stile Pallanza", si usa solo quel metodo.
+
+**PINARD:** il metodo di prima.
+- Foto ChatGPT stile pubblicità europea anni '70 su pellicola 35mm (prompt base sezione Tecnica): luce dura, un soggetto in basso a destra, alto a sinistra vuoto.
+- Impaginazioni nostre: P stile Pinard (titolo SPUNTINO 2.0 grande Righteous, corsivo Sacramento, orari grandi), A Cerchio, B Editoriale, C Pellicola.
+- Esempi in cartella: 1–28.
+
+**PALLANZA:** dalla locandina "Winter Season" di RivaEst, Corso Europa 43, Pallanza.
+- Foto still-life da studio: mondo di un solo colore smorzato, fondo continuo senza orizzonte, alone di luce sfumato dietro.
+- Un protagonista a grandezza naturale al centro in basso.
+- Una sola parola in corsivo sottile fatta di un materiale legato al tema, che si scioglie (zucchero nel caffè, ghiaccio nel prosecco), con una piccola pozza.
+- Solo 3 oggetti piccoli e distanziati, grana di pellicola, niente lucido né brillantini, alto della foto vuoto.
+- Impaginazione `mkriva2.py`: info piccole Josefin agli angoli in alto, logo al centro in alto, riga spaziata + titolo bold, in basso "Via Maggio 1, Lugano" e "Cassarate / Spuntino 2.0". Colore del testo preso dalla foto.
+- Esempi in cartella: 29 (Morning), 30 (Natale).
+- Prompt modello: vedi chat del 3.12 (Morning / Natale v2).
+
+**Storia "Wine & tapas" del cliente** (da rifare in entrambi gli stili). Testi: "Spuntino 2.0 · Wine & tapas · Tutti i giorni dal lunedì al venerdì · Dalle 17 alle 24 · Via Maggio 1, 6900 Lugano".
