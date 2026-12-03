@@ -337,3 +337,12 @@ Style: 1970s European editorial advertising photograph, shot on 35mm film (Kodak
 **Qualità:** i file della cartella sono a piena risoluzione. Vanno passati con AirDrop o scaricati, mai via WhatsApp (che li comprime).
 
 **Storie rifatte il 3.12 con le foto 9:16 di ChatGPT** (`*-9x16.png`, ChatGPT le dà a 941×1672 e vengono ingrandite): 06 Gennaro cerchio, 12 fondue pellicola, 17 aperitivo Pinard. Mancano brunch e Natale brindisi.
+
+## 9. Qualità immagini ChatGPT (dal 3.12.2026)
+- ChatGPT dà le verticali a circa 941×1672, anche se nel prompt chiedi 1080×1920: quella riga non serve.
+- Ingrandimento AI: workflow `.github/workflows/upscale.yml` (Real-ESRGAN x2 con spandrel, CPU, ~6 min). Porta a ~1882×3344; poi riduco con LANCZOS a 1080×1920. Testato il 3.12 su fondue, natale e morning: più nitido dell'ingrandimento normale.
+- Uso: copia in `_fetch/up/`, push, dispatch con `inputs[imgs]`; il risultato arriva come `*-x2.png`. Poi `git rm` di `_fetch`.
+- Flusso: da ChatGPT solo la versione **storia 9:16**. Il **post 4:5 lo ricavo con un ritaglio centrale** della stessa immagine; mostro sempre l'anteprima del taglio.
+- Stile "RivaEst" (`mkriva.py`): still-life a un colore con sfondo sfumato, parola-oggetto, info piccole agli angoli, logo in alto al centro. Prime prove: Fondue (bordeaux/rame), Aperitivo di Natale (verde/oro), Morning Clubbing (giallo/specchi).
+- Il Morning Clubbing non ha ancora una data nuova.
+- **Cartella:** ci metto qualcosa solo quando lo dice Jacopo.
