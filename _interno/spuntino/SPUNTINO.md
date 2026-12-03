@@ -309,3 +309,31 @@ Style: 1970s European editorial advertising photograph, shot on 35mm film (Kodak
 6. Promemoria mattutino: attività programmata con notifica e storia del giorno?
 
 **Nota:** il telefono 091 971 05 02 è sulla grafica ufficiale del cliente.
+
+## 8. Piano gestione social + sito (deciso il 3.12.2026; Jacopo ne parla col cliente nel weekend del 5–6.12)
+**Cosa fa Jacopo:** sceglie la musica e pubblica, nient'altro. Tutto il resto lo preparo io.
+
+**Ogni giorno:**
+- sul sito, il piatto del giorno automatico (in base alla data, scorrendo si vedono i giorni prima e dopo della settimana);
+- su IG, una storia "piatto del giorno" con grafica fissa (da scegliere tra le 5 opzioni nella cartella).
+
+**Promozioni ed eventi:** storie e post con il sistema delle 4 impaginazioni (P/A/B/C) × post + storia.
+- **Flusso:** io scrivo i prompt ChatGPT → Jacopo genera la foto **in due formati** (4:5 post e 9:16 storia) → me le manda → io controllo la qualità, metto scritte e logo e carico tutto nella cartella `spuntino-2.0`.
+- Prima di modificare o tagliare qualsiasi immagine, avviso sempre Jacopo.
+
+**Da fare più avanti:**
+- prompt "perfetti" per ogni tipo di contenuto (breakfast, Natale, promozioni…);
+- hashtag studiati per la nicchia **Lugano/Ticino/Svizzera italiana**: Jacopo è a Madrid ma il pubblico deve restare locale. Usare sempre la posizione "Spuntino 2.0, Lugano";
+- testo + hashtag per ogni post.
+
+**Tag:** nelle storie promozionali (non in quelle del piatto del giorno) taggare i titolari Alessia ed Eduardo. Chiedere a Jacopo i loro @ di Instagram.
+
+**Sito:** nel weekend il cliente manda le modifiche (testi, foto); io le applico.
+
+**Accesso a IG:**
+- Jacopo avrà le credenziali, ma io non inserisco password: fa il login lui nel browser, poi io lavoro nella sessione aperta;
+- da verificare cosa permette Meta Business Suite (bozze, programmazione, tag, musica). La musica e gli sticker di menzione nelle storie si aggiungono di sicuro dall'app.
+
+**Qualità:** i file della cartella sono a piena risoluzione. Vanno passati con AirDrop o scaricati, mai via WhatsApp (che li comprime).
+
+**Storie rifatte il 3.12 con le foto 9:16 di ChatGPT** (`*-9x16.png`, ChatGPT le dà a 941×1672 e vengono ingrandite): 06 Gennaro cerchio, 12 fondue pellicola, 17 aperitivo Pinard. Mancano brunch e Natale brindisi.
