@@ -353,3 +353,13 @@ Style: 1970s European editorial advertising photograph, shot on 35mm film (Kodak
 - Arrivano le foto → impagino nelle versioni (con logo) → anteprima a Jacopo → in cartella **solo quando lo dice lui**.
 - La cartella `spuntino-2.0` è numerata in continuo (badge "N · POST" / "N · STORIA"); i contenuti nuovi proseguono la numerazione (dal 29).
 - Ingranditore AI: non usarlo di default (differenza invisibile al telefono, ~6 min); solo se Jacopo lo chiede.
+- **Proporre sempre alternative.** Quando Jacopo chiede un contenuto (es. "storia promozionale, collaborazione con X"), dare più opzioni di idea/prompt, non una sola.
+- **Foto di Jacopo.** Se manda delle foto, decido io (spiegandolo) se usare la sua foto o generarne una nuova con ChatGPT, e lavoro sulle sue foto quando hanno senso.
+- **Gusti di Jacopo.** Gli piacciono molto le foto d'atmosfera: quella sfocata arancione del vetro appannato ("mezzanotte", n.1) e quella vera dei calici del locale (n.17). Lo stile RivaEst (still-life chic a un colore) gli interessa.
+
+## Stato a fine giornata 3.12.2026
+- Cartella numerata 1–28 (post + storia) + piatto del giorno 1, 2, 3, 5, 7. Jacopo farà una lista di cosa tenere e cosa rifare.
+- Storie rifatte con foto 9:16: 6 Gennaro, 12 fondue, 17 aperitivo. Mancano 14 brunch e 27 Natale brindisi: le foto originali sono nel pacchetto "Per ChatGPT - foto da allungare", in attesa.
+- Prove stile RivaEst (fondue, natale, morning) fatte, non in cartella; Jacopo le ha trovate troppo ingrandite nel post.
+- Piatto del giorno: grafica da scegliere tra le 5 opzioni. Domande aperte in sezione 7.
+- Weekend 5–6.12: Jacopo parla col cliente (modifiche sito, gestione IG, @ di Alessia ed Eduardo).
