@@ -52,8 +52,8 @@ P['wine-pallanza-storia'] = BASE.replace('IMG', 'wine-pallanza-foto.png') + f'''
 <div class="a js up" style="left:90px;right:90px;top:404px;display:flex;justify-content:space-between;font-size:28px;letter-spacing:.12em;color:{col}"><span>Wine</span><span>·</span><span>Tapas</span><span>·</span><span>Aperitivo</span></div>
 <div class="a js" style="left:0;right:0;top:446px;text-align:center;font-weight:700;font-size:58px;color:{col}">Wine &amp; Tapas</div>
 <div class="a js" style="left:0;right:0;top:516px;text-align:center;font-size:30px;color:{col}">Via Maggio 1 · 6900 Lugano</div>
-<div class="a js up" style="left:90px;bottom:212px;font-size:28px;line-height:1.25;letter-spacing:.06em;color:{col}">Via Maggio 1,<br><b>Lugano</b></div>
-<div class="a js up" style="right:90px;bottom:212px;text-align:right;font-size:28px;line-height:1.25;letter-spacing:.06em;color:{col}">Cassarate<br><b>Spuntino 2.0</b></div></body></html>'''
+<div class="a js up" style="left:90px;bottom:165px;font-size:30px;line-height:1.25;letter-spacing:.06em;color:{col}">Via Maggio 1,<br><b>Lugano</b></div>
+<div class="a js up" style="right:90px;bottom:165px;text-align:right;font-size:30px;line-height:1.25;letter-spacing:.06em;color:{col}">Cassarate<br><b>Spuntino 2.0</b></div></body></html>'''
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); pg = await b.new_page(viewport={'width':1080,'height':1920})
