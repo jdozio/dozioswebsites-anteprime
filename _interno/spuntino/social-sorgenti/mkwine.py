@@ -45,15 +45,15 @@ P['wine-pinard-C'] = B + '<div class="a" style="inset:0;background:linear-gradie
 <div class="a t js up" style="left:284px;top:640px;font:600 26px/1.6 J;letter-spacing:.24em">Lun – Ven<br><span style="font-weight:400">Via Maggio 1 · Lugano</span></div>''' + END
 # PALLANZA
 col = '#f2d3c3'
-P['wine-pallanza'] = BASE.replace('IMG', 'wine-pallanza.png') + f'''
+P['wine-pallanza-storia'] = BASE.replace('IMG', 'wine-pallanza-foto.png') + f'''
 <img class="a" src="logo.png" style="left:480px;top:248px;width:120px;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.3)">
 <div class="a js up" style="left:90px;top:262px;font-size:30px;line-height:1.25;letter-spacing:.06em;color:{col}"><b>Dal lunedì</b><br>al venerdì</div>
 <div class="a js up" style="right:90px;top:262px;text-align:right;font-size:30px;line-height:1.25;letter-spacing:.06em;color:{col}"><b>Dalle 17</b><br>alle 24</div>
 <div class="a js up" style="left:90px;right:90px;top:404px;display:flex;justify-content:space-between;font-size:28px;letter-spacing:.12em;color:{col}"><span>Wine</span><span>·</span><span>Tapas</span><span>·</span><span>Aperitivo</span></div>
 <div class="a js" style="left:0;right:0;top:446px;text-align:center;font-weight:700;font-size:58px;color:{col}">Wine &amp; Tapas</div>
 <div class="a js" style="left:0;right:0;top:516px;text-align:center;font-size:30px;color:{col}">Via Maggio 1 · 6900 Lugano</div>
-<div class="a js up" style="left:90px;bottom:225px;font-size:30px;line-height:1.25;letter-spacing:.06em;color:{col}">Via Maggio 1,<br><b>Lugano</b></div>
-<div class="a js up" style="right:90px;bottom:262px;text-align:right;font-size:30px;line-height:1.25;letter-spacing:.06em;color:{col}">Cassarate<br><b>Spuntino 2.0</b></div></body></html>'''
+<div class="a js up" style="left:90px;bottom:212px;font-size:28px;line-height:1.25;letter-spacing:.06em;color:{col}">Via Maggio 1,<br><b>Lugano</b></div>
+<div class="a js up" style="right:90px;bottom:212px;text-align:right;font-size:28px;line-height:1.25;letter-spacing:.06em;color:{col}">Cassarate<br><b>Spuntino 2.0</b></div></body></html>'''
 async def main():
   async with async_playwright() as p:
     b = await p.chromium.launch(); pg = await b.new_page(viewport={'width':1080,'height':1920})
