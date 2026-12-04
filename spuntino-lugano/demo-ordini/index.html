@@ -127,7 +127,7 @@ function renderCart(){
  <button class="send" id="send" ${n?'':'disabled'}>Invia ordine</button>${n?'<button id="clr" style="background:none;color:var(--mute);margin-top:8px;width:100%">Svuota</button>':''}`;
  $('#send').onclick=()=>{const nome=($('#nome').value||'Cliente').trim();
   const o={id:Date.now(),t:mode=='tavolo'?$('#tav').value:'TAKEAWAY '+$('#ora').value.replace('Ritiro alle ',''),items:{...cart},nome,via:mode=='tavolo'?'QR tavolo':'Takeaway',st:'new',at:new Date().toTimeString().slice(0,5)};
-  orders.unshift(o);sv('sp_orders',orders);myOrder=o.id;cart={};renderCart();renderStatus();renderKitchen();toast('Ordine inviato alla cucina');.scrollIntoView({behavior:'smooth'})};
+  orders.unshift(o);sv('sp_orders',orders);myOrder=o.id;cart={};renderCart();renderStatus();renderKitchen();toast('Ordine inviato alla cucina');document.getElementById('stat0').scrollIntoView({behavior:'smooth'})};
  if($('#clr'))$('#clr').onclick=()=>{cart={};renderCart()};
 }
 function renderStatus(){const o=orders.find(x=>x.id==myOrder);if(!o){$('#stat0').innerHTML='';return}
