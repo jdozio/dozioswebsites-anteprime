@@ -255,3 +255,10 @@ Ridisegnare tutto il sito, studiando i migliori siti del vino (Valdo, Mezzacoron
   - più vini nel catalogo;
   - pagine dei singoli produttori.
 - Per la messa online servono i dettagli tecnici da Dataforce.
+
+## 5. Immagini (4.12.2026)
+- **Foto approvate:** `uvarara/foto-approvate/` (originali PNG + pagina `index.html`). Online: https://jdozio.github.io/dozioswebsites-anteprime/uvarara/foto-approvate/. Ci vanno SOLO le foto approvate da Jacopo.
+- **Versioni per il sito:** `uvarara/img/tessere/*.webp` (solo conversione, nessun ritaglio).
+- **Le 6 tessere della home** usano le immagini generate con ChatGPT. Su mobile le tessere sono 2:3 e le immagini sono allineate in alto.
+- **Come si generano:** prompt in inglese su `uvarara/studio-immagini.html`; si allega sempre `uvarara/studio/riferimento-stile-uvarara.jpg` (la loro foto "vini con riflessi"). Regole: niente etichette leggibili, la parte bassa scura per il titolo, dettagli ravvicinati (le scene intere sembrano finte). Lo stesso blocco di stile vale per i futuri post Instagram.
+- **Testate del catalogo** (`vini.html`, foto loro, stile diverso dalle tessere): Rossi = `vini-riflessi.webp` (prima era vite-antica, con uva bianca); le altre sono invariate.
