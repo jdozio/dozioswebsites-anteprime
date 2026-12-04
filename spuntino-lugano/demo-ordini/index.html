@@ -69,6 +69,10 @@ select,input,textarea{font:inherit;padding:11px;border-radius:10px;border:1.5px 
 .tables{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.tables button{padding:12px 0;border-radius:10px;background:#fff;border:1.5px solid var(--line);font-weight:600}.tables button.on{background:var(--ink);color:var(--cream)}
 .quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.quick button{padding:12px;border-radius:12px;background:#fff;border:1.5px solid var(--line);text-align:left;font-size:14px;line-height:1.25;position:relative}.quick button b{display:block;font-size:15px}
 .quick button.off{opacity:.35}.quick .q{position:absolute;top:-6px;right:-6px;background:var(--brick);color:#fff;border-radius:12px;padding:2px 8px;font-size:13px;font-weight:700}
+.stop{padding:12px 18px;border-radius:12px;background:var(--brick);color:#fff;font-weight:600}.ghost2{padding:12px 14px;border-radius:12px;background:#fff;border:1.5px solid var(--line)}
+.bring{border-radius:14px;padding:12px;margin-top:8px;display:flex;gap:10px;align-items:center;font-size:15px;line-height:1.35}.bring div{flex:1}.bring small{display:block;color:var(--mute);font-size:13px}
+.bring.food{background:#e8f3ea;border:2px solid var(--ok);animation:blink2 1.2s infinite}@keyframes blink2{50%{background:#d3ecd9}}.bring.drink{background:#fff;border:1.5px solid var(--gold)}
+.bring button{background:var(--ink);color:var(--cream);padding:10px 12px;border-radius:10px;font-weight:600;flex:none}
 .sent{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:15px}.sent .sl{display:flex;justify-content:space-between;align-items:center;padding:5px 0}
 .sent .sl button{color:var(--brick);background:none;font-size:14px}
 /* statistiche */
@@ -82,7 +86,7 @@ select,input,textarea{font:inherit;padding:11px;border-radius:10px;border:1.5px 
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--cream);padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;transition:.3s;z-index:30;pointer-events:none;max-width:90vw;text-align:center}.toast.on{opacity:1}
 </style></head><body>
 <header class="top"><h1>Spuntino 2.0<small>demo ordini</small></h1>
-<nav class="tabs"><button data-v="cliente" class="on">📱 Cliente</button><button data-v="cameriere">🧾 Cameriere</button><button data-v="cucina">🍳 Cucina (iPad)<span class="badge" id="nb" hidden>0</span></button><button data-v="stat">📊 Statistiche</button></nav></header>
+<nav class="tabs"><button data-v="cliente" class="on">📱 Cliente</button><button data-v="cameriere">🧾 Cameriere<span class="badge" id="wbg" hidden>0</span></button><button data-v="cucina">🍳 Cucina (iPad)<span class="badge" id="nb" hidden>0</span></button><button data-v="stat">📊 Statistiche</button></nav></header>
 
 <section class="view on" id="v-cliente">
  <div class="note"><b>Demo.</b> Qui vedi quello che vede il cliente sul telefono. Invia un ordine, poi apri la scheda <b>Cucina</b>: è quello che appare sull'iPad. Nella versione vera funziona da apparecchi diversi. Ingredienti extra, "crea il tuo poke" e promozioni hanno <b>prezzi di esempio</b>.</div>
@@ -97,15 +101,17 @@ select,input,textarea{font:inherit;padding:11px;border-radius:10px;border:1.5px 
 </section>
 
 <section class="view" id="v-cameriere">
- <div class="note">Il cameriere usa il <b>suo telefono</b>: sceglie il tavolo, tocca i piatti (un tocco = uno in più), tocca <b>✏️ modifica</b> per personalizzare (es. vellutata senza crostini), corregge con − e + e manda in cucina. Il riepilogo in basso resta piccolo: toccalo per aprirlo. Può anche togliere qualcosa da un ordine già inviato: in cucina arriva come <b>MODIFICATO</b>.</div>
- <h3>Tavolo</h3><div class="tables" id="tables"></div>
+ <div class="note">In alto, <b>Da portare</b>: le bibite appena ordinate e i piatti che la cucina ha segnato <b>Pronto</b> (il telefono suona e vibra). Il cameriere porta e tocca "Portato ✓". Per i nuovi ordini usa il <b>suo telefono</b>: sceglie il tavolo, tocca i piatti (un tocco = uno in più), tocca <b>✏️ modifica</b> per personalizzare (es. vellutata senza crostini), corregge con − e + e manda in cucina. Il riepilogo in basso resta piccolo: toccalo per aprirlo. Può anche togliere qualcosa da un ordine già inviato: in cucina arriva come <b>MODIFICATO</b>.</div>
+ <div id="bring"></div>
+ <h3>Nuovo ordine · tavolo</h3><div class="tables" id="tables"></div>
  <h3>Tocca per aggiungere</h3><div class="quick" id="quick"></div>
  <div id="sentBox"></div>
  <div class="cart" id="wcart"></div>
 </section>
 
 <section class="view" id="v-cucina">
- <div class="kbar"><button class="start" id="start">🔔 Inizia servizio</button><span id="snd" style="color:var(--mute);font-size:14px">Tocca a inizio turno per attivare il suono</span></div>
+ <div class="kbar" id="svcBar"></div><div id="svcSum"></div>
+ <p class="hint">In cucina arrivano solo i piatti. Le bibite vanno direttamente al telefono del cameriere.</p>
  <div class="grid" id="tickets"></div>
  <h3>Piatti esauriti · un tocco e spariscono dal sito</h3><div class="sold" id="sold"></div>
 </section>
@@ -155,6 +161,9 @@ $$('.mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$$('.mode button')
 const sig=l=>JSON.stringify([l.id,l.name,l.rm,l.add,l.note,l.desc]);
 function linePrice(l){return l.base+(l.add||[]).reduce((s,a)=>s+a.p,0)}
 function lineDesc(l){const d=[];if(l.desc)d.push(l.desc);(l.rm||[]).forEach(x=>d.push('senza '+x));(l.add||[]).forEach(a=>d.push('+ '+a.n+(a.p?' ('+a.p.toFixed(2)+')':'')));if(l.note)d.push('nota: '+l.note);return d}
+const isBar=l=>!!(ITEMS[l.id]&&ITEMS[l.id].g=='Bere');const food=o=>o.lines.filter(l=>!isBar(l)),drinks=o=>o.lines.filter(isBar);
+function mk(o){o.st=food(o).length?o.st:null;o.dst=drinks(o).length?(o.dst||'todo'):null;return o}
+let svc=ld('sp_svc',{on:true,since:'11:30'});
 function pushLine(list,l){const s=sig(l),e=list.find(x=>sig(x)==s);if(e)e.q+=l.q||1;else list.push({...l,q:l.q||1})}
 const simple=id=>({id,name:ITEMS[id].n,base:ITEMS[id].p,rm:[],add:[],note:''});
 function cartRows(list,key){return list.map((l,i)=>`<div class="cl"><div class="nm">${short(l.name)}${lineDesc(l).length?'<small>'+lineDesc(l).join(' · ')+'</small>':''}<small>${chf(linePrice(l)*l.q)}</small>${ITEMS[l.id]&&(ITEMS[l.id].rm||ITEMS[l.id].add)?`<button class="edit" data-ed="${key}:${i}">✏️ modifica</button>`:''}</div>
@@ -234,47 +243,67 @@ function renderCart(){
  $('#cart').innerHTML=(n?bar(n,total(cart),copen,'cb')+(copen?cartRows(cart,'c'):''):'<p class="hint" style="margin:0 0 8px">Il carrello è vuoto: tocca <b>+</b> sui piatti.</p>')+
  (mode=='tavolo'?`<div class="row"><select id="tav">${Array.from({length:12},(_,i)=>`<option ${form.tav=='Tavolo '+(i+1)?'selected':''}>Tavolo ${i+1}</option>`).join('')}</select><input id="nome" placeholder="Il tuo nome" value="${form.nome}"></div><p class="hint">Nella versione vera il tavolo lo sa già il QR. Si paga alla cassa: ognuno il suo ordine.</p>`
  :`<div class="row"><select id="ora">${sl.map(s=>`<option value="${s}" ${form.ora==s?'selected':''}>Ritiro alle ${s}</option>`).join('')}</select><input id="nome" placeholder="Il tuo nome" value="${form.nome}"></div><p class="hint">${PDG.take}. Si paga al ritiro.</p>`)+
- `<button class="send" id="send" ${n?'':'disabled'}>Invia ordine</button>`;
+ (svc.on?'':'<p class="hint" style="color:var(--brick)">Servizio chiuso: gli ordini online riaprono al prossimo servizio.</p>')+`<button class="send" id="send" ${n&&svc.on?'':'disabled'}>Invia ordine</button>`;
  bindQty(renderCart);bindEdit(renderCart);if($('#cb'))$('#cb').onclick=()=>{copen=!copen;renderCart()};
  $('#nome').oninput=e=>form.nome=e.target.value;if($('#tav'))$('#tav').onchange=e=>form.tav=e.target.value;if($('#ora'))$('#ora').onchange=e=>form.ora=e.target.value;
  $('#send').onclick=()=>{const nome=(form.nome||'Cliente').trim();
-  const o={id:Date.now(),t:mode=='tavolo'?form.tav:'TAKEAWAY '+form.ora,lines:cart.map(l=>({...l})),nome,via:mode=='tavolo'?'QR tavolo':'Takeaway',st:'new',at:new Date().toTimeString().slice(0,5)};
+  const o=mk({id:Date.now(),t:mode=='tavolo'?form.tav:'TAKEAWAY '+form.ora,lines:cart.map(l=>({...l})),nome,via:mode=='tavolo'?'QR tavolo':'Takeaway',st:'new',at:new Date().toTimeString().slice(0,5)});
   orders.unshift(o);sv('sp_orders',orders);myOrder=o.id;sv('sp_my',myOrder);
   if(user){user.pdg=(user.pdg||0)+cart.filter(l=>l.id=='pdg').reduce((a,l)=>a+l.q,0);sv('sp_user',user);renderAcct()}
   cart=[];renderCart();renderStatus();renderKitchen();toast('Ordine inviato alla cucina');document.getElementById('stat0').scrollIntoView({behavior:'smooth'})};
 }
 function renderStatus(){const o=orders.find(x=>x.id==myOrder);if(!o){$('#stat0').innerHTML='';return}
- const tk=o.t.startsWith('TAKE');
- const m={new:['<span class="dot"></span>In attesa di conferma','Il locale sta guardando il tuo ordine.'],acc:['✓ Confermato',tk?'Sarà pronto per le '+o.t.slice(9)+'.':'In preparazione.'],ready:['✓ Pronto!',tk?'Puoi passare a ritirarlo.':'Arriva al tavolo.']}[o.st];
- $('#stat0').innerHTML=`<div class="status"><div style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)">Il tuo ordine · ${o.t}</div><div class="s">${m[0]}</div><div style="color:var(--mute)">${m[1]}</div>${o.st=='new'?'<button class="ghost" id="editO" style="color:var(--brick)">✏️ Modifica ordine (finché non è confermato)</button>':''}</div>`;
+ const tk=o.t.startsWith('TAKE');let k=o.st||(o.dst=='done'?'served':'drink');if(o.served&&(!o.dst||o.dst=='done'))k='served';
+ const m={new:['<span class="dot"></span>In attesa di conferma','Il locale sta guardando il tuo ordine.'],acc:['✓ Confermato',tk?'Sarà pronto per le '+o.t.slice(9)+'.':'In preparazione.'],ready:['✓ Pronto!',tk?'Puoi passare a ritirarlo.':'In arrivo al tavolo.'],drink:['<span class="dot"></span>Ricevuto','Il cameriere ti porta da bere.'],served:['✓ '+(tk?'Consegnato':'Servito'),'Buon appetito!']}[k];
+ $('#stat0').innerHTML=`<div class="status"><div style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)">Il tuo ordine · ${o.t}</div><div class="s">${m[0]}</div><div style="color:var(--mute)">${m[1]}</div>${o.st=='new'||(!o.st&&o.dst=='todo')?'<button class="ghost" id="editO" style="color:var(--brick)">✏️ Modifica ordine (finché non è confermato)</button>':''}</div>`;
  if($('#editO'))$('#editO').onclick=()=>{orders=orders.filter(x=>x.id!=o.id);sv('sp_orders',orders);o.lines.forEach(l=>pushLine(cart,l));myOrder=null;sv('sp_my',null);renderStatus();renderCart();renderKitchen();toast('Ordine riportato nel carrello: modificalo e reinvia')};
 }
 function renderClient(){renderAcct();renderMine();renderMenu();renderCart();renderStatus()}
 // ===== CAMERIERE =====
-function renderWaiter(){
+let lastReady=0;
+function renderBring(){
+ const dr=orders.filter(o=>o.dst=='todo'),rd=orders.filter(o=>o.st=='ready'&&!o.served);
+ const n=dr.length+rd.length;$('#wbg').hidden=!n;$('#wbg').textContent=n;
+ if(rd.length>lastReady){beep();setTimeout(beep,300);if(navigator.vibrate)navigator.vibrate([200,100,200])}lastReady=rd.length;
+ $('#bring').innerHTML=n?'<h3>Da portare</h3>'+rd.map(o=>`<div class="bring food"><div><b>🍽️ PRONTO · ${o.t.startsWith('TAKE')?'Takeaway '+o.t.slice(9)+' · '+o.nome:o.t}</b><small>${food(o).map(l=>l.q+'× '+short(l.name)).join(' · ')}</small></div><button data-srv="${o.id}">${o.t.startsWith('TAKE')?'Consegnato ✓':'Portato ✓'}</button></div>`).join('')
+  +dr.map(o=>`<div class="bring drink"><div><b>🥤 ${o.t.startsWith('TAKE')?'Takeaway '+o.t.slice(9)+' · '+o.nome+' (da dare al ritiro)':o.t}</b><small>${drinks(o).map(l=>l.q+'× '+short(l.name)+(l.note?' ('+l.note+')':'')).join(' · ')}</small></div><button data-dd="${o.id}">${o.t.startsWith('TAKE')?'Pronte ✓':'Portato ✓'}</button></div>`).join(''):'<h3>Da portare</h3><p class="hint">Qui arrivano le bibite da portare e i piatti pronti dalla cucina.</p>';
+ $$('[data-srv]').forEach(b=>b.onclick=()=>{const o=orders.find(x=>x.id==b.dataset.srv);o.served=1;sv('sp_orders',orders);renderAll()});
+ $$('[data-dd]').forEach(b=>b.onclick=()=>{const o=orders.find(x=>x.id==b.dataset.dd);o.dst='done';sv('sp_orders',orders);renderAll()});
+}
+function renderWaiter(){renderBring();
  $('#tables').innerHTML=Array.from({length:12},(_,i)=>`<button class="${wtable==i+1?'on':''}" data-t="${i+1}">${i+1}</button>`).join('');
  $$('#tables button').forEach(b=>b.onclick=()=>{wtable=+b.dataset.t;renderWaiter()});
  const inCart=id=>wcart.filter(l=>l.id==id).reduce((a,l)=>a+l.q,0);
  $('#quick').innerHTML=Object.keys(ITEMS).map(id=>{const x=ITEMS[id],q=inCart(id);return `<button data-q="${id}" class="${sold.includes(id)?'off':''}" ${sold.includes(id)?'disabled':''}><b>${x.n.replace('Piatto del giorno · ','PDG · ')}</b>${x.p.toFixed(2)}${q?`<span class="q">${q}</span>`:''}${x.rm||x.add?`<br><span class="ed" data-wm="${id}">✏️ modifica</span>`:''}</button>`}).join('');
  $$('#quick button').forEach(b=>b.onclick=e=>{if(e.target.dataset.wm){custom(e.target.dataset.wm,{list:wcart,after:renderWaiter});return}pushLine(wcart,simple(b.dataset.q));renderWaiter()});
- const sent=orders.filter(o=>o.t=='Tavolo '+wtable&&o.st!='ready');
+ const sent=orders.filter(o=>o.t=='Tavolo '+wtable&&!(o.served||!o.st)||o.t=='Tavolo '+wtable&&o.dst=='todo');
  $('#sentBox').innerHTML=sent.length?'<h3>Già inviato · tavolo '+wtable+'</h3>'+sent.map(o=>`<div class="sent"><div class="hint" style="margin:0 0 4px">${o.at} · ${o.via}${o.mod?' · <span class="mod">MODIFICATO</span>':''}</div>${o.lines.map((l,i)=>`<div class="sl"><span>${l.q}× ${short(l.name)}</span><button data-rmo="${o.id}:${i}">togli</button></div>`).join('')}</div>`).join(''):'';
  $$('[data-rmo]').forEach(b=>b.onclick=()=>{const[id,i]=b.dataset.rmo.split(':'),o=orders.find(x=>x.id==id);const l=o.lines[i];l.q--;if(l.q<1)o.lines.splice(i,1);
-  if(!o.lines.length)orders=orders.filter(x=>x!==o);else{o.mod=1;o.st='new'}sv('sp_orders',orders);renderAll();toast('Modifica inviata in cucina')});
+  const wasBar=isBar(l);if(!o.lines.length)orders=orders.filter(x=>x!==o);else{o.mod=1;if(!wasBar&&o.st)o.st='new';mk(o)}sv('sp_orders',orders);renderAll();toast(wasBar?'Bibita tolta':'Modifica inviata in cucina')});
  const n=wcart.length;
  const wn=wcart.reduce((a,l)=>a+l.q,0);
  $('#wcart').innerHTML=(n?bar(wn,total(wcart),wopen,'wb').replace('<b>','<b>Tavolo '+wtable+' · ')+(wopen?cartRows(wcart,'w'):''):'<p class="hint" style="margin:0 0 8px">Scegli il tavolo e tocca i piatti.</p>')+`<button class="send" id="wsend" ${n?'':'disabled'}>Manda in cucina</button>`;
  bindQty(renderWaiter);bindEdit(renderWaiter);if($('#wb'))$('#wb').onclick=()=>{wopen=!wopen;renderWaiter()};
  $('#wsend').onclick=()=>{const lines=wcart.map(l=>({...l}));wopen=false;
-  orders.unshift({id:Date.now(),t:'Tavolo '+wtable,lines,nome:'cameriere',via:'Cameriere',st:'acc',at:new Date().toTimeString().slice(0,5)});sv('sp_orders',orders);wcart=[];renderAll();toast('Inviato in cucina')};
+  const o=mk({id:Date.now(),t:'Tavolo '+wtable,lines,nome:'cameriere',via:'Cameriere',st:'acc',at:new Date().toTimeString().slice(0,5)});orders.unshift(o);sv('sp_orders',orders);wcart=[];renderAll();toast(o.st?(o.dst?'Piatti in cucina, bibite in "Da portare"':'Inviato in cucina'):'Bibite in "Da portare"')};
 }
 // ===== CUCINA =====
 function beep(){if(!audio)return;const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=880;o.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(.25,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.4);o.start();o.stop(audio.currentTime+.4)}
-$('#start').onclick=()=>{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume();beep();$('#snd').textContent='Suono attivo ✓';$('#start').textContent='🔔 Servizio iniziato'};
-function renderKitchen(){
- const act=orders.filter(o=>o.st!='ready'||Date.now()-o.id<6e5).slice(0,24),nw=orders.filter(o=>o.st=='new').length;
+function sound(){audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume();beep()}
+function renderSvc(){const now=()=>new Date().toTimeString().slice(0,5);
+ $('#svcBar').innerHTML=svc.on?`<span style="font-weight:600">🟢 Servizio aperto dalle ${svc.since}</span>${audio?'<span style="color:var(--mute);font-size:14px">suono attivo ✓</span>':'<button class="ghost2" id="snd">🔔 Attiva suono</button>'}<button class="stop" id="stop">⏹ Fine servizio</button>`
+  :`<span style="font-weight:600">⚪ Servizio chiuso</span><button class="start" id="go">▶ Inizia servizio</button>`;
+ if($('#snd'))$('#snd').onclick=()=>{sound();renderSvc()};
+ if($('#go'))$('#go').onclick=()=>{sound();svc={on:true,since:now()};sv('sp_svc',svc);$('#svcSum').innerHTML='';renderAll();toast('Servizio iniziato: ordini online aperti')};
+ if($('#stop'))$('#stop').onclick=()=>{const tot=orders.reduce((s,o)=>s+o.lines.reduce((a,l)=>a+linePrice(l)*l.q,0),0),open=orders.filter(o=>o.st=='new'||o.st=='acc').length;
+  svc={on:false,since:svc.since,end:now()};sv('sp_svc',svc);
+  $('#svcSum').innerHTML=`<div class="card" style="margin-bottom:12px"><b>Riepilogo servizio ${svc.since}–${svc.end}</b><div class="hint" style="margin:6px 0 0">${orders.length} ordini · ${chf(tot)}${open?' · ⚠️ '+open+' ordini ancora aperti':''} · gli ordini online sono chiusi fino al prossimo servizio.</div></div>`;
+  renderAll();toast('Servizio chiuso')};
+}
+function renderKitchen(){renderSvc();
+ const act=orders.filter(o=>o.st&&(o.st!='ready'||!o.served)).slice(0,24),nw=orders.filter(o=>o.st=='new').length;
  $('#nb').hidden=!nw;$('#nb').textContent=nw;
- $('#tickets').innerHTML=act.length?act.map(o=>`<div class="tk ${o.st}"><div class="h"><span class="w">${o.t}</span><span class="o">${o.at} · ${o.via}</span></div>${o.mod?'<span class="mod">MODIFICATO</span>':''}<ul>${o.lines.map(l=>`<li>${l.q}× ${short(l.name)}${lineDesc(l).map(d=>'<small>'+d+'</small>').join('')}</li>`).join('')}</ul><div class="who">${o.nome}</div>${o.st=='new'?`<button class="b-acc" data-acc="${o.id}">Accetto</button>`:o.st=='acc'?`<button class="b-rdy" data-rdy="${o.id}">Pronto ✓</button>`:'<div class="who">✓ Pronto</div>'}</div>`).join(''):'<div class="empty">Nessun ordine. Invia un ordine dalla scheda Cliente o Cameriere.</div>';
+ $('#tickets').innerHTML=act.length?act.map(o=>`<div class="tk ${o.st}"><div class="h"><span class="w">${o.t}</span><span class="o">${o.at} · ${o.via}</span></div>${o.mod?'<span class="mod">MODIFICATO</span>':''}<ul>${food(o).map(l=>`<li>${l.q}× ${short(l.name)}${lineDesc(l).map(d=>'<small>'+d+'</small>').join('')}</li>`).join('')}</ul><div class="who">${o.nome}${drinks(o).length?' · 🥤 bibite al cameriere':''}</div>${o.st=='new'?`<button class="b-acc" data-acc="${o.id}">Accetto</button>`:o.st=='acc'?`<button class="b-rdy" data-rdy="${o.id}">Pronto ✓</button>`:'<div class="who">✓ Pronto · in attesa del cameriere</div>'}</div>`).join(''):'<div class="empty">Nessun piatto da preparare. Invia un ordine dalla scheda Cliente o Cameriere.</div>';
  $$('[data-acc]').forEach(b=>b.onclick=()=>setSt(b.dataset.acc,'acc'));$$('[data-rdy]').forEach(b=>b.onclick=()=>setSt(b.dataset.rdy,'ready'));
  const S=[['pdg','PDG · '+PDG.n],...Object.entries(ITEMS).filter(([k])=>k!='pdg').map(([k,x])=>[k,x.n]),['poke','Crea il tuo poke']];
  $('#sold').innerHTML=S.map(([k,n])=>`<button class="${sold.includes(k)?'x':''}" data-s="${k}">${n}</button>`).join('');
@@ -285,7 +314,7 @@ function setSt(id,st){const o=orders.find(x=>x.id==id);if(o){o.st=st;if(st=='acc
 function openSheet(h){$('#sh').innerHTML=h;$('#sheet').classList.add('on')}function closeSheet(){$('#sheet').classList.remove('on')}
 $('#sheet').onclick=e=>{if(e.target.id=='sheet')closeSheet()};
 function renderAll(){renderClient();renderWaiter();renderKitchen()}
-window.addEventListener('storage',e=>{orders=ld('sp_orders',[]);sold=ld('sp_sold',[]);renderAll()});
+window.addEventListener('storage',e=>{orders=ld('sp_orders',[]);sold=ld('sp_sold',[]);svc=ld('sp_svc',svc);renderAll()});
 // ===== STATISTICHE (dati di esempio, sempre uguali) =====
 let per=30;$$('#per button').forEach(b=>b.onclick=()=>{per=+b.dataset.p;$$('#per button').forEach(x=>x.classList.toggle('on',x==b));stats()});
 function rnd(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
@@ -304,6 +333,6 @@ function stats(){
  $('#days').innerHTML=bars({'Lunedì':wd[0],'Martedì':wd[1],'Mercoledì':wd[2],'Giovedì':wd[3],'Venerdì':wd[4]},5);$('#chan').innerHTML=bars(ch,3);
 }
 // la vecchia demo salvava gli ordini in un altro formato: li azzero
-if(orders.some(o=>!o.lines)){orders=[];sv('sp_orders',orders)}
+if(orders.some(o=>!o.lines||!('dst' in o))){orders=[];sv('sp_orders',orders)}
 renderAll();
 </script></body></html>

@@ -439,3 +439,9 @@ Pagina unica con 4 schede: Cliente (tavolo o takeaway), Cameriere, Cucina (iPad)
 - **"Crea il tuo poke" (e insalata):** dimensione piccola/media/grande, 1 proteina inclusa + extra a pagamento, condimenti inclusi fino a N + extra, 1 salsa inclusa + extra. Ingredienti e prezzi veri da chiedere al locale (nella demo sono di esempio).
 - **Account cliente:** accesso per salvare i piatti personalizzati e riordinarli ("I miei piatti"), e per promozioni riservate. Jacopo ne parlerà con il cliente.
 - **Da proporre al cliente:** personalizzazione, crea il tuo poke/insalata, account con piatti salvati e promozioni.
+- **Aggiunto alla demo (4.12 pomeriggio):**
+  - il riepilogo del carrello si apre e si chiude, per non riempire lo schermo;
+  - "✏️ modifica" su ogni piatto e su ogni riga; se la quantità è più di 1, la modifica vale per un solo piatto;
+  - **le bibite non vanno in cucina:** vanno nel pannello "Da portare" del cameriere;
+  - quando la cucina preme "Pronto", al cameriere arriva il piatto pronto in "Da portare" (suono + vibrazione) e lui tocca "Portato ✓" / "Consegnato ✓";
+  - in cucina "Inizia servizio" / "Fine servizio" con riepilogo; a servizio chiuso gli ordini online sono bloccati.
