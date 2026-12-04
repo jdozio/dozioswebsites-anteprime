@@ -32,7 +32,7 @@ const hdr=`
   <li><a href="vini.html" class="${page==='vini'?'on':''}">I vini ${I.down}</a>
    <div class="mega"><div><h5>Per tipo</h5><a href="vini.html?t=bollicine">Bollicine</a><a href="vini.html?t=rossi">Vini rossi</a><a href="vini.html?t=bianchi">Vini bianchi</a><a href="vini.html?t=rosati">Vini rosati</a><a href="vini.html">Tutti i vini</a></div>
    <div><h5>Per paese</h5><a href="vini.html?p=Francia">Francia</a><a href="vini.html?p=Italia">Italia</a><a href="vini.html?p=Svizzera">Svizzera</a><h5 style="margin-top:18px">Occasioni</h5><a href="vini.html?promo=1">In promozione</a><a href="natale.html">Idee regalo</a></div>
-   <a class="pic" href="racconti.html"><img src="img/montchenot-cantina.webp" alt="Bottiglia di Champagne Nicolas Maillart in cantina"><span>Racconti di Vigna:<br>la Champagne</span></a></div></li>
+   <a class="pic" href="racconti.html"><img src="img/promo-racconti.webp" alt="Champagne Guiborat e Nicolas Maillart"><span>Racconti di Vigna:<br>la Champagne</span></a></div></li>
   <li><a href="produttori.html" class="${page==='produttori'?'on':''}">Produttori</a></li>
   <li><a href="racconti.html" class="${page==='racconti'?'on':''}">Racconti di Vigna</a></li>
   <li><a href="natale.html" class="${page==='natale'?'on':''}">Christmas Box</a></li>
