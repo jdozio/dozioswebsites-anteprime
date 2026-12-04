@@ -427,3 +427,15 @@ Quando Jacopo dice "stile Pinard" o "stile Pallanza", si usa solo quel metodo.
 - **Pagamento online:** solo in una fase successiva, con un fornitore svizzero.
 - **Stampante automatica:** solo con modelli che la supportano (es. Star CloudPRNT); facoltativa.
 - **Foto:** all'inizio niente foto; menu tipografico curato. Nessun piatto generato con l'AI (il cliente riceverebbe un piatto diverso dalla foto).
+
+## 13. DEMO ORDINI — `spuntino-lugano/demo-ordini/` (4.12.2026)
+Pagina unica con 4 schede: Cliente (tavolo o takeaway), Cameriere, Cucina (iPad), Statistiche (dati di esempio). Nella demo i dati passano tramite localStorage; nella versione vera servirà un database in tempo reale.
+
+**Richieste di Jacopo (4.12), da fare o già fatte nella demo:**
+- **Bug:** nome e orario di ritiro non devono azzerarsi quando si aggiunge un piatto.
+- **Correggere gli ordini:** nel carrello −/+/✕; il cliente può modificare l'ordine finché è "in attesa"; il cameriere può togliere voci da un ordine già inviato, che in cucina arriva come "MODIFICATO" da riconfermare.
+- **Cameriere:** usa il telefono (tavolo → tocca i piatti e le quantità → invia). È meglio del blocchetto: così anche le statistiche sono complete.
+- **Personalizzazione dei piatti:** togliere ingredienti (es. vellutata senza crostini), aggiungere extra a pagamento (es. avocado), sostituzioni; nota libera breve (max ~60 caratteri, es. "senza sale"); per le allergie si parla con il personale.
+- **"Crea il tuo poke" (e insalata):** dimensione piccola/media/grande, 1 proteina inclusa + extra a pagamento, condimenti inclusi fino a N + extra, 1 salsa inclusa + extra. Ingredienti e prezzi veri da chiedere al locale (nella demo sono di esempio).
+- **Account cliente:** accesso per salvare i piatti personalizzati e riordinarli ("I miei piatti"), e per promozioni riservate. Jacopo ne parlerà con il cliente.
+- **Da proporre al cliente:** personalizzazione, crea il tuo poke/insalata, account con piatti salvati e promozioni.
