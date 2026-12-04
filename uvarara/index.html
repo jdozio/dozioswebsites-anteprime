@@ -51,6 +51,7 @@
 .mrow b{font:500 22px/1.1 var(--serif);display:block}
 .mrow small{color:rgba(243,237,227,.6);font-size:14px}
 .mrow .price s{color:rgba(243,237,227,.5)}.mrow .price b{color:#fff;font:600 19px/1.1 var(--sans)}
+.mrow .price{background:none}
 .mrow .add{background:var(--cream);color:var(--night)}.mrow .add:hover{background:var(--grape);color:#fff}
 /* story strip */
 .story{display:grid;grid-template-columns:1fr 1fr;min-height:640px}
@@ -76,7 +77,7 @@
 .pro{background:linear-gradient(90deg,rgba(20,16,14,.92),rgba(20,16,14,.6)),url(img/cantina-bottiglie.webp) center/cover;color:var(--cream);border-radius:24px;padding:clamp(40px,6vw,80px);display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
 .pro .lead{color:rgba(243,237,227,.82)}.pro h2.t em{color:#e0bf8f}.pro h2.t{font-size:clamp(34px,3.6vw,52px)}
 @media (max-width:1100px){.tiles{grid-template-columns:repeat(3,1fr)}.promo .wrap,.orig .panel,.pro{grid-template-columns:1fr}.story{grid-template-columns:1fr}.story .img{min-height:420px}.hero .in{grid-template-columns:1fr}.hero .bunch{justify-self:start;text-align:left}.hero .num{justify-content:flex-start}}
-@media (max-width:720px){.hero .in{padding-bottom:44px}.hero .bunch svg{display:none}.hero .num{gap:22px}.hero .num b{font-size:40px}.tiles{grid-template-columns:1fr 1fr}.tile{aspect-ratio:2/3}.tile b{font-size:23px}.mrow{grid-template-columns:56px 1fr auto}.mrow img{width:56px;height:56px}.mrow .add{grid-column:1/-1}.mrow b{font-size:19px}.promo .art{aspect-ratio:4/3.4}.orig .regions b{font-size:24px}}
+@media (max-width:720px){.hero .in{padding-bottom:44px}.hero .bunch svg{display:none}.hero .num{gap:22px}.hero .num b{font-size:40px}.tiles{grid-template-columns:1fr 1fr}.tile{aspect-ratio:2/3}.tile b{font-size:23px}.mrow{grid-template-columns:56px 1fr 48px;gap:6px 14px}.mrow img{width:56px;height:56px;grid-row:1/3}.mrow .price{grid-column:2;grid-row:2;flex-direction:row;align-items:baseline;gap:10px}.mrow .price b{font-size:17px}.mrow .add{grid-column:3;grid-row:1/3;width:48px;height:48px}.mrow b{font-size:19px}.promo .art{aspect-ratio:4/3.4}.promo .art .badge2{left:auto;right:14px;top:14px;width:84px;height:84px;font-size:11px}.promo .art .badge2 b{font-size:27px}.orig .regions b{font-size:24px}}
 </style>
 </head>
 <body data-page="home">
@@ -121,7 +122,7 @@
 </div></section>
 
 <section class="sec promo dark"><div class="wrap">
- <a class="art rv" href="racconti.html"><img src="img/montchenot-cantina.webp" alt="Champagne Montchenot di Nicolas Maillart in cantina"><span class="badge2"><span>fino al<b>-13%</b></span></span></a>
+ <a class="art rv" href="racconti.html"><img src="img/promo-racconti.webp" alt="Champagne Guiborat Téthys e Nicolas Maillart Montchenot su due blocchi di gesso"><span class="badge2"><span>fino al<b>-13%</b></span></span></a>
  <div class="rv">
   <span class="kicker">Promozione · Racconti di Vigna</span>
   <h2 class="t">Due interpretazioni <em>della Champagne.</em></h2>
