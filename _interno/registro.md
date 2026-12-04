@@ -163,3 +163,11 @@ Nessun sito trovato per tutte le altre. "The Jungle Club" (thejungleclub.ch) è 
 - Anteprima: /spuntino-lugano/ — cerchio a pennello del logo che si "dipinge", quadrante "adesso allo Spuntino", eventi con countdown Natale 23.12 17:00, carta drink completa dalla carta attuale.
 - Foto: da Instagram (solo senza volti riconoscibili; cinema = folla lontana) + sito attuale.
 - 29.11: inserito Menu 2.0 cucina (highlight IG del 20 ottobre) in 4 schede + sezione "La famiglia": Alessia ed Eduardo Archidiacono (foto fornite da Jacopo, scontornate) e Gennaro, il barboncino mascotte.
+
+## 4.12.2026 — Uvarara (uvarara.ch) — riprogettazione completa del sito — BOZZA
+- Richiesta: rifare tutto il sito a livello dei grandi del vino, elegante e facile per clienti anziani; solo contenuti e foto loro.
+- Scelte di Jacopo: selezione rappresentativa (23 vini veri + 3 box + bicchiere), solo cose fattibili su Dataforce, solo italiano, Christmas Box integrata e ridisegnata.
+- Anteprima: /uvarara/ (index, vini, vino?sku=, produttori, racconti, natale, chi-siamo, servizio). Dati in assets/data.js e produttori.js, header/footer/carrello in assets/site.js.
+- Elemento firma: il grappolo del logo (10 acini 4-3-2-1) che si compone nell'hero + riflesso di luce sulla foto "vini con riflessi".
+- Foto: tutte dal loro sito, solo ridimensionate (nessun ritaglio dei file, nessun ritocco); produttori: esclusa la foto di Andrea Felici (bambini) e la voce "Uvarara".
+- DA FARE: domande a Dataforce (lista nel messaggio a Jacopo).

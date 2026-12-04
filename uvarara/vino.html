@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vino · Uvarara · Vini rari</title>
+<meta name="theme-color" content="#14100e">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.pd{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:start;padding-bottom:90px}
+.gal{position:sticky;top:110px;background:var(--card);border-radius:26px;aspect-ratio:1/1.02;display:grid;place-items:center;overflow:hidden;position:relative}
+.gal img{width:88%;height:88%;object-fit:contain;mix-blend-mode:multiply;transition:transform .6s}
+.gal:hover img{transform:scale(1.04)}
+.gal .vint{position:absolute;top:26px;right:30px;font:italic 400 64px/1 var(--serif);color:rgba(35,29,26,.18)}
+.gal .tag{position:absolute;top:26px;left:26px;background:var(--grape);color:#fff;font:600 14px/1 var(--sans);letter-spacing:.08em;padding:10px 14px;border-radius:99px}
+.info .pr{font:500 13.5px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--grape)}
+.info h1{font-size:clamp(40px,4.4vw,62px);font-weight:500;margin:12px 0 8px}
+.info .sub{font-size:19px;color:var(--mute)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}
+.meta span{padding:9px 14px;border-radius:99px;background:var(--card);font-size:15px}
+.buy{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px}
+.buy .price b{font:600 36px/1 var(--sans)}
+.buy .price s{font-size:17px}
+.buy .row{display:flex;gap:14px;align-items:center;margin-top:20px;flex-wrap:wrap}
+.buy .qty{margin:0;height:56px}
+.buy .qty button{width:50px;height:54px;font-size:22px}
+.buy .qty output{min-width:40px;font-size:19px}
+.buy .btn{flex:1;min-height:56px}
+.buy ul{list-style:none;margin-top:20px;border-top:1px solid var(--line);padding-top:16px;display:grid;gap:10px;font-size:15.5px;color:#5b524b}
+.buy li{display:flex;gap:12px;align-items:flex-start}
+.buy li svg{width:22px;height:22px;flex:none;color:var(--grape);margin-top:2px}
+.sheet{margin-top:40px}
+.sheet h2{font-size:34px;margin-bottom:16px}
+.sheet dl{display:grid;grid-template-columns:180px 1fr;border-top:1px solid var(--line)}
+.sheet dt,.sheet dd{padding:14px 0;border-bottom:1px solid var(--line)}
+.sheet dt{font:500 13px/1.6 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.prod{display:grid;grid-template-columns:.8fr 1.2fr;border-radius:24px;overflow:hidden;background:var(--night);color:var(--cream);margin-bottom:100px}
+.prod .im{position:relative;min-height:360px}
+.prod .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prod .tx{padding:clamp(34px,5vw,64px);display:flex;flex-direction:column;justify-content:center}
+.prod h2{font-size:clamp(34px,3.4vw,50px);margin:12px 0 14px}
+.ask{display:flex;gap:16px;align-items:center;margin-top:24px;padding:18px 20px;border-radius:16px;background:var(--cream)}
+.ask svg{width:30px;height:30px;color:var(--grape);flex:none}
+@media (max-width:1000px){.pd{grid-template-columns:1fr;gap:30px}.gal{position:relative;top:0;aspect-ratio:1/.9}.prod{grid-template-columns:1fr}}
+@media (max-width:720px){.sheet dl{grid-template-columns:1fr}.sheet dt{border-bottom:0;padding-bottom:0}.buy .btn{flex-basis:100%}.gal .vint{font-size:44px}}
+</style>
+</head>
+<body data-page="vini">
+<main class="wrap" id="main"></main>
+<script src="assets/data.js"></script><script src="assets/produttori.js"></script><script src="assets/site.js"></script>
+<script>
+(()=>{const I=ICON;const sku=new URLSearchParams(location.search).get('sku')||'1060-SP01';const v=byId(sku)||VINI[0];
+document.title=`${v.name} · ${v.producer} · Uvarara`;
+const K={bollicine:'Bollicine',rossi:'Vini rossi',bianchi:'Vini bianchi',rosati:'Vini rosati',acc:'Accessori'};
+const P=(window.PRODUTTORI||[]).find(p=>p.name.toLowerCase()===v.producer.toLowerCase());
+const av=v.avail==='disponibile'?'<span class="av">Disponibile, spedizione in 1–6 giorni lavorativi</span>':v.avail==='limitata'?'<span class="av lim">Disponibilità limitata</span>':'<span class="av req">Quantità su richiesta</span>';
+const rows=[['Vitigno',v.grape],['Età delle viti',v.age],['Vinificazione',v.vinif],['Affinamento',v.aff],['Dosaggio',v.dos],['Agricoltura',v.agri],['Grado alcolico',v.alc?v.alc.replace('.',',')+' % vol.':''],['Formato','0,75 L'],['Origine',v.origin.replace(' / ',' · ')],['N. articolo',v.sku]].filter(r=>r[1]);
+const same=VINI.filter(x=>x.sku!==v.sku&&(x.producer===v.producer||x.kind===v.kind)).sort((a,b)=>(b.producer===v.producer)-(a.producer===v.producer)).slice(0,4);
+document.getElementById('main').innerHTML=`
+<nav class="crumbs"><a href="index.html">Home</a><span>/</span><a href="vini.html?t=${v.kind}">${K[v.kind]||'Vini'}</a><span>/</span><span>${v.name}</span></nav>
+<div class="pd">
+ <div class="gal">${v.old?`<span class="tag">${v.disc} · Racconti di Vigna</span>`:''}${v.vint?`<span class="vint">${v.vint}</span>`:''}<img src="img/vini/${v.img}" alt="${v.producer} · ${v.name}"></div>
+ <div class="info">
+  <span class="pr">${v.producer}</span><h1>${v.name}</h1><p class="sub">${v.sub}${v.vint?' · '+v.vint:''}</p>
+  <div class="meta"><span>${v.origin.replace(' / ',' · ')}</span>${v.grape?`<span>${v.grape}</span>`:''}${/bio|demeter|biodinam/i.test(v.sub+v.agri)?'<span>Bio / biodinamico</span>':''}</div>
+  <div class="buy">
+   <div class="price ${v.old?'promo':''}">${v.old?`<s>invece di CHF ${v.old}</s>`:''}<b><small>CHF</small>${v.price}</b><span style="font-size:14px;color:var(--mute);margin-top:6px">Prezzo per bottiglia da 0,75 L, IVA inclusa</span></div>
+   <div style="margin-top:8px">${av}</div>
+   <div class="row"><span class="qty"><button id="m" aria-label="Meno">−</button><output id="q">1</output><button id="p" aria-label="Più">+</button></span><button class="btn btn-grape" id="addb" data-add="${v.sku}" data-qty="1">${I.plus}<span>Aggiungi al carrello</span></button></div>
+   <ul><li>${I.truck}<span>Spedizione gratuita da CHF 300 · sotto, CHF 15. Solo Svizzera e Liechtenstein.</span></li><li>${I.pct}<span>Sconto del 5% da CHF 500, 7% da CHF 1001, 10% da CHF 2001, 12% oltre CHF 7001${v.old?' (non cumulabile con questa promozione)':''}.</span></li></ul>
+  </div>
+  <div class="sheet"><h2>Scheda tecnica</h2><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>
+  <div class="ask">${I.phone}<span>Domande su questo vino? <a href="tel:+41919401987" style="font-weight:500;text-decoration:underline">091 940 19 87</a> · lun–ven 8.30–12.00 e 13.30–17.00</span></div>
+ </div>
+</div>
+${v.pblurb?`<section class="prod dark rv"><div class="im">${P&&P.img?`<img src="img/prod/${P.img}" alt="${v.producer}" loading="lazy">`:`<img src="img/vite-antica.webp" alt="" loading="lazy">`}</div><div class="tx"><span class="kicker">Il produttore</span><h2>${v.producer}</h2><p class="lead">${v.pblurb}</p><p style="margin-top:24px"><a class="link" href="vini.html?q=${encodeURIComponent(v.producer)}" style="color:#e0bf8f">Tutti i vini di ${v.producer} →</a></p></div></section>`:''}
+<section style="padding-bottom:110px"><div class="sec-h"><div><span class="kicker">${GRAPE(16)} Potrebbe piacerti</span><h2 class="t" style="font-size:clamp(32px,3.4vw,48px)">Altri vini <em>da scoprire</em></h2></div><a class="link" href="vini.html?t=${v.kind}">Vedi tutti →</a></div><div class="grid">${same.map(cardHTML).join('')}</div></section>`;
+const q=document.getElementById('q'),b=document.getElementById('addb');
+const set=n=>{n=Math.max(1,Math.min(48,n));q.textContent=n;b.dataset.qty=n};
+document.getElementById('m').onclick=()=>set(+q.textContent-1);document.getElementById('p').onclick=()=>set(+q.textContent+1);
+observe()})();
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Servizio clienti · Uvarara · Vini rari</title>
+<meta name="theme-color" content="#14100e">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.sv{display:grid;grid-template-columns:280px 1fr;gap:60px;padding:30px 0 110px}
+.side{position:sticky;top:110px;align-self:start;display:grid;gap:4px}
+.side a{padding:14px 18px;border-radius:12px;font-size:17px}
+.side a:hover{background:var(--card);color:var(--grape)}
+.blk{padding:0 0 60px;margin-bottom:60px;border-bottom:1px solid var(--line);scroll-margin-top:110px}
+.blk h2{font-size:clamp(34px,3.4vw,48px);margin:8px 0 18px}
+.blk p{font-size:18px;color:#4a413b;margin-bottom:12px;max-width:62ch}
+.big3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}
+.big3 div{background:var(--cream);border-radius:18px;padding:24px}
+.big3 b{font:500 34px/1.1 var(--serif);display:block;color:var(--grape)}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:17px}
+th,td{text-align:left;padding:16px 12px;border-bottom:1px solid var(--line)}
+th{font:500 12.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+td b{font:500 26px/1 var(--serif);color:var(--grape)}
+.pays{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.pays span{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:14px 20px;font:600 15px/1 var(--sans);letter-spacing:.04em}
+form.ct{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px;margin-top:20px}
+form.ct label{display:flex;flex-direction:column;gap:6px;font:500 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+form.ct input,form.ct textarea,form.ct select{font:400 17px/1.3 var(--sans);color:var(--ink);letter-spacing:0;text-transform:none;border:1.5px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+form.ct .full{grid-column:1/-1}
+.card2{background:var(--night);color:var(--cream);border-radius:22px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.card2 b{font:500 28px/1.2 var(--serif);display:block}
+@media (max-width:900px){.sv{grid-template-columns:1fr}.side{position:static;display:flex;flex-wrap:wrap}.side a{padding:10px 14px;background:var(--card);font-size:15px}.big3,.card2,form.ct{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="servizio">
+<main class="wrap">
+ <nav class="crumbs"><a href="index.html">Home</a><span>/</span><span>Servizio clienti</span></nav>
+ <h1 style="font-size:clamp(46px,5.4vw,80px);font-weight:400;margin:10px 0 6px">Servizio <em style="font-style:italic;color:var(--grape)">clienti</em></h1>
+ <p class="lead" style="margin-bottom:40px">Tutto quello che serve sapere su ordini, spedizioni e pagamenti. E se qualcosa non è chiaro, chiamaci: rispondiamo noi.</p>
+ <div class="sv">
+  <nav class="side"><a href="#spedizione">Spedizione</a><a href="#pagamento">Pagamento</a><a href="#sconti">Sconti</a><a href="#ordini">Come ordinare</a><a href="#account">Il mio account</a><a href="#contatto">Contatto</a></nav>
+  <div>
+   <section class="blk" id="spedizione"><span class="kicker">Spedizione</span><h2>Consegna in Svizzera e Liechtenstein</h2>
+    <div class="big3"><div><b>CHF 15</b>per ordini inferiori a CHF 300</div><div><b>Gratuita</b>da CHF 300 di spesa</div><div><b>1–6 giorni</b>lavorativi per la consegna</div></div>
+    <p>Le spedizioni vengono effettuate esclusivamente in Svizzera e nel Principato del Liechtenstein. Il termine di consegna ha valore indicativo. Ti chiediamo di controllare la merce appena arriva e di segnalarci eventuali danni entro 5 giorni lavorativi.</p></section>
+   <section class="blk" id="pagamento"><span class="kicker">Pagamento</span><h2>Paga come preferisci</h2>
+    <div class="pays"><span>TWINT</span><span>VISA</span><span>Mastercard</span><span>PostFinance Card</span></div>
+    <p>Tutte le informazioni di pagamento sono protette tramite crittografia SSL. I pagamenti con carta vengono addebitati al momento dell'ordine. Tutti i prezzi sono in franchi svizzeri, IVA inclusa.</p></section>
+   <section class="blk" id="sconti"><span class="kicker">Sconti</span><h2>Più acquisti, più risparmi</h2>
+    <table><thead><tr><th>Valore dell'ordine</th><th>Sconto</th></tr></thead><tbody><tr><td>da CHF 500 a 1'000</td><td><b>5%</b></td></tr><tr><td>da CHF 1'001 a 2'000</td><td><b>7%</b></td></tr><tr><td>da CHF 2'001 a 7'000</td><td><b>10%</b></td></tr><tr><td>oltre CHF 7'001</td><td><b>12%</b></td></tr></tbody></table>
+    <p>Lo sconto si applica sull'importo totale IVA esclusa. Non vale per i prodotti già in promozione, per i vini svizzeri e per alcune etichette particolari (Bartolo Mascarello, Giacomo Conterno, Châteauneuf-du-Pape Blanc di Jérôme Gradassi, Nervi di Conterno Gattinara Vigna Molsino e Valferana, Vincent Dancer e Il Marroneto).</p></section>
+   <section class="blk" id="ordini"><span class="kicker">Come ordinare</span><h2>Tre passi, senza sorprese</h2>
+    <div class="big3"><div><b>1.</b>Aggiungi i vini al carrello: vedi subito il totale e quanto manca alla spedizione gratuita.</div><div><b>2.</b>Accedi o registrati, scegli l'indirizzo e il metodo di pagamento.</div><div><b>3.</b>Ricevi la conferma: l'ordine è confermato con la spedizione.</div></div>
+    <p>L'offerta è rivolta a clienti maggiorenni domiciliati in Svizzera o nel Liechtenstein. La vendita di alcolici è vietata ai minori di 18 anni. <a href="https://www.uvarara.ch/static/agb/cg/" style="text-decoration:underline">Condizioni generali complete</a>.</p></section>
+   <section class="blk" id="account"><span class="kicker">Il mio account</span><h2>Accedi o registrati</h2>
+    <p>Con il tuo account ritrovi gli ordini, gli indirizzi e puoi riordinare i vini che ti sono piaciuti.</p>
+    <p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px"><a class="btn btn-grape" href="https://www.uvarara.ch/login/">Accedi</a><a class="btn btn-line" href="https://www.uvarara.ch/login/">Nuovo cliente? Registrati</a></p></section>
+   <section class="blk" id="contatto" style="border:0"><span class="kicker">Contatto</span><h2>Parliamone</h2>
+    <div class="card2"><div><b>091 940 19 87</b>Lunedì–venerdì<br>8.30–12.00 · 13.30–17.00<br>Sabato e domenica chiuso</div><div><b>info@uvarara.ch</b>Uvarara SA<br>Via Ponteggia 21<br>CH-6814 Cadempino</div></div>
+    <form class="ct" onsubmit="event.preventDefault();alert('Bozza: sul sito vero il messaggio arriva a info@uvarara.ch.')">
+     <label>Nome *<input required autocomplete="given-name"></label><label>Cognome *<input required autocomplete="family-name"></label>
+     <label>E-mail *<input type="email" required autocomplete="email"></label><label>Telefono<input type="tel" autocomplete="tel"></label>
+     <label class="full">Azienda (per ristoratori e commercianti)<input autocomplete="organization"></label>
+     <label class="full">Messaggio<textarea rows="5"></textarea></label>
+     <button class="btn btn-grape full" style="justify-self:start">Invia il messaggio</button></form></section>
+  </div>
+ </div>
+</main>
+<script src="assets/data.js"></script><script src="assets/site.js"></script>
+</body>
+</html>

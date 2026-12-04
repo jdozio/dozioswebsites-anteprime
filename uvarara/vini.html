@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>I vini · Uvarara · Vini rari</title>
+<meta name="theme-color" content="#14100e">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.phead{background:var(--night);color:var(--cream);position:relative;overflow:hidden;isolation:isolate}
+.phead img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.55}
+.phead::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,16,14,.95),rgba(20,16,14,.45))}
+.phead .wrap{padding:30px 0 60px}
+.phead .crumbs{color:rgba(243,237,227,.6)}
+.phead h1{font-size:clamp(46px,5.4vw,80px);font-weight:400;margin:10px 0 12px}
+.cats{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.cats a{padding:14px 22px;border-radius:99px;border:1.5px solid rgba(243,237,227,.35);font:500 15px/1 var(--sans);letter-spacing:.08em;transition:all .2s}
+.cats a:hover{border-color:#fff}
+.cats a.on{background:var(--cream);color:var(--night);border-color:var(--cream)}
+.bar{position:sticky;top:84px;z-index:30;background:rgba(250,247,241,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:12px;align-items:center;padding:14px 0;flex-wrap:wrap}
+.sel{position:relative}
+.sel select{appearance:none;-webkit-appearance:none;height:48px;padding:0 42px 0 18px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-size:16px;cursor:pointer}
+.sel::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border-right:1.5px solid;border-bottom:1.5px solid;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.tg{height:48px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:#fff;display:inline-flex;align-items:center;gap:10px;font-size:16px}
+.tg[aria-pressed=true]{border-color:var(--grape);color:var(--grape);background:#fff6f8}
+.tg i{width:18px;height:18px;border-radius:5px;border:1.5px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:12px}
+.tg[aria-pressed=true] i::after{content:"✓"}
+.qbox{flex:1;min-width:200px;position:relative}
+.qbox input{width:100%;height:48px;border-radius:99px;border:1.5px solid var(--line);background:#fff;padding:0 18px 0 46px;font-size:16px}
+.qbox svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--mute)}
+.count{font-size:15px;color:var(--mute);margin:30px 0 18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.count b{color:var(--ink)}
+.clear{color:var(--grape);text-decoration:underline}
+.none{text-align:center;padding:80px 20px;color:var(--mute)}
+.help{margin:70px 0 0;background:var(--cream);border-radius:22px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.help b{font:500 30px/1.15 var(--serif);display:block}
+.note-d{font-size:14px;color:var(--mute);margin-top:22px}
+@media (max-width:720px){.bar{top:70px}.bar .wrap{gap:8px}.sel select,.tg{height:44px;font-size:15px}.qbox{order:-1;flex-basis:100%}.cats a{padding:11px 16px;font-size:14px}}
+</style>
+</head>
+<body data-page="vini">
+<main>
+<section class="phead dark">
+ <img src="img/botti.webp" alt="">
+ <div class="wrap">
+  <nav class="crumbs"><a href="index.html">Home</a><span>/</span><span id="cr">I vini</span></nav>
+  <span class="kicker" style="color:#e0bf8f">Il catalogo</span>
+  <h1 id="h1">I vini</h1>
+  <p class="lead" id="intro">Oltre 500 etichette da più di 70 cantine. Filtra per tipo, paese o prezzo: trovi tutto con pochi clic.</p>
+  <div class="cats" id="cats"></div>
+ </div>
+</section>
+<div class="bar"><div class="wrap">
+ <label class="qbox"><span class="sr">Cerca</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="fq" placeholder="Cerca per nome, produttore, regione…"></label>
+ <span class="sel"><label class="sr" for="fp">Paese</label><select id="fp"><option value="">Tutti i paesi</option><option>Francia</option><option>Italia</option><option>Svizzera</option></select></span>
+ <span class="sel"><label class="sr" for="fr">Prezzo</label><select id="fr"><option value="">Tutti i prezzi</option><option value="0-30">Fino a CHF 30</option><option value="30-60">CHF 30–60</option><option value="60-100">CHF 60–100</option><option value="100-9999">Oltre CHF 100</option></select></span>
+ <button class="tg" id="fpromo" aria-pressed="false"><i></i>In promozione</button>
+ <button class="tg" id="fbio" aria-pressed="false"><i></i>Bio e biodinamico</button>
+ <span class="sel"><label class="sr" for="fs">Ordina</label><select id="fs"><option value="rel">Consigliati</option><option value="pa">Prezzo crescente</option><option value="pd">Prezzo decrescente</option><option value="n">Nome A–Z</option></select></span>
+</div></div>
+<section class="wrap" style="padding-bottom:110px">
+ <div class="count"><span id="cnt"></span><a href="vini.html" class="clear" id="clr">Azzera i filtri</a></div>
+ <div class="grid" id="list"></div>
+ <p class="note-d">Bozza: qui sono caricati 23 vini veri del catalogo, come esempio. Sul sito definitivo compaiono tutte le etichette con gli stessi filtri.</p>
+ <div class="help rv"><div><b>Non sai cosa scegliere?</b><span style="color:var(--mute)">Raccontaci l'occasione o il piatto: ti consigliamo il vino giusto.</span></div><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-grape" href="tel:+41919401987">Chiama 091 940 19 87</a><a class="btn btn-line" href="mailto:info@uvarara.ch">Scrivici</a></div></div>
+</section>
+</main>
+<script src="assets/data.js"></script><script src="assets/site.js"></script>
+<script>
+(()=>{const $=s=>document.querySelector(s);const V=window.VINI.filter(v=>v.kind!=='acc'&&v.kind!=='box');const u=new URLSearchParams(location.search);
+const T={'':['I vini','Oltre 500 etichette da più di 70 cantine. Filtra per tipo, paese o prezzo: trovi tutto con pochi clic.','botti.webp'],
+ bollicine:['Bollicine','Champagne di piccoli vignaioli, Franciacorta, Crémant e Metodo Classico: dalla Côte des Blancs alla Montagne de Reims.','champagne-vigne.webp'],
+ rossi:['Vini rossi','Dalla Borgogna al Piemonte, da Montalcino al Rodano: rossi di territorio, dai più freschi ai grandi da invecchiamento.','vite-antica.webp'],
+ bianchi:['Vini bianchi','Chablis, Meursault, Alsazia, Vallese e Toscana: bianchi tesi, minerali e profondi.','chardonnay.webp'],
+ rosati:['Vini rosati','Rosati di carattere, dal Nebbiolo al Pinot Noir dei Grigioni.','vigna-autunno.webp']};
+let st={t:u.get('t')||'',p:u.get('p')||'',r:'',promo:u.get('promo')==='1',bio:false,q:u.get('q')||'',s:'rel'};
+$('#fq').value=st.q;$('#fp').value=st.p;$('#fpromo').setAttribute('aria-pressed',st.promo);
+function head(){const t=T[st.t]||T[''];$('#h1').innerHTML=st.promo&&!st.t?'In <em>promozione</em>':t[0];$('#cr').textContent=t[0];$('#intro').textContent=st.promo&&!st.t?'Le offerte del momento: Champagne di Guiborat e Nicolas Maillart a condizioni speciali, per Racconti di Vigna.':t[1];document.querySelector('.phead img').src='img/'+t[2];
+ $('#cats').innerHTML=[['','Tutti'],['bollicine','Bollicine'],['rossi','Rossi'],['bianchi','Bianchi'],['rosati','Rosati']].map(([k,l])=>`<a href="#" data-t="${k}" class="${st.t===k?'on':''}">${l}</a>`).join('')}
+const norm=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function run(){head();let L=V.filter(v=>(!st.t||v.kind===st.t)&&(!st.p||country(v)===st.p)&&(!st.promo||v.old)&&(!st.bio||/bio|demeter|biodinam/i.test(v.sub+' '+v.agri))&&(!st.q||norm([v.name,v.producer,v.origin,v.sub,v.grape].join(' ')).includes(norm(st.q))));
+ if(st.r){const [a,b]=st.r.split('-').map(Number);L=L.filter(v=>v.price>=a&&v.price<b)}
+ if(st.s==='pa')L.sort((a,b)=>a.price-b.price);if(st.s==='pd')L.sort((a,b)=>b.price-a.price);if(st.s==='n')L.sort((a,b)=>a.name.localeCompare(b.name));
+ $('#cnt').innerHTML=`<span><b>${L.length}</b> ${L.length===1?'vino':'vini'}</span>`;
+ $('#list').innerHTML=L.length?L.map(cardHTML).join(''):`<div class="none" style="grid-column:1/-1">${GRAPE(40)}<p style="font:500 26px/1.3 var(--serif);color:var(--ink);margin-top:12px">Nessun vino con questi filtri</p><p>Prova a togliere un filtro, o chiamaci: lo cerchiamo noi.</p></div>`;
+ document.querySelectorAll('#list .rv').forEach(e=>e.classList.add('in'));
+ const qs=new URLSearchParams();if(st.t)qs.set('t',st.t);if(st.p)qs.set('p',st.p);if(st.promo)qs.set('promo',1);if(st.q)qs.set('q',st.q);history.replaceState(null,'','vini.html'+(qs.toString()?'?'+qs:''))}
+$('#cats').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();st.t=a.dataset.t;run()};
+$('#fp').onchange=e=>{st.p=e.target.value;run()};$('#fr').onchange=e=>{st.r=e.target.value;run()};$('#fs').onchange=e=>{st.s=e.target.value;run()};
+$('#fq').oninput=e=>{st.q=e.target.value;run()};
+['promo','bio'].forEach(k=>{const b=$('#f'+k);b.onclick=()=>{st[k]=!st[k];b.setAttribute('aria-pressed',st[k]);run()}});
+run();observe()})();
+</script>
+</body>
+</html>

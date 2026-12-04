@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Uvarara · Vini rari da Francia, Italia e Svizzera</title>
+<meta name="description" content="Oltre 70 cantine e più di 500 etichette selezionate da Uvarara: Champagne di vignaioli, Borgogna, Barolo, Brunello e piccoli produttori svizzeri. Consegna in Svizzera e Liechtenstein.">
+<meta name="theme-color" content="#14100e">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.hero{position:relative;min-height:calc(100svh - 160px);min-height:max(640px,calc(100svh - 160px));display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;color:var(--cream)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;z-index:-3;transform:scale(1.08);animation:zoom 16s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(20,16,14,.15) 0%,rgba(20,16,14,.1) 35%,rgba(20,16,14,.88) 100%),linear-gradient(90deg,rgba(20,16,14,.85),rgba(20,16,14,.35) 55%,rgba(20,16,14,0) 75%)}
+.hero .sweep{position:absolute;inset:-20%;z-index:-1;background:linear-gradient(105deg,transparent 40%,rgba(255,228,180,.16) 48%,rgba(255,240,210,.28) 50%,rgba(255,228,180,.16) 52%,transparent 60%);mix-blend-mode:screen;transform:translateX(-60%);animation:sweep 9s cubic-bezier(.45,0,.2,1) 1.2s infinite}
+@keyframes sweep{0%{transform:translateX(-60%)}55%,100%{transform:translateX(60%)}}
+.hero .in{padding:0 0 70px;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end}
+.hero h1{font-size:clamp(46px,6.6vw,104px);font-weight:400;line-height:.98;margin:18px 0 22px}
+.hero .lead{color:rgba(243,237,227,.86);max-width:50ch}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.hero .bunch{justify-self:end;text-align:right}
+.hero .bunch svg{width:min(150px,26vw);height:auto;filter:drop-shadow(0 10px 30px rgba(165,13,59,.4))}
+.hero .num{display:flex;gap:34px;justify-content:flex-end;margin-top:26px}
+.hero .num b{display:block;font:400 54px/1 var(--serif);color:#fff}
+.hero .num span{font:500 12px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(243,237,227,.7)}
+/* quick guide */
+.guide{padding:90px 0 40px}
+.guide h2{font-size:clamp(34px,3.6vw,50px);text-align:center}
+.guide p.lead{text-align:center;margin:12px auto 40px}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.tile{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;isolation:isolate;display:flex;align-items:flex-end;padding:20px;color:#fff;background:var(--night)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(20,16,14,.85))}
+.tile:hover img{transform:scale(1.07)}
+.tile b{font:500 27px/1.05 var(--serif);display:block}
+.tile span{font-size:14px;opacity:.85}
+.tile.bt{background:var(--card)}.tile.bt img{object-fit:contain;mix-blend-mode:multiply;padding:4% 20% 48%}.tile.bt::after{background:linear-gradient(180deg,transparent 55%,rgba(20,16,14,.82))}
+.tile.solid{background:var(--grape)}.tile.solid::after{display:none}
+.tile.solid2{background:var(--card);color:var(--ink)}.tile.solid2::after{display:none}
+.tile .gx{position:absolute;top:18px;right:18px}
+/* promo */
+.promo{background:var(--night);color:var(--cream)}
+.promo .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.promo .art{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/4.6}
+.promo .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.promo .art .badge2{position:absolute;top:22px;left:22px;background:var(--grape);color:#fff;border-radius:50%;width:104px;height:104px;display:grid;place-items:center;text-align:center;font:500 13px/1.15 var(--sans);letter-spacing:.1em;text-transform:uppercase;transform:rotate(-10deg)}
+.promo .art .badge2 b{display:block;font:500 34px/1 var(--serif);letter-spacing:0}
+.mini{display:grid;gap:12px;margin-top:30px}
+.mrow{display:grid;grid-template-columns:70px 1fr auto auto;gap:18px;align-items:center;padding:12px 16px 12px 12px;background:var(--night2);border:1px solid var(--lineD);border-radius:16px;transition:border-color .2s}
+.mrow:hover{border-color:rgba(224,191,143,.5)}
+.mrow img{width:70px;height:70px;object-fit:contain;background:var(--card);border-radius:10px;padding:4px}
+.mrow b{font:500 22px/1.1 var(--serif);display:block}
+.mrow small{color:rgba(243,237,227,.6);font-size:14px}
+.mrow .price s{color:rgba(243,237,227,.5)}.mrow .price b{color:#fff;font:600 19px/1.1 var(--sans)}
+.mrow .add{background:var(--cream);color:var(--night)}.mrow .add:hover{background:var(--grape);color:#fff}
+/* story strip */
+.story{display:grid;grid-template-columns:1fr 1fr;min-height:640px}
+.story>*{min-width:0}.story .img{position:relative;overflow:hidden}
+.story .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story .txt{padding:clamp(50px,7vw,110px);display:flex;flex-direction:column;justify-content:center;background:var(--cream)}
+.story blockquote{font:italic 400 clamp(28px,2.7vw,40px)/1.25 var(--serif);margin:26px 0}
+.story .sig{font:italic 500 30px/1 var(--serif);color:var(--grape);margin:6px 0 30px}
+/* origins */
+.orig .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.orig .tabs button{padding:14px 24px;border-radius:99px;border:1.5px solid var(--line);font:500 15px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;background:#fff}
+.orig .tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.orig .panel{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;align-items:start}
+.orig .regions{list-style:none;border-top:1px solid var(--line)}
+.orig .regions li{border-bottom:1px solid var(--line)}
+.orig .regions a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:18px 4px;transition:padding .25s,color .2s}
+.orig .regions a:hover{color:var(--grape);padding-left:14px}
+.orig .regions b{font:500 30px/1.1 var(--serif)}
+.orig .regions span{font-size:15px;color:var(--mute);text-align:right}
+.orig .pimg{border-radius:20px;overflow:hidden;aspect-ratio:4/3.2;position:relative}
+.orig .pimg img{width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+/* pro */
+.pro{background:linear-gradient(90deg,rgba(20,16,14,.92),rgba(20,16,14,.6)),url(img/cantina-bottiglie.webp) center/cover;color:var(--cream);border-radius:24px;padding:clamp(40px,6vw,80px);display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.pro .lead{color:rgba(243,237,227,.82)}.pro h2.t em{color:#e0bf8f}.pro h2.t{font-size:clamp(34px,3.6vw,52px)}
+@media (max-width:1100px){.tiles{grid-template-columns:repeat(3,1fr)}.promo .wrap,.orig .panel,.pro{grid-template-columns:1fr}.story{grid-template-columns:1fr}.story .img{min-height:420px}.hero .in{grid-template-columns:1fr}.hero .bunch{justify-self:start;text-align:left}.hero .num{justify-content:flex-start}}
+@media (max-width:720px){.hero .in{padding-bottom:44px}.hero .bunch svg{display:none}.hero .num{gap:22px}.hero .num b{font-size:40px}.tiles{grid-template-columns:1fr 1fr}.tile{aspect-ratio:4/4.4}.tile b{font-size:23px}.mrow{grid-template-columns:56px 1fr auto}.mrow img{width:56px;height:56px}.mrow .add{grid-column:1/-1}.mrow b{font-size:19px}.promo .art{aspect-ratio:4/3.4}.orig .regions b{font-size:24px}}
+</style>
+</head>
+<body data-page="home">
+<main>
+<section class="hero">
+ <img src="img/vini-riflessi.webp" alt="Bottiglie selezionate da Uvarara su un tavolo in cantina">
+ <div class="sweep" aria-hidden="true"></div>
+ <div class="wrap in">
+  <div>
+   <span class="kicker" style="color:#e0bf8f">Uvarara · Vini rari · Cadempino</span>
+   <h1>Vini rari,<br><em>scelti uno per uno.</em></h1>
+   <p class="lead">Dietro ogni bottiglia un territorio, una famiglia e una storia. Champagne di piccoli vignaioli, Borgogna, Barolo, Brunello e il meglio della Svizzera, selezionati da Romolo e consegnati a casa tua.</p>
+   <div class="ctas"><a class="btn btn-grape" href="vini.html">Scopri i vini</a><a class="btn btn-line" href="racconti.html">Racconti di Vigna</a></div>
+  </div>
+  <div class="bunch">
+   <svg viewBox="0 0 100 100" class="reveal-dots" aria-hidden="true" id="bunch"></svg>
+   <div class="num"><div><b>70+</b><span>cantine</span></div><div><b>500+</b><span>etichette</span></div><div><b>4</b><span>paesi</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="guide"><div class="wrap">
+ <h2 class="rv">Cosa cerchi <em style="color:var(--grape);font-style:italic">oggi?</em></h2>
+ <p class="lead rv">Scegli da qui: in due clic sei ai vini giusti. Se preferisci, ti consigliamo noi al telefono.</p>
+ <div class="tiles">
+  <a class="tile bt rv" href="vini.html?t=bollicine"><img src="img/vini/3691-SP01.webp" alt=""><div><b>Bollicine</b><span>Champagne, Franciacorta, Crémant</span></div></a>
+  <a class="tile rv" href="vini.html?t=rossi"><img src="img/vite-antica.webp" alt="Vite antica con grappoli in vigna"><div><b>Rossi</b><span>Borgogna, Barolo, Brunello</span></div></a>
+  <a class="tile rv" href="vini.html?t=bianchi"><img src="img/chardonnay.webp" alt="Grappoli di uva bianca"><div><b>Bianchi</b><span>Chablis, Meursault, Vallese</span></div></a>
+  <a class="tile bt rv" href="vini.html?t=rosati"><img src="img/vini/3836-RO02.webp" alt=""><div><b>Rosati</b><span>Nebbiolo, Pinot Noir</span></div></a>
+  <a class="tile solid rv" href="vini.html?promo=1"><span class="gx">%</span><div><b>In promozione</b><span>Le offerte del momento</span></div></a>
+  <a class="tile solid2 rv" href="natale.html"><span class="gx" id="gx"></span><div><b>Idee regalo</b><span>Lucky Christmas Box</span></div></a>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:70px"><div class="wrap">
+ <div class="benefits rv">
+  <div><i data-ic="truck"></i><p><b>Spedizione gratuita</b><span>da CHF 300 in Svizzera e Liechtenstein, consegna in 1–6 giorni lavorativi</span></p></div>
+  <div><i data-ic="pct"></i><p><b>Più compri, più risparmi</b><span>sconto dal 5% al 12% a partire da CHF 500</span></p></div>
+  <div><i data-ic="card"></i><p><b>Pagamento sicuro</b><span>TWINT, Visa, Mastercard e PostFinance</span></p></div>
+  <div><i data-ic="phone"></i><p><b>Un consiglio?</b><span>Chiamaci al 091 940 19 87, lunedì–venerdì</span></p></div>
+ </div>
+</div></section>
+
+<section class="sec promo dark"><div class="wrap">
+ <a class="art rv" href="racconti.html"><img src="img/montchenot-cantina.webp" alt="Champagne Montchenot di Nicolas Maillart in cantina"><span class="badge2"><span>fino al<b>-13%</b></span></span></a>
+ <div class="rv">
+  <span class="kicker">Promozione · Racconti di Vigna</span>
+  <h2 class="t">Due interpretazioni <em>della Champagne.</em></h2>
+  <p class="lead">Guiborat a Cramant, nel cuore della Côte des Blancs; Nicolas Maillart a Écueil, sulla Montagne de Reims. Per accompagnare questo racconto, una selezione dei loro Champagne è disponibile a condizioni speciali.</p>
+  <div class="mini" id="promo"></div>
+  <p style="margin-top:28px"><a class="link" href="vini.html?promo=1" style="color:#e0bf8f">Tutte le promozioni →</a> &nbsp;&nbsp; <a class="link" href="racconti.html" style="color:var(--cream)">Leggi il racconto →</a></p>
+ </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="sec-h"><div class="rv"><span class="kicker" id="k1">La selezione</span><h2 class="t">Scelti per <em>voi.</em></h2><p class="lead">Una prima selezione dal catalogo: grandi nomi e piccole scoperte, da 15 a 150 franchi.</p></div><a class="link rv" href="vini.html">Vedi tutti i vini →</a></div>
+ <div class="grid" id="feat"></div>
+</div></section>
+
+<section class="story">
+ <div class="img"><img src="img/cantina-produttore.webp" alt="Un vignaiolo nella sua cantina di Champagne, tra le bottiglie sulle pupitres" loading="lazy"></div>
+ <div class="txt rv">
+  <span class="kicker">La nostra storia</span>
+  <blockquote>«La mia ricerca è sempre stata dedicata a vini di grande qualità, proposti a un prezzo corretto e capaci di esprimere con chiarezza il proprio territorio.»</blockquote>
+  <p class="lead">Tutto nasce da una grande passione per il vino e dalla curiosità di scoprire realtà poco conosciute: piccoli produttori, spesso difficili da trovare, ma con cantine ineccepibili.</p>
+  <p class="sig">Romolo</p>
+  <p><a class="btn btn-line" href="chi-siamo.html">Leggi la storia di Uvarara</a></p>
+ </div>
+</section>
+
+<section class="sec orig"><div class="wrap">
+ <div class="sec-h"><div class="rv"><span class="kicker">Da dove arrivano</span><h2 class="t">Quattro paesi, <em>un solo criterio.</em></h2><p class="lead">Autenticità, qualità e un rapporto equilibrato tra valore e prezzo. Scegli una regione e scopri i suoi vignaioli.</p></div></div>
+ <div class="tabs rv" role="tablist" id="otabs"></div>
+ <div class="panel rv"><ul class="regions" id="regions"></ul><div class="pimg"><img id="pimg" src="img/champagne-vigne.webp" alt=""></div></div>
+</div></section>
+
+<section class="sec" style="padding-top:20px"><div class="wrap">
+ <div class="pro rv">
+  <div><span class="kicker" style="color:#e0bf8f">Per ristoratori e commercianti</span><h2 class="t">La vostra carta dei vini, <em>con noi.</em></h2><p class="lead">Uvarara seleziona e distribuisce vini pregiati e rari per la ristorazione e il commercio specializzato. I nostri rappresentanti vi accompagnano nella scelta, con degustazioni e consulenza per la carta dei vini.</p></div>
+  <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><a class="btn btn-light" href="servizio.html#contatto">Richiedi un contatto</a><a class="btn btn-line" href="tel:+41919401987">091 940 19 87</a></div>
+ </div>
+</div></section>
+</main>
+<script src="assets/data.js"></script><script src="assets/produttori.js"></script><script src="assets/site.js"></script>
+<script>
+(()=>{const $=s=>document.querySelector(s);
+// grape bunch signature
+const b=$('#bunch');b.innerHTML=window.grapeDots(50,18,9.2).replace(/<circle/g,'<circle fill="#a50d3b"');[...b.querySelectorAll('circle')].forEach((c,i)=>c.style.animationDelay=(0.5+i*0.09)+'s');
+$('#gx').innerHTML=GRAPE(26);
+})();
+</script>
+<script>
+(()=>{const $=s=>document.querySelector(s);const I=window.ICON;
+document.querySelectorAll('[data-ic]').forEach(e=>e.outerHTML=I[e.dataset.ic]);
+const V=window.VINI;
+$('#promo').innerHTML=V.filter(v=>v.old).map(v=>`<div class="mrow"><img src="img/vini/${v.img}" alt=""><a href="vino.html?sku=${v.sku}"><b>${v.name}</b><small>${v.producer}${v.vint?' · '+v.vint:''} · ${v.sub}</small></a><div class="price promo"><s>CHF ${v.old}</s><b>CHF ${v.price}</b></div><button class="add" data-add="${v.sku}" aria-label="Aggiungi ${v.name}">${I.plus}</button></div>`).join('');
+const F=['3923-RO01','4354-BI01','1002-SP01','3641-RO01','4373-BI01','3611-RO01','4438-SP01','4149-RO02'];
+$('#feat').innerHTML=F.map(s=>cardHTML(byId(s))).join('');
+$('#k1').insertAdjacentHTML('afterbegin',GRAPE(16));
+// origins (dal testo "Chi siamo" + produttori reali)
+const P=window.PRODUTTORI;
+const O={Francia:{img:'champagne-vigne.webp',alt:'Vigneti in Champagne',r:[['Champagne','Champagne'],['Bourgogne','Borgogna'],['Alsazia','Alsazia'],['Côte du Rhône','Rodano e Châteauneuf-du-Pape'],['Bordeaux','Bordeaux']]},
+ Italia:{img:'vite-antica.webp',alt:'Vite antica con grappoli',r:[['Piemonte','Piemonte'],['Toscana','Toscana'],['Lombardia','Lombardia'],['Alto Adige','Alto Adige'],['Veneto','Veneto'],['Friuli','Friuli'],['Campania','Campania']]},
+ Svizzera:{img:'vigna-autunno.webp',alt:'Un vignaiolo tra i filari in autunno',r:[['Vallese','Vallese'],['Grigioni','Grigioni'],['Ticino','Ticino']]},
+ Germania:{img:'botti.webp',alt:'Botti in cantina',r:[['Mosella','Mosella']]}};
+const tabs=$('#otabs');tabs.innerHTML=Object.keys(O).map((k,i)=>`<button role="tab" aria-selected="${i===0}" data-k="${k}">${k}</button>`).join('');
+function show(k){tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));const o=O[k];const im=$('#pimg');im.style.opacity=0;setTimeout(()=>{im.src='img/'+o.img;im.alt=o.alt;im.style.opacity=1},250);
+ $('#regions').innerHTML=o.r.map(([key,label])=>{const ps=P.filter(p=>p.origin.includes(key)).map(p=>p.name);return `<li><a href="vini.html?q=${encodeURIComponent(key==='Côte du Rhône'?'Rhône':key)}"><b>${label}</b><span>${ps.slice(0,3).join(', ')}${ps.length>3?' e altri':''}</span></a></li>`}).join('')}
+tabs.onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)};show('Francia');
+observe();})();
+</script>
+</body>
+</html>

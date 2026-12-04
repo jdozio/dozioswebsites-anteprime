@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>I produttori · Uvarara · Vini rari</title>
+<meta name="theme-color" content="#14100e">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ph2{padding:40px 0 50px;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:end}
+.ph2 h1{font-size:clamp(48px,6vw,88px);font-weight:400;margin:12px 0}
+.ph2 h1 em{font-style:italic;color:var(--grape)}
+.flt{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 30px}
+.flt button{padding:13px 20px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font:500 15px/1 var(--sans);letter-spacing:.06em}
+.flt button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.az{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:26px}
+.az a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:500 16px/1 var(--serif)}
+.az a:hover{background:var(--card);color:var(--grape)}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pp{display:block;border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:transform .35s,box-shadow .35s}
+.pp:hover{transform:translateY(-4px);box-shadow:0 30px 50px -34px rgba(20,16,14,.45)}
+.pp .im{aspect-ratio:1/1;background:var(--card);overflow:hidden;display:grid;place-items:center}
+.pp .im img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.pp:hover .im img{transform:scale(1.05)}
+.pp .im .ini{font:italic 400 64px/1 var(--serif);color:var(--grape)}
+.pp .bd{padding:16px 18px 18px}
+.pp b{font:500 23px/1.15 var(--serif);display:block}
+.pp span{font-size:14.5px;color:var(--mute)}
+@media (max-width:1100px){.pg{grid-template-columns:repeat(3,1fr)}.ph2{grid-template-columns:1fr}}
+@media (max-width:720px){.pg{grid-template-columns:1fr 1fr;gap:12px}.pp b{font-size:19px}.pp .bd{padding:12px 14px 14px}}
+</style>
+</head>
+<body data-page="produttori">
+<main class="wrap" style="padding-bottom:110px">
+ <nav class="crumbs"><a href="index.html">Home</a><span>/</span><span>Produttori</span></nav>
+ <div class="ph2"><div><span class="kicker">Le nostre cantine</span><h1>Le famiglie <em>dietro ogni bottiglia.</em></h1></div>
+ <p class="lead">Piccoli produttori, spesso difficili da trovare, scelti visitando le loro cantine. Dalla Champagne al Piemonte, dalla Borgogna al Vallese.</p></div>
+ <div class="flt" id="flt"></div>
+ <div class="az" id="az"></div>
+ <div class="pg" id="pg"></div>
+</main>
+<script src="assets/data.js"></script><script src="assets/produttori.js"></script><script src="assets/site.js"></script>
+<script>
+(()=>{const P=PRODUTTORI.slice().sort((a,b)=>a.name.localeCompare(b.name));let f='';
+const F=[['','Tutti'],['Francia','Francia'],['Italia','Italia'],['Svizzera','Svizzera'],['Germania','Germania']];
+const flt=document.getElementById('flt');
+function run(){flt.innerHTML=F.map(([k,l])=>`<button aria-pressed="${f===k}" data-k="${k}">${l}</button>`).join('');
+ const L=P.filter(p=>!f||p.origin.startsWith(f));
+ const letters=[...new Set(L.map(p=>p.name[0].toUpperCase()))];
+ document.getElementById('az').innerHTML=letters.map(l=>`<a href="#L${l}">${l}</a>`).join('');
+ let last='';document.getElementById('pg').innerHTML=L.map(p=>{const l=p.name[0].toUpperCase();const id=l!==last?` id="L${l}"`:'';last=l;
+  return `<a class="pp rv in"${id} href="vini.html?q=${encodeURIComponent(p.name)}"><div class="im">${p.img?`<img src="img/prod/${p.img}" alt="${p.name}" loading="lazy">`:`<span class="ini">${p.name[0]}</span>`}</div><div class="bd"><b>${p.name}</b><span>${p.origin?p.origin.replace(' / ',' · '):'&nbsp;'}</span></div></a>`}).join('')}
+flt.onclick=e=>{const b=e.target.closest('button');if(b){f=b.dataset.k;run()}};run()})();
+</script>
+</body>
+</html>
