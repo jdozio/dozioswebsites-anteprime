@@ -416,3 +416,14 @@ Quando Jacopo dice "stile Pinard" o "stile Pallanza", si usa solo quel metodo.
   - QR sempre facoltativo, il cameriere resta.
 - **Allergeni:** in Svizzera vanno dichiarati per iscritto, oppure a voce con un avviso scritto visibile. Le calorie non sono obbligatorie; se si mettono, solo come stima indicativa.
 - **Da chiedere al cliente:** che cassa usano, quale terminale di pagamento, se accettano TWINT, quanti tavoli hanno.
+**Progetto concreto ordini (4.12), da presentare al cliente prima delle domande tecniche:**
+- **Tecnologia:** un solo iPad (Safari, pagina web "Cucina" aggiunta alla schermata Home). Nessuna app da scaricare né per il locale né per i clienti.
+- **Database in tempo reale:** Firebase o Supabase, piano gratuito. Il sito resta su GitHub Pages.
+- **iPad:** "Blocco automatico: Mai", "Accesso guidato" per bloccarlo sulla pagina, sempre in carica, tocco "Inizia servizio" a inizio turno per sbloccare il suono.
+- **Ordini:** arrivano in tempo reale, suonano finché qualcuno non preme "Accetto", poi "Pronto". Il cliente vede lo stato sulla sua pagina (in attesa → confermato → pronto).
+- **Riserva:** messaggio Telegram sul telefono del titolare se nessuno accetta entro X minuti (tramite una piccola funzione server; il token non sta nel sito).
+- **Tavoli:** QR con il numero del tavolo (`?tavolo=11`). Ognuno può ordinare dal proprio telefono e gli ordini restano separati, quindi ognuno paga il suo alla cassa. Si paga alla cassa come oggi; il personale batte in cassa come adesso.
+- **Esaurito:** tasto per ogni piatto sull'iPad, che lo toglie subito dal sito.
+- **Pagamento online:** solo in una fase successiva, con un fornitore svizzero.
+- **Stampante automatica:** solo con modelli che la supportano (es. Star CloudPRNT); facoltativa.
+- **Foto:** all'inizio niente foto; menu tipografico curato. Nessun piatto generato con l'AI (il cliente riceverebbe un piatto diverso dalla foto).
