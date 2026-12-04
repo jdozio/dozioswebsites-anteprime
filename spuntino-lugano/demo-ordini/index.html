@@ -28,10 +28,12 @@ h3{font:600 13px/1 'Josefin Sans';letter-spacing:.16em;text-transform:uppercase;
 .item .p{font-weight:600;white-space:nowrap}.add{width:38px;height:38px;border-radius:50%;background:var(--brick);color:#fff;font-size:22px;line-height:1;flex:none}
 .pdg .add{background:var(--gold);color:var(--ink)}
 .item.off{opacity:.4}.item.off .add{background:#bbb}.soldout{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--brick);font-weight:700}
-.cart{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);margin:16px -16px -16px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));max-height:70vh;overflow:auto}
+.cart{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);margin:16px -16px -16px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));max-height:60vh;overflow:auto;box-shadow:0 -6px 20px rgba(21,18,15,.08)}
 .cl{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #f0e9df;font-size:15px}
 .cl .nm{flex:1;line-height:1.3}.cl .nm small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 .qty{display:flex;align-items:center;gap:6px;flex:none}.qty button{width:30px;height:30px;border-radius:50%;background:#f1ebe2;font-size:18px;line-height:1}.qty .x{background:none;color:var(--brick);font-size:16px}
+.cbar{display:flex;align-items:center;gap:10px;width:100%;background:none;padding:2px 0 10px;text-align:left}.cbar b{flex:1;font-size:16px}.cbar span{color:var(--brick);font-weight:600;font-size:14px}
+.edit{background:none;color:var(--brick);font-size:13px;font-weight:600;padding:4px 0 0;display:block}.quick .ed{display:inline-block;margin-top:6px;color:var(--brick);font-weight:600;font-size:13px}
 .tot{display:flex;justify-content:space-between;font-weight:700;margin:10px 0}
 .row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
 select,input,textarea{font:inherit;padding:11px;border-radius:10px;border:1.5px solid var(--line);background:#fff;flex:1;min-width:0;width:100%}
@@ -95,7 +97,7 @@ select,input,textarea{font:inherit;padding:11px;border-radius:10px;border:1.5px 
 </section>
 
 <section class="view" id="v-cameriere">
- <div class="note">Il cameriere usa il <b>suo telefono</b>: sceglie il tavolo, tocca i piatti (un tocco = uno in più), corregge con − e +, aggiunge una nota e manda in cucina. Può anche togliere qualcosa da un ordine già inviato: in cucina arriva come <b>MODIFICATO</b>.</div>
+ <div class="note">Il cameriere usa il <b>suo telefono</b>: sceglie il tavolo, tocca i piatti (un tocco = uno in più), tocca <b>✏️ modifica</b> per personalizzare (es. vellutata senza crostini), corregge con − e + e manda in cucina. Il riepilogo in basso resta piccolo: toccalo per aprirlo. Può anche togliere qualcosa da un ordine già inviato: in cucina arriva come <b>MODIFICATO</b>.</div>
  <h3>Tavolo</h3><div class="tables" id="tables"></div>
  <h3>Tocca per aggiungere</h3><div class="quick" id="quick"></div>
  <div id="sentBox"></div>
@@ -155,7 +157,7 @@ function linePrice(l){return l.base+(l.add||[]).reduce((s,a)=>s+a.p,0)}
 function lineDesc(l){const d=[];if(l.desc)d.push(l.desc);(l.rm||[]).forEach(x=>d.push('senza '+x));(l.add||[]).forEach(a=>d.push('+ '+a.n+(a.p?' ('+a.p.toFixed(2)+')':'')));if(l.note)d.push('nota: '+l.note);return d}
 function pushLine(list,l){const s=sig(l),e=list.find(x=>sig(x)==s);if(e)e.q+=l.q||1;else list.push({...l,q:l.q||1})}
 const simple=id=>({id,name:ITEMS[id].n,base:ITEMS[id].p,rm:[],add:[],note:''});
-function cartRows(list,key){return list.map((l,i)=>`<div class="cl"><div class="nm">${short(l.name)}${lineDesc(l).length?'<small>'+lineDesc(l).join(' · ')+'</small>':''}<small>${chf(linePrice(l)*l.q)}</small></div>
+function cartRows(list,key){return list.map((l,i)=>`<div class="cl"><div class="nm">${short(l.name)}${lineDesc(l).length?'<small>'+lineDesc(l).join(' · ')+'</small>':''}<small>${chf(linePrice(l)*l.q)}</small>${ITEMS[l.id]&&(ITEMS[l.id].rm||ITEMS[l.id].add)?`<button class="edit" data-ed="${key}:${i}">✏️ modifica</button>`:''}</div>
  <div class="qty"><button data-dec="${key}:${i}">−</button><b>${l.q}</b><button data-inc="${key}:${i}">+</button><button class="x" data-del="${key}:${i}">✕</button></div></div>`).join('')}
 function bindQty(rerender){
  const L=k=>k=='c'?cart:wcart;
@@ -163,6 +165,9 @@ function bindQty(rerender){
  $$('[data-dec]').forEach(b=>b.onclick=()=>{const[k,i]=b.dataset.dec.split(':');const l=L(k);l[i].q--;if(l[i].q<1)l.splice(i,1);rerender()});
  $$('[data-del]').forEach(b=>b.onclick=()=>{const[k,i]=b.dataset.del.split(':');L(k).splice(i,1);rerender()});
 }
+function bindEdit(rerender){$$('[data-ed]').forEach(b=>b.onclick=()=>{const[k,i]=b.dataset.ed.split(':');const L=k=='c'?cart:wcart;custom(L[i].id,{list:L,idx:+i,after:rerender})})}
+let copen=false,wopen=false;
+function bar(n,t,open,id){return `<button class="cbar" id="${id}"><b>${n} ${n==1?'piatto':'piatti'} · ${chf(t)}</b><span>${open?'Chiudi ▼':'Vedi ▲'}</span></button>`}
 const total=list=>list.reduce((s,l)=>s+linePrice(l)*l.q,0);
 // ===== CLIENTE =====
 function renderAcct(){
@@ -185,20 +190,23 @@ function renderMenu(){
  $$('#v-cliente [data-a]').forEach(b=>b.onclick=()=>custom(b.dataset.a));
  $('#buildBtn').style.display=off('poke')?'none':'block';
 }
-function custom(id){const x=ITEMS[id];
- if(!x.rm&&!x.add){pushLine(cart,simple(id));renderCart();toast('Aggiunto: '+x.n);return}
- let rm=[],add=[];
+function custom(id,opt){const x=ITEMS[id];opt=opt||{};
+ if(!opt.list&&!x.rm&&!x.add){pushLine(cart,simple(id));renderCart();toast('Aggiunto: '+x.n);return}
+ const old=opt.list&&opt.idx!=null?opt.list[opt.idx]:null;let rm=old?[...old.rm]:[],add=old?[...old.add]:[];let note0=old?old.note:'';const note0Keep=()=>{if($('#nt'))note0=$('#nt').value};
  const draw=()=>{const l={id,name:x.n,base:x.p,rm,add,note:''};
   $('#sh').innerHTML=`<h2>${short(x.n)}</h2><p class="sub">${x.d||''}</p>
   ${x.rm.length?'<h3>Togli</h3><div class="chips">'+x.rm.map(r=>`<button class="${rm.includes(r)?'rm':''}" data-rm="${r}">${r}</button>`).join('')+'</div>':''}
   ${x.add.length?'<h3>Aggiungi</h3><div class="chips">'+x.add.map((a,i)=>`<button class="${add.includes(a)?'on':''}" data-ad="${i}">${a.n}${a.p?' +'+a.p.toFixed(2):''}</button>`).join('')+'</div>':''}
   ${x.gf?'<h3>Su richiesta</h3><div class="chips"><button class="'+(add.some(a=>a.n=='pasta senza glutine')?'on':'')+'" id="gf">pasta senza glutine</button></div>':''}
-  <h3>Nota per la cucina</h3><input id="nt" maxlength="60" placeholder="es. senza sale, ben cotto (max 60 caratteri)"><p class="hint" style="margin-top:6px">Per allergie parla con il personale.</p>
-  <button class="send" id="okc">Aggiungi · ${chf(linePrice(l))}</button><button class="ghost" id="noc">Annulla</button>`;
-  $$('[data-rm]').forEach(b=>b.onclick=()=>{const r=b.dataset.rm;rm=rm.includes(r)?rm.filter(z=>z!=r):[...rm,r];draw()});
-  $$('[data-ad]').forEach(b=>b.onclick=()=>{const a=x.add[b.dataset.ad];add=add.includes(a)?add.filter(z=>z!=a):[...add,a];draw()});
-  if($('#gf'))$('#gf').onclick=()=>{add=add.some(a=>a.n=='pasta senza glutine')?add.filter(a=>a.n!='pasta senza glutine'):[...add,{n:'pasta senza glutine',p:0}];draw()};
-  $('#okc').onclick=()=>{const L={...l,note:$('#nt').value.trim()};pushLine(cart,L);closeSheet();renderCart();afterCustom(L)};$('#noc').onclick=closeSheet};
+  <h3>Nota per la cucina</h3><input id="nt" maxlength="60" placeholder="es. senza sale, ben cotto (max 60 caratteri)" value="${note0}"><p class="hint" style="margin-top:6px">Per allergie parla con il personale.</p>
+  <button class="send" id="okc">${old?'Salva modifica':'Aggiungi'} · ${chf(linePrice(l))}</button><button class="ghost" id="noc">Annulla</button>`;
+  $$('[data-rm]').forEach(b=>b.onclick=()=>{note0Keep();const r=b.dataset.rm;rm=rm.includes(r)?rm.filter(z=>z!=r):[...rm,r];draw()});
+  $$('[data-ad]').forEach(b=>b.onclick=()=>{note0Keep();const a=x.add[b.dataset.ad];add=add.includes(a)?add.filter(z=>z!=a):[...add,a];draw()});
+  if($('#gf'))$('#gf').onclick=()=>{note0Keep();add=add.some(a=>a.n=='pasta senza glutine')?add.filter(a=>a.n!='pasta senza glutine'):[...add,{n:'pasta senza glutine',p:0}];draw()};
+  $('#okc').onclick=()=>{const L={...l,note:$('#nt').value.trim()};
+   if(old){if(old.q>1){old.q--;pushLine(opt.list,{...L,q:1});toast('Modificato 1 dei '+(old.q+1))}else{opt.list[opt.idx]={...L,q:1};toast('Modifica salvata')}closeSheet();opt.after();return}
+   if(opt.list){pushLine(opt.list,L);closeSheet();opt.after();toast('Aggiunto con modifica');return}
+   pushLine(cart,L);closeSheet();renderCart();afterCustom(L)};$('#noc').onclick=closeSheet};
  openSheet('');draw()}
 function afterCustom(l){if(!(l.rm.length||l.add.length||l.note||l.desc)){toast('Aggiunto');return}
  if(user){saved.push({u:user.nome,l:{...l,q:1}});sv('sp_saved',saved);renderMine();toast('Aggiunto e salvato tra "I miei piatti"')}
@@ -223,11 +231,11 @@ $('#buildBtn').onclick=builder;
 function slots(){const out=[],d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+30)/15)*15,0,0);for(let i=0;i<10;i++){out.push(d.toTimeString().slice(0,5));d.setMinutes(d.getMinutes()+15)}return out}
 function renderCart(){
  const n=cart.reduce((a,l)=>a+l.q,0),sl=slots();if(!sl.includes(form.ora))form.ora=sl[0];
- $('#cart').innerHTML=(n?cartRows(cart,'c')+`<div class="tot"><span>Totale</span><span>${chf(total(cart))}</span></div>`:'<p class="hint" style="margin:0 0 8px">Il carrello è vuoto: tocca <b>+</b> sui piatti.</p>')+
+ $('#cart').innerHTML=(n?bar(n,total(cart),copen,'cb')+(copen?cartRows(cart,'c'):''):'<p class="hint" style="margin:0 0 8px">Il carrello è vuoto: tocca <b>+</b> sui piatti.</p>')+
  (mode=='tavolo'?`<div class="row"><select id="tav">${Array.from({length:12},(_,i)=>`<option ${form.tav=='Tavolo '+(i+1)?'selected':''}>Tavolo ${i+1}</option>`).join('')}</select><input id="nome" placeholder="Il tuo nome" value="${form.nome}"></div><p class="hint">Nella versione vera il tavolo lo sa già il QR. Si paga alla cassa: ognuno il suo ordine.</p>`
  :`<div class="row"><select id="ora">${sl.map(s=>`<option value="${s}" ${form.ora==s?'selected':''}>Ritiro alle ${s}</option>`).join('')}</select><input id="nome" placeholder="Il tuo nome" value="${form.nome}"></div><p class="hint">${PDG.take}. Si paga al ritiro.</p>`)+
  `<button class="send" id="send" ${n?'':'disabled'}>Invia ordine</button>`;
- bindQty(renderCart);
+ bindQty(renderCart);bindEdit(renderCart);if($('#cb'))$('#cb').onclick=()=>{copen=!copen;renderCart()};
  $('#nome').oninput=e=>form.nome=e.target.value;if($('#tav'))$('#tav').onchange=e=>form.tav=e.target.value;if($('#ora'))$('#ora').onchange=e=>form.ora=e.target.value;
  $('#send').onclick=()=>{const nome=(form.nome||'Cliente').trim();
   const o={id:Date.now(),t:mode=='tavolo'?form.tav:'TAKEAWAY '+form.ora,lines:cart.map(l=>({...l})),nome,via:mode=='tavolo'?'QR tavolo':'Takeaway',st:'new',at:new Date().toTimeString().slice(0,5)};
@@ -247,16 +255,17 @@ function renderWaiter(){
  $('#tables').innerHTML=Array.from({length:12},(_,i)=>`<button class="${wtable==i+1?'on':''}" data-t="${i+1}">${i+1}</button>`).join('');
  $$('#tables button').forEach(b=>b.onclick=()=>{wtable=+b.dataset.t;renderWaiter()});
  const inCart=id=>wcart.filter(l=>l.id==id).reduce((a,l)=>a+l.q,0);
- $('#quick').innerHTML=Object.keys(ITEMS).map(id=>{const x=ITEMS[id],q=inCart(id);return `<button data-q="${id}" class="${sold.includes(id)?'off':''}" ${sold.includes(id)?'disabled':''}><b>${x.n.replace('Piatto del giorno · ','PDG · ')}</b>${x.p.toFixed(2)}${q?`<span class="q">${q}</span>`:''}</button>`}).join('');
- $$('#quick button').forEach(b=>b.onclick=()=>{pushLine(wcart,simple(b.dataset.q));renderWaiter()});
+ $('#quick').innerHTML=Object.keys(ITEMS).map(id=>{const x=ITEMS[id],q=inCart(id);return `<button data-q="${id}" class="${sold.includes(id)?'off':''}" ${sold.includes(id)?'disabled':''}><b>${x.n.replace('Piatto del giorno · ','PDG · ')}</b>${x.p.toFixed(2)}${q?`<span class="q">${q}</span>`:''}${x.rm||x.add?`<br><span class="ed" data-wm="${id}">✏️ modifica</span>`:''}</button>`}).join('');
+ $$('#quick button').forEach(b=>b.onclick=e=>{if(e.target.dataset.wm){custom(e.target.dataset.wm,{list:wcart,after:renderWaiter});return}pushLine(wcart,simple(b.dataset.q));renderWaiter()});
  const sent=orders.filter(o=>o.t=='Tavolo '+wtable&&o.st!='ready');
  $('#sentBox').innerHTML=sent.length?'<h3>Già inviato · tavolo '+wtable+'</h3>'+sent.map(o=>`<div class="sent"><div class="hint" style="margin:0 0 4px">${o.at} · ${o.via}${o.mod?' · <span class="mod">MODIFICATO</span>':''}</div>${o.lines.map((l,i)=>`<div class="sl"><span>${l.q}× ${short(l.name)}</span><button data-rmo="${o.id}:${i}">togli</button></div>`).join('')}</div>`).join(''):'';
  $$('[data-rmo]').forEach(b=>b.onclick=()=>{const[id,i]=b.dataset.rmo.split(':'),o=orders.find(x=>x.id==id);const l=o.lines[i];l.q--;if(l.q<1)o.lines.splice(i,1);
   if(!o.lines.length)orders=orders.filter(x=>x!==o);else{o.mod=1;o.st='new'}sv('sp_orders',orders);renderAll();toast('Modifica inviata in cucina')});
  const n=wcart.length;
- $('#wcart').innerHTML=(n?`<div style="font-weight:700;margin-bottom:4px">Tavolo ${wtable}</div>`+cartRows(wcart,'w')+`<input id="wnote" maxlength="60" placeholder="Nota per la cucina (es. senza crostini)" style="margin:8px 0">`:'<p class="hint" style="margin:0 0 8px">Scegli il tavolo e tocca i piatti.</p>')+`<button class="send" id="wsend" ${n?'':'disabled'}>Manda in cucina</button>`;
- bindQty(renderWaiter);
- $('#wsend').onclick=()=>{const note=$('#wnote')?$('#wnote').value.trim():'';const lines=wcart.map(l=>({...l}));if(note)lines[lines.length-1].note=note;
+ const wn=wcart.reduce((a,l)=>a+l.q,0);
+ $('#wcart').innerHTML=(n?bar(wn,total(wcart),wopen,'wb').replace('<b>','<b>Tavolo '+wtable+' · ')+(wopen?cartRows(wcart,'w'):''):'<p class="hint" style="margin:0 0 8px">Scegli il tavolo e tocca i piatti.</p>')+`<button class="send" id="wsend" ${n?'':'disabled'}>Manda in cucina</button>`;
+ bindQty(renderWaiter);bindEdit(renderWaiter);if($('#wb'))$('#wb').onclick=()=>{wopen=!wopen;renderWaiter()};
+ $('#wsend').onclick=()=>{const lines=wcart.map(l=>({...l}));wopen=false;
   orders.unshift({id:Date.now(),t:'Tavolo '+wtable,lines,nome:'cameriere',via:'Cameriere',st:'acc',at:new Date().toTimeString().slice(0,5)});sv('sp_orders',orders);wcart=[];renderAll();toast('Inviato in cucina')};
 }
 // ===== CUCINA =====
