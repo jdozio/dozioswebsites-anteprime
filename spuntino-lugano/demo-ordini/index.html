@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Spuntino 2.0 · Demo ordini</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Josefin+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#15120f;--brick:#b4532e;--gold:#d8a64c;--cream:#f3ebdf;--paper:#faf6ef;--mute:#8f857a;--ok:#3f7d4e}
+*{box-sizing:border-box;margin:0}body{font-family:'Josefin Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;border:0}
+.top{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--cream);padding:12px 16px 0}
+.top h1{font:600 15px/1 'Josefin Sans';letter-spacing:.18em;text-transform:uppercase}.top h1 small{color:var(--gold);letter-spacing:.1em;margin-left:8px;font-weight:400}
+.tabs{display:flex;gap:4px;margin-top:12px;overflow-x:auto}.tabs button{background:none;color:#cfc4b6;padding:10px 12px 12px;font-size:15px;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--cream);border-color:var(--gold)}
+.badge{display:inline-block;min-width:20px;padding:2px 6px;border-radius:10px;background:var(--brick);color:#fff;font-size:12px;margin-left:6px}
+.view{display:none;padding:16px;max-width:1100px;margin:0 auto}.view.on{display:block}
+.note{background:#fff4dc;border:1px solid #ecd29a;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.4;margin-bottom:14px}
+h2{font:500 28px/1.1 Fraunces;margin:6px 0 4px}h3{font:600 13px/1 'Josefin Sans';letter-spacing:.16em;text-transform:uppercase;color:var(--brick);margin:22px 0 8px}
+.mode{display:flex;gap:8px;margin:12px 0}.mode button{flex:1;padding:12px;border-radius:12px;background:#fff;border:1.5px solid #e3d9cb;font-size:15px}.mode button.on{border-color:var(--ink);background:var(--ink);color:var(--cream)}
+.pdg{background:var(--ink);color:var(--cream);border-radius:16px;padding:16px;margin:8px 0}
+.pdg .k{color:var(--gold);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}.pdg .n{font:500 26px/1.1 Fraunces;margin:6px 0}.pdg .d{opacity:.8;font-size:14px;line-height:1.35}
+.item{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #e9e0d3}
+.item .t{flex:1}.item .t b{font-weight:600;font-size:16px}.item .t div{font-size:13px;color:var(--mute);margin-top:3px;line-height:1.3}
+.item .p{font-weight:600;white-space:nowrap}.add{width:38px;height:38px;border-radius:50%;background:var(--brick);color:#fff;font-size:22px;line-height:1}
+.pdg .add{background:var(--gold);color:var(--ink)}
+.item.off{opacity:.4}.item.off .add{background:#bbb}.soldout{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--brick);font-weight:700}
+.cart{position:sticky;bottom:0;background:#fff;border-top:1px solid #e3d9cb;margin:16px -16px -16px;padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
+.cart .l{font-size:14px;color:var(--mute);margin-bottom:8px;line-height:1.4}.row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+select,input{font:inherit;padding:11px;border-radius:10px;border:1.5px solid #e3d9cb;background:#fff;flex:1;min-width:0}
+.send{width:100%;padding:15px;border-radius:12px;background:var(--ink);color:var(--cream);font-weight:600;font-size:16px;letter-spacing:.04em}
+.send:disabled{opacity:.35}
+.status{border-radius:16px;padding:18px;margin-top:14px;text-align:center;background:#fff;border:1.5px solid #e3d9cb}
+.status .s{font:500 24px/1.2 Fraunces;margin:6px 0}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);margin-right:6px;animation:p 1s infinite}
+@keyframes p{50%{opacity:.3}}
+/* cucina */
+.kbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.start{padding:12px 18px;border-radius:12px;background:var(--ok);color:#fff;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tk{background:#fff;border-radius:14px;padding:14px;border:2px solid #e3d9cb;display:flex;flex-direction:column;gap:8px}
+.tk.new{border-color:var(--brick);animation:blink 1s infinite}@keyframes blink{50%{background:#fff0e8}}
+.tk.acc{border-color:var(--gold)}.tk.ready{opacity:.55}
+.tk .h{display:flex;justify-content:space-between;align-items:baseline}.tk .w{font:700 20px/1 'Josefin Sans';letter-spacing:.04em}.tk .o{font-size:13px;color:var(--mute)}
+.tk ul{list-style:none;padding:0;font-size:17px;line-height:1.5}.tk .who{font-size:14px;color:var(--mute)}
+.tk button{padding:13px;border-radius:10px;font-weight:700;font-size:16px}.b-acc{background:var(--brick);color:#fff}.b-rdy{background:var(--ok);color:#fff}
+.sold{display:flex;flex-wrap:wrap;gap:8px}.sold button{padding:10px 12px;border-radius:20px;background:#fff;border:1.5px solid #e3d9cb;font-size:14px}.sold button.x{background:var(--brick);border-color:var(--brick);color:#fff;text-decoration:line-through}
+.empty{color:var(--mute);padding:24px;text-align:center;border:2px dashed #e3d9cb;border-radius:14px}
+/* cameriere */
+.tables{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.tables button{padding:12px 0;border-radius:10px;background:#fff;border:1.5px solid #e3d9cb;font-weight:600}.tables button.on{background:var(--ink);color:var(--cream)}
+.quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.quick button{padding:12px;border-radius:12px;background:#fff;border:1.5px solid #e3d9cb;text-align:left;font-size:14px;line-height:1.25}.quick button b{display:block;font-size:15px}
+.quick button.off{opacity:.35}
+/* statistiche */
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.kpi{background:#fff;border-radius:14px;padding:14px;border:1px solid #e9e0d3}
+.kpi .v{font:500 30px/1 Fraunces}.kpi .l{font-size:13px;color:var(--mute);margin-top:6px}
+.card{background:#fff;border-radius:14px;padding:14px;border:1px solid #e9e0d3;margin-top:10px}
+.bar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14px}.bar .nm{width:150px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar .tr{flex:1;background:#f1ebe2;border-radius:6px;height:20px;overflow:hidden}.bar .fl{height:100%;background:var(--brick);border-radius:6px}.bar .n{width:44px;text-align:right;font-weight:600}
+.hours{display:flex;align-items:flex-end;gap:4px;height:140px;margin-top:8px}.hours div{flex:1;background:var(--gold);border-radius:4px 4px 0 0;position:relative}.hours div span{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--mute)}
+.seg{display:flex;gap:6px;margin:8px 0}.seg button{padding:8px 12px;border-radius:20px;background:#fff;border:1.5px solid #e3d9cb;font-size:14px}.seg button.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:700px){.two{grid-template-columns:1fr}.tables{grid-template-columns:repeat(4,1fr)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--cream);padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;transition:.3s;z-index:9;pointer-events:none}.toast.on{opacity:1}
+</style></head><body>
+<header class="top"><h1>Spuntino 2.0<small>demo ordini</small></h1>
+<nav class="tabs"><button data-v="cliente" class="on">📱 Cliente</button><button data-v="cameriere">🧾 Cameriere</button><button data-v="cucina">🍳 Cucina (iPad)<span class="badge" id="nb" hidden>0</span></button><button data-v="stat">📊 Statistiche</button></nav></header>
+
+<section class="view on" id="v-cliente">
+ <div class="note"><b>Demo.</b> Qui vedi quello che vede il cliente sul telefono. Invia un ordine, poi apri la scheda <b>Cucina</b>: è quello che appare sull'iPad. Nella versione vera funziona da due apparecchi diversi.</div>
+ <div class="mode"><button data-m="tavolo" class="on">🍽️ Al tavolo</button><button data-m="take">🛍️ Takeaway</button></div>
+ <div id="pdgBox"></div>
+ <div id="menu"></div>
+ <div class="cart" id="cart"></div>
+ <div id="stat0"></div>
+</section>
+
+<section class="view" id="v-cameriere">
+ <div class="note">Il cameriere non è obbligato a usare niente: può continuare col blocchetto. Se vuole, dal <b>suo telefono</b> sceglie il tavolo e tocca i piatti: l'ordine arriva in cucina come quelli dal QR, e finisce nelle statistiche.</div>
+ <h3>Tavolo</h3><div class="tables" id="tables"></div>
+ <h3>Tocca per aggiungere</h3><div class="quick" id="quick"></div>
+ <div class="cart" id="wcart"></div>
+</section>
+
+<section class="view" id="v-cucina">
+ <div class="kbar"><button class="start" id="start">🔔 Inizia servizio</button><span id="snd" style="color:var(--mute);font-size:14px">Tocca a inizio turno per attivare il suono</span></div>
+ <div class="grid" id="tickets"></div>
+ <h3>Piatti esauriti · un tocco e spariscono dal sito</h3><div class="sold" id="sold"></div>
+</section>
+
+<section class="view" id="v-stat">
+ <div class="note"><b>Dati di esempio</b> per mostrare come appaiono le statistiche: nella versione vera si riempiono da sole con gli ordini reali (QR, takeaway e cameriere).</div>
+ <div class="seg" id="per"><button data-p="7">Settimana</button><button data-p="30" class="on">Mese</button></div>
+ <div class="kpis" id="kpis"></div>
+ <div class="two"><div class="card"><h3 style="margin-top:4px">Piatti più venduti</h3><div id="top"></div></div>
+ <div class="card"><h3 style="margin-top:4px">Piatti del giorno · classifica</h3><div id="topPdg"></div></div></div>
+ <div class="card"><h3 style="margin-top:4px">A che ora arriva la gente</h3><div class="hours" id="hours"></div><div style="height:20px"></div></div>
+ <div class="two"><div class="card"><h3 style="margin-top:4px">Giorni della settimana</h3><div id="days"></div></div>
+ <div class="card"><h3 style="margin-top:4px">Come ordinano</h3><div id="chan"></div></div></div>
+</section>
+<div class="toast" id="toast"></div>
+
+<script>
+// Menu reale dello Spuntino (prezzi dal sito). Piatto del giorno: esempio del 2.12.
+const PDG={id:'pdg',n:'Pulled Pork 2.0',d:'Panuozzo con pulled pork, cavolo marinato e patatine fritte',p:21,take:'Take away con bevanda inclusa'};
+const MENU=[
+ {h:'Primi',r:[['pap','Pappardelle al ragù di selvaggina',19],['cep','Paccheri Cacio e Pepe',17],['vel','Vellutata di zucca',16,'con formaggio cremoso e crostini']]},
+ {h:'Poke & insalate',r:[['pkn','Poke Norvegese',21,'salmone affumicato, mayo al wasabi'],['pkp','Poke Power',18,'pollo alla griglia, mayo al pepe'],['pkv','Poke Vegetariano',17,'ceci, zucca al forno, mayo al sesamo'],['cae','Insalata Caesar',19]]},
+ {h:'Bere',r:[['acq','Acqua Valser 33cl',4.5],['cok','Coca Cola / Coca Zero',4.5],['spr','Aperol Spritz',12],['esp','Espresso',2],['cap','Cappuccino',4]]}];
+const ALL=[{id:'pdg',n:'Piatto del giorno · '+PDG.n,p:PDG.p}];MENU.forEach(g=>g.r.forEach(r=>ALL.push({id:r[0],n:r[1],p:r[2]})));
+const byId=Object.fromEntries(ALL.map(x=>[x.id,x]));
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let orders=ld('sp_orders',[]),sold=ld('sp_sold',[]),mode='tavolo',cart={},wcart={},wtable=1,myOrder=null,audio=null,ring=null;
+const chf=n=>'CHF '+n.toFixed(2);
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.classList.toggle('on',x==b));$$('.view').forEach(v=>v.classList.toggle('on',v.id=='v-'+b.dataset.v));if(b.dataset.v=='stat')stats();window.scrollTo(0,0)});
+$$('.mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$$('.mode button').forEach(x=>x.classList.toggle('on',x==b));renderCart()});
+// CLIENTE
+function renderMenu(){
+ const off=id=>sold.includes(id);
+ $('#pdgBox').innerHTML=`<div class="pdg"><div class="k">Piatto del giorno · oggi</div><div class="item ${off('pdg')?'off':''}" style="border:0;padding:0"><div class="t"><div class="n">${PDG.n}</div><div class="d">${PDG.d}</div></div><button class="add" data-a="pdg" ${off('pdg')?'disabled':''}>+</button></div><div style="margin-top:8px;font-weight:600">${chf(PDG.p)} ${off('pdg')?'· <span class="soldout">esaurito</span>':''}</div></div>`;
+ $('#menu').innerHTML=MENU.map(g=>`<h3>${g.h}</h3>`+g.r.map(r=>`<div class="item ${off(r[0])?'off':''}"><div class="t"><b>${r[1]}</b>${r[3]?`<div>${r[3]}</div>`:''}${off(r[0])?'<div class="soldout">esaurito</div>':''}</div><div class="p">${r[2].toFixed(2)}</div><button class="add" data-a="${r[0]}" ${off(r[0])?'disabled':''}>+</button></div>`).join('')).join('');
+ $$('#v-cliente [data-a]').forEach(b=>b.onclick=()=>{cart[b.dataset.a]=(cart[b.dataset.a]||0)+1;renderCart();toast('Aggiunto: '+byId[b.dataset.a].n.replace('Piatto del giorno · ',''))});
+}
+function lines(c){return Object.entries(c).map(([k,q])=>`${q}× ${byId[k].n.replace('Piatto del giorno · ','')}`)}
+function tot(c){return Object.entries(c).reduce((s,[k,q])=>s+byId[k].p*q,0)}
+function slots(){const out=[],d=new Date();d.setMinutes(Math.ceil((d.getMinutes()+30)/15)*15,0,0);for(let i=0;i<10;i++){out.push(d.toTimeString().slice(0,5));d.setMinutes(d.getMinutes()+15)}return out}
+function renderCart(){
+ const n=Object.values(cart).reduce((a,b)=>a+b,0);
+ $('#cart').innerHTML=`<div class="l">${n?lines(cart).join(' · ')+' — <b>'+chf(tot(cart))+'</b>':'Il carrello è vuoto: tocca <b>+</b> sui piatti.'}</div>
+ ${mode=='tavolo'?`<div class="row"><select id="tav">${Array.from({length:12},(_,i)=>`<option>Tavolo ${i+1}</option>`).join('')}</select><input id="nome" placeholder="Il tuo nome"></div><div class="l" style="margin:-2px 0 8px">Nella versione vera il tavolo lo sa già il QR. Si paga alla cassa: ognuno il suo ordine.</div>`
+ :`<div class="row"><select id="ora">${slots().map(s=>`<option>Ritiro alle ${s}</option>`).join('')}</select><input id="nome" placeholder="Il tuo nome"></div><div class="l" style="margin:-2px 0 8px">${PDG.take}. Si paga al ritiro.</div>`}
+ <button class="send" id="send" ${n?'':'disabled'}>Invia ordine</button>${n?'<button id="clr" style="background:none;color:var(--mute);margin-top:8px;width:100%">Svuota</button>':''}`;
+ $('#send').onclick=()=>{const nome=($('#nome').value||'Cliente').trim();
+  const o={id:Date.now(),t:mode=='tavolo'?$('#tav').value:'TAKEAWAY '+$('#ora').value.replace('Ritiro alle ',''),items:{...cart},nome,via:mode=='tavolo'?'QR tavolo':'Takeaway',st:'new',at:new Date().toTimeString().slice(0,5)};
+  orders.unshift(o);sv('sp_orders',orders);myOrder=o.id;cart={};renderCart();renderStatus();renderKitchen();toast('Ordine inviato alla cucina');.scrollIntoView({behavior:'smooth'})};
+ if($('#clr'))$('#clr').onclick=()=>{cart={};renderCart()};
+}
+function renderStatus(){const o=orders.find(x=>x.id==myOrder);if(!o){$('#stat0').innerHTML='';return}
+ const m={new:['<span class="dot"></span>In attesa di conferma','Il locale sta guardando il tuo ordine.'],acc:['✓ Confermato',o.t.startsWith('TAKE')?'Sarà pronto per le '+o.t.slice(9)+'.':'In preparazione.'],ready:['✓ Pronto!',o.t.startsWith('TAKE')?'Puoi passare a ritirarlo.':'Arriva al tavolo.']}[o.st];
+ $('#stat0').innerHTML=`<div class="status"><div style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)">Il tuo ordine · ${o.t}</div><div class="s">${m[0]}</div><div style="color:var(--mute)">${m[1]}</div></div>`}
+// CAMERIERE
+function renderWaiter(){
+ $('#tables').innerHTML=Array.from({length:12},(_,i)=>`<button class="${wtable==i+1?'on':''}" data-t="${i+1}">${i+1}</button>`).join('');
+ $$('#tables button').forEach(b=>b.onclick=()=>{wtable=+b.dataset.t;renderWaiter()});
+ $('#quick').innerHTML=ALL.map(x=>`<button data-q="${x.id}" class="${sold.includes(x.id)?'off':''}" ${sold.includes(x.id)?'disabled':''}><b>${x.n.replace('Piatto del giorno · ','PDG · ')}</b>${x.p.toFixed(2)}${wcart[x.id]?' · <span style="color:var(--brick);font-weight:700">×'+wcart[x.id]+'</span>':''}</button>`).join('');
+ $$('#quick button').forEach(b=>b.onclick=()=>{wcart[b.dataset.q]=(wcart[b.dataset.q]||0)+1;renderWaiter()});
+ const n=Object.keys(wcart).length;
+ $('#wcart').innerHTML=`<div class="l">${n?'<b>Tavolo '+wtable+'</b> · '+lines(wcart).join(' · '):'Scegli il tavolo e tocca i piatti.'}</div><button class="send" id="wsend" ${n?'':'disabled'}>Manda in cucina</button>`;
+ $('#wsend').onclick=()=>{orders.unshift({id:Date.now(),t:'Tavolo '+wtable,items:{...wcart},nome:'cameriere',via:'Cameriere',st:'acc',at:new Date().toTimeString().slice(0,5)});sv('sp_orders',orders);wcart={};renderWaiter();renderKitchen();toast('Inviato in cucina')};
+}
+// CUCINA
+function beep(){if(!audio)return;const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=880;o.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(.25,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.4);o.start();o.stop(audio.currentTime+.4)}
+$('#start').onclick=()=>{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume();beep();$('#snd').textContent='Suono attivo ✓';$('#start').textContent='🔔 Servizio iniziato';};
+function renderKitchen(){
+ const act=orders.filter(o=>o.st!='ready'||Date.now()-o.id<6e5).slice(0,24),nw=orders.filter(o=>o.st=='new').length;
+ $('#nb').hidden=!nw;$('#nb').textContent=nw;
+ $('#tickets').innerHTML=act.length?act.map(o=>`<div class="tk ${o.st}"><div class="h"><span class="w">${o.t}</span><span class="o">${o.at} · ${o.via}</span></div><ul>${lines(o.items).map(l=>'<li>'+l+'</li>').join('')}</ul><div class="who">${o.nome}</div>${o.st=='new'?`<button class="b-acc" data-acc="${o.id}">Accetto</button>`:o.st=='acc'?`<button class="b-rdy" data-rdy="${o.id}">Pronto ✓</button>`:'<div class="who">✓ Pronto</div>'}</div>`).join(''):'<div class="empty">Nessun ordine. Invia un ordine dalla scheda Cliente.</div>';
+ $$('[data-acc]').forEach(b=>b.onclick=()=>setSt(b.dataset.acc,'acc'));$$('[data-rdy]').forEach(b=>b.onclick=()=>setSt(b.dataset.rdy,'ready'));
+ $('#sold').innerHTML=ALL.map(x=>`<button class="${sold.includes(x.id)?'x':''}" data-s="${x.id}">${x.n.replace('Piatto del giorno · ','PDG · ')}</button>`).join('');
+ $$('#sold button').forEach(b=>b.onclick=()=>{const i=b.dataset.s;sold=sold.includes(i)?sold.filter(x=>x!=i):[...sold,i];sv('sp_sold',sold);renderAll();toast(sold.includes(i)?'Esaurito: sparito dal sito':'Di nuovo disponibile')});
+ clearInterval(ring);if(nw)ring=setInterval(beep,2500);
+}
+function setSt(id,st){const o=orders.find(x=>x.id==id);if(o){o.st=st;sv('sp_orders',orders);renderKitchen();renderStatus()}}
+function renderAll(){renderMenu();renderCart();renderStatus();renderWaiter();renderKitchen()}
+window.addEventListener('storage',e=>{if(e.key=='sp_orders')orders=ld('sp_orders',[]);if(e.key=='sp_sold')sold=ld('sp_sold',[]);renderAll()});
+// STATISTICHE (dati di esempio, generati sempre uguali)
+let per=30;$$('#per button').forEach(b=>b.onclick=()=>{per=+b.dataset.p;$$('#per button').forEach(x=>x.classList.toggle('on',x==b));stats()});
+function rnd(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+function stats(){
+ const r=rnd(per*7+3),PD=['Pulled Pork 2.0','Lasagna (esempio)','Zuppa di pesce (esempio)','Paella (esempio)','Risotto ai funghi (esempio)'];
+ const days=per,cnt={},pdg={},hours=Array(17).fill(0),wd=Array(5).fill(0),ch={'QR tavolo':0,'Takeaway':0,'Cameriere':0};let n=0,inc=0;
+ for(let d=0;d<days;d++){if(d%7>4)continue;const pd=PD[Math.floor(r()*PD.length)],k=18+Math.floor(r()*22);
+  for(let i=0;i<k;i++){const h=r()<.55?12+Math.floor(r()*2):(r()<.5?Math.floor(7+r()*3):Math.floor(17+r()*4));hours[h-7]++;wd[d%7]++;n++;
+   const c=r()<.45?'QR tavolo':r()<.6?'Cameriere':'Takeaway';ch[c]++;
+   if(h>=11&&h<15&&r()<.5){pdg[pd]=(pdg[pd]||0)+1;cnt['Piatto del giorno']=(cnt['Piatto del giorno']||0)+1;inc+=21}else{const it=ALL[1+Math.floor(r()*(ALL.length-1))];cnt[it.n]=(cnt[it.n]||0)+1;inc+=it.p}}}
+ const bars=(o,top)=>{const e=Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,top),m=e[0]?.[1]||1;return e.map(([k,v])=>`<div class="bar"><span class="nm">${k}</span><span class="tr"><span class="fl" style="width:${v/m*100}%;display:block"></span></span><span class="n">${v}</span></div>`).join('')};
+ const best=Object.entries(pdg).sort((a,b)=>b[1]-a[1])[0];
+ $('#kpis').innerHTML=[[n,'ordini'],[chf(inc).replace('.00',''),'incasso dagli ordini'],[cnt['Piatto del giorno']||0,'piatti del giorno venduti'],[best?best[0].replace(' (esempio)',''):'-','piatto del giorno più venduto']].map(([v,l])=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+ $('#top').innerHTML=bars(cnt,8);$('#topPdg').innerHTML=bars(pdg,5);
+ const mh=Math.max(...hours);$('#hours').innerHTML=hours.map((v,i)=>`<div style="height:${v/mh*100}%" title="${v}"><span>${i+7}</span></div>`).join('');
+ $('#days').innerHTML=bars({'Lunedì':wd[0],'Martedì':wd[1],'Mercoledì':wd[2],'Giovedì':wd[3],'Venerdì':wd[4]},5);$('#chan').innerHTML=bars(ch,3);
+}
+renderAll();
+</script></body></html>
