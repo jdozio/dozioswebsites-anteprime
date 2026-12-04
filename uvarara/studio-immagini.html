@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Uvarara · Studio immagini delle 6 tessere</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--night:#14100e;--ink:#231d1a;--cream:#f3ede3;--paper:#faf7f1;--card:#f4efe6;--grape:#a50d3b;--gold:#d9b98a;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{background:var(--night);color:var(--cream);padding:56px 0 46px}
+h1{font:500 clamp(36px,6vw,58px)/1.05 var(--serif);margin:0 0 14px}
+h1 em,h2 em{color:var(--gold)}
+h2{font:500 clamp(28px,4vw,38px)/1.1 var(--serif);margin:0 0 12px}
+h3{font:500 30px/1.1 var(--serif);margin:0}
+header p{max-width:720px;opacity:.85;margin:0}
+section{padding:46px 0;border-bottom:1px solid #e6ddcf}
+.note{background:var(--card);border-left:4px solid var(--grape);padding:16px 20px;border-radius:0 12px 12px 0;margin:18px 0}
+ul{padding-left:20px}li{margin:6px 0}
+.card{display:grid;grid-template-columns:220px 1fr;gap:30px;background:#fff;border-radius:20px;padding:26px;margin:22px 0;box-shadow:0 1px 0 #e6ddcf}
+.tile{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/4;background:var(--night);display:flex;align-items:flex-end;padding:16px;color:#fff;isolation:isolate}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(20,16,14,.85))}
+.tile b{font:500 24px/1.05 var(--serif);display:block}.tile span{font-size:13px;opacity:.85}
+.tile.empty{background:repeating-linear-gradient(45deg,#2a221e 0 12px,#231d1a 12px 24px)}
+.tile.empty::before{content:"immagine da generare";position:absolute;top:44%;left:0;right:0;text-align:center;font-size:13px;opacity:.6}
+.cap{font-size:13px;color:#7a6e66;margin-top:8px;text-align:center}
+.tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:var(--grape);color:#fff;border-radius:99px;padding:3px 12px;margin-bottom:10px}
+.tag.own{background:#3c5a2e}
+.alt{font-size:15px;color:#5d524b}
+pre{white-space:pre-wrap;background:var(--night);color:#efe6d8;border-radius:14px;padding:18px 18px 64px;font:400 14px/1.55 ui-monospace,Menlo,monospace;position:relative;margin:14px 0 0}
+.copy{position:relative;float:right;margin:-58px 12px 0 0;background:var(--gold);color:var(--night);border:0;border-radius:99px;font:500 15px var(--sans);padding:10px 20px;cursor:pointer;min-height:44px}
+.btn{display:inline-block;background:var(--grape);color:#fff;text-decoration:none;border-radius:99px;padding:12px 22px;font-weight:500;margin-top:8px}
+.refs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.refs div{background:#fff;border-radius:14px;padding:16px;font-size:15px}
+.refs b{font-family:var(--serif);font-size:22px;font-weight:500;display:block}
+@media (max-width:760px){.card{grid-template-columns:1fr;padding:18px}.card .tile{max-width:260px}.refs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Le 6 tessere di <em>“Cosa cerchi oggi?”</em></h1>
+<p>Questo studio serve a scegliere un'immagine per ognuna delle sei tessere della home: Bollicine, Rossi, Bianchi, Rosati, In promozione, Idee regalo. Per ogni tessera c'è una proposta consigliata con il prompt in inglese da incollare in ChatGPT, più un'alternativa.</p>
+</div></header>
+
+<main class="wrap">
+
+<section>
+<h2>Cosa ho visto</h2>
+<h3 style="font-size:24px;margin-top:10px">Uvarara</h3>
+<ul>
+<li><b>Le loro foto migliori</b> sono quelle di cantina: “vini con riflessi”, Montchenot nella cantina, le botti in bianco e nero, i produttori in vigna. Sono foto scure e calde, già dello stile giusto.</li>
+<li><b>Mancano foto per rosati, promozioni e regali.</b> Le loro foto di bottiglia (750 px su fondo bianco) sono troppo piccole per diventare foto d'atmosfera.</li>
+<li><b>Su Instagram</b> pubblicano grafiche scure o crema con titoli in serif e il rosso del logo (Christmas Box, Racconti di Vigna, degustazioni), più foto dei produttori. L'identità c'è già: va solo resa costante.</li>
+</ul>
+<h3 style="font-size:24px;margin-top:22px">I migliori del settore</h3>
+<div class="refs">
+<div><b>Berry Bros. &amp; Rudd</b>Foto vere, ravvicinate e calde. Le bottiglie con l'etichetta ben leggibile, il regalo raccontato con un dettaglio (una stella dorata), non con una scena affollata.</div>
+<div><b>Millésima</b>Le bottiglie vere su piedistalli in una scena (luce calda, coriandoli dorati, camino a Natale). Ogni categoria ha la sua scena.</div>
+<div><b>Gerstl</b> (Svizzera)Le bottiglie vere davanti a un fondo che racconta il luogo, per esempio la cantina di gesso per lo Champagne. Dicono molto senza nessuna scritta.</div>
+</div>
+<div class="note"><b>Cosa ne prendiamo.</b> Ogni tessera racconta il suo vino con una scena e una luce sola: bicchiere, luogo e materia (gesso per lo Champagne, botti per i rossi). Lo stile resta lo stesso per tutte, così la home sembra un servizio fotografico unico e può essere riusato per i post Instagram.<br><br><b>Etichette:</b> le nostre foto di bottiglia sono troppo piccole e ChatGPT, rifacendole, inventerebbe le scritte. Per questo nei prompt le bottiglie non mostrano etichette leggibili e le bottiglie vere restano nelle schede prodotto. Se vuoi le loro bottiglie vere nell'immagine, si può fare in un secondo passaggio: ChatGPT genera solo il fondo e io ci metto sopra le bottiglie scontornate, solo con il tuo ok.</div>
+</section>
+
+<section>
+<h2>Come usare i prompt</h2>
+<ol>
+<li>Apri ChatGPT e allega la foto di riferimento qui sotto. È una loro foto e serve solo a dare la luce e i colori: non viene modificata.</li>
+<li>Incolla il prompt della tessera (bottone <i>Copia</i>).</li>
+<li>Se il risultato non va bene, chiedi a ChatGPT di correggere una cosa alla volta, per esempio <i>“make it darker”</i> o <i>“remove the text on the bottle”</i>.</li>
+<li>Mandami l'immagine: controllo che non ci siano scritte inventate e la provo sulla tessera, su mobile e desktop.</li>
+</ol>
+<a class="btn" href="studio/riferimento-stile-uvarara.jpg" download>Scarica la foto di riferimento</a>
+</section>
+
+<section>
+<h2>Le sei tessere</h2>
+
+<div class="card">
+ <div><div class="tile empty"><div><b>Bollicine</b><span>Champagne, Franciacorta, Crémant</span></div></div><div class="cap">Oggi: bottiglia su fondo crema</div></div>
+ <div>
+  <span class="tag">Consigliata · ChatGPT</span>
+  <h3>Bollicine: due flûte nella cantina di gesso</h3>
+  <p>Il cuore di Uvarara sono i piccoli produttori di Champagne: la cantina scavata nel gesso con le pupitres lo dice subito, come fa Gerstl.</p>
+  <pre id="p1">Attached is a photo by the client, a Swiss fine-wine merchant. Use it ONLY as a style reference for light, colour grading and mood. Do not copy its objects.
+
+Create a photograph: two tall tulip-shaped Champagne glasses with fine, persistent bubbles and pale golden wine, standing on a rough chalk ledge inside an old hand-dug Champagne chalk cellar (crayère). Behind them, softly out of focus, wooden riddling racks (pupitres) hold dark bottles neck-down: only dark glass and foil capsules are visible, no labels. A single warm light grazes the chalk walls and makes tiny highlights sparkle in the bubbles.
+
+Style: editorial still-life photography for a high-end wine magazine. Low-key chiaroscuro lighting from one warm source, deep near-black brown shadows, warm cream highlights, a subtle accent of deep grape red. Medium-format camera, 85mm lens, f/2.8, shallow depth of field, fine natural film grain, true-to-life colours. No HDR, no CGI look. Quiet, elegant, artisanal, timeless.
+
+Format: vertical 2:3 portrait (1024×1536). Keep the main subject in the upper-middle part of the frame. Keep the bottom third dark, calm and uncluttered, because a title will be placed there. Leave some margin around the subject, because the image will also be cropped to 3:4.
+
+Strictly: no text, no logos, no readable labels, no brand names, no people, no hands.</pre><button class="copy" data-for="p1">Copia</button>
+  <p class="alt"><b>Alternativa con una loro foto:</b> “Montchenot in cantina” (bottiglia di Maillart al buio). È bellissima, ma è già usata più sotto nella home per Racconti di Vigna.</p>
+ </div>
+</div>
+
+<div class="card">
+ <div><div class="tile"><img src="img/vite-antica.webp" alt=""><div><b>Rossi</b><span>Borgogna, Barolo, Brunello</span></div></div><div class="cap">Oggi: vite antica</div></div>
+ <div>
+  <span class="tag">Consigliata · ChatGPT</span>
+  <h3>Rossi: il bicchiere di Borgogna in cantina</h3>
+  <p>Oggi c'è una vite con uva bianca, che confonde. Il rosso va mostrato nel bicchiere, con la luce che lo attraversa.</p>
+  <pre id="p2">Attached is a photo by the client, a Swiss fine-wine merchant. Use it ONLY as a style reference for light, colour grading and mood. Do not copy its objects.
+
+Create a photograph: a large Burgundy balloon glass, one third filled with deep ruby-red wine, on an old dark oak table. A warm, candle-like light from the left passes through the wine and casts a soft red glow on the wood. Next to the glass, a dark glass wine bottle seen from the back, so that no label is visible (only the dark glass, the shoulder and the capsule). Behind, softly out of focus, a vaulted stone cellar with old oak barrels.
+
+Style: editorial still-life photography for a high-end wine magazine. Low-key chiaroscuro lighting from one warm source, deep near-black brown shadows, warm cream highlights, a subtle accent of deep grape red. Medium-format camera, 85mm lens, f/2.8, shallow depth of field, fine natural film grain, true-to-life colours. No HDR, no CGI look. Quiet, elegant, artisanal, timeless.
+
+Format: vertical 2:3 portrait (1024×1536). Keep the main subject in the upper-middle part of the frame. Keep the bottom third dark, calm and uncluttered, because a title will be placed there. Leave some margin around the subject, because the image will also be cropped to 3:4.
+
+Strictly: no text, no logos, no readable labels, no brand names, no people, no hands.</pre><button class="copy" data-for="p2">Copia</button>
+  <p class="alt"><b>Alternativa con una loro foto:</b> “le botti” in bianco e nero. È forte, ma senza il colore del vino dice “cantina” più che “rossi”.</p>
+ </div>
+</div>
+
+<div class="card">
+ <div><div class="tile"><img src="img/chardonnay.webp" alt=""><div><b>Bianchi</b><span>Chablis, Meursault, Vallese</span></div></div><div class="cap">Oggi: grappoli di Chardonnay</div></div>
+ <div>
+  <span class="tag own">Consigliata · foto loro</span>
+  <h3>Bianchi: teniamo i loro grappoli di Chardonnay</h3>
+  <p>È una loro foto, funziona e ti piace. Resta com'è: nessuna modifica al file, la tessera la mostra già con il taglio verticale. Unico limite: il file è basso (600 px), quindi sugli schermi più nitidi è un po' morbido.</p>
+  <p class="alt"><b>Alternativa ChatGPT</b>, se vuoi che sia coerente con le altre (bicchiere più luce):</p>
+  <pre id="p3">Attached is a photo by the client, a Swiss fine-wine merchant. Use it ONLY as a style reference for light, colour grading and mood. Do not copy its objects.
+
+Create a photograph: a stemmed white-wine glass with golden, slightly green-tinted Chardonnay on a slab of pale limestone. Beside it, a small bunch of ripe golden Chardonnay grapes with a few vine leaves. A single warm side light makes the wine glow gold. Behind, softly out of focus, a dark cellar wall.
+
+Style: editorial still-life photography for a high-end wine magazine. Low-key chiaroscuro lighting from one warm source, deep near-black brown shadows, warm cream highlights, a subtle accent of deep grape red. Medium-format camera, 85mm lens, f/2.8, shallow depth of field, fine natural film grain, true-to-life colours. No HDR, no CGI look. Quiet, elegant, artisanal, timeless.
+
+Format: vertical 2:3 portrait (1024×1536). Keep the main subject in the upper-middle part of the frame. Keep the bottom third dark, calm and uncluttered, because a title will be placed there. Leave some margin around the subject, because the image will also be cropped to 3:4.
+
+Strictly: no text, no logos, no readable labels, no brand names, no people, no hands.</pre><button class="copy" data-for="p3">Copia</button>
+ </div>
+</div>
+
+<div class="card">
+ <div><div class="tile empty"><div><b>Rosati</b><span>Nebbiolo, Pinot Noir</span></div></div><div class="cap">Oggi: bottiglia su fondo crema</div></div>
+ <div>
+  <span class="tag">Consigliata · ChatGPT</span>
+  <h3>Rosati: il rosa pallido al tramonto</h3>
+  <p>Non hanno foto per i rosati. I loro (Nervi, Studach) sono rosati di Nebbiolo e Pinot Noir, color buccia di cipolla. Va evitato il rosa “da aperitivo estivo”, che non è loro.</p>
+  <pre id="p4">Attached is a photo by the client, a Swiss fine-wine merchant. Use it ONLY as a style reference for light, colour grading and mood. Do not copy its objects.
+
+Create a photograph: a stemmed wine glass of pale salmon-pink rosé (onion-skin colour, like a Nebbiolo or Pinot Noir rosé), with a little condensation on the glass, standing on a weathered old stone wall at the edge of a vineyard. Low golden evening sun from behind makes the wine glow. Beside the glass, a small bunch of dark red grapes. Behind, softly out of focus, rows of vines and warm last light, with the shadows already deep.
+
+Style: editorial still-life photography for a high-end wine magazine. Low-key lighting from one warm source, deep near-black brown shadows, warm cream highlights, a subtle accent of deep grape red. Medium-format camera, 85mm lens, f/2.8, shallow depth of field, fine natural film grain, true-to-life colours. No HDR, no CGI look. Elegant and moody, not bright or pop-summery.
+
+Format: vertical 2:3 portrait (1024×1536). Keep the main subject in the upper-middle part of the frame. Keep the bottom third dark, calm and uncluttered, because a title will be placed there. Leave some margin around the subject, because the image will also be cropped to 3:4.
+
+Strictly: no text, no logos, no readable labels, no brand names, no people, no hands.</pre><button class="copy" data-for="p4">Copia</button>
+ </div>
+</div>
+
+<div class="card">
+ <div><div class="tile" style="background:var(--grape)"><div><b>In promozione</b><span>Le offerte del momento</span></div></div><div class="cap">Oggi: fondo rosso con “%”</div></div>
+ <div>
+  <span class="tag">Consigliata · ChatGPT</span>
+  <h3>In promozione: la cassa aperta con il nastro rosso</h3>
+  <p>Le promozioni cambiano, quindi l'immagine non deve legarsi a un vino preciso. Una cassa di legno appena aperta dice “occasione da prendere ora”, e il nastro porta il rosso del logo. Il “%” non serve nella foto: lo dice già il titolo.</p>
+  <pre id="p5">Attached is a photo by the client, a Swiss fine-wine merchant. Use it ONLY as a style reference for light, colour grading and mood. Do not copy its objects.
+
+Create a photograph: an old wooden wine case, just opened, with its lid leaning against it. The wood is plain, with no branding and no printed text. Inside, in fine wood shavings, lie four wine bottles showing only their dark glass shoulders and foil capsules (no labels visible). A wide satin ribbon in deep grape red (#a50d3b) is draped loosely across the case. It sits on a dark oak table in a cellar, lit by a warm light from above and to the left.
+
+Style: editorial still-life photography for a high-end wine magazine. Low-key chiaroscuro lighting from one warm source, deep near-black brown shadows, warm cream highlights. Medium-format camera, 85mm lens, f/2.8, shallow depth of field, fine natural film grain, true-to-life colours. No HDR, no CGI look. Quiet, elegant, artisanal, timeless.
+
+Format: vertical 2:3 portrait (1024×1536). Keep the main subject in the upper-middle part of the frame. Keep the bottom third dark, calm and uncluttered, because a title will be placed there. Leave some margin around the subject, because the image will also be cropped to 3:4.
+
+Strictly: no text, no numbers, no percent signs, no logos, no readable labels, no brand names, no people, no hands.</pre><button class="copy" data-for="p5">Copia</button>
+ </div>
+</div>
+
+<div class="card">
+ <div><div class="tile" style="background:var(--card);color:var(--ink)"><div><b>Idee regalo</b><span>Lucky Christmas Box</span></div></div><div class="cap">Oggi: fondo crema con grappolo</div></div>
+ <div>
+  <span class="tag">Consigliata · ChatGPT</span>
+  <h3>Idee regalo: la cassetta col fiocco, a Natale</h3>
+  <p>Fino al 16.12 la tessera porta alla Christmas Box. Riprende il verde dei loro banner di Natale, ma in versione scura ed elegante. Dopo Natale basta rigenerarla senza abete e lucine, cambiando solo l'ultima frase del prompt.</p>
+  <pre id="p6">Attached is a photo by the client, a Swiss fine-wine merchant. Use it ONLY as a style reference for light, colour grading and mood. Do not copy its objects.
+
+Create a photograph: a plain wooden wine gift box (no logo, no text) holding three bottles, visible only by their dark necks and foil capsules (no labels). It is tied with a wide deep-red velvet ribbon (#a50d3b) and a generous bow. Around it on a dark oak table: a few sprigs of fir, a pinecone and a small bunch of dark grapes. Behind, softly out of focus, warm golden Christmas lights as round bokeh, with a hint of deep forest green in the darkness.
+
+Style: editorial still-life photography for a high-end wine magazine. Low-key lighting from one warm source, deep near-black brown shadows, warm cream and gold highlights. Medium-format camera, 85mm lens, f/2.8, shallow depth of field, fine natural film grain, true-to-life colours. No HDR, no CGI look. Festive but understated and luxurious, never kitsch.
+
+Format: vertical 2:3 portrait (1024×1536). Keep the main subject in the upper-middle part of the frame. Keep the bottom third dark, calm and uncluttered, because a title will be placed there. Leave some margin around the subject, because the image will also be cropped to 3:4.
+
+Strictly: no text, no logos, no readable labels, no brand names, no people, no hands.</pre><button class="copy" data-for="p6">Copia</button>
+ </div>
+</div>
+</section>
+
+<section style="border:0">
+<h2>Per Instagram, più avanti</h2>
+<p>Il blocco <i>Style</i> è lo stesso in tutti i prompt: è lo stile della casa. Per post e storie basta cambiare la scena e il formato (4:5 per i post, 9:16 per le storie). Così tutto quello che pubblicano sembra dello stesso fotografo.</p>
+</section>
+
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+ const t=document.getElementById(b.dataset.for).textContent;
+ try{await navigator.clipboard.writeText(t)}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.for));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges()}
+ b.textContent='Copiato ✓';setTimeout(()=>b.textContent='Copia',1800)}));
+</script>
+</body>
+</html>
