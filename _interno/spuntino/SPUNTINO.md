@@ -382,3 +382,29 @@ Quando Jacopo dice "stile Pinard" o "stile Pallanza", si usa solo quel metodo.
 - Prompt modello: vedi chat del 3.12 (Morning / Natale v2).
 
 **Storia "Wine & tapas" del cliente** (da rifare in entrambi gli stili). Testi: "Spuntino 2.0 · Wine & tapas · Tutti i giorni dal lunedì al venerdì · Dalle 17 alle 24 · Via Maggio 1, 6900 Lugano".
+
+## 12. TAKEAWAY — piano (4.12.2026)
+**Situazione:** ora il takeaway si ordina solo per telefono. Il titolare non vuole ordini automatici dal sito ("non siamo attrezzati"). Le sue paure:
+- un ordine non visto;
+- un piatto finito, da comunicare al cliente;
+- troppi ordini allo stesso orario.
+
+**Fase 1 — "Ordina su WhatsApp"** (da proporre subito, inclusa nella sezione takeaway, senza costi extra):
+- sul sito il cliente sceglie piatti, bevande, orario di ritiro e nome;
+- "Invia ordine" apre WhatsApp con il messaggio già scritto al numero del bar (es. "Ordine takeaway – ritiro alle 14:20: 1× piatto del giorno…, 1× acqua naturale, 1× Coca Zero. Nome: Marco");
+- il bar risponde "ok" oppure propone un'alternativa; l'ordine vale solo con la risposta del bar.
+
+**Fase 2 — schermo in cucina** (più avanti, ~600–900 CHF una tantum + tablet del cliente):
+- tablet fisso al bancone o in cucina con gli ordini a biglietti grandi ("TAKEAWAY 14:20 · …");
+- suona finché qualcuno non preme "Accetto"; il cliente riceve la conferma solo dopo;
+- senza risposta entro 10 minuti → avviso al cliente di chiamare + avviso di riserva sul telefono del titolare;
+- tasto "Esaurito" per ogni piatto, che lo toglie subito dal sito;
+- limite di ordini ogni 15 minuti; si ordina fino a 30 minuti prima; pagamento al ritiro;
+- stampante scontrini opzionale;
+- serve un piccolo servizio online dietro il sito (gratis o pochi franchi al mese).
+
+**Prezzi proposti a Jacopo (4.12):** sito 2.400 CHF (1.900 se prendono anche il mensile, min. 6 mesi); mensile 850 CHF (non sotto 700; prova 3 mesi a 650).
+
+**Idee nuove di Jacopo (4.12), da studiare:**
+- QR code a ogni tavolo per ordinare e pagare (ognuno il suo o uno per tutti), con gli ordini allo schermo dello chef;
+- menu online con foto dei piatti, fatte dal locale piatto per piatto, e ingredienti, grammi e calorie.
