@@ -408,3 +408,11 @@ Quando Jacopo dice "stile Pinard" o "stile Pallanza", si usa solo quel metodo.
 **Idee nuove di Jacopo (4.12), da studiare:**
 - QR code a ogni tavolo per ordinare e pagare (ognuno il suo o uno per tutti), con gli ordini allo schermo dello chef;
 - menu online con foto dei piatti, fatte dal locale piatto per piatto, e ingredienti, grammi e calorie.
+**Studio QR e menu (4.12):**
+- In Svizzera esistono già soluzioni "Scan–Order–Pay" con TWINT (partner Yoordi, Pindot; pagamenti Payrexx, Datatrans). Gli ospiti preferiscono ancora il menu di carta (81% nel sondaggio Toast); i menu con foto piacciono (66%).
+- **Raccomandazione:**
+  - non costruire da zero pagamenti e cassa: vanno collegati alla cassa del locale (contabilità e fiscalità);
+  - prima il menu digitale con foto, allergeni e "Esaurito"; poi ordine dal tavolo con il pagamento alla cassa; il pagamento dal telefono solo tramite un fornitore svizzero collegato alla loro cassa;
+  - QR sempre facoltativo, il cameriere resta.
+- **Allergeni:** in Svizzera vanno dichiarati per iscritto, oppure a voce con un avviso scritto visibile. Le calorie non sono obbligatorie; se si mettono, solo come stima indicativa.
+- **Da chiedere al cliente:** che cassa usano, quale terminale di pagamento, se accettano TWINT, quanti tavoli hanno.
