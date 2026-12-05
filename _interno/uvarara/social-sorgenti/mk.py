@@ -1,6 +1,6 @@
 import sys
 from playwright.sync_api import sync_playwright
-U='file:///home/claude/dozioswebsites-anteprime/uvarara/'
+U='http://localhost:8790/dozioswebsites-anteprime/uvarara/'
 OUT=sys.argv[1] if len(sys.argv)>1 else '/home/claude/ig/out'
 import os;os.makedirs(OUT,exist_ok=True)
 
@@ -41,7 +41,7 @@ h1 em{font-style:italic;font-weight:500;color:var(--em)}
 .btn{display:inline-flex;align-items:center;gap:14px;background:var(--grape);color:#fff;border-radius:999px;padding:0 44px;height:84px;font:500 25px/1 Jost;letter-spacing:.16em;text-transform:uppercase}
 '''
 def page(h,body,cls=''):
-    return f'<html><head><style>{CSS}</style></head><body style="--h:{h}px"><div class="c {cls}">{body}<div class="grain"></div></div></body></html>'
+    return f'<html><head><meta charset="utf-8"><style>{CSS}</style></head><body style="--h:{h}px"><svg width="0" height="0" style="position:absolute"><filter id="tone" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="table" tableValues="0 .26 .52 .75 .92"/><feFuncG type="table" tableValues="0 .24 .48 .69 .84"/><feFuncB type="table" tableValues="0 .21 .42 .6 .73"/></feComponentTransfer></filter></svg><div class="c {cls}">{body}<div class="grain"></div></div></body></html>'
 def foot(bottom,light=False,url='uvarara.ch'):
     return f'<div class="ft" style="bottom:{bottom}px"><div class="brand">{FACE}<div class="wm"><b>UVARARA</b><small>VINI RARI</small></div></div><div class="url">{url}</div></div>'
 
@@ -49,7 +49,7 @@ T={}
 # 1 Racconti di Vigna
 def racconti(h,st):
     b=340 if st else 84; t= 'top' 
-    body=f'''<img class="bg" src="{U}img/cantina-produttore.webp" style="object-position:{'60%' if st else '58%'} 30%">
+    body=f'''<img class="bg" src="{U}img/champagne-vigne.webp" style="object-position:{'23%' if st else '0%'} 50%">
 <div class="sh" style="background:linear-gradient(180deg,rgba(20,16,14,.55) 0%,rgba(20,16,14,0) 22%,rgba(20,16,14,0) 40%,rgba(20,16,14,.88) 70%,#14100e 100%)"></div>
 <div class="txt" style="bottom:{b+150}px"><div class="k">{GR}Racconti di Vigna · N° 08</div>
 <h1>Nicolas<br><em>Maillart</em></h1><div class="sub">Écueil · Montagne de Reims</div>
@@ -123,8 +123,22 @@ T['06-christmas-box']=natale
 G=U+'img/ig/'
 def shadow(cx,base,w):
     return f'<div style="position:absolute;left:{cx-w/2}px;top:{base-14}px;width:{w}px;height:28px;border-radius:50%;background:rgba(0,0,0,.75);filter:blur(10px)"></div>'
-def bottle(src,cx,base,hh,rot=0,extra=''):
-    return f'<img src="{src}" style="position:absolute;left:{cx}px;top:{base-hh}px;height:{hh}px;transform:translateX(-50%) rotate({rot}deg);transform-origin:bottom;filter:brightness(.86) sepia(.08) drop-shadow(16px 4px 14px rgba(0,0,0,.55));{extra}">'
+def bottle(src,cx,base,hh,rot=0,light='left'):
+    from PIL import Image as _I
+    w,h0=_I.open(src.replace('http://localhost:8790/','/home/claude/')).size; ww=hh*w/h0
+    m=f"-webkit-mask-image:url({src});-webkit-mask-size:100% 100%;position:absolute;inset:0"
+    if light=='left':
+        shade="linear-gradient(90deg,rgba(255,240,215,1) 0%,rgba(250,230,205,1) 35%,rgba(185,150,125,1) 75%,rgba(110,82,64,1) 100%)"
+        rim="linear-gradient(90deg,rgba(255,170,80,.55) 0%,rgba(255,170,80,0) 16%)"
+    else:
+        shade="linear-gradient(90deg,rgba(255,225,190,1) 0%,rgba(235,210,185,1) 25%,rgba(215,190,168,1) 50%,rgba(235,210,185,1) 75%,rgba(255,225,190,1) 100%)"
+        rim="linear-gradient(90deg,rgba(255,165,80,.5) 0%,rgba(255,165,80,0) 14%,rgba(255,165,80,0) 86%,rgba(255,165,80,.5) 100%)"
+    vert="linear-gradient(180deg,rgba(150,120,100,1) 0%,rgba(255,255,255,1) 20%,rgba(255,255,255,1) 85%,rgba(140,110,92,1) 100%)"
+    return f'''<div style="position:absolute;left:{cx}px;top:{base-hh}px;width:{ww:.0f}px;height:{hh}px;transform:translateX(-50%) rotate({rot}deg);transform-origin:bottom;filter:drop-shadow(16px 4px 14px rgba(0,0,0,.55))">
+<img src="{src}" style="position:absolute;inset:0;width:100%;height:100%;filter:url(#tone)">
+<div style="{m};background:{shade};mix-blend-mode:multiply"></div>
+<div style="{m};background:{vert};mix-blend-mode:multiply"></div>
+<div style="{m};background:{rim};mix-blend-mode:screen"></div></div>'''
 def refl(src,cx,base,hh,rot=0):
     return f'<img src="{src}" style="position:absolute;left:{cx}px;top:{base}px;height:{hh}px;transform:translateX(-50%) scaleY(-1) rotate({-rot}deg);transform-origin:center;opacity:.22;filter:brightness(.7) sepia(.3) blur(1.5px);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 30%)">'
 def arrivo2(h,st):
@@ -151,7 +165,7 @@ def natale2(h,st):
     b=340 if st else 84
     off=170 if st else 0
     base=730+off; bh=540
-    bot=''.join(refl(f'{U}img/natale/{n}.png',x,base,hh,r)+shadow(x,base,w)+bottle(f'{U}img/natale/{n}.png',x,base,hh,r) for n,x,r,hh,w in [('monfortino',330,-5,bh*.93,150),('arnoux',540,0,bh,160),('marroneto',750,5,bh*.93,150)])
+    bot=''.join(refl(f'{U}img/natale/{n}.png',x,base,hh,r)+shadow(x,base,w)+bottle(f'{U}img/natale/{n}.png',x,base,hh,r,'both') for n,x,r,hh,w in [('monfortino',330,-5,bh*.93,150),('arnoux',540,0,bh,160),('marroneto',750,5,bh*.93,150)])
     body=f'''<img src="{G}natale-45.png" style="position:absolute;left:0;top:{off}px;width:1080px;height:1350px;-webkit-mask-image:linear-gradient(transparent 0,#000 {14 if st else 0}%)">
 {bot}
 <div class="sh" style="background:linear-gradient(180deg,rgba(20,16,14,0) {int((800+off)/h*100)}%,#14100e {int((1150+off)/h*100)}%)"></div>
@@ -172,6 +186,6 @@ with sync_playwright() as p:
         if only and name not in only: continue
         for st,h,suf in [(False,1350,'post'),(True,1920,'storia')]:
             pg=br.new_page(viewport={'width':1080,'height':h})
-            open('/home/claude/ig/_t.html','w').write(f(h,st)); pg.goto('file:///home/claude/ig/_t.html',wait_until='networkidle'); pg.wait_for_timeout(300)
+            open('/home/claude/ig/_t.html','w').write(f(h,st)); pg.goto('http://localhost:8790/ig/_t.html',wait_until='networkidle'); pg.wait_for_timeout(300)
             pg.screenshot(path=f'{OUT}/{name}-{suf}.png'); pg.close()
     br.close()
