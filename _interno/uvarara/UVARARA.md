@@ -262,3 +262,9 @@ Ridisegnare tutto il sito, studiando i migliori siti del vino (Valdo, Mezzacoron
 - **Le 6 tessere della home** usano le immagini generate con ChatGPT. Su mobile le tessere sono 2:3 e le immagini sono allineate in alto.
 - **Come si generano:** prompt in inglese su `uvarara/studio-immagini.html`; si allega sempre `uvarara/studio/riferimento-stile-uvarara.jpg` (la loro foto "vini con riflessi"). Regole: niente etichette leggibili, la parte bassa scura per il titolo, dettagli ravvicinati (le scene intere sembrano finte). Lo stesso blocco di stile vale per i futuri post Instagram.
 - **Testate del catalogo** (`vini.html`, foto loro, stile diverso dalle tessere): Rossi = `vini-riflessi.webp` (prima era vite-antica, con uva bianca); le altre sono invariate.
+
+## 6. Prova animazione 3D (5.12.2026)
+- **Pagina:** `uvarara/prova-3d/`, separata dal sito. 150 fotogrammi webp in `prova-3d/frames/`, renderizzati in Blender sul Mac di Jacopo (`~/Desktop/uvarara-3d/bottiglia-borgogna.blend`).
+- **Animazione:** bottiglia di Borgogna senza scritte, inclinata con il collo verso il basso a sinistra (riferimento ChatGPT approvato). Un giro completo legato allo scroll, con un nastro di garza di cotone bordeaux che si avvolge senza toccare la bottiglia. Scroll ammorbidito, lento ed elegante.
+- **Testi:** a metà giro il titolo in alto a sinistra, verso la fine la storia e i bottoni in basso a destra, per ultimi i numeri. Poi la scena sfuma nel sito.
+- **Da fare:** logo Uvarara sull'etichetta (simulazione approvata, con il grappolo) → nuovo render. Il finale è ancora da decidere insieme.
