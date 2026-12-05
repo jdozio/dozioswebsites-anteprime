@@ -232,7 +232,7 @@ function draw(force){
  cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle=BG;cx.fillRect(0,0,W,H);
  let dx,dy,dw,dh;
  if(!mobile){const s=Math.max(W/FW,Math.min(H/FH,W/FW*1.06));dw=FW*s;dh=FH*s;dx=(W-dw)*0.56;dy=(H-dh)/2;}
- else{const st=cv.getBoundingClientRect().top, bt=T[1].getBoundingClientRect().top-st; const kb=T[0].querySelector('.kicker').getBoundingClientRect().bottom-st, tb=T[0].querySelector('h1').getBoundingClientRect().bottom-st; const s=Math.min((W-12)/(800*K),(tb+44-kb)/(461*K)); dw=FW*s;dh=FH*s; dx=W-8-932*K*s; dy=tb+44-555*K*s;}
+ else{const st=cv.getBoundingClientRect().top, bt=T[1].getBoundingClientRect().top-st; const kk=T[0].querySelector('.kicker'),kb=(kk.offsetParent?kk.getBoundingClientRect().bottom:T[0].querySelector('h1').getBoundingClientRect().top)-st, tb=T[0].querySelector('h1').getBoundingClientRect().bottom-st; const s=Math.min((W-12)/(800*K),(tb+44-kb)/(461*K)); dw=FW*s;dh=FH*s; dx=W-8-932*K*s; dy=tb+44-555*K*s;}
  {const P=POS[LAY()];const cxm=dx+dw/2,cym=dy+dh/2;dw*=P.dim;dh*=P.dim;dx=cxm-dw/2+P.x*W;dy=cym-dh/2+P.y*H;}
  cx.drawImage(im,dx,dy,dw,dh); if(im2){cx.globalAlpha=a;cx.drawImage(im2,dx,dy,dw,dh);cx.globalAlpha=1;}
  feather(dx,dy,dw,dh);}
