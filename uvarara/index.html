@@ -218,8 +218,9 @@ const imgs=new Array(N);
 const POS={telefono:{x:-0.081,y:0.132,dim:1.00},mezzo:{x:-0.132,y:0.088,dim:1.16},stretto:{x:-0.094,y:0.152,dim:1.10},basso:{x:-0.132,y:0.233,dim:1.05},basso2:{x:-0.073,y:0.118,dim:0.95},girato:{x:0,y:0,dim:1.00},computer:{x:0.002,y:-0.012,dim:0.78}};
 const FINE=matchMedia('(pointer:fine)').matches;
 const WLAY=()=>!mobile?'computer':innerWidth>=600?'mezzo':(FINE?'stretto':'telefono');
-const PICC=()=>FINE&&innerHeight<600;           // finestra piccola del computer
-const LAY=()=>PICC()?(innerHeight<490?'basso2':'basso'):(innerHeight<600&&innerWidth>=600)?'girato':WLAY();   // chiave della posizione
+const GIR=()=>innerHeight<600&&innerWidth>=600&&(!FINE||innerWidth/innerHeight>=1.6);   // telefono girato = finestra in un quarto di schermo
+const PICC=()=>FINE&&innerHeight<600&&!GIR();           // finestra piccola del computer
+const LAY=()=>GIR()?'girato':PICC()?(innerHeight<490?'basso2':'basso'):WLAY();   // chiave della posizione
 const EDIT=/[?&]sposta/.test(location.search);
 const src=i=>'prova-3d/'+SET+'/'+String(i+1).padStart(3,'0')+'.webp';
 function loadOne(i){return new Promise(r=>{const im=new Image();im.decoding='async';im.onload=()=>{im.ok=true;r()};im.onerror=r;im.src=src(i);imgs[i]=im;});}
