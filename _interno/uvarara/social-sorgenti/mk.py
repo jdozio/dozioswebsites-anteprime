@@ -178,6 +178,29 @@ T['02b-appena-arrivato-chiaro']=arrivo
 T['04-evento']=evento2
 T['06-christmas-box']=natale2
 
+def darkphoto(img,pos_post,pos_st,kicker,title,sub,p=None,reel=False):
+    def f(h,st):
+        b=340 if st else 84
+        pp=f'<p class="p">{p}</p>' if p else ''
+        body=f'''<img class="bg" src="{U}img/{img}" style="object-position:{pos_st if st else pos_post}">
+<div class="sh" style="background:linear-gradient(180deg,rgba(20,16,14,.35) 0%,rgba(20,16,14,0) 20%,rgba(20,16,14,0) 42%,rgba(20,16,14,.88) 70%,#14100e 100%)"></div>
+<div class="txt" style="bottom:{b+150}px"><div class="k">{GR}{kicker}</div><h1>{title}</h1><div class="sub">{sub}</div>{pp}</div>{foot(b)}'''
+        return page(h,body)
+    return f
+def selezione(h,st):
+    b=340 if st else 84
+    base=720 if not st else 980; bh=520 if not st else 600
+    items=[('b1-sermiers','François Secondé','Sermiers 1er Cru',290),('b2-guiborat','Guiborat','Téthys.22',540),('b3-integral','François Secondé','Intégral Zéro Dosage',790)]
+    bot=''.join(f'<div style="position:absolute;left:{x-110}px;top:{base-bh+40}px;width:220px;height:{bh-40}px;border-radius:110px 110px 18px 18px;background:#f0e9dd"></div><img src="{U}img/natale/{n}.png" style="position:absolute;left:{x}px;top:{base-bh}px;height:{bh}px;transform:translateX(-50%);filter:drop-shadow(0 14px 16px rgba(35,29,26,.25))"><div style="position:absolute;left:{x-150}px;width:300px;top:{base+26}px;text-align:center"><div style="font:500 20px/1.2 Jost;letter-spacing:.2em;text-transform:uppercase;color:#7a6f66">{p}</div><div style="font:500 34px/1.15 \'Cormorant Garamond\';margin-top:8px">{w}</div></div>' for n,p,w,x in items)
+    body=f'''<div class="txt" style="top:{96 if not st else 270}px"><div class="k">{GR}La selezione di dicembre</div></div>{bot}
+<div class="txt" style="bottom:{b+130}px"><h1 style="font-size:92px">Champagne di<br><em>piccoli vignaioli</em></h1></div>{foot(b,True)}'''
+    return page(h,body,'light')
+T['07-selezione']=selezione
+T['08-dietro-le-quinte']=darkphoto('botti.webp','30% 50%','40% 50%','Dietro le quinte','Dove nasce<br><em>un grande vino</em>','Il tempo, il legno, la pazienza')
+T['09-racconti-guiborat']=darkphoto('vite-antica.webp','40% 50%','45% 50%','Racconti di Vigna · N° 07','Guiborat','Cramant · Côte des Blancs','Chardonnay di Grand Cru su terreni di gesso: freschezza e precisione.')
+T['10-weekend']=darkphoto('tessere/rossi.webp','50% 40%','50% 40%','Per il weekend','Brasato e<br><em>Barolo</em>','Il nostro consiglio su uvarara.ch')
+T['11-novita']=darkphoto('vini-riflessi.webp','62% 50%','62% 50%','Novità in cantina','Arrivi<br><em>d\'autunno</em>','Nuove etichette su uvarara.ch')
+
 T=dict(sorted(T.items()))
 only=sys.argv[2:] 
 with sync_playwright() as p:
