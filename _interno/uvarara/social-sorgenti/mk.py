@@ -120,6 +120,51 @@ def natale(h,st):
     return page(h,body)
 T['06-christmas-box']=natale
 
+G=U+'img/ig/'
+def shadow(cx,base,w):
+    return f'<div style="position:absolute;left:{cx-w/2}px;top:{base-14}px;width:{w}px;height:28px;border-radius:50%;background:rgba(0,0,0,.75);filter:blur(10px)"></div>'
+def bottle(src,cx,base,hh,rot=0,extra=''):
+    return f'<img src="{src}" style="position:absolute;left:{cx}px;top:{base-hh}px;height:{hh}px;transform:translateX(-50%) rotate({rot}deg);transform-origin:bottom;filter:brightness(.86) sepia(.08) drop-shadow(16px 4px 14px rgba(0,0,0,.55));{extra}">'
+def refl(src,cx,base,hh,rot=0):
+    return f'<img src="{src}" style="position:absolute;left:{cx}px;top:{base}px;height:{hh}px;transform:translateX(-50%) scaleY(-1) rotate({-rot}deg);transform-origin:center;opacity:.22;filter:brightness(.7) sepia(.3) blur(1.5px);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 30%)">'
+def arrivo2(h,st):
+    b=340 if st else 84
+    base=1000 if st else 790; hh=690 if st else 600; cx=600
+    body=f'''<img class="bg" src="{G}{'pietra-916' if st else 'pietra-45'}.png"><div class="sh" style="background:linear-gradient(180deg,rgba(20,16,14,.55) 0%,rgba(20,16,14,0) {22 if st else 16}%)"></div>
+{shadow(cx,base,170)}{bottle(G+'chambolle.png',cx,base,hh)}
+<div class="txt" style="top:{96 if not st else 270}px"><div class="k">{GR}Appena arrivato</div></div>
+<div class="txt" style="bottom:{b+150}px"><h1 style="font-size:84px;margin-top:0">Chambolle-Musigny <em>VV</em></h1>
+<div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:22px"><div class="sub" style="margin:0">Marchand Frères · Bourgogne · 2022</div>
+<div style="font:500 64px/1 'Cormorant Garamond';color:var(--em)">CHF 60.–</div></div></div>{foot(b)}'''
+    return page(h,body)
+def evento2(h,st):
+    b=340 if st else 84
+    body=f'''<img class="bg" src="{G}{'degustazione-916' if st else 'degustazione-45'}.png">
+<div class="sh" style="background:linear-gradient(180deg,rgba(20,16,14,0) {58 if st else 48}%,rgba(20,16,14,.8) {68 if st else 62}%,#14100e {80 if st else 78}%)"></div>
+<div class="txt" style="bottom:{b+150}px"><div class="k">{GR}Degustazione in cantina</div>
+<h1 style="font-size:90px;margin-top:24px">Champagne di<br><em>piccoli vignaioli</em></h1>
+<div style="display:flex;margin-top:30px;border:1.5px solid rgba(243,237,227,.3);border-radius:18px;width:max-content;overflow:hidden">
+<div style="padding:20px 32px;background:var(--grape);color:#fff;text-align:center"><div style="font:500 20px/1 Jost;letter-spacing:.26em">GIOVEDÌ</div><div style="font:500 60px/1 'Cormorant Garamond';margin-top:6px">22.01</div></div>
+<div style="padding:20px 32px;font:400 29px/1.45 Jost;color:rgba(243,237,227,.88)">ore 18:30 · 6 Champagne · CHF 45<br>Posti limitati: prenota su uvarara.ch</div></div></div>{foot(b)}'''
+    return page(h,body)
+def natale2(h,st):
+    b=340 if st else 84
+    off=170 if st else 0
+    base=730+off; bh=540
+    bot=''.join(refl(f'{U}img/natale/{n}.png',x,base,hh,r)+shadow(x,base,w)+bottle(f'{U}img/natale/{n}.png',x,base,hh,r) for n,x,r,hh,w in [('monfortino',330,-5,bh*.93,150),('arnoux',540,0,bh,160),('marroneto',750,5,bh*.93,150)])
+    body=f'''<img src="{G}natale-45.png" style="position:absolute;left:0;top:{off}px;width:1080px;height:1350px;-webkit-mask-image:linear-gradient(transparent 0,#000 {14 if st else 0}%)">
+{bot}
+<div class="sh" style="background:linear-gradient(180deg,rgba(20,16,14,0) {int((800+off)/h*100)}%,#14100e {int((1150+off)/h*100)}%)"></div>
+<div class="txt" style="bottom:{b+150}px"><div class="k">{GR}Lucky Christmas Box 2026</div>
+<h1 style="font-size:88px;margin-top:24px">Tre grandi vini<br><em>in palio</em> con la tua box</h1>
+<div style="display:flex;gap:36px;margin-top:28px;font:500 26px/1 Jost;letter-spacing:.16em;text-transform:uppercase"><span>CHF 149</span><span style="opacity:.5">·</span><span>Solo 99 box</span><span style="opacity:.5">·</span><span style="color:var(--em)">Entro il 16.12</span></div></div>{foot(b)}'''
+    return page(h,body)
+T['02-appena-arrivato']=arrivo2
+T['02b-appena-arrivato-chiaro']=arrivo
+T['04-evento']=evento2
+T['06-christmas-box']=natale2
+
+T=dict(sorted(T.items()))
 only=sys.argv[2:] 
 with sync_playwright() as p:
     br=p.chromium.launch()
