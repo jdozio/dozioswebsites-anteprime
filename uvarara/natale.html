@@ -63,7 +63,7 @@
 .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;font-size:16px}
 .rules h4{font:500 13px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px;color:var(--grape)}
 .rules li{margin:0 0 8px 18px;color:#5b524b}
-@media (max-width:1100px){.xh .wrap{grid-template-columns:1fr}.boxes,.pz{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr 1fr}}
+@media (max-width:1100px){.xh .wrap{grid-template-columns:1fr;gap:0}.xh .wrap>div:first-child{display:contents}.xh .kicker{order:1}.xh h1{order:2}.xh .trio{order:3;margin:6px 0 26px}.xh .lead{order:4}.xh .cd{order:5}.xh .wrap>div>.btn{order:6;justify-self:start}.boxes,.pz{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr 1fr}}
 @media (max-width:720px){.cd .lbl{flex-basis:100%}.cd .u{flex:1;min-width:0}.boxes,.pz,.steps,.dates,.rules{grid-template-columns:1fr}.trio{height:300px}.facts div{padding:20px 18px}.facts b{font-size:24px}}
 </style>
 </head>
