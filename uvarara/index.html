@@ -207,6 +207,8 @@ const cv=document.getElementById('h3dCv'), cx=cv.getContext('2d'), hint=document
 const T=[document.getElementById('h3dT1'),document.getElementById('h3dT2'),document.getElementById('h3dT3')];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const imgs=new Array(N);
+const POS={telefono:{x:0,y:0,dim:1},computer:{x:0,y:0,dim:1}};
+const EDIT=/[?&]sposta/.test(location.search);
 const src=i=>'prova-3d/'+SET+'/'+String(i+1).padStart(3,'0')+'.webp';
 function loadOne(i){return new Promise(r=>{const im=new Image();im.decoding='async';im.onload=()=>{im.ok=true;r()};im.onerror=r;im.src=src(i);imgs[i]=im;});}
 function get(i){for(let d=0;d<N;d++){if(imgs[i-d]&&imgs[i-d].ok)return imgs[i-d];if(imgs[i+d]&&imgs[i+d].ok)return imgs[i+d];}return null;}
@@ -222,6 +224,7 @@ function draw(force){
  let dx,dy,dw,dh;
  if(!mobile){const s=Math.max(W/FW,Math.min(H/FH,W/FW*1.06));dw=FW*s;dh=FH*s;dx=(W-dw)*0.56;dy=(H-dh)/2;}
  else{const st=cv.getBoundingClientRect().top, bt=T[1].getBoundingClientRect().top-st; const kb=T[0].querySelector('.kicker').getBoundingClientRect().bottom-st, tb=T[0].querySelector('h1').getBoundingClientRect().bottom-st; const s=Math.min((W-12)/(800*K),(tb+44-kb)/(461*K)); dw=FW*s;dh=FH*s; dx=W-8-932*K*s; dy=tb+44-555*K*s;}
+ {const P=POS[mobile?'telefono':'computer'];const cxm=dx+dw/2,cym=dy+dh/2;dw*=P.dim;dh*=P.dim;dx=cxm-dw/2+P.x*W;dy=cym-dh/2+P.y*H;}
  cx.drawImage(im,dx,dy,dw,dh); if(im2){cx.globalAlpha=a;cx.drawImage(im2,dx,dy,dw,dh);cx.globalAlpha=1;}
  feather(dx,dy,dw,dh);}
 function size(){setHH();dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);mobile=innerWidth<900;draw(true);}
@@ -230,6 +233,23 @@ function tick(){const d=target-cur;cur+=d*0.055;if(Math.abs(d)<0.0004)cur=target
  T[0].classList.toggle('on',cur>0.14);T[1].classList.toggle('on',cur>0.42);T[2].classList.toggle('on',cur>0.62);requestAnimationFrame(tick);}
 if(reduce){ // animazioni disattivate: bottiglia ferma con il nastro, testi già visibili
  loadOne(N-1).then(()=>{cur=1;size();});T.forEach(t=>t.classList.add('on'));addEventListener('resize',size);return;}
+if(EDIT){ // modalità "sposta la bottiglia": trascina, cambia grandezza, scegli il momento dell'animazione
+ const st=document.getElementById('h3dStage');st.style.touchAction='none';st.style.cursor='grab';st.style.userSelect='none';st.style.webkitUserSelect='none';
+ const k=()=>mobile?'telefono':'computer';
+ const box=document.createElement('div');box.style.cssText='position:fixed;left:6px;right:6px;bottom:6px;z-index:999;background:rgba(255,255,255,.93);color:#111;border-radius:12px;padding:6px 8px;font:12px/1.3 system-ui;box-shadow:0 6px 20px rgba(0,0,0,.4)';
+ box.innerHTML='<div style="display:flex;gap:6px;align-items:center"><button id="eMinus" style="font-size:20px;width:40px;height:38px">−</button><button id="ePlus" style="font-size:20px;width:40px;height:38px">+</button><input id="eT" type="range" min="0" max="1" step="0.005" value="0.5" style="flex:1;min-width:60px" aria-label="Momento"><button id="eCopy" style="height:38px;padding:0 10px;background:#a50d3b;color:#fff;border:0;border-radius:8px;font-size:13px">Copia</button></div><div id="eVal" style="font-family:monospace;font-size:11px;margin-top:3px"></div>';
+ document.body.appendChild(box);
+ const show=()=>{const P=POS[k()];document.getElementById('eVal').textContent=k()+': x='+P.x.toFixed(3)+' y='+P.y.toFixed(3)+' dim='+P.dim.toFixed(2)+' (schermo '+innerWidth+'x'+innerHeight+')';draw(true);};
+ let drag=null;st.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};st.setPointerCapture(e.pointerId);});
+ st.addEventListener('pointermove',e=>{if(!drag)return;const P=POS[k()];P.x+=(e.clientX-drag.x)/W;P.y+=(e.clientY-drag.y)/H;drag={x:e.clientX,y:e.clientY};show();});
+ st.addEventListener('pointerup',()=>drag=null);
+ document.getElementById('ePlus').onclick=()=>{POS[k()].dim*=1.05;show();};document.getElementById('eMinus').onclick=()=>{POS[k()].dim/=1.05;show();};
+ const eT=document.getElementById('eT');eT.oninput=()=>{target=cur=+eT.value;draw(true);};
+ document.getElementById('eCopy').onclick=()=>{const t=document.getElementById('eVal').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{document.getElementById('eCopy').textContent='Copiato ✓'},()=>prompt('Copia questo testo:',t));};
+ T.forEach(t=>t.classList.add('on'));hint.style.display='none';
+ onScroll=()=>{};tick=()=>{draw(false);requestAnimationFrame(tick);};
+ setTimeout(()=>{scrollTo(0,root.getBoundingClientRect().top+scrollY+40);target=cur=0.5;show();},300);
+}
 loadOne(0).then(()=>{draw(true);const q=[];for(let i=1;i<N;i++)q.push(i);const run=()=>{const i=q.shift();if(i===undefined)return;loadOne(i).then(run)};for(let k=0;k<6;k++)run();});
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',size);
 size();onScroll();cur=target;requestAnimationFrame(tick);
