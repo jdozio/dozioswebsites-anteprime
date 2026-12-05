@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="frames/001.webp">
+
 <style>
 :root{--night:#120805;--cream:#f3ede3;--gold:#e0bf8f;--goldl:#d9b98a;--grape:#a50d3b;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}
@@ -143,12 +143,12 @@ h1 em{font-style:italic;color:var(--gold)}
 
 <script>
 (()=>{
-const N=150, FW=1280, FH=720;
+const N=220, SET=(innerWidth<900)?'sd':'hd', FW=SET==='hd'?1920:1280, FH=SET==='hd'?1080:720, K=FW/1280;
 const cv=document.getElementById('cv'), cx=cv.getContext('2d');
 const scene=document.getElementById('scene'), hint=document.getElementById('hint'), fade=document.getElementById('fade'), load=document.getElementById('load');
 const t1=document.getElementById('t1'), t2=document.getElementById('t2'), t3=document.getElementById('t3');
 const imgs=new Array(N); let loaded=0;
-const src=i=>'frames/'+String(i+1).padStart(3,'0')+'.webp';
+const src=i=>SET+'/'+String(i+1).padStart(3,'0')+'.webp';
 function get(i){ // nearest loaded frame
   for(let d=0;d<N;d++){ if(imgs[i-d]&&imgs[i-d].ok) return imgs[i-d]; if(imgs[i+d]&&imgs[i+d].ok) return imgs[i+d]; }
   return null;
@@ -170,7 +170,7 @@ function draw(force){
     const s=Math.max(W/FW,Math.min(H/FH,W/FW*1.06)); dw=FW*s; dh=FH*s; dx=(W-dw)*0.56; dy=(H-dh)/2;
     cx.drawImage(im,dx,dy,dw,dh); if(im2){cx.globalAlpha=a;cx.drawImage(im2,dx,dy,dw,dh);cx.globalAlpha=1;}
   }else{ // phone: the whole bottle across the width
-    const sx=120, sw=880, s=W/sw*1.06; dw=FW*s; dh=FH*s;
+    const sx=120*K, sw=880*K, s=W/sw*1.06; dw=FW*s; dh=FH*s;
     dx=(W-sw*s)/2-sx*s; dy=Math.max(140,H*0.47-dh/2);
     cx.drawImage(im,dx,dy,dw,dh); if(im2){cx.globalAlpha=a;cx.drawImage(im2,dx,dy,dw,dh);cx.globalAlpha=1;}
   }

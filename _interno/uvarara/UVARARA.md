@@ -264,7 +264,7 @@ Ridisegnare tutto il sito, studiando i migliori siti del vino (Valdo, Mezzacoron
 - **Testate del catalogo** (`vini.html`, foto loro, stile diverso dalle tessere): Rossi = `vini-riflessi.webp` (prima era vite-antica, con uva bianca); le altre sono invariate.
 
 ## 6. Prova animazione 3D (5.12.2026)
-- **Pagina:** `uvarara/prova-3d/`, separata dal sito. 150 fotogrammi webp in `prova-3d/frames/`, renderizzati in Blender sul Mac di Jacopo (`~/Desktop/uvarara-3d/bottiglia-borgogna.blend`).
+- **Pagina:** `uvarara/prova-3d/`, separata dal sito. 220 fotogrammi webp in `prova-3d/hd/` (1920, computer) e `prova-3d/sd/` (1280, telefono); originali PNG in `~/Desktop/uvarara-3d/frames-hd`, renderizzati in Blender sul Mac di Jacopo (`~/Desktop/uvarara-3d/bottiglia-borgogna.blend`).
 - **Animazione:** bottiglia di Borgogna senza scritte, inclinata con il collo verso il basso a sinistra (riferimento ChatGPT approvato). Un giro completo legato allo scroll, con un nastro di garza di cotone bordeaux che si avvolge senza toccare la bottiglia. Scroll ammorbidito, lento ed elegante.
 - **Testi:** a metà giro il titolo in alto a sinistra, verso la fine la storia e i bottoni in basso a destra, per ultimi i numeri. Poi la scena sfuma nel sito.
-- **Da fare:** logo Uvarara sull'etichetta (simulazione approvata, con il grappolo) → nuovo render. Il finale è ancora da decidere insieme.
+- **Fatto (5.12):** logo con grappolo sull'etichetta, render 1920×1080 GPU, nastro sfilacciato ai due capi, testi presto (pubblico anziano). Finale ancora da decidere.
