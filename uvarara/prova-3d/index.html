@@ -161,17 +161,18 @@ let W=0,H=0,dpr=1,mobile=false;
 function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);mobile=W<900;draw(true);}
 let shown=-1;
 function draw(force){
-  const f=Math.min(N-1,Math.max(0,Math.round(cur*(N-1))));
-  if(!force&&f===shown)return; const im=get(f); if(!im)return; shown=f;
+  const x=Math.min(N-1,Math.max(0,cur*(N-1))), f=Math.floor(x), a=Math.round((x-f)*12)/12;
+  const key=f+a/100; if(!force&&key===shown)return; const im=get(f); if(!im)return; shown=key;
+  const im2=(a>0&&f+1<N&&imgs[f+1]&&imgs[f+1].ok)?imgs[f+1]:null;
   cx.setTransform(dpr,0,0,dpr,0,0); cx.fillStyle=BG; cx.fillRect(0,0,W,H);
   let dx,dy,dw,dh;
   if(!mobile){ // fit the width, bottle slightly right of centre
     const s=Math.max(W/FW,Math.min(H/FH,W/FW*1.06)); dw=FW*s; dh=FH*s; dx=(W-dw)*0.56; dy=(H-dh)/2;
-    cx.drawImage(im,dx,dy,dw,dh);
+    cx.drawImage(im,dx,dy,dw,dh); if(im2){cx.globalAlpha=a;cx.drawImage(im2,dx,dy,dw,dh);cx.globalAlpha=1;}
   }else{ // phone: the whole bottle across the width
     const sx=120, sw=880, s=W/sw*1.06; dw=FW*s; dh=FH*s;
     dx=(W-sw*s)/2-sx*s; dy=Math.max(140,H*0.47-dh/2);
-    cx.drawImage(im,dx,dy,dw,dh);
+    cx.drawImage(im,dx,dy,dw,dh); if(im2){cx.globalAlpha=a;cx.drawImage(im2,dx,dy,dw,dh);cx.globalAlpha=1;}
   }
   feather(dx,dy,dw,dh);
 }
@@ -190,17 +191,17 @@ function onScroll(){
   const r=scene.getBoundingClientRect(), total=scene.offsetHeight-innerHeight;
   const p=Math.min(1,Math.max(0,-r.top/total));
   target=Math.min(1,p/0.86);            // the turn ends at 86% of the scene
-  const fp=Math.min(1,Math.max(0,(p-0.9)/0.1)); fade.style.opacity=fp*0.92; // then fade into the site
+  const fp=mobile?Math.min(1,Math.max(0,(p-0.9)/0.1)):Math.min(1,Math.max(0,(p-0.95)/0.05)); fade.style.opacity=fp*(mobile?0.92:0.45); // then fade into the site
   hint.classList.toggle('off',p>0.015);
 }
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function tick(){
-  const d=target-cur; cur+= reduce? d : d*0.075;
+  const d=target-cur; cur+= reduce? d : d*0.055;
   if(Math.abs(d)<0.0004) cur=target;
   draw(false);
-  t1.classList.toggle('on',cur>0.42);  // half turn: title
-  t2.classList.toggle('on',cur>0.72);  // towards the end: story + buttons
-  t3.classList.toggle('on',cur>0.9);   // last: numbers
+  t1.classList.toggle('on',cur>0.34);  // a bit before half turn: title
+  t2.classList.toggle('on',cur>0.6);   // towards the end: story + buttons
+  t3.classList.toggle('on',cur>0.78);  // last: numbers
   requestAnimationFrame(tick);
 }
 addEventListener('scroll',onScroll,{passive:true});
