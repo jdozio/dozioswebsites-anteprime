@@ -1,0 +1,132 @@
+import sys
+from playwright.sync_api import sync_playwright
+U='file:///home/claude/dozioswebsites-anteprime/uvarara/'
+OUT=sys.argv[1] if len(sys.argv)>1 else '/home/claude/ig/out'
+import os;os.makedirs(OUT,exist_ok=True)
+
+def dots(cx,top,r):
+    s='';y=top;g=r*2.15
+    for n in [4,3,2,1]:
+        for i in range(n): s+=f'<circle cx="{cx-(n-1)*g/2+i*g:.1f}" cy="{y:.1f}" r="{r}"/>'
+        y+=g*.92
+    return s
+FACE=f'<svg class="face" viewBox="0 0 100 168"><rect x="2" y="2" width="96" height="164" rx="48" fill="#e9e7e4"/><path d="M22 52h17M61 52h17M50 61v40" stroke="#9c9a98" stroke-width="4" stroke-linecap="round"/><g fill="#a50d3b">{dots(50,116,7.6)}</g></svg>'
+GR=f'<svg class="gr" viewBox="0 0 40 40"><g fill="currentColor">{dots(20,8,3.6)}</g></svg>'
+
+CSS='''
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--night:#14100e;--cream:#f3ede3;--paper:#faf7f1;--ink:#231d1a;--grape:#a50d3b;--gold:#d9b98a;--em:#e0bf8f}
+body{width:1080px;height:var(--h);overflow:hidden;background:var(--night);color:var(--cream);font-family:Jost;-webkit-font-smoothing:antialiased}
+.c{position:relative;width:1080px;height:var(--h);overflow:hidden}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sh{position:absolute;inset:0}
+.grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+.k{font:500 25px/1 Jost;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:16px}
+.k .gr{width:30px;height:30px}
+h1{font:500 112px/.98 'Cormorant Garamond';letter-spacing:-.01em;margin-top:30px}
+h1 em{font-style:italic;font-weight:500;color:var(--em)}
+.sub{font:400 25px/1.3 Jost;letter-spacing:.2em;text-transform:uppercase;opacity:.8;margin-top:28px}
+.p{font:400 33px/1.45 Jost;color:rgba(243,237,227,.82);margin-top:26px;max-width:860px}
+.ft{position:absolute;left:84px;right:84px;display:flex;align-items:center;justify-content:space-between;border-top:1.5px solid rgba(243,237,227,.22);padding-top:30px}
+.brand{display:flex;align-items:center;gap:20px}
+.brand .face{height:66px}
+.wm b{display:block;font:500 34px/1 'Cormorant Garamond';letter-spacing:.34em}
+.wm small{display:block;font:500 13px/1 Jost;letter-spacing:.52em;color:var(--gold);margin-top:9px}
+.url{font:500 24px/1 Jost;letter-spacing:.22em;text-transform:uppercase}
+.txt{position:absolute;left:84px;right:84px}
+.light{background:var(--paper);color:var(--ink)}
+.light .k{color:var(--grape)} .light h1 em{color:var(--grape)} .light .p{color:#5b524b} .light .sub{opacity:.7}
+.light .ft{border-color:rgba(35,29,26,.16)} .light .wm small{color:var(--grape)}
+.seal{position:absolute;border-radius:50%;background:var(--grape);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.btn{display:inline-flex;align-items:center;gap:14px;background:var(--grape);color:#fff;border-radius:999px;padding:0 44px;height:84px;font:500 25px/1 Jost;letter-spacing:.16em;text-transform:uppercase}
+'''
+def page(h,body,cls=''):
+    return f'<html><head><style>{CSS}</style></head><body style="--h:{h}px"><div class="c {cls}">{body}<div class="grain"></div></div></body></html>'
+def foot(bottom,light=False,url='uvarara.ch'):
+    return f'<div class="ft" style="bottom:{bottom}px"><div class="brand">{FACE}<div class="wm"><b>UVARARA</b><small>VINI RARI</small></div></div><div class="url">{url}</div></div>'
+
+T={}
+# 1 Racconti di Vigna
+def racconti(h,st):
+    b=340 if st else 84; t= 'top' 
+    body=f'''<img class="bg" src="{U}img/cantina-produttore.webp" style="object-position:{'60%' if st else '58%'} 30%">
+<div class="sh" style="background:linear-gradient(180deg,rgba(20,16,14,.55) 0%,rgba(20,16,14,0) 22%,rgba(20,16,14,0) 40%,rgba(20,16,14,.88) 70%,#14100e 100%)"></div>
+<div class="txt" style="bottom:{b+150}px"><div class="k">{GR}Racconti di Vigna · N° 08</div>
+<h1>Nicolas<br><em>Maillart</em></h1><div class="sub">Écueil · Montagne de Reims</div>
+<p class="p">Un Premier Cru coltivato come un giardino, a mano, filare per filare.</p></div>{foot(b)}'''
+    return page(h,body)
+T['01-racconti']=racconti
+# 2 Appena arrivato (light)
+def arrivo(h,st):
+    b=340 if st else 84
+    imgtop=330 if st else 40; imgh=860 if st else 700
+    body=f'''<img src="{U}img/vini/3611-RO01.webp" style="position:absolute;left:50%;transform:translateX(-50%);top:{imgtop}px;height:{imgh}px;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(#000 88%,transparent 97%)">
+<div class="txt" style="top:{96 if not st else 270}px"><div class="k">{GR}Appena arrivato</div></div>
+<div class="txt" style="bottom:{b+130}px"><h1 style="font-size:92px">Chambolle-Musigny<br><em>Vieilles Vignes</em></h1>
+<div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:26px"><div class="sub" style="margin:0">Marchand Frères · Bourgogne · 2022</div>
+<div style="font:500 64px/1 'Cormorant Garamond';color:var(--grape)">CHF 60.–</div></div></div>{foot(b,True)}'''
+    return page(h,body,'light')
+T['02-appena-arrivato']=arrivo
+# 3 Promozione (fine stock rifatto)
+def promo(h,st):
+    b=340 if st else 84
+    ph=560 if not st else 820
+    body=f'''<img class="bg" src="{U}img/tessere/promozione.webp" style="height:{ph+120}px;object-position:50% 62%">
+<div class="sh" style="background:linear-gradient(180deg,rgba(20,16,14,.35) 0%,rgba(20,16,14,0) 25%,rgba(20,16,14,.2) {int(ph*0.55/h*100)}%,#14100e {int((ph+110)/h*100)}%)"></div>
+<div class="seal" style="width:250px;height:250px;right:84px;top:{ph-160}px;transform:rotate(-8deg)"><div style="font:500 66px/1 'Cormorant Garamond'">8·9·10</div><div style="font:500 22px/1 Jost;letter-spacing:.26em;margin-top:12px">OTTOBRE</div></div>
+<div class="txt" style="bottom:{b+150}px"><div class="k">{GR}Vendita di fine stock</div>
+<h1>Fino al <em>40%</em><br>di sconto</h1>
+<div style="display:grid;grid-template-columns:auto auto;gap:12px 48px;margin-top:34px;font:400 31px/1.2 Jost;color:rgba(243,237,227,.85);width:max-content">
+<span>Giovedì</span><span>14:00 – 19:00</span><span>Venerdì</span><span>09:00 – 18:00</span><span>Sabato</span><span>09:00 – 18:00</span></div>
+<div class="sub" style="margin-top:30px">Via Ponteggia 21 · Cadempino</div></div>{foot(b)}'''
+    return page(h,body)
+T['03-promozione']=promo
+# 4 Evento
+def evento(h,st):
+    b=340 if st else 84
+    body=f'''<img class="bg" src="{U}img/tessere/bollicine.webp" style="object-position:50% {'40%' if st else '30%'}">
+<div class="sh" style="background:linear-gradient(180deg,rgba(20,16,14,0) 30%,rgba(20,16,14,.85) 62%,#14100e 88%)"></div>
+<div class="txt" style="bottom:{b+150}px"><div class="k">{GR}Degustazione in cantina</div>
+<h1>Champagne di<br><em>piccoli vignaioli</em></h1>
+<div style="display:flex;gap:0;margin-top:38px;border:1.5px solid rgba(243,237,227,.3);border-radius:18px;width:max-content;overflow:hidden">
+<div style="padding:22px 34px;background:var(--grape);color:#fff;text-align:center"><div style="font:500 20px/1 Jost;letter-spacing:.26em">GIOVEDÌ</div><div style="font:500 64px/1 'Cormorant Garamond';margin-top:6px">22.01</div></div>
+<div style="padding:22px 34px;font:400 30px/1.45 Jost;color:rgba(243,237,227,.88)">ore 18:30 · 6 Champagne<br>CHF 45 · posti limitati</div></div>
+<div class="sub" style="margin-top:30px">Prenota su uvarara.ch</div></div>{foot(b)}'''
+    return page(h,body)
+T['04-evento']=evento
+# 5 Consiglio di Romolo
+def romolo(h,st):
+    b=340 if st else 84
+    body=f'''<img class="bg" src="{U}img/romolo-cantina.webp" style="object-position:38% 30%">
+<div class="sh" style="background:linear-gradient(180deg,rgba(20,16,14,.2) 0%,rgba(20,16,14,0) 30%,rgba(20,16,14,.9) 64%,#14100e 90%)"></div>
+<div class="txt" style="bottom:{b+150}px"><div class="k">{GR}Il consiglio di Romolo</div>
+<p style="font:italic 500 70px/1.1 'Cormorant Garamond';margin-top:30px">«Per la cena di Natale aprirei questo: un Pinot Noir che non stanca mai.»</p>
+<div style="display:flex;align-items:center;gap:22px;margin-top:36px;background:rgba(243,237,227,.08);border:1.5px solid rgba(243,237,227,.2);border-radius:18px;padding:18px 28px 18px 18px;width:max-content">
+<div style="width:74px;height:74px;border-radius:12px;background:#faf7f1;display:flex;align-items:center;justify-content:center"><img src="{U}img/vini/3611-RO01.webp" style="height:70px;mix-blend-mode:multiply"></div>
+<div><div style="font:500 34px/1.1 'Cormorant Garamond'">Chambolle-Musigny VV 2022</div><div style="font:400 23px/1.3 Jost;letter-spacing:.14em;opacity:.75;margin-top:4px">MARCHAND FRÈRES · CHF 60.–</div></div></div></div>{foot(b)}'''
+    return page(h,body)
+T['05-romolo']=romolo
+# 6 Christmas Box
+def natale(h,st):
+    b=340 if st else 84
+    bh=520 if not st else 640; btop=110 if not st else 300
+    bot=''.join(f'<img src="{U}img/natale/{n}.png" style="position:absolute;bottom:0;left:{x}%;height:{hh}px;transform:translateX(-50%) rotate({r}deg);transform-origin:bottom;filter:drop-shadow(0 18px 24px rgba(0,0,0,.6))">' for n,x,r,hh in [('monfortino',30,-6,bh*.92),('arnoux',50,0,bh),('marroneto',70,6,bh*.92)])
+    body=f'''<img class="bg" src="{U}img/natale/sfondo-box.webp" style="object-position:50% 50%;filter:brightness(.8)">
+<div class="sh" style="background:linear-gradient(180deg,rgba(20,16,14,.1) 0%,rgba(20,16,14,.15) {int((btop+bh-80)/h*100)}%,rgba(20,16,14,.92) {int((btop+bh+60)/h*100)}%,#14100e 100%)"></div>
+<div style="position:absolute;left:0;right:0;top:{btop}px;height:{bh}px">{bot}</div>
+<div class="txt" style="bottom:{b+150}px"><div class="k">{GR}Lucky Christmas Box 2026</div>
+<h1 style="font-size:100px">Tre grandi vini<br><em>in palio</em> con la tua box</h1>
+<div style="display:flex;gap:40px;margin-top:32px;font:500 26px/1 Jost;letter-spacing:.16em;text-transform:uppercase"><span>CHF 149</span><span style="opacity:.5">·</span><span>Solo 99 box</span><span style="opacity:.5">·</span><span style="color:var(--em)">Entro il 16.12</span></div></div>{foot(b)}'''
+    return page(h,body)
+T['06-christmas-box']=natale
+
+only=sys.argv[2:] 
+with sync_playwright() as p:
+    br=p.chromium.launch()
+    for name,f in T.items():
+        if only and name not in only: continue
+        for st,h,suf in [(False,1350,'post'),(True,1920,'storia')]:
+            pg=br.new_page(viewport={'width':1080,'height':h})
+            open('/home/claude/ig/_t.html','w').write(f(h,st)); pg.goto('file:///home/claude/ig/_t.html',wait_until='networkidle'); pg.wait_for_timeout(300)
+            pg.screenshot(path=f'{OUT}/{name}-{suf}.png'); pg.close()
+    br.close()
