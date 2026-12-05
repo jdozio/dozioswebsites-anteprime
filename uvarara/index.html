@@ -221,7 +221,7 @@ function draw(force){
  cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle=BG;cx.fillRect(0,0,W,H);
  let dx,dy,dw,dh;
  if(!mobile){const s=Math.max(W/FW,Math.min(H/FH,W/FW*1.06));dw=FW*s;dh=FH*s;dx=(W-dw)*0.56;dy=(H-dh)/2;}
- else{const st=cv.getBoundingClientRect().top, bt=T[1].getBoundingClientRect().top-st; const s=W/(760*K); dw=FW*s;dh=FH*s; dx=W/2-545*K*s; dy=bt-58-555*K*s;}
+ else{const st=cv.getBoundingClientRect().top, bt=T[1].getBoundingClientRect().top-st; const kb=T[0].querySelector('.kicker').getBoundingClientRect().bottom-st, tb=T[0].querySelector('h1').getBoundingClientRect().bottom-st; const s=Math.min((W-12)/(800*K),(tb+44-kb)/(461*K)); dw=FW*s;dh=FH*s; dx=W-8-932*K*s; dy=tb+44-555*K*s;}
  cx.drawImage(im,dx,dy,dw,dh); if(im2){cx.globalAlpha=a;cx.drawImage(im2,dx,dy,dw,dh);cx.globalAlpha=1;}
  feather(dx,dy,dw,dh);}
 function size(){setHH();dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);mobile=innerWidth<900;draw(true);}
