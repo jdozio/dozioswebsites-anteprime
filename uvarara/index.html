@@ -115,7 +115,7 @@ html[data-lay=basso] .h3d{height:360vh}
 html[data-lay=basso] .h3d-tl{left:24px;right:auto;top:14px;width:46%}html[data-lay=basso] .h3d-tl .kicker{font-size:10px;letter-spacing:.22em}html[data-lay=basso] .h3d-tl h1{font-size:clamp(28px,9vh,46px);margin-top:6px}
 html[data-lay=basso] .h3d-br{left:24px;right:auto;bottom:14px;width:46%;max-width:none}html[data-lay=basso] .h3d-lead{font-size:16px;margin:0}html[data-lay=basso] .h3d-txt{display:none}
 html[data-lay=basso] .h3d-br .ctas{margin-top:8px;gap:8px;flex-wrap:nowrap}html[data-lay=basso] .h3d-br .btn{min-height:40px;padding:0 16px;font-size:11px}
-html[data-lay=basso][data-corto='1'] .h3d-tl .kicker{display:none}html[data-lay=basso][data-corto='1'] .h3d-tl h1{font-size:clamp(24px,8vh,40px);margin-top:0}html[data-lay=basso] .h3d-num{display:none}html[data-lay=basso] .h3d-hint{bottom:10px}
+html[data-lay=basso][data-corto='1'] .h3d-tl .kicker{display:none}html[data-lay=basso][data-corto='1'] .h3d-tl h1{font-size:clamp(24px,8vh,40px);margin-top:0}html[data-lay=basso][data-corto='1'] .h3d-br{display:none}html[data-lay=basso] .h3d-num{display:none}html[data-lay=basso] .h3d-hint{bottom:10px}
 @media (prefers-reduced-motion:reduce){.h3d{height:auto}.h3d-stage{position:relative;top:0;height:calc(100svh - var(--hh,84px));min-height:620px}.js .h3d-rv{opacity:1;transform:none;transition:none}.h3d-hint{display:none}}
 </style>
 </head>
@@ -214,7 +214,7 @@ const cv=document.getElementById('h3dCv'), cx=cv.getContext('2d'), hint=document
 const T=[document.getElementById('h3dT1'),document.getElementById('h3dT2'),document.getElementById('h3dT3')];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const imgs=new Array(N);
-const POS={telefono:{x:-0.081,y:0.132,dim:1.00},mezzo:{x:-0.132,y:0.088,dim:1.16},stretto:{x:-0.081,y:0.132,dim:1.00},basso:{x:0,y:0,dim:1.00},computer:{x:0.002,y:-0.012,dim:0.78}};
+const POS={telefono:{x:-0.081,y:0.132,dim:1.00},mezzo:{x:-0.132,y:0.088,dim:1.16},stretto:{x:-0.094,y:0.152,dim:1.10},basso:{x:0,y:0,dim:1.00},computer:{x:0.002,y:-0.012,dim:0.78}};
 const FINE=matchMedia('(pointer:fine)').matches;
 const LAY=()=>(innerHeight<600&&innerWidth>=600)?'basso':!mobile?'computer':innerWidth>=600?'mezzo':(FINE?'stretto':'telefono');
 const EDIT=/[?&]sposta/.test(location.search);
