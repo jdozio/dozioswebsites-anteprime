@@ -294,7 +294,7 @@ ptc = N(nt, 'ShaderNodeTexCoord', (-900, 0)); pmp = N(nt, 'ShaderNodeMapping', (
 pti = N(nt, 'ShaderNodeTexImage', (-500, 0)); pti.image = img('D6-mattoni.png'); pti.interpolation = 'Cubic'
 L(nt, ptc.outputs['Object'], pmp.inputs[0]); L(nt, pmp.outputs[0], pti.inputs[0])
 pmu = N(nt, 'ShaderNodeMix', (0, 0)); pmu.data_type = 'RGBA'; pmu.blend_type = 'MULTIPLY'; pmu.inputs['Factor'].default_value = 1
-pmu.inputs['B'].default_value = (0.32, 0.28, 0.25, 1); L(nt, pti.outputs[0], pmu.inputs['A']); L(nt, pmu.outputs['Result'], b.inputs['Base Color'])
+pmu.inputs['B'].default_value = (0.2, 0.17, 0.15, 1); L(nt, pti.outputs[0], pmu.inputs['A']); L(nt, pmu.outputs['Result'], b.inputs['Base Color'])
 ash = N(nt, 'ShaderNodeTexNoise', (-500, -300)); ash.inputs['Scale'].default_value = 6
 ashm = N(nt, 'ShaderNodeMix', (200, 0)); ashm.data_type = 'RGBA'; ashm.inputs['B'].default_value = (0.25, 0.23, 0.21, 1)
 asr = N(nt, 'ShaderNodeMapRange', (0, -300)); asr.inputs['From Min'].default_value = 0.55; asr.inputs['From Max'].default_value = 0.75; asr.inputs['To Max'].default_value = 0.5
@@ -308,7 +308,7 @@ m, nt, b, o = new_mat('Brace'); b.inputs['Base Color'].default_value = (0.035, 0
 bk = N(nt, 'ShaderNodeTexNoise', (-600, 200)); bk.inputs['Scale'].default_value = 35; bk.inputs['Detail'].default_value = 8
 bkm = N(nt, 'ShaderNodeMapping', (-800, 200)); bkm.inputs['Scale'].default_value = (1, 1, 6)
 bkc = N(nt, 'ShaderNodeTexCoord', (-1000, 200)); L(nt, bkc.outputs['Object'], bkm.inputs[0]); L(nt, bkm.outputs[0], bk.inputs['Vector'])
-bkr = N(nt, 'ShaderNodeValToRGB', (-350, 200)); bkr.color_ramp.elements[0].color = (0.01, 0.007, 0.005, 1); bkr.color_ramp.elements[1].color = (0.09, 0.055, 0.03, 1)
+bkr = N(nt, 'ShaderNodeValToRGB', (-350, 200)); bkr.color_ramp.elements[0].color = (0.003, 0.002, 0.0015, 1); bkr.color_ramp.elements[1].color = (0.022, 0.013, 0.008, 1)
 L(nt, bk.outputs['Fac'], bkr.inputs[0]); L(nt, bkr.outputs[0], b.inputs['Base Color'])
 bkb = N(nt, 'ShaderNodeBump', (300, 200)); bkb.inputs['Strength'].default_value = 0.6; L(nt, bk.outputs['Fac'], bkb.inputs['Height']); L(nt, bkb.outputs[0], b.inputs['Normal'])
 vn = N(nt, 'ShaderNodeTexVoronoi', (-600, -300)); vn.inputs['Scale'].default_value = 60
