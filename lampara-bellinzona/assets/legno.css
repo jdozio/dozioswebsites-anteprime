@@ -1,0 +1,119 @@
+/* La Lampara v3 — legno scuro, ottone, un tocco di nave */
+:root{
+  --abisso:#0b0806; --notte:#15100c; --navy:#1d1611; --mare:#0d2530;
+  --lampara:#e2ad5f; --ottone:#c9a467; --ottone2:#8f6a33; --brace:#b8612c;
+  --crema:#f1e8d8; --sabbia:#e7dac3; --corda:#9c7646; --inchiostro:#1d1712; --grigio:#6f665c;
+  --legno:linear-gradient(rgba(11,8,6,.5),rgba(11,8,6,.72)),url(../img/legno.webp);
+}
+body{background:var(--crema);color:var(--inchiostro)}
+::selection{background:var(--ottone);color:var(--abisso)}
+
+/* superfici scure in legno */
+.dark,.manifesto,.hscroll,.grill2,.pz3-in,.ftr,#prenota,.hdr.solid,.nav,.loader,.mhero{background:var(--legno),var(--notte);background-size:auto,760px;background-color:var(--notte)}
+.hdr.solid{background:linear-gradient(rgba(11,8,6,.82),rgba(11,8,6,.9)),url(../img/legno.webp);background-size:auto,760px;box-shadow:0 1px 0 rgba(201,164,103,.28)}
+.grill2{background:linear-gradient(rgba(8,6,4,.55),rgba(8,6,4,.8)),url(../img/legno.webp);background-size:auto,760px}
+.dark p,.manifesto p{color:rgba(241,232,216,.78)}
+
+/* ottone */
+.eyebrow{color:var(--ottone2)}
+.dark .eyebrow,.manifesto .eyebrow,.hscroll .eyebrow,.pz3 .eyebrow,#prenota .eyebrow,.rotta .eyebrow{color:var(--ottone)}
+h2 em,h1 em{color:var(--brace)}
+.dark h2 em,.dark h1 em,.hero h1 em,.hscroll h2 em,.pz3 h2 em,#prenota h2 em{color:var(--lampara)}
+.btn-lamp{background:linear-gradient(180deg,#e6c483,#b98c4a);color:#1a120b;box-shadow:inset 0 1px 0 rgba(255,240,200,.6),0 1px 0 rgba(0,0,0,.4)}
+.btn-lamp:hover{box-shadow:inset 0 1px 0 rgba(255,240,200,.6),0 0 34px 2px rgba(226,173,95,.4)}
+.btn-line{border-color:rgba(201,164,103,.7)}
+.btn-navy{background:var(--navy);color:var(--crema);box-shadow:inset 0 0 0 1px rgba(201,164,103,.5)}
+.link{border-color:var(--ottone)}
+.facts2{border-top-color:rgba(201,164,103,.3)}
+.facts2 b{color:var(--ottone)}
+.helm{background:radial-gradient(circle,#1d1611 60%,#120d09);box-shadow:0 0 0 1px rgba(201,164,103,.6),0 10px 30px rgba(0,0,0,.35)}
+.helm circle{stroke:var(--ottone)}
+.helm,.brand .wheel{color:var(--ottone)}
+.hdr .brand .wheel{color:var(--ottone)}
+.nav a:not(.btn)::after{background:var(--ottone)}
+.ftr h4{color:var(--ottone)}
+.ftr .bot{border-top-color:rgba(201,164,103,.18)}
+.mbar{background:var(--notte);border-top:1px solid rgba(201,164,103,.3)}
+.mbar a+a{background:linear-gradient(180deg,#e6c483,#b98c4a)}
+
+/* cornici "da nave": filo d'ottone e ribattini agli angoli */
+.plaque{position:relative}
+.plaque::after{content:"";position:absolute;inset:10px;border:1px solid rgba(201,164,103,.55);pointer-events:none;z-index:3;
+  background:radial-gradient(circle,#d8b678 0 2px,transparent 2.5px) 0 0/100% 100% no-repeat}
+.frames::after,.dish-card .im::after,.bt::before,.g-photos figure::after{content:"";position:absolute;inset:10px;border:1px solid rgba(201,164,103,.5);pointer-events:none;z-index:4}
+.dish-card .im,.g-photos figure{position:relative}
+.rivets{position:absolute;inset:6px;pointer-events:none;z-index:5;
+  background:
+   radial-gradient(circle at 4px 4px,#e3c286 0 2.2px,#7a5a2a 2.6px,transparent 3.2px) left top/9px 9px no-repeat,
+   radial-gradient(circle at 5px 4px,#e3c286 0 2.2px,#7a5a2a 2.6px,transparent 3.2px) right top/9px 9px no-repeat,
+   radial-gradient(circle at 4px 5px,#e3c286 0 2.2px,#7a5a2a 2.6px,transparent 3.2px) left bottom/9px 9px no-repeat,
+   radial-gradient(circle at 5px 5px,#e3c286 0 2.2px,#7a5a2a 2.6px,transparent 3.2px) right bottom/9px 9px no-repeat}
+
+/* liste e dettagli */
+.firme{border-top-color:rgba(29,23,18,.2)}
+.firme .p,.dish-card .pr{color:var(--ottone2)}
+.hscroll .dish-card .pr{color:var(--ottone)}
+.cols h3{color:var(--lampara)}
+.cols li{border-bottom-color:rgba(201,164,103,.16)}
+.steps li{border-top-color:rgba(201,164,103,.16)}
+.steps b{color:var(--ottone)}
+.dish-card.more{border-color:rgba(201,164,103,.4)}
+.dish-card.more b{color:var(--ottone)}
+.dish-card.more:hover{background:linear-gradient(180deg,#e6c483,#b98c4a)}
+.chips li{border-color:currentColor}
+
+/* rotta: l'unico richiamo al blu del mare */
+.rotta{background:radial-gradient(ellipse at 70% 10%,rgba(201,164,103,.08),transparent 60%),var(--mare)}
+.rotta-map .route{stroke:var(--ottone)}
+.together .wheel{color:var(--ottone)}
+
+/* sala / occasioni */
+.bt.plain{background:var(--legno),var(--navy);background-size:auto,760px}
+.bt.plain .wheel{color:rgba(201,164,103,.16)}
+.bt.plain .k{color:var(--ottone)}
+
+/* prenota */
+.form{background:rgba(241,232,216,.03);border-color:rgba(201,164,103,.28)}
+.pax button.on,.pax button:hover{background:var(--ottone);border-color:var(--ottone)}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--ottone)}
+.contact-list a,.contact-list div{border-top-color:rgba(201,164,103,.18)}
+
+/* dove siamo */
+.where .info{background:var(--sabbia)}
+.castle em{color:var(--lampara)}
+
+/* menu: tab */
+.tabs a.on{background:var(--navy);color:var(--crema);box-shadow:inset 0 0 0 1px rgba(201,164,103,.5)}
+.draft{border-color:rgba(201,164,103,.6)}
+.draft b{color:var(--ottone)}
+.dish .pr{color:var(--ottone2)}
+.mnote{background:var(--sabbia)}
+
+/* separatore "a cima": filo d'ottone con piccolo timone al centro */
+.sep-ottone{display:flex;align-items:center;gap:18px;color:var(--ottone);margin:0 auto;max-width:var(--w);padding:0 24px}
+.sep-ottone::before,.sep-ottone::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(201,164,103,.6),transparent)}
+.sep-ottone .wheel{width:22px;height:22px}
+
+/* ---------- PIZZA: sequenza dal forno ---------- */
+.forno{position:relative;color:var(--crema)}
+.forno-in{position:relative;height:100vh;height:100svh;overflow:hidden;background:#0a0705}
+.forno canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.forno .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,7,5,.92) 0%,rgba(10,7,5,.6) 26%,rgba(10,7,5,0) 48%),linear-gradient(0deg,rgba(10,7,5,.7),transparent 30%)}
+.forno .txt{position:absolute;left:max(24px,(100vw - var(--w))/2);top:50%;transform:translateY(-44%);width:min(400px,36vw);z-index:2}
+.forno h2{font-size:clamp(40px,4.4vw,68px);margin:16px 0 30px}
+.forno h2 em{color:var(--lampara)}
+.forno .steps p{color:rgba(241,232,216,.72)}
+.forno .bar{position:absolute;left:max(24px,(100vw - var(--w))/2);right:max(24px,(100vw - var(--w))/2);bottom:26px;height:1px;background:rgba(201,164,103,.2);z-index:2}
+.forno .bar span{position:absolute;inset:0;background:var(--ottone);transform-origin:left;transform:scaleX(0)}
+.forno .loading-seq{position:absolute;right:28px;bottom:40px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(241,232,216,.5);z-index:2;transition:opacity .4s}
+.forno .credit{position:absolute;right:28px;top:96px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(241,232,216,.4);z-index:2}
+@media (max-width:1020px){
+  .forno .shade{background:linear-gradient(0deg,rgba(10,7,5,.96) 0%,rgba(10,7,5,.75) 30%,rgba(10,7,5,0) 55%)}
+  .forno .txt{left:20px;right:20px;width:auto;top:auto;bottom:46px;transform:none}
+  .forno h2{display:none}
+  .forno .eyebrow{display:none}
+  .forno .steps li{display:none;border:0;padding:0}
+  .forno .steps li.on{display:grid}
+  .forno .steps li.on p{max-height:none}
+  .forno .credit{top:84px;right:20px}
+}

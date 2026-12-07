@@ -97,8 +97,8 @@ SEG = 160
 def h(r):  # profilo: centro sottile, cornicione gonfio
     if r < 0.78: return 0.0045
     if r < 0.88:
-        t = (r - 0.78) / 0.10; return 0.0045 + 0.019 * math.sin(t * math.pi / 2) ** 1.4
-    t = (r - 0.88) / 0.12; return 0.0235 * math.cos(t * math.pi / 2) ** 0.8 + 0.002
+        t = (r - 0.78) / 0.10; return 0.0045 + 0.016 * math.sin(t * math.pi / 2) ** 1.4
+    t = (r - 0.88) / 0.12; return 0.0205 * math.cos(t * math.pi / 2) ** 0.8 + 0.002
 bm = bmesh.new(); rings = []
 for ri, r in enumerate(RING):
     row = []
@@ -320,7 +320,7 @@ for k in range(11):
     fl.parent = fire; fl.data.materials.append(bpy.data.materials['Fiamma'])
 # luci del forno
 lights = []
-for k, (pos, pw) in enumerate([((-0.25, 0.1, 0.12), 1), ((-0.1, 0.05, 0.25), 0.6), ((0.15, 0.1, 0.2), 0.35)]):
+for k, (pos, pw) in enumerate([((-0.18, -0.12, 0.32), 1), ((0.0, -0.05, 0.36), 0.6), ((0.2, 0.05, 0.3), 0.35)]):
     ld = bpy.data.lights.new('Fuoco%d' % k, 'POINT'); ld.color = (1, 0.45, 0.12); ld.shadow_soft_size = 0.08
     lo = bpy.data.objects.new('Fuoco%d' % k, ld); sc.collection.objects.link(lo); lo.parent = oven; lo.location = pos
     lights.append((ld, pw))
@@ -399,7 +399,7 @@ for n_, i in enumerate(order):
 for ld, pw in lights:
     for f_ in range(1, 221, 3):
         fv_ = 0 if f_ < 84 else min(1, (f_ - 84) / 20) * (1 if f_ < 178 else max(0.15, 1 - (f_ - 178) / 22))
-        ld.energy = pw * 32 * fv_ * (0.8 + 0.4 * random.random()); ld.keyframe_insert('energy', frame=f_)
+        ld.energy = pw * 45 * fv_ * (0.8 + 0.4 * random.random()); ld.keyframe_insert('energy', frame=f_)
 # luce principale che si abbassa quando si entra nel forno
 key.keyframe_insert('energy', frame=82); key.energy = 10; key.keyframe_insert('energy', frame=104); key.keyframe_insert('energy', frame=168); key.energy = 42; key.keyframe_insert('energy', frame=192)
 # messa a fuoco finale: il forno si sfoca

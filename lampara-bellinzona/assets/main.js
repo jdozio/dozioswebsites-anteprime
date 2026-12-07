@@ -94,7 +94,7 @@
     if(day){
       const frames=$$('.fr',day), chs=$$('.ch',day), hh=$('.hh',day), mm=$('.mm',day), sun=$('.sun',day), path=$('.arc-path',day), L=path.getTotalLength();
       frames[0].classList.add('first');
-      const K=[[0,'#f0c29c','#f7e3cb'],[.3,'#f4ede1','#ece1cf'],[.58,'#e58a4e','#5a2a36'],[.8,'#0b2234','#04141F'],[1,'#04111b','#020a10']];
+      const K=[[0,'#f0c29c','#f6e2c8'],[.3,'#f3e9d8','#eadcc6'],[.58,'#d9824a','#4a2418'],[.8,'#141b22','#0f0c0a'],[1,'#0b0d10','#070505']];
       const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)), mix=(a,b,t)=>{a=hex(a);b=hex(b);return'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')+')'};
       function sky(p){for(let i=0;i<K.length-1;i++){if(p<=K[i+1][0]){const t=(p-K[i][0])/(K[i+1][0]-K[i][0]);day.style.setProperty('--s1',mix(K[i][1],K[i+1][1],t));day.style.setProperty('--s2',mix(K[i][2],K[i+1][2],t));return}}}
       const B=[0,.26,.52,.76];
@@ -118,16 +118,24 @@
     if(hs){const tr=$('.hs-track',hs);const dist=()=>Math.max(0,tr.scrollWidth-innerWidth);
       G.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:hs,start:'top top',end:()=>'+='+dist(),pin:true,scrub:true,invalidateOnRefresh:true}})}
 
-    /* PIZZA 3D */
-    const pz=$('.pz3');
-    if(pz){
-      const steps=$$('.steps li',pz), bar=$('.pz3-bar span',pz);const W=[0,.14,.3,.5,.66,.82];
-      const test=document.createElement('canvas');let gl=null;try{gl=test.getContext('webgl2')||test.getContext('webgl')}catch(e){}
-      if(!gl)document.documentElement.classList.add('no-webgl');
-      ST.create({trigger:pz,start:'top top',end:'+='+(mob?240:280)+'%',pin:true,scrub:true,onUpdate:s=>{const p=s.progress;
-        window.__pizza&&__pizza.set(p);let k=0;W.forEach((w,i)=>{if(p>=w)k=i});
-        steps.forEach((li,i)=>{li.classList.toggle('on',i===k);li.classList.toggle('done',i<k)});
-        bar.style.transform='scaleX('+p+')';pz.style.setProperty('--heat',.12+.3*clamp((p-.8)/.2))}});
+    /* PIZZA: sequenza di fotogrammi legata allo scorrimento */
+    const fo=$('.forno');
+    if(fo){
+      const cv=$('#forno-seq',fo), g=cv.getContext('2d'), steps=$$('.steps li',fo), bar=$('.bar span',fo), ld=$('.loading-seq',fo);
+      const N=110, dir=(innerWidth<700?'seq/s/':'seq/'), imgs=new Array(N);let cur=0,loaded=0;
+      const src=i=>dir+'p_'+String(i+1).padStart(3,'0')+'.webp';
+      const fr=i=>1+i*2; const W=[1,12,34,80,104,162];
+      function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=r.width*d;cv.height=r.height*d;draw(cur)}
+      function draw(i){let k=i;while(k>0&&!(imgs[k]&&imgs[k].complete&&imgs[k].naturalWidth))k--;const im=imgs[k];if(!im||!im.naturalWidth)return;
+        const cw=cv.width,ch=cv.height,s=Math.max(cw/im.naturalWidth,ch/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;
+        const ox=innerWidth<1020?.5:.62;g.drawImage(im,(cw-w)*ox,(ch-h)*.5,w,h)}
+      function load(i){if(imgs[i])return;const im=new Image();im.decoding='async';im.onload=()=>{loaded++;if(i===cur||i===0)draw(cur);if(loaded>=N*.98&&ld)ld.style.opacity=0};im.src=src(i);imgs[i]=im}
+      load(0);
+      new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){for(let i=0;i<N;i++)load(i);o.disconnect()}},{rootMargin:'150% 0px'}).observe(fo);
+      addEventListener('resize',size);size();
+      ST.create({trigger:fo,start:'top top',end:'+='+(mob?300:340)+'%',pin:true,scrub:true,onUpdate:s=>{const p=s.progress;cur=Math.min(N-1,Math.round(p*(N-1)));draw(cur);
+        const f=fr(cur);let k=0;W.forEach((w,i)=>{if(f>=w)k=i});
+        steps.forEach((li,i)=>{li.classList.toggle('on',i===k);li.classList.toggle('done',i<k)});bar.style.transform='scaleX('+p+')'}});
     }
     addEventListener('load',()=>ST.refresh());
   }

@@ -14,8 +14,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..500;1,9..144,200..500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="foto/hero-lampara.webp" media="(min-width:700px)">
 <link rel="preload" as="image" href="foto/hero-lampara-s.webp" media="(max-width:699px)">
-<link rel="stylesheet" href="assets/style.css?v=7">
-<link rel="stylesheet" href="assets/v2.css?v=7">
+<link rel="stylesheet" href="assets/style.css?v=8">
+<link rel="stylesheet" href="assets/v2.css?v=8">
+<link rel="stylesheet" href="assets/legno.css?v=8">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Ristorante Pizzeria Grill La Lampara","address":{"@type":"PostalAddress","streetAddress":"Via Henri Guisan 3","postalCode":"6500","addressLocality":"Bellinzona","addressCountry":"CH"},"telephone":"+41 91 826 21 36","servesCuisine":["Italiana","Pizza","Grill","Pesce"],"openingHours":["Mo-Fr 07:00-24:00","Sa-Su 10:00-24:00"]}</script>
 </head>
 <body class="v2 loading">
@@ -123,7 +124,7 @@
           </article>
         </div>
       </div>
-      <div class="frames">
+      <div class="frames"><span class="rivets"></span>
         <figure class="fr on"><img src="foto/mattino.webp" srcset="foto/mattino-s.webp 900w, foto/mattino.webp 1800w" sizes="(max-width:900px) 100vw, 50vw" alt="Cappuccino e cornetti sul bancone"><figcaption>Il mattino</figcaption></figure>
         <figure class="fr"><img src="foto/vongole.webp" srcset="foto/vongole-s.webp 900w, foto/vongole.webp 1800w" sizes="(max-width:900px) 100vw, 50vw" alt="Spaghetti alle vongole"><figcaption>Il pranzo</figcaption></figure>
         <figure class="fr"><img src="foto/forno-pizza.webp" srcset="foto/forno-pizza-s.webp 900w, foto/forno-pizza.webp 1800w" sizes="(max-width:900px) 100vw, 50vw" alt="Una pizza nel forno a legna"><figcaption>La sera</figcaption></figure>
@@ -226,30 +227,26 @@
   </div>
 </section>
 
-<!-- PIZZA 3D -->
-<section class="pz3" id="pizza">
-  <div class="pz3-in">
-    <div class="pz3-bg"></div>
-    <div class="wrap pz3-grid">
-      <div class="pz3-text">
-        <span class="eyebrow">La pizzeria</span>
-        <h2>Una pizza, <em>passo dopo passo.</em></h2>
-        <ol class="steps">
-          <li class="on"><b>01</b><div><h4>L'impasto</h4><p>Più impasti, tutti a lunga lievitazione. L'integrale riposa 48 ore.</p></div></li>
-          <li><b>02</b><div><h4>Il pomodoro</h4><p>Steso a mano, dal centro verso il cornicione.</p></div></li>
-          <li><b>03</b><div><h4>La mozzarella</h4><p>Fior di latte o bufala. Su richiesta anche senza lattosio.</p></div></li>
-          <li><b>04</b><div><h4>I pomodorini</h4><p>Come sulla Buffalo Billy o sulla Pio Pio.</p></div></li>
-          <li><b>05</b><div><h4>Il basilico</h4><p>Fresco, all'ultimo momento.</p></div></li>
-          <li><b>06</b><div><h4>Il forno</h4><p>Ed è pronta. Anche da portare a casa, con fr. 2.– di sconto.</p></div></li>
-        </ol>
-      </div>
-      <div class="pz3-stage">
-        <canvas id="pizza3d" aria-label="Una pizza in 3D che si compone"></canvas>
-        <img class="pz3-fallback" src="foto/margherita-s.webp" alt="Pizza margherita">
-        <span class="drag-hint">Trascina per girarla</span>
-        <div class="pz3-bar"><span></span></div>
-      </div>
+<!-- PIZZA: dal banco al forno (sequenza renderizzata in Blender) -->
+<section class="forno" id="pizza">
+  <div class="forno-in">
+    <canvas id="forno-seq" aria-label="Una pizza che viene condita, entra nel forno a legna ed esce cotta"></canvas>
+    <div class="shade"></div>
+    <div class="txt">
+      <span class="eyebrow">La pizzeria</span>
+      <h2>Dal banco <em>al forno.</em></h2>
+      <ol class="steps">
+        <li class="on"><b>01</b><div><h4>L'impasto</h4><p>Più impasti, tutti a lunga lievitazione. L'integrale riposa 48 ore.</p></div></li>
+        <li><b>02</b><div><h4>Il pomodoro</h4><p>Steso a mano, dal centro verso il cornicione.</p></div></li>
+        <li><b>03</b><div><h4>Mozzarella e basilico</h4><p>Fior di latte o bufala, basilico fresco, un filo d'olio. Anche senza lattosio, su richiesta.</p></div></li>
+        <li><b>04</b><div><h4>Il forno</h4><p>La pala entra nel forno a legna acceso.</p></div></li>
+        <li><b>05</b><div><h4>La cottura</h4><p>Il cornicione si gonfia e si macchia, la mozzarella si scioglie.</p></div></li>
+        <li><b>06</b><div><h4>Pronta</h4><p>In tavola. O da portare a casa, con fr. 2.– di sconto.</p></div></li>
+      </ol>
     </div>
+    <span class="credit">Animazione di prova</span>
+    <span class="loading-seq">Accendo il forno…</span>
+    <div class="bar"><span></span></div>
   </div>
 </section>
 
@@ -410,7 +407,6 @@
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="assets/main.js?v=7"></script>
-<script type="module" src="assets/pizza3d.js?v=7"></script>
+<script src="assets/main.js?v=8"></script>
 </body>
 </html>
