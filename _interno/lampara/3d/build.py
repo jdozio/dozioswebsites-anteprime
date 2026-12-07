@@ -55,8 +55,8 @@ bpy.ops.mesh.primitive_plane_add(size=6, location=(0, 0.6, -0.0121))
 table = bpy.context.object; table.name = 'Tavolo'
 m, nt, b, o = new_mat('Tavolo')
 tc = N(nt, 'ShaderNodeTexCoord', (-900, 0)); mp = N(nt, 'ShaderNodeMapping', (-700, 0))
-mp.inputs['Scale'].default_value = (4, 4, 4)
-ti = N(nt, 'ShaderNodeTexImage', (-500, 0)); ti.image = img('D5-ulivo.png')
+mp.inputs['Scale'].default_value = (7, 7, 7)
+ti = N(nt, 'ShaderNodeTexImage', (-500, 0)); ti.image = img('D5-ulivo.png'); ti.interpolation = 'Cubic'
 L(nt, tc.outputs['UV'], mp.inputs[0]); L(nt, mp.outputs[0], ti.inputs[0])
 mul = N(nt, 'ShaderNodeMix', (200, 0)); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'
 mul.inputs['Factor'].default_value = 1; mul.inputs['B'].default_value = (0.05, 0.038, 0.03, 1)
@@ -181,7 +181,7 @@ L(nt, fin2.outputs['Result'], b.inputs['Base Color'])
 rough = N(nt, 'ShaderNodeMapRange', (350, -200)); rough.inputs['To Min'].default_value = 0.42; rough.inputs['To Max'].default_value = 0.62
 L(nt, cook.outputs[0], rough.inputs['Value']); L(nt, rough.outputs['Result'], b.inputs['Roughness'])
 bw = N(nt, 'ShaderNodeRGBToBW', (350, -450)); L(nt, fin2.outputs['Result'], bw.inputs[0])
-bump = N(nt, 'ShaderNodeBump', (450, -500)); bump.inputs['Strength'].default_value = 0.35; bump.inputs['Distance'].default_value = 0.002
+bump = N(nt, 'ShaderNodeBump', (450, -500)); bump.inputs['Strength'].default_value = 0.12; bump.inputs['Distance'].default_value = 0.001
 L(nt, bw.outputs[0], bump.inputs['Height']); L(nt, bump.outputs[0], b.inputs['Normal'])
 b.inputs['Subsurface Weight'].default_value = 0.15
 pizza.data.materials.append(m)
@@ -278,7 +278,7 @@ def brick_mat(name, dark):
     mu = N(nt, 'ShaderNodeMix', (0, 0)); mu.data_type = 'RGBA'; mu.blend_type = 'MULTIPLY'; mu.inputs['Factor'].default_value = 1
     mu.inputs['B'].default_value = (dark, dark * 0.9, dark * 0.85, 1); L(nt, ti.outputs[0], mu.inputs['A']); L(nt, mu.outputs['Result'], b.inputs['Base Color'])
     bw = N(nt, 'ShaderNodeRGBToBW', (0, -300)); L(nt, ti.outputs[0], bw.inputs[0])
-    bp = N(nt, 'ShaderNodeBump', (300, -300)); bp.inputs['Strength'].default_value = 0.5; L(nt, bw.outputs[0], bp.inputs['Height']); L(nt, bp.outputs[0], b.inputs['Normal'])
+    bp = N(nt, 'ShaderNodeBump', (300, -300)); bp.inputs['Strength'].default_value = 0.25; L(nt, bw.outputs[0], bp.inputs['Height']); L(nt, bp.outputs[0], b.inputs['Normal'])
     b.inputs['Roughness'].default_value = 0.85
     return m
 mb_out = brick_mat('Mattoni', 0.55); mb_in = brick_mat('MattoniDentro', 0.22)
@@ -286,9 +286,31 @@ dome.data.materials.append(mb_out); dome.data.materials.append(mb_in)
 face_o.data.materials.append(mb_out)
 m, nt, b, o = new_mat('Ottone'); b.inputs['Base Color'].default_value = (0.85, 0.62, 0.28, 1); b.inputs['Metallic'].default_value = 1; b.inputs['Roughness'].default_value = 0.25
 cu.materials.append(m)
+# pavimento del forno: pietra refrattaria
+bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=0.6, depth=0.01, location=(0, 0, 0.0))
+fl0 = bpy.context.object; fl0.name = 'Platea'; fl0.parent = oven; fl0.location = (0, 0, -0.0045)
+m, nt, b, o = new_mat('Platea')
+ptc = N(nt, 'ShaderNodeTexCoord', (-900, 0)); pmp = N(nt, 'ShaderNodeMapping', (-700, 0)); pmp.inputs['Scale'].default_value = (3.2, 3.2, 3.2)
+pti = N(nt, 'ShaderNodeTexImage', (-500, 0)); pti.image = img('D6-mattoni.png'); pti.interpolation = 'Cubic'
+L(nt, ptc.outputs['Object'], pmp.inputs[0]); L(nt, pmp.outputs[0], pti.inputs[0])
+pmu = N(nt, 'ShaderNodeMix', (0, 0)); pmu.data_type = 'RGBA'; pmu.blend_type = 'MULTIPLY'; pmu.inputs['Factor'].default_value = 1
+pmu.inputs['B'].default_value = (0.32, 0.28, 0.25, 1); L(nt, pti.outputs[0], pmu.inputs['A']); L(nt, pmu.outputs['Result'], b.inputs['Base Color'])
+ash = N(nt, 'ShaderNodeTexNoise', (-500, -300)); ash.inputs['Scale'].default_value = 6
+ashm = N(nt, 'ShaderNodeMix', (200, 0)); ashm.data_type = 'RGBA'; ashm.inputs['B'].default_value = (0.25, 0.23, 0.21, 1)
+asr = N(nt, 'ShaderNodeMapRange', (0, -300)); asr.inputs['From Min'].default_value = 0.55; asr.inputs['From Max'].default_value = 0.75; asr.inputs['To Max'].default_value = 0.5
+L(nt, ash.outputs['Fac'], asr.inputs['Value']); L(nt, asr.outputs['Result'], ashm.inputs['Factor']); L(nt, pmu.outputs['Result'], ashm.inputs['A']); L(nt, ashm.outputs['Result'], b.inputs['Base Color'])
+b.inputs['Roughness'].default_value = 0.92
+fl0.data.materials.append(m)
+
 # fuoco: legna, braci, fiamme
 fire = bpy.data.objects.new('Fuoco', None); sc.collection.objects.link(fire); fire.parent = oven; fire.location = (-0.3, 0.12, 0)
-m, nt, b, o = new_mat('Brace'); b.inputs['Base Color'].default_value = (0.012, 0.008, 0.006, 1); b.inputs['Roughness'].default_value = 1.0
+m, nt, b, o = new_mat('Brace'); b.inputs['Base Color'].default_value = (0.035, 0.022, 0.014, 1); b.inputs['Roughness'].default_value = 0.95
+bk = N(nt, 'ShaderNodeTexNoise', (-600, 200)); bk.inputs['Scale'].default_value = 35; bk.inputs['Detail'].default_value = 8
+bkm = N(nt, 'ShaderNodeMapping', (-800, 200)); bkm.inputs['Scale'].default_value = (1, 1, 6)
+bkc = N(nt, 'ShaderNodeTexCoord', (-1000, 200)); L(nt, bkc.outputs['Object'], bkm.inputs[0]); L(nt, bkm.outputs[0], bk.inputs['Vector'])
+bkr = N(nt, 'ShaderNodeValToRGB', (-350, 200)); bkr.color_ramp.elements[0].color = (0.01, 0.007, 0.005, 1); bkr.color_ramp.elements[1].color = (0.09, 0.055, 0.03, 1)
+L(nt, bk.outputs['Fac'], bkr.inputs[0]); L(nt, bkr.outputs[0], b.inputs['Base Color'])
+bkb = N(nt, 'ShaderNodeBump', (300, 200)); bkb.inputs['Strength'].default_value = 0.6; L(nt, bk.outputs['Fac'], bkb.inputs['Height']); L(nt, bkb.outputs[0], b.inputs['Normal'])
 vn = N(nt, 'ShaderNodeTexVoronoi', (-600, -300)); vn.inputs['Scale'].default_value = 60
 cr = N(nt, 'ShaderNodeValToRGB', (-300, -300)); cr.color_ramp.elements[0].position = 0.0; cr.color_ramp.elements[0].color = (1, 0.25, 0.02, 1)
 cr.color_ramp.elements[1].position = 0.16; cr.color_ramp.elements[1].color = (0, 0, 0, 1)
@@ -296,7 +318,7 @@ L(nt, vn.outputs['Distance'], cr.inputs[0]); L(nt, cr.outputs[0], b.inputs['Emis
 fv = drv_value(nt, 'fire', (-300, -600)); em = N(nt, 'ShaderNodeMath', (0, -600), operation='MULTIPLY'); em.inputs[1].default_value = 5
 L(nt, fv.outputs[0], em.inputs[0]); L(nt, em.outputs[0], b.inputs['Emission Strength'])
 for k in range(5):
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.03 + random.random() * 0.01, depth=0.26, location=(random.uniform(-0.06, 0.06), random.uniform(-0.08, 0.08), 0.03 + (k > 2) * 0.05),
+    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.03 + random.random() * 0.01, depth=0.26, location=(random.uniform(-0.06, 0.06), random.uniform(-0.08, 0.08), 0.03 + (k > 2) * 0.05),
                                         rotation=(math.radians(90), 0, math.radians(random.uniform(30, 150))))
     lg = bpy.context.object; lg.parent = fire; lg.data.materials.append(bpy.data.materials['Brace'])
     lg.matrix_parent_inverse.identity(); lg.location += Vector((0, 0, 0))
@@ -349,7 +371,7 @@ w.node_tree.nodes['Background'].inputs[0].default_value = (0.006, 0.004, 0.003, 
 
 # ---------- camera ----------
 cam_d = bpy.data.cameras.new('Cam'); cam = bpy.data.objects.new('Cam', cam_d); sc.collection.objects.link(cam); sc.camera = cam
-cam_d.lens = 40; cam_d.dof.use_dof = True; cam_d.dof.aperture_fstop = 2.8
+cam_d.lens = 40; cam_d.dof.use_dof = True; cam_d.dof.aperture_fstop = 4.5
 tgt = bpy.data.objects.new('Mira', None); sc.collection.objects.link(tgt)
 tt = cam.constraints.new('TRACK_TO'); tt.target = tgt; tt.track_axis = 'TRACK_NEGATIVE_Z'; tt.up_axis = 'UP_Y'
 cam_d.dof.focus_object = tgt
@@ -415,7 +437,7 @@ for ld, pw in lights:
 # luce principale che si abbassa quando si entra nel forno
 key.keyframe_insert('energy', frame=82); key.energy = 10; key.keyframe_insert('energy', frame=104); key.keyframe_insert('energy', frame=168); key.energy = 42; key.keyframe_insert('energy', frame=192)
 # messa a fuoco finale: il forno si sfoca
-cam_d.dof.aperture_fstop = 2.8; cam_d.dof.keyframe_insert('aperture_fstop', frame=184); cam_d.dof.aperture_fstop = 1.0; cam_d.dof.keyframe_insert('aperture_fstop', frame=205)
+cam_d.dof.aperture_fstop = 4.5; cam_d.dof.keyframe_insert('aperture_fstop', frame=184); cam_d.dof.aperture_fstop = 1.0; cam_d.dof.keyframe_insert('aperture_fstop', frame=205)
 
 # ---------- render ----------
 r = sc.render
@@ -425,12 +447,12 @@ for eng in ('BLENDER_EEVEE', 'BLENDER_EEVEE_NEXT'):
     except Exception:
         pass
 try:
-    sc.eevee.taa_render_samples = 32
+    sc.eevee.taa_render_samples = 64
     sc.eevee.use_raytracing = True
 except Exception: pass
-r.resolution_x, r.resolution_y = 1280, 800
+r.resolution_x, r.resolution_y = 1600, 1000
 r.resolution_percentage = int(argv[2]) if len(argv) > 2 else 100
-r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 90
+r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 95
 sc.view_settings.view_transform = 'Standard'
 try: sc.view_settings.look = 'Medium High Contrast'
 except Exception: pass

@@ -38,15 +38,14 @@
   /* HERO: la lampara — la luce resta ferma sul fuoco della barca, e tremola come una fiamma */
   if(hero){
     const ph=$('.ph.lit',hero), hz=$('.hz',hero);
-    const IW=1200,IH=1800,FX=.354,FY=.359; // posizione del fuoco nella foto
-    let fx=0,fy=0;
-    function place(){if(!ph)return;const W=ph.offsetWidth,H=ph.offsetHeight;const s=Math.max(W/IW,H/IH),dw=IW*s,dh=IH*s;
+    let IW,IH,FX,FY,fx=0,fy=0; // posizione del fuoco nella foto
+    function place(){if(!ph)return;const v=innerWidth<=640;IW=v?941:1536;IH=v?1672:1024;FX=v?.247:.541;FY=v?.235:.392;const W=ph.offsetWidth,H=ph.offsetHeight;const s=Math.max(W/IW,H/IH),dw=IW*s,dh=IH*s;
       const bp=getComputedStyle(ph).backgroundPosition.split(' ').map(v=>parseFloat(v)/100);
       fx=(W-dw)*bp[0]+FX*dw;fy=(H-dh)*bp[1]+FY*dh;
       hero.style.setProperty('--x',fx+'px');hero.style.setProperty('--y',fy+'px');
       hero.style.setProperty('--gx',fx+'px');hero.style.setProperty('--gy',(fy+hz.offsetTop)+'px');}
     place();addEventListener('resize',place);addEventListener('load',place);
-    const base=mob?210:330;const t0=performance.now();
+    const base=mob?170:280;const t0=performance.now();
     (function loop(now){const t=(now-t0)/1000;
       const f=1+.05*Math.sin(t*7.3)+.035*Math.sin(t*13.1+1)+.025*Math.sin(t*3.1);
       hero.style.setProperty('--rad',(base*f).toFixed(1)+'px');

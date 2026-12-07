@@ -67,7 +67,7 @@ section{position:relative}
 
 /* HERO — la lampara che illumina la sala */
 .hero{height:100svh;min-height:640px;position:relative;overflow:hidden;background:var(--abisso);color:var(--crema);--x:62%;--y:42%}
-.hero .ph{position:absolute;inset:0;background:url(../foto/hero-lampara.webp) center/cover no-repeat}
+.hero .ph{position:absolute;inset:0;background:url(../foto/hero-lago.webp) center/cover no-repeat}
 .hero .ph.base{filter:grayscale(1) brightness(.32) sepia(.35) hue-rotate(170deg) saturate(2.2)}
 .hero .ph.lit{-webkit-mask:radial-gradient(circle var(--rad,340px) at var(--x) var(--y),#000 0%,rgba(0,0,0,.85) 30%,transparent 72%);mask:radial-gradient(circle var(--rad,340px) at var(--x) var(--y),#000 0%,rgba(0,0,0,.85) 30%,transparent 72%);filter:saturate(1.08) brightness(1.04)}
 .hero .glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 520px at var(--x) var(--y),rgba(242,180,92,.22),transparent 60%);mix-blend-mode:screen}
