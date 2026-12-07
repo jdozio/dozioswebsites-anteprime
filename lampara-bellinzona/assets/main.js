@@ -121,7 +121,7 @@
     const fo=$('.forno');
     if(fo){
       const cv=$('#forno-seq',fo), g=cv.getContext('2d'), steps=$$('.steps li',fo), bar=$('.bar span',fo), ld=$('.loading-seq',fo);
-      const N=110, dir=(innerWidth<700?'seq/s/':'seq/'), imgs=new Array(N);let target=0,pos=0,loaded=0;
+      const N=220, dir=(innerWidth<700?'seq/s/':'seq/'), imgs=new Array(N);let target=0,pos=0,loaded=0;
       const src=i=>dir+'p_'+String(i+1).padStart(3,'0')+'.webp';
       const ok=k=>imgs[k]&&imgs[k].complete&&imgs[k].naturalWidth;
       function near(i){let k=i;while(k>0&&!ok(k))k--;return ok(k)?imgs[k]:null}
@@ -145,7 +145,7 @@
       new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){for(let s=8;s>=1;s=s>>1)for(let i=0;i<N;i+=s)load(i);o.disconnect()}},{rootMargin:'150% 0px'}).observe(fo);
       addEventListener('resize',size);size();
       (function tick(){const d=target-pos;if(Math.abs(d)>.01){pos+=d*.16;paint(pos)}requestAnimationFrame(tick)})();
-      const WS=[0,.05,.155,.36,.47,.74];
+      const WS=[0,.05,.16,.36,.58,.8];
       ST.create({trigger:fo,start:'top top',end:'+='+(mob?320:380)+'%',pin:true,scrub:true,onUpdate:s=>{const p=s.progress;target=p*(N-1);
         let k=0;WS.forEach((w,i)=>{if(p>=w)k=i});
         steps.forEach((li,i)=>{li.classList.toggle('on',i===k);li.classList.toggle('done',i<k)});bar.style.transform='scaleX('+p+')'}});
