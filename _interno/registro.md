@@ -171,3 +171,8 @@ Nessun sito trovato per tutte le altre. "The Jungle Club" (thejungleclub.ch) è 
 - Elemento firma: il grappolo del logo (10 acini 4-3-2-1) che si compone nell'hero + riflesso di luce sulla foto "vini con riflessi".
 - Foto: tutte dal loro sito, solo ridimensionate (nessun ritaglio dei file, nessun ritocco); produttori: esclusa la foto di Andrea Felici (bambini) e la voce "Uvarara".
 - DA FARE: domande a Dataforce (lista nel messaggio a Jacopo).
+
+## La Lampara Bellinzona — dic 2026
+- Ristorante Pizzeria Grill, Via H. Guisan 3. Hanno già un sito (lalampara.ch) ma Jacopo lo vuole rifare: troppo semplice.
+- Anteprima: /lampara-bellinzona/ (home + menu.html). Dossier: _interno/lampara/LAMPARA.md
+- Elemento firma: luce della lampara che illumina la sala nell'hero + timone del logo che gira con lo scroll.
