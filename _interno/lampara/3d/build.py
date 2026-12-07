@@ -59,9 +59,9 @@ mp.inputs['Scale'].default_value = (4, 4, 4)
 ti = N(nt, 'ShaderNodeTexImage', (-500, 0)); ti.image = img('D5-ulivo.png')
 L(nt, tc.outputs['UV'], mp.inputs[0]); L(nt, mp.outputs[0], ti.inputs[0])
 mul = N(nt, 'ShaderNodeMix', (200, 0)); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'
-mul.inputs['Factor'].default_value = 1; mul.inputs['B'].default_value = (0.13, 0.1, 0.08, 1)
+mul.inputs['Factor'].default_value = 1; mul.inputs['B'].default_value = (0.05, 0.038, 0.03, 1)
 L(nt, ti.outputs[0], mul.inputs['A']); L(nt, mul.outputs['Result'], b.inputs['Base Color'])
-b.inputs['Roughness'].default_value = 0.45
+b.inputs['Roughness'].default_value = 0.62
 table.data.materials.append(m)
 
 # ---------- pala (sagoma dalla foto A) ----------
@@ -87,7 +87,7 @@ ia = N(nt, 'ShaderNodeTexImage', (-400, 0)); ia.image = img('A-cruda.png'); ia.e
 L(nt, uv.outputs[0], ia.inputs[0]); L(nt, ia.outputs[0], b.inputs['Base Color'])
 b.inputs['Roughness'].default_value = 0.5
 peel.data.materials.append(m)
-m2, nt2, b2, o2 = new_mat('PalaBordo'); b2.inputs['Base Color'].default_value = (0.2, 0.1, 0.04, 1); b2.inputs['Roughness'].default_value = 0.55
+m2, nt2, b2, o2 = new_mat('PalaBordo'); b2.inputs['Base Color'].default_value = (0.09, 0.045, 0.02, 1); b2.inputs['Roughness'].default_value = 0.55
 peel.data.materials.append(m2)
 for p in me.polygons: p.use_smooth = False
 
@@ -260,7 +260,7 @@ for ob in (dome, face_o, cut):
 # materiali forno
 def brick_mat(name, dark):
     m, nt, b, o = new_mat(name)
-    tc = N(nt, 'ShaderNodeTexCoord', (-900, 0)); mp = N(nt, 'ShaderNodeMapping', (-700, 0)); mp.inputs['Scale'].default_value = (5, 5, 5)
+    tc = N(nt, 'ShaderNodeTexCoord', (-900, 0)); mp = N(nt, 'ShaderNodeMapping', (-700, 0)); mp.inputs['Scale'].default_value = (2.4, 2.4, 2.4)
     ti = N(nt, 'ShaderNodeTexImage', (-500, 0)); ti.image = img('D6-mattoni.png'); ti.projection = 'BOX'; ti.projection_blend = 0.3
     L(nt, tc.outputs['Object'], mp.inputs[0]); L(nt, mp.outputs[0], ti.inputs[0])
     mu = N(nt, 'ShaderNodeMix', (0, 0)); mu.data_type = 'RGBA'; mu.blend_type = 'MULTIPLY'; mu.inputs['Factor'].default_value = 1
@@ -269,7 +269,7 @@ def brick_mat(name, dark):
     bp = N(nt, 'ShaderNodeBump', (300, -300)); bp.inputs['Strength'].default_value = 0.5; L(nt, bw.outputs[0], bp.inputs['Height']); L(nt, bp.outputs[0], b.inputs['Normal'])
     b.inputs['Roughness'].default_value = 0.85
     return m
-mb_out = brick_mat('Mattoni', 0.75); mb_in = brick_mat('MattoniDentro', 0.35)
+mb_out = brick_mat('Mattoni', 0.55); mb_in = brick_mat('MattoniDentro', 0.22)
 dome.data.materials.append(mb_out); dome.data.materials.append(mb_in)
 face_o.data.materials.append(mb_out)
 m, nt, b, o = new_mat('Ottone'); b.inputs['Base Color'].default_value = (0.85, 0.62, 0.28, 1); b.inputs['Metallic'].default_value = 1; b.inputs['Roughness'].default_value = 0.25
@@ -281,7 +281,7 @@ vn = N(nt, 'ShaderNodeTexVoronoi', (-600, -300)); vn.inputs['Scale'].default_val
 cr = N(nt, 'ShaderNodeValToRGB', (-300, -300)); cr.color_ramp.elements[0].position = 0.0; cr.color_ramp.elements[0].color = (1, 0.25, 0.02, 1)
 cr.color_ramp.elements[1].position = 0.08; cr.color_ramp.elements[1].color = (0, 0, 0, 1)
 L(nt, vn.outputs['Distance'], cr.inputs[0]); L(nt, cr.outputs[0], b.inputs['Emission Color'])
-fv = drv_value(nt, 'fire', (-300, -600)); em = N(nt, 'ShaderNodeMath', (0, -600), operation='MULTIPLY'); em.inputs[1].default_value = 12
+fv = drv_value(nt, 'fire', (-300, -600)); em = N(nt, 'ShaderNodeMath', (0, -600), operation='MULTIPLY'); em.inputs[1].default_value = 5
 L(nt, fv.outputs[0], em.inputs[0]); L(nt, em.outputs[0], b.inputs['Emission Strength'])
 for k in range(5):
     bpy.ops.mesh.primitive_cylinder_add(radius=0.03 + random.random() * 0.01, depth=0.26, location=(random.uniform(-0.06, 0.06), random.uniform(-0.08, 0.08), 0.03 + (k > 2) * 0.05),
@@ -304,7 +304,7 @@ el[0].position = 0.42; el[0].color = (0, 0, 0, 1); el[1].position = 0.95; el[1].
 e1 = el.new(0.6); e1.color = (0.9, 0.18, 0.01, 1)
 L(nt, mx2.outputs[0], ramp.inputs[0])
 emis = N(nt, 'ShaderNodeEmission', (200, 200)); L(nt, ramp.outputs[0], emis.inputs['Color'])
-fv = drv_value(nt, 'fire', (0, -100)); st = N(nt, 'ShaderNodeMath', (200, -100), operation='MULTIPLY'); st.inputs[1].default_value = 9
+fv = drv_value(nt, 'fire', (0, -100)); st = N(nt, 'ShaderNodeMath', (200, -100), operation='MULTIPLY'); st.inputs[1].default_value = 3.2
 L(nt, fv.outputs[0], st.inputs[0]); L(nt, st.outputs[0], emis.inputs['Strength'])
 tr = N(nt, 'ShaderNodeBsdfTransparent', (200, 400))
 al = N(nt, 'ShaderNodeMath', (200, 0), operation='GREATER_THAN'); al.inputs[1].default_value = 0.47; L(nt, mx2.outputs[0], al.inputs[0])
@@ -325,9 +325,9 @@ for k, (pos, pw) in enumerate([((-0.25, 0.1, 0.12), 1), ((-0.1, 0.05, 0.25), 0.6
 def area(name, loc, rot, power, color, size):
     ld = bpy.data.lights.new(name, 'AREA'); ld.energy = power; ld.color = color; ld.size = size
     lo = bpy.data.objects.new(name, ld); sc.collection.objects.link(lo); lo.location = loc; lo.rotation_euler = rot; return ld
-key = area('Key', (-0.9, -0.6, 1.1), (math.radians(40), math.radians(-35), 0), 160, (1, 0.86, 0.7), 1.2)
-rimL = area('Rim', (0.8, 0.9, 0.6), (math.radians(-60), math.radians(40), 0), 40, (0.7, 0.8, 1), 0.8)
-fill = area('Fill', (0.6, -1.0, 0.5), (math.radians(65), math.radians(25), 0), 20, (1, 0.9, 0.8), 1.5)
+key = area('Key', (-0.9, -0.5, 0.9), (math.radians(50), math.radians(-42), 0), 55, (1, 0.84, 0.66), 0.6)
+rimL = area('Rim', (0.8, 0.9, 0.6), (math.radians(-60), math.radians(40), 0), 22, (0.75, 0.82, 1), 0.8)
+fill = area('Fill', (0.6, -1.0, 0.5), (math.radians(65), math.radians(25), 0), 6, (1, 0.9, 0.8), 1.5)
 w = bpy.data.worlds.new('W'); sc.world = w; w.use_nodes = True
 w.node_tree.nodes['Background'].inputs[0].default_value = (0.006, 0.004, 0.003, 1); w.node_tree.nodes['Background'].inputs[1].default_value = 1
 
@@ -351,9 +351,9 @@ def kl(ob, frame, loc):
     ob.location = loc; ob.keyframe_insert('location', frame=frame)
 
 # camera e mira
-CAM = [(1, (0.05, -0.62, 0.56), (0, 0, 0)),
-       (55, (0.16, -0.52, 0.50), (0, 0.0, 0.0)),
-       (80, (0.10, -0.62, 0.50), (0, 0.05, 0.02)),
+CAM = [(1, (0.04, -0.40, 0.40), (0, 0.01, 0)),
+       (55, (0.12, -0.36, 0.36), (0, 0.01, 0.0)),
+       (80, (0.10, -0.55, 0.45), (0, 0.05, 0.02)),
        (100, (0.0, -0.95, 0.46), (0, 0.55, 0.08)),
        (126, (0.0, -0.05, 0.30), (0, 0.92, 0.05)),
        (160, (0.0, 0.08, 0.26), (0, 0.95, 0.04)),
@@ -395,9 +395,9 @@ for n_, i in enumerate(order):
 for ld, pw in lights:
     for f_ in range(1, 221, 3):
         fv_ = 0 if f_ < 84 else min(1, (f_ - 84) / 20) * (1 if f_ < 178 else max(0.15, 1 - (f_ - 178) / 22))
-        ld.energy = pw * 140 * fv_ * (0.8 + 0.4 * random.random()); ld.keyframe_insert('energy', frame=f_)
+        ld.energy = pw * 32 * fv_ * (0.8 + 0.4 * random.random()); ld.keyframe_insert('energy', frame=f_)
 # luce principale che si abbassa quando si entra nel forno
-key.keyframe_insert('energy', frame=100); key.energy = 40; key.keyframe_insert('energy', frame=126); key.keyframe_insert('energy', frame=160); key.energy = 160; key.keyframe_insert('energy', frame=186)
+key.keyframe_insert('energy', frame=82); key.energy = 10; key.keyframe_insert('energy', frame=104); key.keyframe_insert('energy', frame=168); key.energy = 55; key.keyframe_insert('energy', frame=192)
 # messa a fuoco finale: il forno si sfoca
 cam_d.dof.aperture_fstop = 2.8; cam_d.dof.keyframe_insert('aperture_fstop', frame=184); cam_d.dof.aperture_fstop = 1.0; cam_d.dof.keyframe_insert('aperture_fstop', frame=205)
 
@@ -415,9 +415,10 @@ except Exception: pass
 r.resolution_x, r.resolution_y = 1600, 1000
 r.resolution_percentage = int(argv[2]) if len(argv) > 2 else 100
 r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 90
-sc.view_settings.view_transform = 'AgX'
-try: sc.view_settings.look = 'AgX - Medium High Contrast'
+sc.view_settings.view_transform = 'Standard'
+try: sc.view_settings.look = 'Medium High Contrast'
 except Exception: pass
+sc.view_settings.exposure = -0.15
 # bagliore sul fuoco (compositor, Blender 5)
 try:
     tree = bpy.data.node_groups.new('Comp', 'CompositorNodeTree')
