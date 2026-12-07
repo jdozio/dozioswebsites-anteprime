@@ -5,6 +5,14 @@ Orari: lun–ven 07–24, sab–dom 10–24 · IG @ristorante_lalampara · FB La
 Titolari "nuovo corso": José (A Coruña) e Roberto (Irpinia). Nessuna loro foto usata.
 Sito attuale: lalampara.ch (WordPress/Divi). Jacopo: "troppo semplice per il loro concept".
 
+## Versione 4 (7 dic 2026, sera) — pizza "da spot"
+- Pizza: scena composta dal vivo nel browser (assets/pizza-spot.js + assets/forno.css), livelli in pz2/ (scena.json = posizioni).
+  Fonti: _interno/lampara/gpt2 (11 immagini ChatGPT: impasto, pomodoro, cotta, margherita, mozzarella cruda, basilico, fusa, fiamme, braci, fumo, pala), ingrandite x4 con Real-ESRGAN (gpt2hd, workflow upscale.yml).
+  Rigenerare i livelli: python3 _interno/lampara/pz2-prep.py <gpt2hd> <uscita> (le misure si leggono da gpt2).
+  Rimossi i fotogrammi Blender (seq/). Pagina di prova: prova-pizza.html.
+- Apertura: foto ChatGPT del lago di notte (foto/hero-lago*.webp).
+- Jacopo preferiva come "sceneggiatura" la versione Blender col forno, ma ha scelto questa per tempo.
+
 ## Versione 3 (7 dic 2026, pomeriggio)
 - Stile: legno scuro (img/legno.webp da D5 ulivo), ottone, cornici con ribattini, blu solo nella sezione A Coruña/Irpinia. File: assets/legno.css.
 - Luce dell'apertura ferma sul fuoco della barca (tremola). Orologio della giornata a passi di 30 min.
