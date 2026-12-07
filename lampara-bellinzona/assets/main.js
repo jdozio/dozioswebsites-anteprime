@@ -35,19 +35,22 @@
   addEventListener('scroll',onScroll,{passive:true});onScroll();
   helm&&helm.addEventListener('click',()=>lenis?lenis.scrollTo(0,{duration:1.6}):scrollTo({top:0,behavior:'smooth'}));
 
-  /* HERO: la lampara — la luce segue il cursore e, da sola, va alla deriva */
+  /* HERO: la lampara — la luce resta ferma sul fuoco della barca, e tremola come una fiamma */
   if(hero){
-    let tx=mob?46:62,ty=mob?24:36,cx=tx,cy=ty,last=0,t0=performance.now();
-    hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*100;ty=(e.clientY-r.top)/r.height*100;last=performance.now();const h=$('.hint',hero);h&&(h.style.opacity=0)});
-    hero.style.setProperty('--rad',mob?'240px':'380px');
-    (function loop(now){
-      if(now-last>2200){const t=(now-t0)/1000;
-        tx=(mob?44:58)+Math.sin(t*.35)*14+Math.sin(t*.9)*3;
-        ty=(mob?26:36)+Math.cos(t*.27)*(mob?7:10);}
-      cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;
-      hero.style.setProperty('--x',cx+'%');hero.style.setProperty('--y',cy+'%');
-      if(!reduce) requestAnimationFrame(loop);
-    })(performance.now());
+    const ph=$('.ph.lit',hero), hz=$('.hz',hero);
+    const IW=1200,IH=1800,FX=.354,FY=.359; // posizione del fuoco nella foto
+    let fx=0,fy=0;
+    function place(){if(!ph)return;const W=ph.offsetWidth,H=ph.offsetHeight;const s=Math.max(W/IW,H/IH),dw=IW*s,dh=IH*s;
+      const bp=getComputedStyle(ph).backgroundPosition.split(' ').map(v=>parseFloat(v)/100);
+      fx=(W-dw)*bp[0]+FX*dw;fy=(H-dh)*bp[1]+FY*dh;
+      hero.style.setProperty('--x',fx+'px');hero.style.setProperty('--y',fy+'px');
+      hero.style.setProperty('--gx',fx+'px');hero.style.setProperty('--gy',(fy+hz.offsetTop)+'px');}
+    place();addEventListener('resize',place);addEventListener('load',place);
+    const base=mob?210:330;const t0=performance.now();
+    (function loop(now){const t=(now-t0)/1000;
+      const f=1+.05*Math.sin(t*7.3)+.035*Math.sin(t*13.1+1)+.025*Math.sin(t*3.1);
+      hero.style.setProperty('--rad',(base*f).toFixed(1)+'px');
+      if(!reduce) requestAnimationFrame(loop);})(performance.now());
   }
 
   /* apertura */
@@ -98,7 +101,7 @@
       function upd(p){
         sky(p);day.style.setProperty('--st',clamp((p-.66)/.2));
         day.classList.toggle('night',p>.6);
-        const mins=Math.round((7*60+p*17*60)/15)*15, H=Math.floor(mins/60);
+        const mins=Math.round((7*60+p*17*60)/30)*30, H=Math.floor(mins/60);
         hh.textContent=String(H).padStart(2,'0');mm.textContent=String(mins%60).padStart(2,'0');
         const pt=path.getPointAtLength(L*p);sun.setAttribute('cx',pt.x);sun.setAttribute('cy',pt.y);
         sun.style.fill=p>.66?'#F3ECE0':'';

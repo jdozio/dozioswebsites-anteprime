@@ -17,7 +17,7 @@ body:not(.loading) .loader{opacity:0;visibility:hidden}
 /* HERO v2 */
 .hero2{background:#010509}
 .hero2 .hz{position:absolute;inset:-4% 0 0;will-change:transform}
-.hero2 .ph{background-image:url(../foto/hero-lampara.webp);background-position:50% 34%}
+.hero2 .ph{background-image:url(../foto/hero-lampara.webp);background-position:50% 30%}
 .hero2 .ph.base{filter:brightness(.42) saturate(.7) contrast(1.05)}
 .hero2 .ph.lit{filter:brightness(1.12) saturate(1.15)}
 .hero2 .veil{background:linear-gradient(90deg,rgba(1,5,9,.86) 0%,rgba(1,5,9,.5) 40%,rgba(1,5,9,.05) 70%),linear-gradient(0deg,rgba(1,5,9,.85),transparent 40%)}
@@ -238,3 +238,6 @@ body:not(.loading) .loader{opacity:0;visibility:hidden}
   .v2 .rv,.hero2 .h-rise{opacity:1;transform:none}
   .hero2 h1 .ln>span,.wsplit .wd>span{transform:none}
 }
+
+.hero2 .glow{background:radial-gradient(circle calc(var(--rad,330px)*1.6) at var(--gx,50%) var(--gy,40%),rgba(242,160,70,.26),transparent 60%)}
+.hero2 .hint{display:none}
