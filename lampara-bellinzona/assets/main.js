@@ -117,36 +117,56 @@
     if(hs){const tr=$('.hs-track',hs);const dist=()=>Math.max(0,tr.scrollWidth-innerWidth);
       G.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:hs,start:'top top',end:()=>'+='+dist(),pin:true,scrub:true,invalidateOnRefresh:true}})}
 
-    /* PIZZA: sequenza di fotogrammi legata allo scorrimento */
+    /* PIZZA: pizza renderizzata (sfondo trasparente) sopra le foto del forno */
     const fo=$('.forno');
     if(fo){
       const cv=$('#forno-seq',fo), g=cv.getContext('2d'), steps=$$('.steps li',fo), bar=$('.bar span',fo), ld=$('.loading-seq',fo);
-      const N=220, dir=(innerWidth<700?'seq/s/':'seq/'), imgs=new Array(N);let target=0,pos=0,loaded=0;
-      const src=i=>dir+'p_'+String(i+1).padStart(3,'0')+'.webp';
+      const small=innerWidth<700, N=150, dir=small?'pz/s/':'pz/', imgs=new Array(N);let target=0,pos=0,loaded=0;
+      const bgF=new Image(), bgG=new Image();bgF.src='foto/forno-fuori'+(small?'-s':'')+'.webp';bgG.src='foto/forno-dentro'+(small?'-s':'')+'.webp';
+      const C=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), E=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, L=(a,b,t)=>a+(b-a)*t;
       const ok=k=>imgs[k]&&imgs[k].complete&&imgs[k].naturalWidth;
-      function near(i){let k=i;while(k>0&&!ok(k))k--;return ok(k)?imgs[k]:null}
-      function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=r.width*d;cv.height=r.height*d;paint(pos)}
-      function put(im,a){const cw=cv.width,ch=cv.height,iw=im.naturalWidth,ih=im.naturalHeight;g.globalAlpha=a;
-        if(cw/ch<1){const s=cw/(iw*.64),w=iw*s,h=ih*s;g.drawImage(im,(cw-w)/2,ch*.36-h/2,w,h)}
-        else if(innerWidth<1020){const s=Math.max(cw/iw,ch/ih),w=iw*s,h=ih*s;g.drawImage(im,(cw-w)*.5,(ch-h)*.5,w,h)}
-        else{const s=Math.min(ch*.92/ih,cw*.62/iw),w=iw*s,h=ih*s,x=cw-w-cw*.04,y=(ch-h)*.55;g.drawImage(im,x,y,w,h);
-          if(a===1||a>.99){}}g.globalAlpha=1}
-      function frameRect(im){const cw=cv.width,ch=cv.height,iw=im.naturalWidth,ih=im.naturalHeight,s=Math.min(ch*.92/ih,cw*.62/iw),w=iw*s,h=ih*s;return[cw-w-cw*.04,(ch-h)*.55,w,h]}
-      function paint(p){const i=Math.floor(p),f=p-i,A=near(i),B=ok(i+1)?imgs[i+1]:null;if(!A)return;
-        const cw=cv.width,ch=cv.height;g.fillStyle='#0a0705';g.fillRect(0,0,cw,ch);put(A,1);if(B&&f>.02)put(B,f);
-        if(cw/ch>=1&&innerWidth>=1020){const [x,y,w,h]=frameRect(A),c='10,7,5',e=Math.min(w,h)*.16;
-          let gr=g.createLinearGradient(x,0,x+e,0);gr.addColorStop(0,'rgba('+c+',1)');gr.addColorStop(1,'rgba('+c+',0)');g.fillStyle=gr;g.fillRect(x-1,y,e,h);
-          gr=g.createLinearGradient(x+w,0,x+w-e,0);gr.addColorStop(0,'rgba('+c+',1)');gr.addColorStop(1,'rgba('+c+',0)');g.fillStyle=gr;g.fillRect(x+w-e,y,e+1,h);
-          gr=g.createLinearGradient(0,y,0,y+e);gr.addColorStop(0,'rgba('+c+',1)');gr.addColorStop(1,'rgba('+c+',0)');g.fillStyle=gr;g.fillRect(x,y-1,w,e);
-          gr=g.createLinearGradient(0,y+h,0,y+h-e);gr.addColorStop(0,'rgba('+c+',1)');gr.addColorStop(1,'rgba('+c+',0)');g.fillStyle=gr;g.fillRect(x,y+h-e,w,e+1)}
-        if(cw/ch<1){const h=cw/(A.naturalWidth*.64)*A.naturalHeight,y0=ch*.36-h/2;const gr=g.createLinearGradient(0,y0,0,y0+h);gr.addColorStop(0,'rgba(10,7,5,1)');gr.addColorStop(.12,'rgba(10,7,5,0)');gr.addColorStop(.88,'rgba(10,7,5,0)');gr.addColorStop(1,'rgba(10,7,5,1)');g.fillStyle=gr;g.fillRect(0,y0-1,cw,h+2)}}
-      function load(i){if(imgs[i])return;const im=new Image();im.decoding='async';im.onload=()=>{loaded++;if(Math.abs(i-pos)<2)paint(pos);if(loaded>=N*.98&&ld)ld.style.opacity=0};im.src=src(i);imgs[i]=im}
-      load(0);
-      new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){for(let s=8;s>=1;s=s>>1)for(let i=0;i<N;i+=s)load(i);o.disconnect()}},{rootMargin:'150% 0px'}).observe(fo);
+      function near(i){i=Math.max(0,Math.min(N-1,i));let k=i;while(k>0&&!ok(k))k--;return ok(k)?imgs[k]:null}
+      function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=r.width*d;cv.height=r.height*d;paint()}
+      function cover(im,cx,cy,z,a){if(!im.naturalWidth||a<=0)return;const cw=cv.width,ch=cv.height,s=Math.max(cw/im.naturalWidth,ch/im.naturalHeight)*z,w=im.naturalWidth*s,h=im.naturalHeight*s;
+        g.globalAlpha=a;g.drawImage(im,cw/2-cx*w+(cx-.5)*cw*(1-1/z)*0+ (cw*.5-cw*.5),ch/2-cy*h,w,h);g.globalAlpha=1;return{x:cw/2-cx*w,y:ch/2-cy*h,w,h}}
+      // posizioni nelle foto: bocca del forno (fuori) e piano di cottura (dentro)
+      const MOUTH=[.5,.66], FLOOR=[.5,.8];
+      function frameAt(p){ // fotogramma 3D in base allo scorrimento
+        if(p<.36) return C(p/.36)*59;
+        if(p<.5) return 59;
+        if(p<.75) return 60+C((p-.5)/.25)*49;
+        return 110+C((p-.75)/.25)*39;}
+      function paint(){const p=pos, cw=cv.width, ch=cv.height;g.clearRect(0,0,cw,ch);
+        const gr=g.createRadialGradient(cw*.5,ch*.55,10,cw*.5,ch*.55,Math.max(cw,ch)*.75);gr.addColorStop(0,'#2a1b11');gr.addColorStop(1,'#0a0705');g.fillStyle=gr;g.fillRect(0,0,cw,ch);
+        const e=E(C((p-.34)/.16)), into=E(C((p-.47)/.07)), x=E(C((p-.74)/.12));
+        // foto del forno: da fuori si avvicina alla bocca, poi dentro con le fiamme
+        if(e>0&&into<1){const z=1+e*.9;const s=Math.max(cw/bgF.naturalWidth,ch/bgF.naturalHeight)*z;if(bgF.naturalWidth){const w=bgF.naturalWidth*s,h=bgF.naturalHeight*s;
+          const ox=cw/2-MOUTH[0]*w+ (MOUTH[0]-.5)*0, oy=ch*L(.5,.62,e)-MOUTH[1]*h;g.globalAlpha=e*(1-into);g.drawImage(bgF,ox,oy,w,h);g.globalAlpha=1}}
+        if(into>0&&x<1&&bgG.naturalWidth){const z=1.08+.06*Math.sin(p*20);const s=Math.max(cw/bgG.naturalWidth,ch/bgG.naturalHeight)*z,w=bgG.naturalWidth*s,h=bgG.naturalHeight*s;
+          g.globalAlpha=into*(1-x);g.drawImage(bgG,cw/2-FLOOR[0]*w,ch*.62-FLOOR[1]*h*.78,w,h);
+          const fl=.18+.1*Math.sin(performance.now()/90)+.06*Math.sin(performance.now()/37);g.globalCompositeOperation='lighter';g.globalAlpha=into*(1-x)*fl;
+          const og=g.createRadialGradient(cw*.25,ch*.55,10,cw*.25,ch*.55,cw*.8);og.addColorStop(0,'rgba(255,120,40,.9)');og.addColorStop(1,'rgba(255,120,40,0)');g.fillStyle=og;g.fillRect(0,0,cw,ch);
+          g.globalCompositeOperation='source-over';g.globalAlpha=1}
+        // la pizza
+        const fi=frameAt(p),A=near(Math.floor(fi)),B=ok(Math.floor(fi)+1)?imgs[Math.floor(fi)+1]:null,f=fi-Math.floor(fi);
+        if(A){const base=Math.min(cw/A.naturalWidth,ch/A.naturalHeight)*1.02;
+          let sc=1,cx=.5,cy=.5;
+          if(p>=.34&&p<.5){sc=L(1,.5,e);cy=L(.5,.6,e)}
+          if(p>=.5&&p<.74){sc=.56;cy=.6}
+          if(p>=.74){sc=L(.56,1,x);cy=L(.6,.5,x)}
+          const w=A.naturalWidth*base*sc,h=A.naturalHeight*base*sc,X=cw*cx-w/2,Y=ch*cy-h/2;
+          g.drawImage(A,X,Y,w,h);if(B&&f>.03){g.globalAlpha=f;g.drawImage(B,X,Y,w,h);g.globalAlpha=1}}
+        // vignettatura
+        const vg=g.createRadialGradient(cw/2,ch/2,Math.min(cw,ch)*.35,cw/2,ch/2,Math.max(cw,ch)*.75);vg.addColorStop(0,'rgba(10,7,5,0)');vg.addColorStop(1,'rgba(10,7,5,.75)');g.fillStyle=vg;g.fillRect(0,0,cw,ch);
+      }
+      function load(i){if(imgs[i])return;const im=new Image();im.decoding='async';im.onload=()=>{loaded++;if(Math.abs(i-frameAt(pos))<2)paint();if(loaded>=N*.98&&ld)ld.style.opacity=0};im.src=dir+'p_'+String(i+1).padStart(3,'0')+'.webp';imgs[i]=im}
+      load(0);bgF.onload=bgG.onload=()=>paint();
+      new IntersectionObserver((en,o)=>{if(en[0].isIntersecting){for(let s=8;s>=1;s=s>>1)for(let i=0;i<N;i+=s)load(i);o.disconnect()}},{rootMargin:'150% 0px'}).observe(fo);
       addEventListener('resize',size);size();
-      (function tick(){const d=target-pos;if(Math.abs(d)>.01){pos+=d*.16;paint(pos)}requestAnimationFrame(tick)})();
-      const WS=[0,.05,.16,.36,.58,.8];
-      ST.create({trigger:fo,start:'top top',end:'+='+(mob?320:380)+'%',pin:true,scrub:true,onUpdate:s=>{const p=s.progress;target=p*(N-1);
+      let vis=false;new IntersectionObserver(en=>vis=en[0].isIntersecting).observe(fo);
+      (function tick(){const d=target-pos;if(Math.abs(d)>.0004){pos+=d*.14;paint()}else if(vis&&pos>.46&&pos<.76)paint();requestAnimationFrame(tick)})();
+      const WS=[0,.03,.14,.36,.5,.76];
+      ST.create({trigger:fo,start:'top top',end:'+='+(mob?320:380)+'%',pin:true,scrub:true,onUpdate:s=>{const p=s.progress;target=p;
         let k=0;WS.forEach((w,i)=>{if(p>=w)k=i});
         steps.forEach((li,i)=>{li.classList.toggle('on',i===k);li.classList.toggle('done',i<k)});bar.style.transform='scaleX('+p+')'}});
     }

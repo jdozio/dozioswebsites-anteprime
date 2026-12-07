@@ -227,25 +227,29 @@
   </div>
 </section>
 
-<!-- PIZZA: dal banco al forno (sequenza renderizzata in Blender) -->
+<!-- PIZZA: dal banco al forno -->
 <section class="forno" id="pizza">
   <div class="forno-in">
-    <canvas id="forno-seq" aria-label="Una pizza che viene condita, entra nel forno a legna ed esce cotta"></canvas>
-    <div class="shade"></div>
-    <div class="txt">
-      <span class="eyebrow">La pizzeria</span>
-      <h2>Dal banco <em>al forno.</em></h2>
-      <ol class="steps">
-        <li class="on"><b>01</b><div><h4>L'impasto</h4><p>Più impasti, tutti a lunga lievitazione. L'integrale riposa 48 ore.</p></div></li>
-        <li><b>02</b><div><h4>Il pomodoro</h4><p>Steso a mano, dal centro verso il cornicione.</p></div></li>
-        <li><b>03</b><div><h4>Mozzarella e basilico</h4><p>Fior di latte o bufala, basilico fresco, un filo d'olio. Anche senza lattosio, su richiesta.</p></div></li>
-        <li><b>04</b><div><h4>Il forno</h4><p>La pala entra nel forno a legna acceso.</p></div></li>
-        <li><b>05</b><div><h4>La cottura</h4><p>Il cornicione si gonfia e si macchia, la mozzarella si scioglie.</p></div></li>
-        <li><b>06</b><div><h4>Pronta</h4><p>In tavola. O da portare a casa, con fr. 2.– di sconto.</p></div></li>
-      </ol>
+    <div class="wrap forno-grid">
+      <div class="txt">
+        <span class="eyebrow">La pizzeria</span>
+        <h2>Dal banco <em>al forno.</em></h2>
+        <ol class="steps">
+          <li class="on"><b>01</b><div><h4>L'impasto</h4><p>Più impasti, tutti a lunga lievitazione. L'integrale riposa 48 ore.</p></div></li>
+          <li><b>02</b><div><h4>Il pomodoro</h4><p>Steso a mano, dal centro verso il cornicione.</p></div></li>
+          <li><b>03</b><div><h4>Mozzarella e basilico</h4><p>Fior di latte o bufala, basilico fresco, un filo d'olio. Anche senza lattosio, su richiesta.</p></div></li>
+          <li><b>04</b><div><h4>Il forno</h4><p>La pala entra nel forno a legna acceso.</p></div></li>
+          <li><b>05</b><div><h4>La cottura</h4><p>Il cornicione si gonfia e si macchia, la mozzarella si scioglie.</p></div></li>
+          <li><b>06</b><div><h4>Pronta</h4><p>In tavola. O da portare a casa, con fr. 2.– di sconto.</p></div></li>
+        </ol>
+      </div>
+      <div class="stage">
+        <canvas id="forno-seq" aria-label="Una pizza che viene condita, entra nel forno a legna ed esce cotta"></canvas>
+        <span class="rivets"></span>
+        <span class="credit">Animazione di prova</span>
+        <span class="loading-seq">Accendo il forno…</span>
+      </div>
     </div>
-    <span class="credit">Animazione di prova</span>
-    <span class="loading-seq">Accendo il forno…</span>
     <div class="bar"><span></span></div>
   </div>
 </section>
