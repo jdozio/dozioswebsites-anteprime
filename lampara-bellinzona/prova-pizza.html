@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prova pizza · La Lampara</title>
+<meta name="description" content="Ristorante Pizzeria Grill La Lampara, Via Henri Guisan 3, Bellinzona. Gnocchi fatti a mano ogni giorno, pizze a lunga lievitazione, griglia di carne e pesce. Aperti dalle 7 a mezzanotte.">
+<meta name="theme-color" content="#04141F">
+<meta property="og:title" content="La Lampara · Bellinzona">
+<meta property="og:description" content="Ristorante · Pizzeria · Grill nel cuore di Bellinzona.">
+<meta property="og:image" content="foto/hero-lago.webp">
+<link rel="icon" href="img/timone.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..500;1,9..144,200..500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="foto/hero-lago.webp" media="(min-width:641px)">
+<link rel="preload" as="image" href="foto/hero-lago-v.webp" media="(max-width:640px)">
+<link rel="stylesheet" href="assets/style.css?v=11">
+<link rel="stylesheet" href="assets/v2.css?v=11">
+<link rel="stylesheet" href="assets/legno.css?v=11">
+<link rel="stylesheet" href="assets/forno.css?v=1">
+<meta name="robots" content="noindex">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Ristorante Pizzeria Grill La Lampara","address":{"@type":"PostalAddress","streetAddress":"Via Henri Guisan 3","postalCode":"6500","addressLocality":"Bellinzona","addressCountry":"CH"},"telephone":"+41 91 826 21 36","servesCuisine":["Italiana","Pizza","Grill","Pesce"],"openingHours":["Mo-Fr 07:00-24:00","Sa-Su 10:00-24:00"]}</script>
+</head>
+<body class="v2">
+<header class="hdr solid"><div class="wrap"><a class="brand" href="index.html"><span class="wheel" data-spin></span><span><b>LA LAMPARA</b><small>Prova pizza</small></span></a></div></header>
+<main>
+<section class="pad dark" style="padding:140px 0 80px;text-align:center"><div class="wrap"><span class="eyebrow" style="justify-content:center">Prova</span><h2>Scorri <em>verso il basso.</em></h2></div></section>
+<!-- PIZZA: dal banco al forno -->
+<section class="forno" id="pizza">
+  <div class="forno-in">
+    <div class="wrap forno-grid">
+      <div class="txt">
+        <span class="eyebrow">La pizzeria</span>
+        <h2>Dal banco <em>al forno.</em></h2>
+        <ol class="steps">
+          <li class="on"><b>01</b><div><h4>L'impasto</h4><p>Più impasti, tutti a lunga lievitazione. L'integrale riposa 48 ore.</p></div></li>
+          <li><b>02</b><div><h4>Il pomodoro</h4><p>Steso a mano, dal centro verso il cornicione.</p></div></li>
+          <li><b>03</b><div><h4>Mozzarella e basilico</h4><p>Fior di latte o bufala, basilico fresco, un filo d'olio. Anche senza lattosio, su richiesta.</p></div></li>
+          <li><b>04</b><div><h4>Il forno</h4><p>La pala entra nel forno a legna acceso.</p></div></li>
+          <li><b>05</b><div><h4>La cottura</h4><p>Il cornicione si gonfia e si macchia, la mozzarella si scioglie.</p></div></li>
+          <li><b>06</b><div><h4>Pronta</h4><p>In tavola. O da portare a casa, con fr. 2.– di sconto.</p></div></li>
+        </ol>
+      </div>
+      <div class="stage">
+        <canvas id="forno-seq" aria-label="Una pizza che viene condita, entra nel forno a legna ed esce cotta"></canvas>
+        <span class="rivets"></span>
+        <span class="credit">Prova</span>
+        
+      </div>
+    </div>
+    <div class="bar"><span></span></div>
+  </div>
+</section>
+
+<section class="pad dark" style="text-align:center"><div class="wrap"><h2>Fine <em>della prova.</em></h2></div></section>
+</main>
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script>
+<script src="assets/pizza-spot.js?v=1"></script>
+<script>
+(function(){const G=gsap;G.registerPlugin(ScrollTrigger);
+const lenis=new Lenis({lerp:.11});lenis.on('scroll',ScrollTrigger.update);G.ticker.add(t=>lenis.raf(t*1000));G.ticker.lagSmoothing(0);
+const fo=document.querySelector('.forno'),cv=document.getElementById('forno-seq'),steps=[...fo.querySelectorAll('.steps li')],bar=fo.querySelector('.bar span');
+const S=PizzaSpot(cv,'pz2/');S.resize();addEventListener('resize',()=>S.resize());S.start();
+let target=0,pos=0;(function k(){pos+=(target-pos)*.12;S.set(pos);requestAnimationFrame(k)})();
+const WS=[0,.05,.17,.42,.52,.74];const mob=innerWidth<700;
+ScrollTrigger.create({trigger:fo,start:'top top',end:'+='+(mob?360:420)+'%',pin:true,scrub:true,onUpdate:s=>{const p=s.progress;target=p;let k=0;WS.forEach((w,i)=>{if(p>=w)k=i});
+ steps.forEach((li,i)=>{li.classList.toggle('on',i===k);li.classList.toggle('done',i<k)});bar.style.transform='scaleX('+p+')'}});
+})();
+</script>
+</body></html>
