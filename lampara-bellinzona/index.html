@@ -8,15 +8,21 @@
 <meta name="theme-color" content="#04141F">
 <meta property="og:title" content="La Lampara · Bellinzona">
 <meta property="og:description" content="Ristorante · Pizzeria · Grill nel cuore di Bellinzona.">
-<meta property="og:image" content="img/sala-lampada.webp">
+<meta property="og:image" content="foto/hero-lampara-s.webp">
 <link rel="icon" href="img/timone.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..500;1,9..144,200..500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/sala-lampada.webp">
+<link rel="preload" as="image" href="foto/hero-lampara.webp" media="(min-width:700px)">
+<link rel="preload" as="image" href="foto/hero-lampara-s.webp" media="(max-width:699px)">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/v2.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Ristorante Pizzeria Grill La Lampara","address":{"@type":"PostalAddress","streetAddress":"Via Henri Guisan 3","postalCode":"6500","addressLocality":"Bellinzona","addressCountry":"CH"},"telephone":"+41 91 826 21 36","servesCuisine":["Italiana","Pizza","Grill","Pesce"],"openingHours":["Mo-Fr 07:00-24:00","Sa-Su 10:00-24:00"]}</script>
 </head>
-<body>
+<body class="v2 loading">
+
+<div class="loader" aria-hidden="true">
+  <div class="ld-in"><span class="wheel"></span><span class="ld-name">LA LAMPARA</span><span class="ld-glow"></span></div>
+</div>
 
 <header class="hdr">
   <div class="wrap">
@@ -25,10 +31,10 @@
       <span><b>LA LAMPARA</b><small>Bellinzona</small></span>
     </a>
     <nav class="nav">
+      <a href="#giornata">La giornata</a>
       <a href="#cucina">Cucina</a>
       <a href="#pizza">Pizza</a>
       <a href="menu.html">Il menu</a>
-      <a href="#locale">Il locale</a>
       <a href="#dove">Dove siamo</a>
       <a class="btn btn-lamp" href="#prenota">Prenota</a>
     </nav>
@@ -39,115 +45,151 @@
 <main id="top">
 
 <!-- HERO -->
-<section class="hero">
-  <div class="ph base" role="img" aria-label="La sala della Lampara con la lampada accesa e le barchette di legno"></div>
-  <div class="ph lit"></div>
+<section class="hero hero2">
+  <div class="hz">
+    <div class="ph base" role="img" aria-label="Una barca da pesca di notte con la lampara accesa sull'acqua"></div>
+    <div class="ph lit"></div>
+  </div>
   <div class="glow"></div>
   <div class="veil"></div>
   <span class="hint">Muovi la luce</span>
   <div class="wrap in">
-    <span class="eyebrow">Ristorante · Pizzeria · Grill</span>
-    <h1>Una luce accesa <em>nel cuore</em> di Bellinzona.</h1>
-    <p class="sub">Cucina di mare e di terra, gnocchi fatti a mano ogni giorno, pizze a lunga lievitazione e la griglia. Dal caffè del mattino fino a mezzanotte.</p>
-    <div class="ctas">
+    <span class="eyebrow h-rise">Ristorante · Pizzeria · Grill — Bellinzona</span>
+    <h1 class="h-title"><span class="ln"><span>Una luce accesa</span></span><span class="ln"><span><em>nel cuore</em> di Bellinzona.</span></span></h1>
+    <p class="sub h-rise">Cucina di mare e di terra, gnocchi fatti a mano ogni giorno, pizze a lunga lievitazione e la griglia. Dal caffè del mattino fino a mezzanotte.</p>
+    <div class="ctas h-rise">
       <a class="btn btn-lamp" href="#prenota">Prenota un tavolo</a>
       <a class="btn btn-line" href="menu.html">Sfoglia il menu</a>
     </div>
   </div>
+  <div class="scroll-cue" aria-hidden="true"><span></span>Scorri</div>
   <div class="wrap" style="position:absolute;inset:auto 0 0;pointer-events:none">
-    <div class="meta">Via Henri Guisan 3<br>Lun–Ven <b>07–24</b> · Sab–Dom <b>10–24</b></div>
+    <div class="meta h-rise">Via Henri Guisan 3<br>Lun–Ven <b>07–24</b> · Sab–Dom <b>10–24</b></div>
   </div>
 </section>
 
-<!-- INTRO -->
-<section class="pad">
+<!-- MANIFESTO -->
+<section class="manifesto dark">
   <div class="wrap">
-    <div class="intro">
-      <div class="rv">
-        <span class="eyebrow">La Lampara</span>
-        <h2>La luce che <em>richiama</em> al tavolo.</h2>
-      </div>
-      <div class="rv">
-        <p class="lead">La lampara è la lampada che i pescatori accendono di notte sulla barca: una luce calda sull'acqua, che richiama. È nata così, circa trent'anni fa, con un'impronta marinara. Oggi il nuovo corso la porta avanti con innovazione, senza stravolgerne le radici, e con un personale affezionato che conosce i suoi ospiti.</p>
-      </div>
-    </div>
-    <div class="facts rv">
+    <span class="eyebrow">La Lampara</span>
+    <p class="lightup">La lampara è la luce che i pescatori accendono di notte sulla barca: calda, sull'acqua, richiama. La nostra si è accesa circa trent'anni fa a Bellinzona, con un'impronta marinara. Oggi resta accesa dal primo caffè fino a mezzanotte.</p>
+    <div class="facts2">
       <div><b>~30</b><span>anni a Bellinzona</span></div>
-      <div><b>2</b><span>culture, una cucina</span></div>
-      <div><b>7–24</b><span>aperti tutto il giorno</span></div>
+      <div><b>17</b><span>ore aperti, ogni giorno feriale</span></div>
+      <div><b>31</b><span>pizze in carta</span></div>
       <div><b>km 0</b><span>prodotti del territorio</span></div>
     </div>
   </div>
 </section>
 
 <!-- GIORNATA -->
-<section class="pad dark" id="giornata" style="padding-top:clamp(80px,10vw,140px)">
-  <div class="wrap">
-    <div class="day-head rv">
-      <div>
+<section class="day2" id="giornata">
+  <div class="day2-in">
+    <div class="sky"></div>
+    <div class="stars"></div>
+    <div class="wrap day2-grid">
+      <div class="d-left">
         <span class="eyebrow">Una giornata alla Lampara</span>
-        <h2>Dall'alba <em>a mezzanotte.</em></h2>
+        <div class="clock"><span class="hh">07</span><span class="col">:</span><span class="mm">00</span></div>
+        <svg class="arc" viewBox="0 0 400 130" aria-hidden="true">
+          <path d="M10,120 Q200,-40 390,120" class="arc-path"/>
+          <g class="ticks"><circle cx="10" cy="120" r="3"/><circle cx="200" cy="40" r="3"/><circle cx="390" cy="120" r="3"/></g>
+          <circle class="sun" r="9" cx="10" cy="120"/>
+        </svg>
+        <div class="chapters">
+          <article class="ch on">
+            <span class="k">Il mattino · dalle 7</span>
+            <h3>Colazione & caffetteria</h3>
+            <p>Brioche e gipfel con il primo caffè, al bancone o al tavolo. Anche per chi ha intolleranze.</p>
+            <ul class="chips"><li>Caffetteria</li><li>Brioche e gipfel</li><li>Latte di soia</li><li>Senza lattosio</li></ul>
+          </article>
+          <article class="ch">
+            <span class="k">Mezzogiorno</span>
+            <h3>Il menu del giorno</h3>
+            <p>Ogni giorno feriale un menu fisso a pranzo, e il weekend ha i suoi.</p>
+            <dl class="wk"><div><dt>Lun – Ven</dt><dd>Menu fisso del giorno</dd></div><div><dt>Sabato</dt><dd>Menu del mercato</dd></div><div><dt>Domenica</dt><dd>Menu festivo</dd></div></dl>
+          </article>
+          <article class="ch">
+            <span class="k">La sera</span>
+            <h3>Pizza, griglia, fuori carta</h3>
+            <p>Il forno acceso, impasti a lunga lievitazione, carne e pesce alla griglia e i piatti fuori carta dello chef, che cambiano ogni settimana.</p>
+            <ul class="chips"><li>31 pizze</li><li>Griglia</li><li>Fuori carta settimanali</li></ul>
+          </article>
+          <article class="ch">
+            <span class="k">Fino a mezzanotte</span>
+            <h3>Le luci restano accese</h3>
+            <p>Un ultimo bicchiere, un dolce, una cena che si allunga. La Lampara chiude a mezzanotte, tutti i giorni.</p>
+            <a class="btn btn-lamp" href="#prenota" style="margin-top:22px">Prenota per stasera</a>
+          </article>
+        </div>
       </div>
-      <p style="max-width:28em">Si apre al mattino con il caffè e si chiude a mezzanotte. In mezzo: il menu del giorno a pranzo, la pizza e la griglia la sera.</p>
-    </div>
-    <div class="day" style="margin-top:90px">
-      <article class="slot rv">
-        <span class="t">Il mattino</span>
-        <figure><img src="img/colazione.webp" alt="Il bancone della colazione con l'insegna 'Colazione del mattino'" loading="lazy"></figure>
-        <h3>Colazione & caffetteria</h3>
-        <p>Brioche e gipfel con il primo caffè, anche con opzioni per chi ha intolleranze: latte di soia e latte senza lattosio.</p>
-      </article>
-      <article class="slot rv" style="transition-delay:.1s">
-        <span class="t">Mezzogiorno</span>
-        <figure><img src="img/lunch.webp" alt="La lavagna del menu business lunch" loading="lazy"></figure>
-        <h3>Il menu del giorno</h3>
-        <p>Dal lunedì al venerdì un menu fisso a pranzo. Il sabato il menu del mercato, la domenica il menu festivo.</p>
-      </article>
-      <article class="slot rv" style="transition-delay:.2s">
-        <span class="t">La sera</span>
-        <figure><img src="img/forno.webp" alt="Il forno della pizza acceso" loading="lazy" style="object-position:40% center"></figure>
-        <h3>Pizza & griglia</h3>
-        <p>Il forno acceso, impasti a lunga lievitazione, carne e pesce alla griglia e i piatti fuori carta dello chef.</p>
-      </article>
-      <article class="slot rv" style="transition-delay:.3s">
-        <span class="t">Fino a mezzanotte</span>
-        <figure><img src="img/lampada.webp" alt="Una lampada accesa sul tavolo vicino alla finestra" loading="lazy"></figure>
-        <h3>Le luci restano accese</h3>
-        <p>Aperti tutti i giorni fino alle 24, per un ultimo bicchiere o una cena che si allunga.</p>
-      </article>
+      <div class="frames">
+        <figure class="fr on"><img src="foto/mattino.webp" srcset="foto/mattino-s.webp 900w, foto/mattino.webp 1800w" sizes="(max-width:900px) 100vw, 50vw" alt="Cappuccino e cornetti sul bancone"><figcaption>Il mattino</figcaption></figure>
+        <figure class="fr"><img src="foto/vongole.webp" srcset="foto/vongole-s.webp 900w, foto/vongole.webp 1800w" sizes="(max-width:900px) 100vw, 50vw" alt="Spaghetti alle vongole"><figcaption>Il pranzo</figcaption></figure>
+        <figure class="fr"><img src="foto/forno-pizza.webp" srcset="foto/forno-pizza-s.webp 900w, foto/forno-pizza.webp 1800w" sizes="(max-width:900px) 100vw, 50vw" alt="Una pizza nel forno a legna"><figcaption>La sera</figcaption></figure>
+        <figure class="fr"><img src="foto/terrazza-notte.webp" srcset="foto/terrazza-notte-s.webp 900w, foto/terrazza-notte.webp 1800w" sizes="(max-width:900px) 100vw, 50vw" alt="Una terrazza con le lanterne accese di notte"><figcaption>La notte</figcaption></figure>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- CUCINA -->
-<section class="pad" id="cucina">
-  <div class="wrap split">
-    <figure class="stack rv">
-      <img class="a" src="img/tartare.webp" alt="Tartare servita con un filo d'olio e limone" loading="lazy">
-      <img class="b" src="img/orto.webp" alt="Una cassetta di verdure fresche: pomodori, peperoni, melanzane" loading="lazy">
-      <figcaption>Tartare · verdure di stagione</figcaption>
-    </figure>
-    <div class="rv">
-      <span class="eyebrow">La cucina</span>
-      <h2>Fatto a mano, <em>ogni giorno.</em></h2>
-      <p class="lead">Cucina casereccia, ingredienti a km 0 e piatti fuori carta che cambiano ogni settimana e con le stagioni. Gli gnocchi si fanno a mano ogni giorno con le patate del Piano di Magadino; pasta e tagliatelle sono fatte in casa.</p>
-      <ul class="firme">
-        <li><div><b>Gnocchi alla Lampara</b><small>con salmone affumicato e gamberetti</small></div><span class="p">fr. 19.–</span></li>
-        <li><div><b>Risotto al Merlot</b><small>con luganighetta sbriciolata, mantecato al Büscion</small></div><span class="p">fr. 22.–</span></li>
-        <li><div><b>Pacchero cacio e pepe</b><small>della Valle Maggia</small></div><span class="p">fr. 20.–</span></li>
-        <li><div><b>Tartare di manzo al coltello</b><small>con toast caldo e burro</small></div><span class="p">fr. 40.–</span></li>
-      </ul>
-      <p class="note">Prezzi dalla carta: da confermare con la Lampara.</p>
-      <p style="margin-top:30px"><a class="link" href="menu.html">Tutto il menu →</a></p>
+<section class="pad cucina2" id="cucina">
+  <div class="wrap">
+    <div class="c2-head">
+      <div>
+        <span class="eyebrow">La cucina</span>
+        <h2 class="wsplit">Fatto a mano, <em>ogni giorno.</em></h2>
+      </div>
+      <p class="lead rv">Cucina casereccia, ingredienti a km 0 e piatti fuori carta che cambiano ogni settimana e con le stagioni. Gli gnocchi si fanno a mano ogni giorno, con le patate del Piano di Magadino. Pasta e tagliatelle sono fatte in casa.</p>
+    </div>
+    <div class="collage">
+      <figure class="cg a"><div class="im" data-par="-8"><img src="foto/gnocchi.webp" srcset="foto/gnocchi-s.webp 900w, foto/gnocchi.webp 1800w" sizes="(max-width:900px) 100vw, 58vw" alt="Gnocchi di patate appena fatti sulla farina" loading="lazy"></div><figcaption><b>01</b> Gli gnocchi, ogni giorno</figcaption></figure>
+      <figure class="cg b"><div class="im" data-par="10"><img src="foto/tagliatelle-s.webp" alt="Nidi di tagliatelle fatte in casa" loading="lazy"></div><figcaption><b>02</b> Le tagliatelle</figcaption></figure>
+      <figure class="cg c"><div class="im" data-par="-4"><img src="foto/pasta-mani-s.webp" alt="La pasta fresca esce dalla macchina" loading="lazy"></div><figcaption><b>03</b> La pasta fresca</figcaption></figure>
+      <div class="cg d rv">
+        <ul class="firme">
+          <li><div><b>Gnocchi alla Lampara</b><small>con salmone affumicato e gamberetti</small></div><span class="p">fr. 19.–</span></li>
+          <li><div><b>Risotto al Merlot</b><small>con luganighetta sbriciolata, mantecato al Büscion</small></div><span class="p">fr. 22.–</span></li>
+          <li><div><b>Pacchero cacio e pepe</b><small>della Valle Maggia</small></div><span class="p">fr. 20.–</span></li>
+          <li><div><b>Tagliolini all'uovo</b><small>in salsa di funghi porcini</small></div><span class="p">fr. 19.–</span></li>
+        </ul>
+        <p class="note">Prezzi dalla carta: da confermare con la Lampara.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DALLA CARTA -->
+<section class="hscroll dark" id="piatti">
+  <div class="hs-in">
+    <div class="hs-head wrap">
+      <span class="eyebrow">Dalla carta</span>
+      <h2>Il mare <em>e la terra.</em></h2>
+    </div>
+    <div class="hs-track">
+      <article class="dish-card"><div class="im"><img src="foto/tartare-s.webp" alt="Tartare di manzo" loading="lazy"></div><span class="n">i.</span><h3>Tartare di manzo al coltello</h3><p>Servita con toast caldo e burro.</p><span class="pr">fr. 40.–</span></article>
+      <article class="dish-card"><div class="im"><img src="foto/vongole-2-s.webp" alt="Spaghetti alle vongole" loading="lazy"></div><span class="n">ii.</span><h3>Spaghetti alle vongole veraci</h3><p>Dalla sezione paste.</p><span class="pr">fr. 22.–</span></article>
+      <article class="dish-card"><div class="im"><img src="foto/gamberoni-s.webp" alt="Gamberoni nel piatto" loading="lazy"></div><span class="n">iii.</span><h3>Code di gamberoni</h3><p>Alla griglia, con patate lesse o riso e verdure.</p><span class="pr">fr. 35.–</span></article>
+      <article class="dish-card"><div class="im"><img src="foto/polipo-s.webp" alt="Polipo nel piatto" loading="lazy"></div><span class="n">iv.</span><h3>Il polipo</h3><p>Negli antipasti marinari: tiepido, con patate e rucola.</p><span class="pr">fr. 18 / 22.–</span></article>
+      <article class="dish-card"><div class="im"><img src="foto/gnocchi-tavola-s.webp" alt="Gnocchi di patate" loading="lazy"></div><span class="n">v.</span><h3>Gnocchi ai funghi porcini</h3><p>Fatti a mano, come da tradizione.</p><span class="pr">fr. 21.–</span></article>
+      <article class="dish-card"><div class="im"><img src="foto/pesce-s.webp" alt="Pesce intero con limone" loading="lazy"></div><span class="n">vi.</span><h3>Il pesce del giorno</h3><p>Secondo gli arrivi giornalieri: chiedete in sala.</p><span class="pr">—</span></article>
+      <a class="dish-card more" href="menu.html"><span>Tutta la carta</span><b>→</b></a>
     </div>
   </div>
 </section>
 
 <!-- GRIGLIA -->
-<section class="pad dark grill" id="griglia">
-  <div class="wrap">
+<section class="pad dark grill grill2" id="griglia">
+  <canvas class="embers" aria-hidden="true"></canvas>
+  <div class="wrap" style="position:relative">
     <span class="eyebrow rv">Dalla brace</span>
     <div class="big rv" aria-hidden="true">Griglia…<br><em>che passione!</em></div>
+    <div class="g-photos">
+      <figure><div class="im" data-par="-6"><img src="foto/bistecca-s.webp" alt="Una bistecca girata con la pinza sulla brace" loading="lazy"></div></figure>
+      <figure><div class="im" data-par="8"><img src="foto/sardine-s.webp" alt="Pesce sulla griglia" loading="lazy"></div></figure>
+      <figure><div class="im" data-par="-3"><img src="foto/verdure-griglia-s.webp" alt="Verdure sulla griglia" loading="lazy"></div></figure>
+    </div>
     <div class="cols">
       <div class="rv">
         <h3>Carne</h3>
@@ -184,27 +226,48 @@
   </div>
 </section>
 
-<!-- PIZZA -->
-<section class="pad" id="pizza">
-  <div class="wrap pizza">
-    <div class="rv">
-      <figure class="oven"><img src="img/forno.webp" alt="La bocca del forno della pizza con il fuoco acceso" loading="lazy"></figure>
-      <div class="trio">
-        <figure><img src="img/pizza-friarielli.webp" alt="Pizza con luganighetta e friarielli" loading="lazy"><figcaption>Luganighetta e friarielli</figcaption></figure>
-        <figure><img src="img/pizza-melanzane.webp" alt="Pizza con melanzane, mozzarella e basilico" loading="lazy"><figcaption>Melanzane e mozzarella</figcaption></figure>
-        <figure><img src="img/pizza-crudo.webp" alt="Pizza con prosciutto e germogli" loading="lazy"><figcaption>Dal forno</figcaption></figure>
+<!-- PIZZA 3D -->
+<section class="pz3" id="pizza">
+  <div class="pz3-in">
+    <div class="pz3-bg"></div>
+    <div class="wrap pz3-grid">
+      <div class="pz3-text">
+        <span class="eyebrow">La pizzeria</span>
+        <h2>Una pizza, <em>passo dopo passo.</em></h2>
+        <ol class="steps">
+          <li class="on"><b>01</b><div><h4>L'impasto</h4><p>Più impasti, tutti a lunga lievitazione. L'integrale riposa 48 ore.</p></div></li>
+          <li><b>02</b><div><h4>Il pomodoro</h4><p>Steso a mano, dal centro verso il cornicione.</p></div></li>
+          <li><b>03</b><div><h4>La mozzarella</h4><p>Fior di latte o bufala. Su richiesta anche senza lattosio.</p></div></li>
+          <li><b>04</b><div><h4>I pomodorini</h4><p>Come sulla Buffalo Billy o sulla Pio Pio.</p></div></li>
+          <li><b>05</b><div><h4>Il basilico</h4><p>Fresco, all'ultimo momento.</p></div></li>
+          <li><b>06</b><div><h4>Il forno</h4><p>Ed è pronta. Anche da portare a casa, con fr. 2.– di sconto.</p></div></li>
+        </ol>
+      </div>
+      <div class="pz3-stage">
+        <canvas id="pizza3d" aria-label="Una pizza in 3D che si compone"></canvas>
+        <img class="pz3-fallback" src="foto/margherita-s.webp" alt="Pizza margherita">
+        <span class="drag-hint">Trascina per girarla</span>
+        <div class="pz3-bar"><span></span></div>
       </div>
     </div>
-    <div class="rv">
-      <span class="eyebrow">La pizzeria</span>
-      <h2>Impasti diversi, <em>tempo lungo.</em></h2>
-      <p class="lead">Più impasti, tutti a lunga lievitazione. Trentuno pizze in carta, dalla Margherita alla Boscaiolo, e la pizza della casa: la Lampara, con le verdure dell'orto.</p>
-      <div class="impasti">
-        <div><b>48h</b><span><h4>Integrale</h4><p>80% farina integrale e 20% farina 00, lievitazione di 48 ore.</p></span></div>
-        <div><b>0</b><span><h4>Senza glutine</h4><p>Pizza senza glutine su richiesta, e mozzarella senza lattosio.</p></span></div>
-        <div><b>–2</b><span><h4>Da asporto</h4><p>Tutte le pizze da portare a casa con fr. 2.– di sconto.</p></span></div>
+  </div>
+</section>
+
+<section class="pad pz-after">
+  <div class="wrap">
+    <div class="pa-grid">
+      <figure class="rv"><img src="foto/impasto-s.webp" alt="Mani che tengono un panetto di impasto" loading="lazy"><figcaption>Impasto a lunga lievitazione</figcaption></figure>
+      <figure class="rv"><img src="foto/pizza-forno-s.webp" alt="Pizza appena sfornata davanti al forno" loading="lazy"><figcaption>Dal forno</figcaption></figure>
+      <div class="rv pa-text">
+        <h3>Trentuno pizze in carta</h3>
+        <p>Dalla Margherita alla Boscaiolo, fino alla pizza della casa: la Lampara, con melanzane, zucchine, peperoni, carciofi e rucola.</p>
+        <div class="impasti">
+          <div><b>48h</b><span><h4>Integrale</h4><p>80% farina integrale e 20% farina 00. + fr. 2.–</p></span></div>
+          <div><b>0</b><span><h4>Senza glutine</h4><p>Su richiesta. + fr. 4.–</p></span></div>
+          <div><b>–2</b><span><h4>Da asporto</h4><p>Fr. 2.– di sconto su ogni pizza.</p></span></div>
+        </div>
+        <p style="margin-top:30px"><a class="link" href="menu.html#pizza">Le 31 pizze →</a></p>
       </div>
-      <p style="margin-top:34px"><a class="link" href="menu.html#pizza">Le 31 pizze →</a></p>
     </div>
   </div>
 </section>
@@ -245,47 +308,21 @@
 </section>
 
 <!-- IL LOCALE -->
-<section class="pad" id="locale" style="padding-bottom:clamp(60px,8vw,110px)">
-  <div class="wrap locale-head">
-    <div class="rv">
-      <span class="eyebrow">Il locale</span>
-      <h2>Il mare, <em>dentro.</em></h2>
-    </div>
-    <div class="rv">
-      <p class="lead">Il timone, l'oblò, il faro, le barche di legno sui tavoli. Una sala calda con le lampade accese, la terrazza tra gli ulivi e il bar all'ingresso.</p>
-      <div class="reel-nav" style="margin-top:28px"><button data-reel="-1" aria-label="Indietro">←</button><button data-reel="1" aria-label="Avanti">→</button></div>
-    </div>
-  </div>
-  <div class="reel rv">
-    <figure><img src="img/sala.webp" alt="La sala con i tavoli apparecchiati e le pareti in legno" loading="lazy"><figcaption>La sala <i>i.</i></figcaption></figure>
-    <figure><img src="img/timone.webp" alt="Un timone di legno appeso alla parete" loading="lazy"><figcaption>Il timone <i>ii.</i></figcaption></figure>
-    <figure><img src="img/terrazza.webp" alt="La terrazza con i tavoli apparecchiati" loading="lazy"><figcaption>La terrazza <i>iii.</i></figcaption></figure>
-    <figure><img src="img/oblo.webp" alt="Un oblò in ottone e un timone decorativo" loading="lazy"><figcaption>L'oblò <i>iv.</i></figcaption></figure>
-    <figure><img src="img/sala-lampada.webp" alt="Lampada accesa e barchette di legno davanti alla vetrata" loading="lazy"><figcaption>Le lampade <i>v.</i></figcaption></figure>
-    <figure><img src="img/faro.webp" alt="Un piccolo faro decorativo" loading="lazy"><figcaption>Il faro <i>vi.</i></figcaption></figure>
-    <figure><img src="img/ingresso.webp" alt="L'ingresso con l'insegna Bar La Lampara Grill" loading="lazy"><figcaption>Il bar <i>vii.</i></figcaption></figure>
-    <figure><img src="img/barche.webp" alt="Barche a vela e casette da spiaggia in legno" loading="lazy"><figcaption>I dettagli <i>viii.</i></figcaption></figure>
-    <figure><img src="img/vino.webp" alt="Bottiglie di vino legate con la corda" loading="lazy"><figcaption>La cantina <i>ix.</i></figcaption></figure>
-    <figure><img src="img/terrazza2.webp" alt="I tavoli della terrazza" loading="lazy"><figcaption>All'aperto <i>x.</i></figcaption></figure>
-  </div>
-</section>
-
-<!-- LA SETTIMANA / OCCASIONI -->
-<section class="pad" style="padding-top:0">
+<section class="pad occasioni">
   <div class="wrap">
-    <div class="rv">
-      <span class="eyebrow">La settimana</span>
-      <h2>Ogni giorno <em>ha il suo menu.</em></h2>
+    <div class="oc-head">
+      <div>
+        <span class="eyebrow">Il locale</span>
+        <h2 class="wsplit">Il mare, <em>dentro.</em></h2>
+      </div>
+      <p class="lead rv">Il timone, l'oblò, il faro, le barche di legno sui tavoli. Una sala calda con le lampade accese e la terrazza tra gli ulivi, per il caffè del mattino o la cena d'estate.</p>
     </div>
-    <div class="week rv">
-      <div><span class="d">Lunedì – Venerdì</span><h3>Menu del giorno</h3><p>Un menu fisso a pranzo, ogni giorno feriale: la pausa giusta in centro a Bellinzona.</p><span class="ex">Il pranzo di tutti i giorni</span></div>
-      <div><span class="d">Sabato</span><h3>Menu del mercato</h3><p>Quello che il mercato offre quella settimana, cucinato dallo chef.</p><span class="ex">Quello che c'è di più fresco</span></div>
-      <div><span class="d">Domenica</span><h3>Menu festivo</h3><p>Il pranzo della domenica, come a casa ma senza lavare i piatti.</p><span class="ex">Per esempio: cervo con salsa di mela e finocchi</span></div>
-    </div>
-    <div class="cards">
-      <a class="card rv" href="#prenota"><img src="img/tavola-evento.webp" alt="Una tavola apparecchiata a festa con fiori bianchi" loading="lazy"><span class="k">Eventi e ricorrenze</span><h3>La vostra festa, da noi.</h3><p>Compleanni, anniversari, pranzi di lavoro: scriveteci e prepariamo la sala.</p></a>
-      <a class="card rv" href="tel:+41918262136" style="transition-delay:.1s"><img src="img/pizza-friarielli.webp" alt="Pizza con luganighetta e friarielli" loading="lazy"><span class="k">Take away</span><h3>Pizza da portare a casa.</h3><p>Chiamate, passate a ritirarla: fr. 2.– di sconto su ogni pizza.</p></a>
-      <a class="card plain rv" href="https://www.instagram.com/ristorante_lalampara/" target="_blank" rel="noopener" style="transition-delay:.2s"><span class="wheel"></span><span class="k">Instagram</span><h3>Il fuori carta della settimana.</h3><p>Il menu della domenica, le pizze speciali e le novità dello chef: le trovate su @ristorante_lalampara.</p></a>
+    <div class="bento">
+      <figure class="bt b1 rv"><div class="im" data-par="-5"><img src="foto/sala-sera-s.webp" alt="Una sala illuminata la sera" loading="lazy"></div><figcaption><span>La sala</span><i>lampade accese, legno e dettagli marinari</i></figcaption></figure>
+      <figure class="bt b2 rv"><div class="im" data-par="6"><img src="foto/terrazza-notte-s.webp" alt="Terrazza con lanterne" loading="lazy"></div><figcaption><span>La terrazza</span><i>tra gli ulivi</i></figcaption></figure>
+      <a class="bt b3 rv" href="#prenota"><div class="im" data-par="-4"><img src="foto/natale-s.webp" alt="Una tavola apparecchiata per le feste" loading="lazy"></div><figcaption><span>Eventi e ricorrenze</span><i>compleanni, anniversari, cene di lavoro, Natale</i></figcaption></a>
+      <a class="bt b4 rv" href="tel:+41918262136"><div class="im" data-par="5"><img src="foto/pizze-s.webp" alt="Due pizze sul tagliere" loading="lazy"></div><figcaption><span>Take away</span><i>pizze da asporto, fr. 2.– di sconto</i></figcaption></a>
+      <a class="bt b5 plain rv" href="https://www.instagram.com/ristorante_lalampara/" target="_blank" rel="noopener"><span class="wheel" data-spin></span><span class="k">Instagram</span><h3>Il fuori carta della settimana</h3><p>Il menu della domenica, le pizze speciali e le novità dello chef su @ristorante_lalampara.</p></a>
     </div>
   </div>
 </section>
@@ -329,6 +366,10 @@
 </section>
 
 <!-- DOVE -->
+<section class="castle">
+  <div class="im" data-par="-12"><img src="foto/bellinzona.webp" srcset="foto/bellinzona-s.webp 900w, foto/bellinzona.webp 1800w" sizes="100vw" alt="Bellinzona e i suoi castelli" loading="lazy"></div>
+  <div class="wrap"><p>Nel cuore di <em>Bellinzona.</em></p></div>
+</section>
 <section class="where" id="dove">
   <div class="info rv">
     <span class="eyebrow">Dove siamo</span>
@@ -359,13 +400,17 @@
       <div><h4>Orari</h4><ul><li>Lun–Ven 07–24</li><li>Sab–Dom 10–24</li></ul></div>
       <div><h4>Seguici</h4><ul><li><a href="https://www.instagram.com/ristorante_lalampara/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/LaLamparaBellinzona" target="_blank" rel="noopener">Facebook</a></li><li><a href="menu.html">Il menu</a></li></ul></div>
     </div>
-    <div class="bot"><span>© La Lampara, Bellinzona</span><span>Bozza di sito · Jacopo Dozio</span></div>
+    <div class="bot"><span>© La Lampara, Bellinzona</span><span>Bozza di sito · Jacopo Dozio · foto di prova (Unsplash), da sostituire con le foto del locale</span></div>
   </div>
 </footer>
 
 <button class="helm" aria-label="Torna su"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31"/></svg><span class="wheel" data-spin></span></button>
 <nav class="mbar"><a href="tel:+41918262136">Chiama</a><a href="#prenota">Prenota</a></nav>
 
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
 <script src="assets/main.js"></script>
+<script type="module" src="assets/pizza3d.js"></script>
 </body>
 </html>
