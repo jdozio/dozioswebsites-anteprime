@@ -159,7 +159,7 @@ L(nt, cen.outputs['Value'], rim.inputs['Value'])
 reveal = N(nt, 'ShaderNodeMath', (-50, 1000), operation='MAXIMUM'); L(nt, sm.outputs[0], reveal.inputs[0]); L(nt, rim.outputs[0], reveal.inputs[1])
 # impasto tinto come quello della foto
 tint = N(nt, 'ShaderNodeMix', (-700, 650)); tint.data_type = 'RGBA'; tint.blend_type = 'MULTIPLY'; tint.inputs['Factor'].default_value = 1
-tint.inputs['B'].default_value = (1.0, 0.97, 0.92, 1); L(nt, idough.outputs[0], tint.inputs['A'])
+tint.inputs['B'].default_value = (0.88, 0.8, 0.68, 1); L(nt, idough.outputs[0], tint.inputs['A'])
 raw = N(nt, 'ShaderNodeMix', (150, 500)); raw.data_type = 'RGBA'
 L(nt, reveal.outputs[0], raw.inputs['Factor']); L(nt, tint.outputs['Result'], raw.inputs['A']); L(nt, ibase.outputs[0], raw.inputs['B'])
 cook = drv_value(nt, 'cook', (-100, -300))
@@ -276,10 +276,10 @@ m, nt, b, o = new_mat('Ottone'); b.inputs['Base Color'].default_value = (0.85, 0
 cu.materials.append(m)
 # fuoco: legna, braci, fiamme
 fire = bpy.data.objects.new('Fuoco', None); sc.collection.objects.link(fire); fire.parent = oven; fire.location = (-0.3, 0.12, 0)
-m, nt, b, o = new_mat('Brace'); b.inputs['Base Color'].default_value = (0.03, 0.02, 0.015, 1); b.inputs['Roughness'].default_value = 0.9
-vn = N(nt, 'ShaderNodeTexVoronoi', (-600, -300)); vn.inputs['Scale'].default_value = 40
+m, nt, b, o = new_mat('Brace'); b.inputs['Base Color'].default_value = (0.012, 0.008, 0.006, 1); b.inputs['Roughness'].default_value = 1.0
+vn = N(nt, 'ShaderNodeTexVoronoi', (-600, -300)); vn.inputs['Scale'].default_value = 60
 cr = N(nt, 'ShaderNodeValToRGB', (-300, -300)); cr.color_ramp.elements[0].position = 0.0; cr.color_ramp.elements[0].color = (1, 0.25, 0.02, 1)
-cr.color_ramp.elements[1].position = 0.08; cr.color_ramp.elements[1].color = (0, 0, 0, 1)
+cr.color_ramp.elements[1].position = 0.16; cr.color_ramp.elements[1].color = (0, 0, 0, 1)
 L(nt, vn.outputs['Distance'], cr.inputs[0]); L(nt, cr.outputs[0], b.inputs['Emission Color'])
 fv = drv_value(nt, 'fire', (-300, -600)); em = N(nt, 'ShaderNodeMath', (0, -600), operation='MULTIPLY'); em.inputs[1].default_value = 5
 L(nt, fv.outputs[0], em.inputs[0]); L(nt, em.outputs[0], b.inputs['Emission Strength'])
@@ -294,11 +294,15 @@ tc = N(nt, 'ShaderNodeTexCoord', (-1000, 0))
 noi = N(nt, 'ShaderNodeTexNoise', (-700, 200)); noi.noise_dimensions = '4D'; noi.inputs['Scale'].default_value = 4; noi.inputs['Detail'].default_value = 6
 mpf = N(nt, 'ShaderNodeMapping', (-850, 200)); mpf.inputs['Scale'].default_value = (1, 0.55, 1)
 L(nt, tc.outputs['Generated'], mpf.inputs[0]); L(nt, mpf.outputs[0], noi.inputs['Vector'])
-wv = noi.inputs['W']; fc = wv.driver_add('default_value').driver; fc.expression = 'frame/9'
+wv = noi.inputs['W']; fc = wv.driver_add('default_value').driver; fc.expression = 'frame/5'
 sep = N(nt, 'ShaderNodeSeparateXYZ', (-700, -200)); L(nt, tc.outputs['Generated'], sep.inputs[0])
 grad = N(nt, 'ShaderNodeMath', (-500, -200), operation='SUBTRACT'); grad.inputs[0].default_value = 1.0; L(nt, sep.outputs['Y'], grad.inputs[1])
-mx = N(nt, 'ShaderNodeMath', (-500, 100), operation='MULTIPLY'); L(nt, noi.outputs['Fac'], mx.inputs[0]); L(nt, grad.outputs[0], mx.inputs[1])
-mx2 = N(nt, 'ShaderNodeMath', (-300, 100), operation='MULTIPLY'); mx2.inputs[1].default_value = 1.9; L(nt, mx.outputs[0], mx2.inputs[0])
+sx = N(nt, 'ShaderNodeMath', (-700, -400), operation='SUBTRACT'); sx.inputs[1].default_value = 0.5; L(nt, sep.outputs['X'], sx.inputs[0])
+ax = N(nt, 'ShaderNodeMath', (-550, -400), operation='ABSOLUTE'); L(nt, sx.outputs[0], ax.inputs[0])
+hx = N(nt, 'ShaderNodeMath', (-400, -400), operation='MULTIPLY_ADD'); hx.inputs[1].default_value = -2.0; hx.inputs[2].default_value = 1.0; L(nt, ax.outputs[0], hx.inputs[0])
+hg = N(nt, 'ShaderNodeMath', (-300, -300), operation='MULTIPLY'); L(nt, grad.outputs[0], hg.inputs[0]); L(nt, hx.outputs[0], hg.inputs[1])
+mx = N(nt, 'ShaderNodeMath', (-500, 100), operation='MULTIPLY'); L(nt, noi.outputs['Fac'], mx.inputs[0]); L(nt, hg.outputs[0], mx.inputs[1])
+mx2 = N(nt, 'ShaderNodeMath', (-300, 100), operation='MULTIPLY'); mx2.inputs[1].default_value = 2.6; L(nt, mx.outputs[0], mx2.inputs[0])
 ramp = N(nt, 'ShaderNodeValToRGB', (-100, 100)); el = ramp.color_ramp.elements
 el[0].position = 0.42; el[0].color = (0, 0, 0, 1); el[1].position = 0.95; el[1].color = (1, 0.85, 0.5, 1)
 e1 = el.new(0.6); e1.color = (0.9, 0.18, 0.01, 1)
@@ -310,9 +314,9 @@ tr = N(nt, 'ShaderNodeBsdfTransparent', (200, 400))
 al = N(nt, 'ShaderNodeMath', (200, 0), operation='GREATER_THAN'); al.inputs[1].default_value = 0.47; L(nt, mx2.outputs[0], al.inputs[0])
 mixs = N(nt, 'ShaderNodeMixShader', (500, 200)); L(nt, al.outputs[0], mixs.inputs[0]); L(nt, tr.outputs[0], mixs.inputs[1]); L(nt, emis.outputs[0], mixs.inputs[2])
 L(nt, mixs.outputs[0], o.inputs[0])
-for k in range(7):
-    bpy.ops.mesh.primitive_plane_add(size=1, location=(random.uniform(-0.1, 0.1), random.uniform(-0.06, 0.1), 0.16))
-    fl = bpy.context.object; fl.scale = (0.22, 0.32, 1); fl.rotation_euler = (math.radians(90), 0, math.radians(random.uniform(-40, 40)))
+for k in range(11):
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(random.uniform(-0.12, 0.12), random.uniform(-0.08, 0.1), 0.12 + random.uniform(0, 0.04)))
+    fl = bpy.context.object; fl.scale = (0.14 + random.uniform(0, 0.08), 0.24 + random.uniform(0, 0.1), 1); fl.rotation_euler = (math.radians(90), 0, math.radians(random.uniform(-40, 40)))
     fl.parent = fire; fl.data.materials.append(bpy.data.materials['Fiamma'])
 # luci del forno
 lights = []
@@ -325,7 +329,7 @@ for k, (pos, pw) in enumerate([((-0.25, 0.1, 0.12), 1), ((-0.1, 0.05, 0.25), 0.6
 def area(name, loc, rot, power, color, size):
     ld = bpy.data.lights.new(name, 'AREA'); ld.energy = power; ld.color = color; ld.size = size
     lo = bpy.data.objects.new(name, ld); sc.collection.objects.link(lo); lo.location = loc; lo.rotation_euler = rot; return ld
-key = area('Key', (-0.9, -0.5, 0.9), (math.radians(50), math.radians(-42), 0), 55, (1, 0.84, 0.66), 0.6)
+key = area('Key', (-0.9, -0.5, 0.9), (math.radians(50), math.radians(-42), 0), 42, (1, 0.84, 0.66), 0.6)
 rimL = area('Rim', (0.8, 0.9, 0.6), (math.radians(-60), math.radians(40), 0), 22, (0.75, 0.82, 1), 0.8)
 fill = area('Fill', (0.6, -1.0, 0.5), (math.radians(65), math.radians(25), 0), 6, (1, 0.9, 0.8), 1.5)
 w = bpy.data.worlds.new('W'); sc.world = w; w.use_nodes = True
@@ -397,7 +401,7 @@ for ld, pw in lights:
         fv_ = 0 if f_ < 84 else min(1, (f_ - 84) / 20) * (1 if f_ < 178 else max(0.15, 1 - (f_ - 178) / 22))
         ld.energy = pw * 32 * fv_ * (0.8 + 0.4 * random.random()); ld.keyframe_insert('energy', frame=f_)
 # luce principale che si abbassa quando si entra nel forno
-key.keyframe_insert('energy', frame=82); key.energy = 10; key.keyframe_insert('energy', frame=104); key.keyframe_insert('energy', frame=168); key.energy = 55; key.keyframe_insert('energy', frame=192)
+key.keyframe_insert('energy', frame=82); key.energy = 10; key.keyframe_insert('energy', frame=104); key.keyframe_insert('energy', frame=168); key.energy = 42; key.keyframe_insert('energy', frame=192)
 # messa a fuoco finale: il forno si sfoca
 cam_d.dof.aperture_fstop = 2.8; cam_d.dof.keyframe_insert('aperture_fstop', frame=184); cam_d.dof.aperture_fstop = 1.0; cam_d.dof.keyframe_insert('aperture_fstop', frame=205)
 
@@ -409,10 +413,10 @@ for eng in ('BLENDER_EEVEE', 'BLENDER_EEVEE_NEXT'):
     except Exception:
         pass
 try:
-    sc.eevee.taa_render_samples = 48
+    sc.eevee.taa_render_samples = 32
     sc.eevee.use_raytracing = True
 except Exception: pass
-r.resolution_x, r.resolution_y = 1600, 1000
+r.resolution_x, r.resolution_y = 1280, 800
 r.resolution_percentage = int(argv[2]) if len(argv) > 2 else 100
 r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 90
 sc.view_settings.view_transform = 'Standard'
