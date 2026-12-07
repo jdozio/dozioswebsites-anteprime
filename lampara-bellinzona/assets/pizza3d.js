@@ -153,7 +153,7 @@ function init(){
     for(let i=0;i<N;i++){const S=sparkS[i];const y=(S.y+t*S.sp)%2.2;sparkP[i*3]=Math.cos(S.a+t*.2)*S.r*(1+y*.3);sparkP[i*3+1]=y-.1;sparkP[i*3+2]=Math.sin(S.a+t*.2)*S.r*(1+y*.3)}
     sparkG.attributes.position.needsUpdate=true;
     // camera: dall'alto al tre quarti
-    const narrow=cam.aspect<.75, dist=narrow?4.2:3.15;
+    const narrow=cam.aspect<.75, dist=narrow?4.3:3.45+Math.max(0,1-cam.aspect)*3.2;
     const el=lerp(.95,.62,ease(win(P,.0,1)));
     cam.position.set(0,Math.sin(el)*dist,Math.cos(el)*dist);cam.lookAt(0,narrow?.25:.18,0);
     renderer.render(scene,cam)})();
