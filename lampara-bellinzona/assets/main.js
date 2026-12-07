@@ -121,21 +121,33 @@
     const fo=$('.forno');
     if(fo){
       const cv=$('#forno-seq',fo), g=cv.getContext('2d'), steps=$$('.steps li',fo), bar=$('.bar span',fo), ld=$('.loading-seq',fo);
-      const N=110, dir=(innerWidth<700?'seq/s/':'seq/'), imgs=new Array(N);let cur=0,loaded=0;
+      const N=110, dir=(innerWidth<700?'seq/s/':'seq/'), imgs=new Array(N);let target=0,pos=0,loaded=0;
       const src=i=>dir+'p_'+String(i+1).padStart(3,'0')+'.webp';
-      const fr=i=>1+i*2; const W=[1,12,34,80,104,162];
-      function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=r.width*d;cv.height=r.height*d;draw(cur)}
-      function draw(i){let k=i;while(k>0&&!(imgs[k]&&imgs[k].complete&&imgs[k].naturalWidth))k--;const im=imgs[k];if(!im||!im.naturalWidth)return;
-        const cw=cv.width,ch=cv.height,iw=im.naturalWidth,ih=im.naturalHeight;g.fillStyle='#0a0705';g.fillRect(0,0,cw,ch);
-        if(cw/ch<1){const s=cw/(iw*.64),w=iw*s,h=ih*s;g.drawImage(im,(cw-w)/2,ch*.36-h/2,w,h);
-          const gr=g.createLinearGradient(0,ch*.36-h/2,0,ch*.36+h/2);gr.addColorStop(0,'rgba(10,7,5,1)');gr.addColorStop(.12,'rgba(10,7,5,0)');gr.addColorStop(.88,'rgba(10,7,5,0)');gr.addColorStop(1,'rgba(10,7,5,1)');g.fillStyle=gr;g.fillRect(0,ch*.36-h/2-1,cw,h+2);}
-        else{const s=Math.max(cw/iw,ch/ih),w=iw*s,h=ih*s;g.drawImage(im,(cw-w)*(innerWidth<1020?.5:.62),(ch-h)*.5,w,h)}}
-      function load(i){if(imgs[i])return;const im=new Image();im.decoding='async';im.onload=()=>{loaded++;if(i===cur||i===0)draw(cur);if(loaded>=N*.98&&ld)ld.style.opacity=0};im.src=src(i);imgs[i]=im}
+      const ok=k=>imgs[k]&&imgs[k].complete&&imgs[k].naturalWidth;
+      function near(i){let k=i;while(k>0&&!ok(k))k--;return ok(k)?imgs[k]:null}
+      function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=r.width*d;cv.height=r.height*d;paint(pos)}
+      function put(im,a){const cw=cv.width,ch=cv.height,iw=im.naturalWidth,ih=im.naturalHeight;g.globalAlpha=a;
+        if(cw/ch<1){const s=cw/(iw*.64),w=iw*s,h=ih*s;g.drawImage(im,(cw-w)/2,ch*.36-h/2,w,h)}
+        else if(innerWidth<1020){const s=Math.max(cw/iw,ch/ih),w=iw*s,h=ih*s;g.drawImage(im,(cw-w)*.5,(ch-h)*.5,w,h)}
+        else{const s=Math.min(ch*.92/ih,cw*.62/iw),w=iw*s,h=ih*s,x=cw-w-cw*.04,y=(ch-h)*.55;g.drawImage(im,x,y,w,h);
+          if(a===1||a>.99){}}g.globalAlpha=1}
+      function frameRect(im){const cw=cv.width,ch=cv.height,iw=im.naturalWidth,ih=im.naturalHeight,s=Math.min(ch*.92/ih,cw*.62/iw),w=iw*s,h=ih*s;return[cw-w-cw*.04,(ch-h)*.55,w,h]}
+      function paint(p){const i=Math.floor(p),f=p-i,A=near(i),B=ok(i+1)?imgs[i+1]:null;if(!A)return;
+        const cw=cv.width,ch=cv.height;g.fillStyle='#0a0705';g.fillRect(0,0,cw,ch);put(A,1);if(B&&f>.02)put(B,f);
+        if(cw/ch>=1&&innerWidth>=1020){const [x,y,w,h]=frameRect(A),c='10,7,5',e=Math.min(w,h)*.16;
+          let gr=g.createLinearGradient(x,0,x+e,0);gr.addColorStop(0,'rgba('+c+',1)');gr.addColorStop(1,'rgba('+c+',0)');g.fillStyle=gr;g.fillRect(x-1,y,e,h);
+          gr=g.createLinearGradient(x+w,0,x+w-e,0);gr.addColorStop(0,'rgba('+c+',1)');gr.addColorStop(1,'rgba('+c+',0)');g.fillStyle=gr;g.fillRect(x+w-e,y,e+1,h);
+          gr=g.createLinearGradient(0,y,0,y+e);gr.addColorStop(0,'rgba('+c+',1)');gr.addColorStop(1,'rgba('+c+',0)');g.fillStyle=gr;g.fillRect(x,y-1,w,e);
+          gr=g.createLinearGradient(0,y+h,0,y+h-e);gr.addColorStop(0,'rgba('+c+',1)');gr.addColorStop(1,'rgba('+c+',0)');g.fillStyle=gr;g.fillRect(x,y+h-e,w,e+1)}
+        if(cw/ch<1){const h=cw/(A.naturalWidth*.64)*A.naturalHeight,y0=ch*.36-h/2;const gr=g.createLinearGradient(0,y0,0,y0+h);gr.addColorStop(0,'rgba(10,7,5,1)');gr.addColorStop(.12,'rgba(10,7,5,0)');gr.addColorStop(.88,'rgba(10,7,5,0)');gr.addColorStop(1,'rgba(10,7,5,1)');g.fillStyle=gr;g.fillRect(0,y0-1,cw,h+2)}}
+      function load(i){if(imgs[i])return;const im=new Image();im.decoding='async';im.onload=()=>{loaded++;if(Math.abs(i-pos)<2)paint(pos);if(loaded>=N*.98&&ld)ld.style.opacity=0};im.src=src(i);imgs[i]=im}
       load(0);
-      new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){for(let i=0;i<N;i++)load(i);o.disconnect()}},{rootMargin:'150% 0px'}).observe(fo);
+      new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){for(let s=8;s>=1;s=s>>1)for(let i=0;i<N;i+=s)load(i);o.disconnect()}},{rootMargin:'150% 0px'}).observe(fo);
       addEventListener('resize',size);size();
-      ST.create({trigger:fo,start:'top top',end:'+='+(mob?300:340)+'%',pin:true,scrub:true,onUpdate:s=>{const p=s.progress;cur=Math.min(N-1,Math.round(p*(N-1)));draw(cur);
-        const f=fr(cur);let k=0;W.forEach((w,i)=>{if(f>=w)k=i});
+      (function tick(){const d=target-pos;if(Math.abs(d)>.01){pos+=d*.16;paint(pos)}requestAnimationFrame(tick)})();
+      const WS=[0,.05,.155,.36,.47,.74];
+      ST.create({trigger:fo,start:'top top',end:'+='+(mob?320:380)+'%',pin:true,scrub:true,onUpdate:s=>{const p=s.progress;target=p*(N-1);
+        let k=0;WS.forEach((w,i)=>{if(p>=w)k=i});
         steps.forEach((li,i)=>{li.classList.toggle('on',i===k);li.classList.toggle('done',i<k)});bar.style.transform='scaleX('+p+')'}});
     }
     addEventListener('load',()=>ST.refresh());
