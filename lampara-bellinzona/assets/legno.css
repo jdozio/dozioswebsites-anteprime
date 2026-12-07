@@ -3,7 +3,7 @@
   --abisso:#0b0806; --notte:#15100c; --navy:#1d1611; --mare:#0d2530;
   --lampara:#e2ad5f; --ottone:#c9a467; --ottone2:#8f6a33; --brace:#b8612c;
   --crema:#f1e8d8; --sabbia:#e7dac3; --corda:#9c7646; --inchiostro:#1d1712; --grigio:#6f665c;
-  --legno:linear-gradient(rgba(11,8,6,.5),rgba(11,8,6,.72)),url(../img/legno.webp);
+  --legno:linear-gradient(rgba(11,8,6,.43),rgba(11,8,6,.66)),url(../img/legno.webp);
 }
 body{background:var(--crema);color:var(--inchiostro)}
 ::selection{background:var(--ottone);color:var(--abisso)}
@@ -11,7 +11,7 @@ body{background:var(--crema);color:var(--inchiostro)}
 /* superfici scure in legno */
 .dark,.manifesto,.hscroll,.grill2,.pz3-in,.ftr,#prenota,.hdr.solid,.nav,.loader,.mhero{background:var(--legno),var(--notte);background-size:auto,760px;background-color:var(--notte)}
 .hdr.solid{background:linear-gradient(rgba(11,8,6,.82),rgba(11,8,6,.9)),url(../img/legno.webp);background-size:auto,760px;box-shadow:0 1px 0 rgba(201,164,103,.28)}
-.grill2{background:linear-gradient(rgba(8,6,4,.55),rgba(8,6,4,.8)),url(../img/legno.webp);background-size:auto,760px}
+.grill2{background:linear-gradient(rgba(8,6,4,.49),rgba(8,6,4,.75)),url(../img/legno.webp);background-size:auto,760px}
 .dark p,.manifesto p{color:rgba(241,232,216,.78)}
 
 /* ottone */
@@ -126,3 +126,11 @@ h2 em,h1 em{color:var(--brace)}
   .b4{grid-column:1/4;grid-row:3/4}.b5{grid-column:4/7;grid-row:3/4}
   .bt.plain{justify-content:center;padding:34px 40px}.bt.plain h3{font-size:30px}.bt.plain p{max-width:30em;font-size:15px}
 }
+
+/* stellina: foto non del locale (di prova o generate) */
+.stella{position:absolute;right:12px;bottom:12px;z-index:6;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;
+  background:rgba(11,8,6,.55);color:var(--ottone);font-size:12px;line-height:1;box-shadow:0 0 0 1px rgba(201,164,103,.45);pointer-events:none;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.stella-wrap{position:relative;display:block}
+.hero2>.stella{right:20px;bottom:20px}
+@media (max-width:640px){.hero2>.stella{bottom:auto;top:84px}}
+.b4 img{object-position:35% 75%}

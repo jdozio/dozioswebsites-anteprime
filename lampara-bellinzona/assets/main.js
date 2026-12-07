@@ -115,7 +115,8 @@
     /* scorrimento orizzontale dei piatti */
     const hs=$('.hscroll');
     if(hs){const tr=$('.hs-track',hs);const dist=()=>Math.max(0,tr.scrollWidth-innerWidth);
-      G.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:hs,start:'top top',end:()=>'+='+dist(),pin:true,scrub:true,invalidateOnRefresh:true}})}
+      const tl=G.timeline({scrollTrigger:{trigger:hs,start:'top top',end:()=>'+='+(dist()*1.7+innerHeight*.5),pin:true,scrub:.6,invalidateOnRefresh:true}});
+      tl.to({},{duration:.28}).to(tr,{x:()=>-dist(),ease:'power1.inOut',duration:1}).to({},{duration:.08})}
 
     /* PIZZA: scena "da spot" composta dal vivo (assets/pizza-spot.js) */
     const fo=$('.forno');
@@ -173,6 +174,15 @@
       location.href='mailto:'+form.dataset.mail+'?subject='+encodeURIComponent('Prenotazione tavolo – '+$('#f-data',form).value+' '+$('#f-ora',form).value+' – '+pax+' pers.')+'&body='+encodeURIComponent(testo());
     });
   }
+
+  /* stellina sulle foto che non sono del locale */
+  (function(){const mk=el=>{if(el.querySelector(':scope>.stella'))return;const s=document.createElement('span');s.className='stella';s.textContent='✦';s.title='Foto di prova';el.appendChild(s)};
+    const pos=el=>{if(getComputedStyle(el).position==='static')el.style.position='relative'};
+    $$('img[src*="foto/"]').forEach(im=>{let c=im.closest('.bt,.fr,.dish-card .im,.castle,.cg,.g-photos figure,.pa-grid figure');
+      if(c&&c.classList.contains('pa-grid')===false&&c.matches('.pa-grid figure')){const w=document.createElement('span');w.className='stella-wrap';im.before(w);w.appendChild(im);c=w}
+      if(!c){const w=document.createElement('span');w.className='stella-wrap';im.before(w);w.appendChild(im);c=w}
+      pos(c);mk(c)});
+    const h=$('.hero2');h&&mk(h);const st=$('.forno .stage');st&&mk(st);})();
 
   /* menu: tab attiva */
   const tabs=$$('.tabs a');
