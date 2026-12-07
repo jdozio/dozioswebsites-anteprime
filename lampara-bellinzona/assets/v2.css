@@ -215,7 +215,7 @@ body:not(.loading) .loader{opacity:0;visibility:hidden}
   .b1{grid-column:1/3;grid-row:span 2}.b2{grid-column:1/2;grid-row:span 2}.b3{grid-column:2/3;grid-row:span 2}.b4{grid-column:1/3;grid-row:span 2}.b5{grid-column:1/3;grid-row:span 1}
 }
 @media (max-width:640px){
-  .hero2 .ph{background-image:url(../foto/hero-lampara-s.webp);background-position:44% 30%}
+  .hero2 .ph{background-image:url(../foto/hero-lampara-s.webp);background-position:44% 12%}
   .hero2 h1{font-size:clamp(46px,13.5vw,66px)}
   .hero2 .veil{background:linear-gradient(0deg,rgba(1,5,9,.95) 10%,rgba(1,5,9,.45) 55%,rgba(1,5,9,.15))}
   .scroll-cue{display:none}

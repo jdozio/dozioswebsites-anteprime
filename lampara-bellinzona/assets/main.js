@@ -100,7 +100,7 @@
       const B=[0,.26,.52,.76];
       function upd(p){
         sky(p);day.style.setProperty('--st',clamp((p-.66)/.2));
-        day.classList.toggle('night',p>.6);
+        day.classList.toggle('night',p>.47);
         const mins=Math.round((7*60+p*17*60)/30)*30, H=Math.floor(mins/60);
         hh.textContent=String(H).padStart(2,'0');mm.textContent=String(mins%60).padStart(2,'0');
         const pt=path.getPointAtLength(L*p);sun.setAttribute('cx',pt.x);sun.setAttribute('cy',pt.y);
@@ -127,8 +127,10 @@
       const fr=i=>1+i*2; const W=[1,12,34,80,104,162];
       function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=r.width*d;cv.height=r.height*d;draw(cur)}
       function draw(i){let k=i;while(k>0&&!(imgs[k]&&imgs[k].complete&&imgs[k].naturalWidth))k--;const im=imgs[k];if(!im||!im.naturalWidth)return;
-        const cw=cv.width,ch=cv.height,s=Math.max(cw/im.naturalWidth,ch/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;
-        const ox=innerWidth<1020?.5:.62;g.drawImage(im,(cw-w)*ox,(ch-h)*.5,w,h)}
+        const cw=cv.width,ch=cv.height,iw=im.naturalWidth,ih=im.naturalHeight;g.fillStyle='#0a0705';g.fillRect(0,0,cw,ch);
+        if(cw/ch<1){const s=cw/(iw*.64),w=iw*s,h=ih*s;g.drawImage(im,(cw-w)/2,ch*.36-h/2,w,h);
+          const gr=g.createLinearGradient(0,ch*.36-h/2,0,ch*.36+h/2);gr.addColorStop(0,'rgba(10,7,5,1)');gr.addColorStop(.12,'rgba(10,7,5,0)');gr.addColorStop(.88,'rgba(10,7,5,0)');gr.addColorStop(1,'rgba(10,7,5,1)');g.fillStyle=gr;g.fillRect(0,ch*.36-h/2-1,cw,h+2);}
+        else{const s=Math.max(cw/iw,ch/ih),w=iw*s,h=ih*s;g.drawImage(im,(cw-w)*(innerWidth<1020?.5:.62),(ch-h)*.5,w,h)}}
       function load(i){if(imgs[i])return;const im=new Image();im.decoding='async';im.onload=()=>{loaded++;if(i===cur||i===0)draw(cur);if(loaded>=N*.98&&ld)ld.style.opacity=0};im.src=src(i);imgs[i]=im}
       load(0);
       new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){for(let i=0;i<N;i++)load(i);o.disconnect()}},{rootMargin:'150% 0px'}).observe(fo);

@@ -165,13 +165,25 @@ L(nt, reveal.outputs[0], raw.inputs['Factor']); L(nt, tint.outputs['Result'], ra
 cook = drv_value(nt, 'cook', (-100, -300))
 fin = N(nt, 'ShaderNodeMix', (350, 200)); fin.data_type = 'RGBA'
 L(nt, cook.outputs[0], fin.inputs['Factor']); L(nt, raw.outputs['Result'], fin.inputs['A']); L(nt, icook.outputs[0], fin.inputs['B'])
-L(nt, fin.outputs['Result'], b.inputs['Base Color'])
+# fianchi del cornicione: texture d'impasto/crosta invece della foto stirata
+geo = N(nt, 'ShaderNodeNewGeometry', (-400, -700))
+sepn = N(nt, 'ShaderNodeSeparateXYZ', (-200, -700)); L(nt, geo.outputs['Normal'], sepn.inputs[0])
+slope = N(nt, 'ShaderNodeMapRange', (0, -700)); slope.inputs['From Min'].default_value = 0.97; slope.inputs['From Max'].default_value = 0.72
+L(nt, sepn.outputs['Z'], slope.inputs['Value'])
+mpc = N(nt, 'ShaderNodeMapping', (-1300, -900)); mpc.inputs['Scale'].default_value = (4, 4, 4); L(nt, uv.outputs[0], mpc.inputs[0])
+icr = N(nt, 'ShaderNodeTexImage', (-1100, -900)); icr.image = img('D2-crosta.png'); L(nt, mpc.outputs[0], icr.inputs[0])
+sdr = N(nt, 'ShaderNodeMix', (200, -800)); sdr.data_type = 'RGBA'
+L(nt, cook.outputs[0], sdr.inputs['Factor']); L(nt, tint.outputs['Result'], sdr.inputs['A']); L(nt, icr.outputs[0], sdr.inputs['B'])
+fin2 = N(nt, 'ShaderNodeMix', (450, 0)); fin2.data_type = 'RGBA'
+sl2 = N(nt, 'ShaderNodeMath', (300, -700), operation='MULTIPLY'); sl2.inputs[1].default_value = 0.75; L(nt, slope.outputs[0], sl2.inputs[0])
+L(nt, sl2.outputs[0], fin2.inputs['Factor']); L(nt, fin.outputs['Result'], fin2.inputs['A']); L(nt, sdr.outputs['Result'], fin2.inputs['B'])
+L(nt, fin2.outputs['Result'], b.inputs['Base Color'])
 rough = N(nt, 'ShaderNodeMapRange', (350, -200)); rough.inputs['To Min'].default_value = 0.42; rough.inputs['To Max'].default_value = 0.62
 L(nt, cook.outputs[0], rough.inputs['Value']); L(nt, rough.outputs['Result'], b.inputs['Roughness'])
-bw = N(nt, 'ShaderNodeRGBToBW', (350, -450)); L(nt, fin.outputs['Result'], bw.inputs[0])
+bw = N(nt, 'ShaderNodeRGBToBW', (350, -450)); L(nt, fin2.outputs['Result'], bw.inputs[0])
 bump = N(nt, 'ShaderNodeBump', (450, -500)); bump.inputs['Strength'].default_value = 0.35; bump.inputs['Distance'].default_value = 0.002
 L(nt, bw.outputs[0], bump.inputs['Height']); L(nt, bump.outputs[0], b.inputs['Normal'])
-b.inputs['Subsurface Weight'].default_value = 0.08
+b.inputs['Subsurface Weight'].default_value = 0.15
 pizza.data.materials.append(m)
 
 # ---------- ingredienti che cadono (ritagli dalla foto A) ----------
@@ -181,7 +193,7 @@ for i, p in enumerate(pieces):
     w, hh = p['w'] * S, p['h'] * S
     cx_, cy_ = p2w(p['x0'] + p['w'] / 2, p['y0'] + p['h'] / 2)
     bpy.ops.mesh.primitive_grid_add(x_subdivisions=24, y_subdivisions=24, size=1, location=(0, 0, 0))
-    ob = bpy.context.object; ob.name = p['n']; ob.scale = (w, hh, 1)
+    ob = bpy.context.object; ob.name = p['n']; ob.scale = (w * (1.12 if p['k'] == 'mozz' else 1), hh * (1.12 if p['k'] == 'mozz' else 1), 1)
     bpy.ops.object.transform_apply(scale=True)
     mat, nt, b, o = new_mat('M_' + p['n'])
     ti = N(nt, 'ShaderNodeTexImage', (-500, 0)); ti.image = img('cut_%s.png' % p['n']); ti.extension = 'CLIP'
@@ -198,7 +210,7 @@ for i, p in enumerate(pieces):
     # rilievo: la mozzarella è più spessa al centro
     tex = bpy.data.textures.new('T_' + p['n'], 'IMAGE'); tex.image = img('cut_%s.png' % p['n']); tex.use_alpha = True
     dsp = ob.modifiers.new('d', 'DISPLACE'); dsp.texture = tex; dsp.texture_coords = 'UV'; dsp.mid_level = 0
-    dsp.strength = 0.007 if p['k'] == 'mozz' else 0.002
+    dsp.strength = 0.012 if p['k'] == 'mozz' else 0.002
     ob.modifiers.new('s', 'SUBSURF').levels = 1
     for poly in ob.data.polygons: poly.use_smooth = True
     ob.location = (cx_, cy_, 0.0052 if p['k'] == 'mozz' else 0.0085 + i * 0.0001)
