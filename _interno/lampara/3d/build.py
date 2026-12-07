@@ -418,22 +418,31 @@ r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 90
 sc.view_settings.view_transform = 'AgX'
 try: sc.view_settings.look = 'AgX - Medium High Contrast'
 except Exception: pass
-# bagliore sul fuoco (compositor)
+# bagliore sul fuoco (compositor, Blender 5)
 try:
-    sc.use_nodes = True
-    ct = sc.node_tree
-    rl = ct.nodes.get('Render Layers'); comp = ct.nodes.get('Composite')
-    gl = ct.nodes.new('CompositorNodeGlare'); gl.glare_type = 'FOG_GLOW'
-    try: gl.quality = 'HIGH'
-    except Exception: pass
-    ct.links.new(rl.outputs[0], gl.inputs[0]); ct.links.new(gl.outputs[0], comp.inputs[0])
+    tree = bpy.data.node_groups.new('Comp', 'CompositorNodeTree')
+    tree.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
+    sc.compositing_node_group = tree
+    rl = tree.nodes.new('CompositorNodeRLayers'); go = tree.nodes.new('NodeGroupOutput')
+    gl = tree.nodes.new('CompositorNodeGlare')
+    for k, v in (('glare_type', 'FOG_GLOW'), ('quality', 'HIGH')):
+        try: setattr(gl, k, v)
+        except Exception: pass
+    for inp in gl.inputs:
+        if inp.name == 'Type':
+            try: inp.default_value = 'Fog Glow'
+            except Exception: pass
+        if inp.name in ('Threshold',): inp.default_value = 1.2
+        if inp.name in ('Strength',): inp.default_value = 0.6
+    tree.links.new(rl.outputs[0], gl.inputs[0]); tree.links.new(gl.outputs[0], go.inputs[0])
+    print('glare ok', [i.name for i in gl.inputs])
 except Exception as e:
     print('compositor', e)
 r.filepath = HOME + '/frames/f_'
 bpy.ops.wm.save_as_mainfile(filepath=HOME + '/lampara-pizza.blend')
 if len(argv) >= 2:
-    a_, b_ = int(argv[0]), int(argv[1])
-    for f_ in range(a_, b_ + 1):
+    fr = [int(x) for x in argv[0].split(',')] if ',' in argv[0] else range(int(argv[0]), int(argv[1]) + 1)
+    for f_ in fr:
         sc.frame_set(f_); r.filepath = HOME + '/frames/f_%04d' % f_
         bpy.ops.render.render(write_still=True)
 print('DONE')
