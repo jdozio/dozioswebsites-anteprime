@@ -5,6 +5,15 @@ Orari: lun–ven 07–24, sab–dom 10–24 · IG @ristorante_lalampara · FB La
 Titolari "nuovo corso": José (A Coruña) e Roberto (Irpinia). Nessuna loro foto usata.
 Sito attuale: lalampara.ch (WordPress/Divi). Jacopo: "troppo semplice per il loro concept".
 
+## Versione 3 (7 dic 2026, pomeriggio)
+- Stile: legno scuro (img/legno.webp da D5 ulivo), ottone, cornici con ribattini, blu solo nella sezione A Coruña/Irpinia. File: assets/legno.css.
+- Luce dell'apertura ferma sul fuoco della barca (tremola). Orologio della giornata a passi di 30 min.
+- Pizza: sequenza di 110 fotogrammi renderizzati in Blender (EEVEE) sul Mac di Jacopo, legata allo scroll (seq/ desktop 1280x800, seq/s/ mobile 960x600).
+  Scena: _interno/lampara/3d/build.py (eseguito in background: blender -b --factory-startup --python build.py -- <fotogrammi> 0 <res%>), cartella sul Mac ~/lampara-3d.
+  Materiali dalle immagini ChatGPT in _interno/lampara/gpt (A cruda, B cotta, C lato, F/G forno, D1-D6 texture). A-base = A senza ingredienti; ritagli ingredienti cut_*.png.
+  Storia: impasto → pomodoro che si stende → mozzarella e basilico cadono → il forno sale dal buio e si accende → la pala entra → cottura (A→B) → esce → il forno si sfoca, pizza cotta dall'alto.
+- Rimosso il 3D three.js (pizza3d.js).
+
 ## Versione 2 (7 dic 2026) — dopo il feedback di Jacopo
 - Jacopo: foto del locale di qualità troppo bassa, sito da rendere più ricco (animazioni, 3D). Gli piacevano: timone che gira, 'Vi teniamo un tavolo', rotta A Coruña/Irpinia, sezione griglia.
 - Foto: tutte di prova da Unsplash (elenco in foto-unsplash.txt), avviso nel footer. Da sostituire con foto vere del locale.
