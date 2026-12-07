@@ -84,7 +84,8 @@ select,input,textarea{font:inherit;padding:11px;border-radius:10px;border:1.5px 
 .seg{display:flex;gap:6px;margin:8px 0}.seg button{padding:8px 12px;border-radius:20px;background:#fff;border:1.5px solid var(--line);font-size:14px}.seg button.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:700px){.two{grid-template-columns:1fr}.tables{grid-template-columns:repeat(4,1fr)}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--cream);padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;transition:.3s;z-index:30;pointer-events:none;max-width:90vw;text-align:center}.toast.on{opacity:1}
-</style></head><body>
+</style><script>if('scrollRestoration' in history)history.scrollRestoration='manual';window.addEventListener('load',()=>{if(!location.hash)window.scrollTo(0,0)});</script>
+</head><body>
 <header class="top"><h1>Spuntino 2.0<small>demo ordini</small></h1>
 <nav class="tabs"><button data-v="cliente" class="on">📱 Cliente</button><button data-v="cameriere">🧾 Cameriere<span class="badge" id="wbg" hidden>0</span></button><button data-v="cucina">🍳 Cucina (iPad)<span class="badge" id="nb" hidden>0</span></button><button data-v="stat">📊 Statistiche</button></nav></header>
 
