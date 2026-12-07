@@ -335,3 +335,4 @@ section{position:relative}
   .where address{font-size:26px}
 }
 .tabs .wrap{position:relative}
+.hero h1{text-shadow:0 2px 30px rgba(2,12,19,.55)}.hero h1 em{color:var(--lampara)}
