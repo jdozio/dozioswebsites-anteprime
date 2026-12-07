@@ -66,6 +66,8 @@ table.data.materials.append(m)
 
 # ---------- pala (sagoma dalla foto A) ----------
 outline = json.load(open(HOME + '/tex/peel.json'))['outline']
+_o = outline; _n = len(_o)
+outline = [(sum(_o[(i + k) % _n][0] for k in range(-4, 5)) / 9, sum(_o[(i + k) % _n][1] for k in range(-4, 5)) / 9) for i in range(_n)]
 bm = bmesh.new()
 vs = [bm.verts.new((*p2w(x, y), 0)) for x, y in outline]
 f = bm.faces.new(vs)
@@ -239,10 +241,10 @@ w.node_tree.nodes['Background'].inputs[0].default_value = (0.02, 0.016, 0.012, 1
 
 cam_d = bpy.data.cameras.new('Cam'); cam = bpy.data.objects.new('Cam', cam_d); sc.collection.objects.link(cam); sc.camera = cam
 cam_d.lens = 55; cam_d.dof.use_dof = True; cam_d.dof.aperture_fstop = 5.6
-tgt = bpy.data.objects.new('Mira', None); sc.collection.objects.link(tgt); tgt.location = (0, 0.02, 0)
+tgt = bpy.data.objects.new('Mira', None); sc.collection.objects.link(tgt); tgt.location = (0, -0.03, 0.01)
 tt = cam.constraints.new('TRACK_TO'); tt.target = tgt; tt.track_axis = 'TRACK_NEGATIVE_Z'; tt.up_axis = 'UP_Y'
 cam_d.dof.focus_object = tgt
-cam.location = (0, -0.62, 0.52)
+cam.location = (0, -0.6, 0.55)
 
 def kp(path, frame, val):
     sc[path] = val; sc.keyframe_insert('["%s"]' % path, frame=frame)
@@ -289,9 +291,10 @@ r.film_transparent = True
 r.resolution_x, r.resolution_y = 1800, 1350
 r.resolution_percentage = int(argv[2]) if len(argv) > 2 else 100
 r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGBA'; r.image_settings.compression = 40
-sc.view_settings.view_transform = 'AgX'
-try: sc.view_settings.look = 'AgX - Base Contrast'
+sc.view_settings.view_transform = 'Standard'
+try: sc.view_settings.look = 'Medium High Contrast'
 except Exception: pass
+sc.view_settings.exposure = -0.35
 bpy.ops.wm.save_as_mainfile(filepath=HOME + '/lampara-pizza-hd.blend')
 os.makedirs(HOME + '/hd', exist_ok=True)
 if len(argv) >= 2:
