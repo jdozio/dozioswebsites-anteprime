@@ -54,21 +54,22 @@ const ING={
  prot:[['salfresco','Salmone fresco'],['salaff','Salmone affumicato'],['pollo','Pollo alla griglia'],['ceci','Ceci']],
  top:[['avocado','Avocado'],['edamame','Edamame'],['wakame','Alghe wakame'],['cavolo','Cavolo viola'],['zucca','Zucca al forno'],['cetriolo','Cetriolo'],['mango','Mango'],['mais','Mais'],['semi','Semi di sesamo']],
  sal:[['wasabi','Mayo al wasabi'],['pepe','Mayo al pepe'],['sesamo','Mayo al sesamo'],['soya','Salsa soya']]};
-const SIZE=[['Piccola',15],['Media',18],['Grande',21]];
+const SIZE=[['Piccola',-3],['Media',0],['Grande',4]];
+const PP={salfresco:22,salaff:21,pollo:18,ceci:17},PX={salfresco:5,salaff:5,pollo:4,ceci:3};   // come i poke del menu
 let s={size:1,base:null,prot:[],top:[],sal:[]},step=0;
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 const stage=PokeStage($('#stage'),'poke/');
-const price=()=>SIZE[s.size][1]+Math.max(0,s.prot.length-1)*4+Math.max(0,s.top.length-4)*1.5+Math.max(0,s.sal.length-1);
-function tile(k,[id,name],sel,photo){const ph=photo?'poke/'+photo:pokePiece('poke/',id);
- return `<button class="tile ${sel?'on':''}" data-k="${k}" data-id="${id}"><span class="ph" style="background-image:url(${ph})${photo?';background-size:cover':''}"></span>${name}</button>`}
+const price=()=>{const P=[...s.prot].sort((a,b)=>PP[b]-PP[a]);return(P.length?PP[P[0]]:17)+SIZE[s.size][1]+P.slice(1).reduce((t,p)=>t+PX[p],0)+Math.max(0,s.top.length-4)*1.5+Math.max(0,s.sal.length-1)};
+function tile(k,[id,name],sel,photo){const ph=photo?'poke/'+photo:pokePiece('poke/',id),pz=k=='prot'?`<small>${s.prot.length&&!sel?'+'+PX[id]:PP[id]}.–</small>`:'';
+ return `<button class="tile ${sel?'on':''}" data-k="${k}" data-id="${id}"><span class="ph" style="background-image:url(${ph})${photo?';background-size:cover':''}"></span>${name}${pz}</button>`}
 const STEPS=['Base','Proteina','Condimenti','Salsa'];
 function draw(){
  const done=[s.base,s.prot.length,s.top.length,s.sal.length];
  $('#steps').innerHTML=STEPS.map((n,i)=>`<button data-st="${i}" class="${i==step?'on':''} ${done[i]?'done':''}">${i+1}. ${n}${done[i]?' ✓':''}</button>`).join('');
  $('#price').innerHTML=`${SIZE[s.size][0]} ·<b>CHF ${price().toFixed(2)}</b><small>prezzi di esempio</small>`;
  let h='';
- if(step==0)h=`<div class="chips">${SIZE.map((z,i)=>`<button data-sz="${i}" class="${s.size==i?'on':''}">${z[0]} · ${z[1]}.–</button>`).join('')}</div><div class="tiles">${ING.base.map(b=>tile('base',b,s.base==b[0],b[2])).join('')}</div>`;
- if(step==1)h=`<p class="cnt">1 inclusa · ogni altra +4.00</p><div class="tiles">${ING.prot.map(b=>tile('prot',b,s.prot.includes(b[0]))).join('')}</div>`;
+ if(step==0)h=`<div class="chips">${SIZE.map((z,i)=>`<button data-sz="${i}" class="${s.size==i?'on':''}">${z[0]}${z[1]?' '+(z[1]>0?'+':'−')+Math.abs(z[1])+'.–':''}</button>`).join('')}</div><div class="tiles">${ING.base.map(b=>tile('base',b,s.base==b[0],b[2])).join('')}</div>`;
+ if(step==1)h=`<p class="cnt">Il prezzo parte dalla proteina, come nei poke del menu. Una seconda proteina costa la metà.</p><div class="tiles">${ING.prot.map(b=>tile('prot',b,s.prot.includes(b[0]))).join('')}</div>`;
  if(step==2)h=`<p class="cnt">4 inclusi · ogni altro +1.50 · scelti ${s.top.length}</p><div class="tiles">${ING.top.map(b=>tile('top',b,s.top.includes(b[0]))).join('')}</div>`;
  if(step==3)h=`<p class="cnt">1 inclusa · ogni altra +1.00</p><div class="tiles">${ING.sal.map(b=>tile('sal',b,s.sal.includes(b[0]))).join('')}</div>`;
  h+=`<p class="note">Foto ChatGPT. Ingredienti e prezzi di esempio: si cambiano con quelli veri dello Spuntino.</p>`;

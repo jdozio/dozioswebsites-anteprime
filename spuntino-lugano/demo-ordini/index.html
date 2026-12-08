@@ -256,17 +256,19 @@ const MOM={mat:{n:['Mattina','Morning','Morgen'],ic:'☕',cats:['col','caf','dol
  pra:{n:['Pranzo','Lunch','Mittag'],ic:'🍝',cats:['pri','poke','sec','pan','pin','dol','bib','caf']},
  ape:{n:['Aperitivo','Aperitivo','Aperitivo'],ic:'🥂',cats:['ape','vin','pin','pan','bib','dol','caf'],img:'cocktail.webp',k:['Dalle 17','From 5pm','Ab 17 Uhr'],t:['Spritz e <i>taglieri</i> da condividere','Spritz and <i>boards</i> to share','Spritz und <i>Plättli</i> zum Teilen'],d:['Dentro o in terrazza, con gli amici.','Inside or on the terrace, with friends.','Drinnen oder auf der Terrasse, mit Freunden.'],qa:['apr','tag']}};
 // "Crea il tuo poke" visivo · ingredienti e prezzi DI ESEMPIO
-const BUILD={size:[[['Piccola','Small','Klein'],15,.84],[['Media','Medium','Mittel'],18,.92],[['Grande','Large','Gross'],21,1]],
+const BUILD={size:[[['Piccola','Small','Klein'],-3,.84],[['Media','Medium','Mittel'],0,.92],[['Grande','Large','Gross'],4,1]],
+ // prezzo della Media = prezzo della proteina principale, allineato ai poke del menu (Norvegese 21, Power 18, Vegetariano 17)
+ pp:{salfresco:22,salaff:21,pollo:18,ceci:17},px:{salfresco:5,salaff:5,pollo:4,ceci:3},
  base:[['riso',['Riso jasmine','Jasmine rice','Jasminreis']],['misto',['Metà riso, metà insalata','Half rice, half salad','Halb Reis, halb Salat']],['insalata',['Insalata','Salad','Salat']]],
  prot:[['salfresco',['Salmone fresco','Fresh salmon','Frischer Lachs']],['salaff',['Salmone affumicato','Smoked salmon','Räucherlachs']],['pollo',['Pollo alla griglia','Grilled chicken','Grillpoulet']],['ceci',['Ceci','Chickpeas','Kichererbsen']]],
  top:[['avocado',['Avocado','Avocado','Avocado']],['edamame',['Edamame','Edamame','Edamame']],['wakame',['Alghe wakame','Wakame','Wakame-Algen']],['cavolo',['Cavolo viola','Red cabbage','Rotkohl']],['zucca',['Zucca al forno','Roast pumpkin','Ofenkürbis']],['cetriolo',['Cetriolo','Cucumber','Gurke']],['mango',['Mango','Mango','Mango']],['mais',['Mais','Sweetcorn','Mais']],['semi',['Semi di sesamo','Sesame seeds','Sesamsamen']]],
  sal:[['wasabi',['Mayo al wasabi','Wasabi mayo','Wasabi-Mayo']],['pepe',['Mayo al pepe','Pepper mayo','Pfeffer-Mayo']],['sesamo',['Mayo al sesamo','Sesame mayo','Sesam-Mayo']],['soya',['Salsa soya','Soy sauce','Sojasauce']]],
- incTop:4,xTop:1.5,xProt:4,xSal:1};
+ incTop:4,xTop:1.5,xSal:1};
 const T={
  tav:['Sei al','You are at','Sie sitzen an'],tavolo:['Tavolo','Table','Tisch'],mT:['🍽️ Al tavolo','🍽️ At the table','🍽️ Am Tisch'],mK:['🛍️ Da asporto','🛍️ Takeaway','🛍️ Zum Mitnehmen'],
  now:['Adesso è','Right now','Jetzt ist'],prova:['prova:','try:','teste:'],pdgK:['Piatto del giorno · oggi','Dish of the day · today','Tagesteller · heute'],pdgTag:['Solo oggi','Today only','Nur heute'],add:['Aggiungi','Add','Hinzufügen'],
  pers:['personalizzabile','customisable','anpassbar'],ex:['prezzo di esempio','sample price','Beispielpreis'],soldout:['esaurito','sold out','ausverkauft'],
- buildT:['Crea il tuo poke','Build your poke','Deine eigene Poke'],buildD:['Scegli base, proteina, condimenti e salsa: la vedi riempirsi.','Pick base, protein, toppings and sauce: watch it fill up.','Wähle Basis, Protein, Toppings und Sauce: sieh zu, wie sie sich füllt.'],buildFrom:['da CHF 15','from CHF 15','ab CHF 15'],
+ protH:['Il prezzo parte dalla proteina scelta, come nei poke del menu. Una seconda proteina costa la metà.','The price starts from the protein you pick, like the poke on the menu. A second protein is half price.','Der Preis richtet sich nach dem Protein, wie bei den Poke auf der Karte. Ein zweites Protein kostet die Hälfte.'],buildT:['Crea il tuo poke','Build your poke','Deine eigene Poke'],buildD:['Scegli base, proteina, condimenti e salsa: la vedi riempirsi.','Pick base, protein, toppings and sauce: watch it fill up.','Wähle Basis, Protein, Toppings und Sauce: sieh zu, wie sie sich füllt.'],buildFrom:['da CHF 14','from CHF 14','ab CHF 14'],
  empty:['Tocca + sui piatti per ordinare','Tap + to order','Tippe + zum Bestellen'],item1:['prodotto','item','Artikel'],itemN:['prodotti','items','Artikel'],see:['Vedi ▲','View ▲','Ansehen ▲'],close:['Chiudi ▼','Close ▼','Schliessen ▼'],
  name:['Il tuo nome','Your name','Dein Name'],send:['Invia ordine','Send order','Bestellung senden'],edit:['✏️ modifica','✏️ edit','✏️ ändern'],
  payT:['Il conto lo chiedi al cameriere: carta, TWINT o contanti.','Ask the waiter for the bill: card, TWINT or cash.','Die Rechnung beim Service: Karte, TWINT oder bar.'],
@@ -439,14 +441,15 @@ function bowlSVG(s,px,fresh,mini){const sc=BUILD.size[s.size][2],C=150,items=[..
 function icon(id){const base=['riso','misto','insalata'].includes(id);return `<span class="ph" style="background-image:url(poke/${base?id+'.webp':pokePiece('',id)})${base?';background-size:cover':''}"></span>`}
 function builder(opt){opt=opt||{};let s={size:1,base:'riso',prot:[],top:[],sal:[]},step=0,fresh=[];
  const S=opt.staff,L=k=>S?it(T[k]):t(k),nmI=a=>S?a[1][0]:tr(a[1]);
- const price=()=>BUILD.size[s.size][1]+Math.max(0,s.prot.length-1)*BUILD.xProt+Math.max(0,s.top.length-BUILD.incTop)*BUILD.xTop+Math.max(0,s.sal.length-1)*BUILD.xSal;
+ const price=()=>{const P=[...s.prot].sort((a,b)=>BUILD.pp[b]-BUILD.pp[a]);const main=P.length?BUILD.pp[P[0]]:Math.min(...Object.values(BUILD.pp));
+  return main+BUILD.size[s.size][1]+P.slice(1).reduce((t,p)=>t+BUILD.px[p],0)+Math.max(0,s.top.length-BUILD.incTop)*BUILD.xTop+Math.max(0,s.sal.length-1)*BUILD.xSal};
  const tog=(k,v)=>{const on=s[k].includes(v);s[k]=on?s[k].filter(z=>z!=v):[...s[k],v];fresh=on?[]:[v];draw()};
  const STEPS=[L('b1'),L('b2'),L('b3'),L('b4')];
  const draw=()=>{const ok=s.prot.length&&s.sal.length,sh=$('#sh'),y=sh.scrollTop;
   const done=[1,s.prot.length,s.top.length,s.sal.length];
   let body='';
-  if(step==0)body=`<p class="cnt" style="margin-top:10px">${L('sz')}</p><div class="chips">${BUILD.size.map((z,i)=>`<button class="${s.size==i?'on':''}" data-bz="${i}">${S?z[0][0]:tr(z[0])} · ${z[1]}.–</button>`).join('')}</div><p class="cnt" style="margin-top:14px">${L('b1')}</p><div class="tiles">${BUILD.base.map(b=>`<button class="tile ${s.base==b[0]?'on':''}" data-bb="${b[0]}">${icon(b[0])}${nmI(b)}</button>`).join('')}</div>`;
-  if(step==1)body=`<p class="cnt" style="margin-top:10px">${L('inc1')}${pr(BUILD.xProt)}</p><div class="tiles">${BUILD.prot.map(b=>`<button class="tile ${s.prot.includes(b[0])?'on':''}" data-bp="${b[0]}">${icon(b[0])}${nmI(b)}</button>`).join('')}</div>`;
+  if(step==0)body=`<p class="cnt" style="margin-top:10px">${L('sz')}</p><div class="chips">${BUILD.size.map((z,i)=>`<button class="${s.size==i?'on':''}" data-bz="${i}">${S?z[0][0]:tr(z[0])}${z[1]?' '+(z[1]>0?'+':'−')+Math.abs(z[1])+'.–':''}</button>`).join('')}</div><p class="cnt" style="margin-top:14px">${L('b1')}</p><div class="tiles">${BUILD.base.map(b=>`<button class="tile ${s.base==b[0]?'on':''}" data-bb="${b[0]}">${icon(b[0])}${nmI(b)}</button>`).join('')}</div>`;
+  if(step==1)body=`<p class="cnt" style="margin-top:10px">${L('protH')}</p><div class="tiles">${BUILD.prot.map(b=>`<button class="tile ${s.prot.includes(b[0])?'on':''}" data-bp="${b[0]}">${icon(b[0])}${nmI(b)}<small>${s.prot.length&&!s.prot.includes(b[0])?'+'+BUILD.px[b[0]]+'.–':BUILD.pp[b[0]]+'.–'}</small></button>`).join('')}</div>`;
   if(step==2)body=`<p class="cnt" style="margin-top:10px">${BUILD.incTop}${L('incT')}${pr(BUILD.xTop)} · ${L('chosen')} ${s.top.length}</p><div class="tiles">${BUILD.top.map(b=>`<button class="tile ${s.top.includes(b[0])?'on':''}" data-bt="${b[0]}">${icon(b[0])}${nmI(b)}</button>`).join('')}</div>`;
   if(step==3)body=`<p class="cnt" style="margin-top:10px">${L('inc1')}${pr(BUILD.xSal)}</p><div class="tiles">${BUILD.sal.map(b=>`<button class="tile ${s.sal.includes(b[0])?'on':''}" data-bs="${b[0]}">${icon(b[0],1)}${nmI(b)}</button>`).join('')}</div><h3>${L('note')}</h3><input id="nt" maxlength="60" placeholder="${L('noteP')}">`;
   const note=$('#nt')?$('#nt').value:'';
