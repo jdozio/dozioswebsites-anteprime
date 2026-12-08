@@ -313,7 +313,12 @@ section{position:relative}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.paint .stroke{--a:360deg}.paint .word,.hero .h-anim,.rv{opacity:1;transform:none}}
 </style>
-<script>if('scrollRestoration' in history)history.scrollRestoration='manual';window.addEventListener('load',()=>{if(!location.hash)window.scrollTo(0,0)});</script>
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';
+// Ricaricando, la pagina riparte sempre dall'inizio. Un link esterno con #sezione porta ancora lì, poi l'indirizzo torna pulito.
+window.addEventListener('load',()=>{const h=location.hash;history.replaceState(null,'',location.pathname+location.search);const t=h&&h.length>1&&document.getElementById(h.slice(1));if(t)t.scrollIntoView();else window.scrollTo(0,0)});
+// I link interni (#prenota, #menu…) scorrono alla sezione senza scrivere #… nell'indirizzo.
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);e.preventDefault();const t=id&&id!='top'?document.getElementById(id):null;if(t)t.scrollIntoView({behavior:'smooth'});else window.scrollTo({top:0,behavior:'smooth'})});
+</script>
 </head>
 <body>
 
