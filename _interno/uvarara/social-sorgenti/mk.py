@@ -203,8 +203,8 @@ T['11-novita']=darkphoto('vini-riflessi.webp','62% 50%','62% 50%','Novità in ca
 
 def brindisi(h,st):
     b=340 if st else 84
-    body=f'''<img class="bg" src="{G}{'degustazione-916' if st else 'degustazione-45'}.png">
-<div class="sh" style="background:linear-gradient(180deg,rgba(20,16,14,.35) 0%,rgba(20,16,14,0) 18%,rgba(20,16,14,0) {44 if st else 34}%,rgba(20,16,14,.85) {60 if st else 52}%,#14100e {74 if st else 70}%)"></div>
+    body=f'''<img class="bg" src="{G}{'brindisi-916' if st else 'brindisi-45'}.png">
+<div class="sh" style="background:linear-gradient(180deg,rgba(20,16,14,0) {46 if st else 50}%,rgba(20,16,14,.5) {60 if st else 62}%,rgba(20,16,14,.75) 100%)"></div>
 <div class="txt" style="bottom:{b+150}px"><div class="k">{GR}Aspettando le feste</div>
 <h1 style="font-size:{96 if st else 90}px;margin-top:24px">Le feste iniziano<br>con un <em>brindisi</em></h1>
 <div style="display:flex;margin-top:32px;border:1.5px solid rgba(243,237,227,.3);border-radius:18px;width:max-content;overflow:hidden">
