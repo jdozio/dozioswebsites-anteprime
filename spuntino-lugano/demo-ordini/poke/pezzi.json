@@ -1,0 +1,170 @@
+{
+ "salfresco": [
+  {
+   "f": "salfresco1.webp",
+   "w": 281,
+   "h": 317
+  },
+  {
+   "f": "salfresco2.webp",
+   "w": 268,
+   "h": 297
+  },
+  {
+   "f": "salfresco3.webp",
+   "w": 267,
+   "h": 306
+  },
+  {
+   "f": "salfresco4.webp",
+   "w": 230,
+   "h": 259
+  },
+  {
+   "f": "salfresco5.webp",
+   "w": 277,
+   "h": 304
+  },
+  {
+   "f": "salfresco6.webp",
+   "w": 275,
+   "h": 295
+  },
+  {
+   "f": "salfresco7.webp",
+   "w": 279,
+   "h": 291
+  },
+  {
+   "f": "salfresco8.webp",
+   "w": 248,
+   "h": 254
+  },
+  {
+   "f": "salfresco9.webp",
+   "w": 275,
+   "h": 308
+  },
+  {
+   "f": "salfresco10.webp",
+   "w": 267,
+   "h": 288
+  },
+  {
+   "f": "salfresco11.webp",
+   "w": 264,
+   "h": 285
+  },
+  {
+   "f": "salfresco12.webp",
+   "w": 264,
+   "h": 270
+  }
+ ],
+ "avocado": [
+  {
+   "f": "avocado1.webp",
+   "w": 499,
+   "h": 238
+  },
+  {
+   "f": "avocado2.webp",
+   "w": 479,
+   "h": 212
+  },
+  {
+   "f": "avocado3.webp",
+   "w": 485,
+   "h": 230
+  },
+  {
+   "f": "avocado4.webp",
+   "w": 515,
+   "h": 230
+  },
+  {
+   "f": "avocado5.webp",
+   "w": 488,
+   "h": 235
+  },
+  {
+   "f": "avocado6.webp",
+   "w": 481,
+   "h": 225
+  },
+  {
+   "f": "avocado7.webp",
+   "w": 488,
+   "h": 222
+  },
+  {
+   "f": "avocado8.webp",
+   "w": 488,
+   "h": 220
+  },
+  {
+   "f": "avocado9.webp",
+   "w": 491,
+   "h": 247
+  },
+  {
+   "f": "avocado10.webp",
+   "w": 495,
+   "h": 240
+  }
+ ],
+ "edamame": [
+  {
+   "f": "edamame1.webp",
+   "w": 321,
+   "h": 317
+  },
+  {
+   "f": "edamame2.webp",
+   "w": 331,
+   "h": 338
+  },
+  {
+   "f": "edamame3.webp",
+   "w": 298,
+   "h": 286
+  },
+  {
+   "f": "edamame4.webp",
+   "w": 330,
+   "h": 303
+  },
+  {
+   "f": "edamame5.webp",
+   "w": 336,
+   "h": 285
+  },
+  {
+   "f": "edamame6.webp",
+   "w": 309,
+   "h": 267
+  },
+  {
+   "f": "edamame7.webp",
+   "w": 329,
+   "h": 330
+  },
+  {
+   "f": "edamame8.webp",
+   "w": 330,
+   "h": 310
+  },
+  {
+   "f": "edamame9.webp",
+   "w": 322,
+   "h": 276
+  }
+ ],
+ "mayo": [
+  {
+   "f": "mayo1.webp",
+   "w": 1254,
+   "h": 239
+  }
+ ]
+}
