@@ -2,7 +2,7 @@
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Spuntino 2.0 · Demo ordini v2</title><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400&family=Josefin+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400&family=Josefin+Sans:wght@300;400;600;700&family=Righteous&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#15120f;--brick:#b4532e;--gold:#d8a64c;--cream:#f3ebdf;--paper:#faf6ef;--mute:#8f857a;--ok:#3f7d4e;--line:#e3d9cb;--olive:#8c9466}
 *{box-sizing:border-box;margin:0}body{font-family:'Josefin Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
@@ -40,7 +40,7 @@ select,input,textarea{font:inherit;padding:11px;border-radius:10px;border:1.5px 
 @keyframes qzoom{to{transform:scale(1)}}
 .paint{position:relative;width:168px;height:168px;display:grid;place-items:center}
 .paint .stroke{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:conic-gradient(from -90deg,#000 var(--a),transparent 0);mask:conic-gradient(from -90deg,#000 var(--a),transparent 0);animation:qdraw 1.7s cubic-bezier(.65,.05,.3,1) .2s forwards}
-.paint .word{width:64%;position:relative;opacity:0;animation:qfade .8s 1.5s forwards}
+.paint .word{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;animation:qfade .8s 1.5s forwards}
 @keyframes qdraw{to{--a:360deg}}@keyframes qfade{to{opacity:1}}
 .qup{opacity:0;transform:translateY(18px);animation:qup .9s cubic-bezier(.2,.7,.2,1) forwards}@keyframes qup{to{opacity:1;transform:none}}
 .ebr{font:600 11.5px/1 'Josefin Sans';letter-spacing:.28em;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:10px}
@@ -63,6 +63,7 @@ em{font-style:italic;color:var(--gold)}
 .feat .in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px 22px 24px;transform:rotate(-1.6deg)}
 .feat .in .ebr{color:var(--gold)}
 .feat h2{font:400 34px/1.02 Fraunces;margin:10px 0 8px}
+.feat h2 i{color:var(--gold)}
 .feat p{font-size:14.5px;line-height:1.5;color:#e0d6c9}
 .feat .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .seal{position:absolute;top:-6px;right:-2px;z-index:3;width:104px;height:104px;display:grid;place-items:center;background:url(../img/cerchio.png) center/contain no-repeat;color:var(--ink);font:italic 400 17px/1 Fraunces;text-align:center;transform:rotate(8deg);animation:sealin .9s cubic-bezier(.2,1.4,.4,1) .3s both}
@@ -108,6 +109,27 @@ em{font-style:italic;color:var(--gold)}
 .buildcard span.d{display:block;font-size:13.5px;color:#d6ccbf;line-height:1.45}
 .buildcard .pill{margin-top:16px;padding:12px 16px}
 .buildcard small{display:block;margin-top:10px;font-size:11px;color:#e0937a;letter-spacing:.06em}
+
+/* piatto del giorno: carte come la grafica "Notte" */
+.pdgw{margin:34px 0 0}
+.pdgtop{display:flex;justify-content:space-between;align-items:center;padding:0 18px}
+.pdgtop .ar{display:flex;gap:8px}.pdgtop .ar button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);color:var(--cream);font-size:20px;line-height:1;background:none}
+.pdgs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 18px 6px;scrollbar-width:none;scroll-padding:0 18px}.pdgs::-webkit-scrollbar{display:none}
+.pdc{position:relative;flex:0 0 86%;scroll-snap-align:start;border-radius:24px;padding:26px 22px 22px;background:radial-gradient(110% 70% at 30% 18%,#3a261b 0%,#231b15 55%,#15120f 100%);border:1px solid var(--line2);min-height:400px;display:flex;flex-direction:column;box-shadow:0 24px 50px -24px rgba(0,0,0,.8)}
+.pdc .h{font:400 26px/1 Righteous,'Josefin Sans';color:var(--cream);letter-spacing:.01em}
+.pdc .dt{font:600 12px/1.4 'Josefin Sans';letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:10px}.pdc .dt b{color:var(--cream);font-weight:600}
+.pdc h3{font:400 44px/.98 Fraunces;letter-spacing:-.02em;text-transform:none;color:var(--cream);margin:auto 0 12px;padding-top:30px}
+.pdc p{font-size:15.5px;line-height:1.45;color:#d8cec1;letter-spacing:.02em}
+.pdc .pr{display:flex;align-items:center;gap:16px;margin:22px 0 14px}
+.pdc .blob{width:150px;height:110px;background:url(img/cerchio-oro.webp) center/100% 100% no-repeat;display:flex;align-items:baseline;justify-content:center;padding-top:36px;gap:5px;color:#2a1a12;flex:none}
+.pdc .blob b{font:400 40px/1 Fraunces;letter-spacing:-.03em}.pdc .blob small{font:600 10px/1 'Josefin Sans';letter-spacing:.16em}
+.pdc .tkw b{display:block;white-space:nowrap;margin-bottom:5px;font:600 13px/1 'Josefin Sans';letter-spacing:.2em;text-transform:uppercase;color:var(--cream)}.pdc .tkw span{font-size:14px;color:#d8cec1}
+.pdc .nx{font:600 11px/1.4 'Josefin Sans';letter-spacing:.2em;text-transform:uppercase;color:var(--mute2)}
+.pdc.past{opacity:.55}
+.pdc .exl{position:absolute;bottom:26px;right:20px;font:normal 600 9.5px/1 'Josefin Sans';letter-spacing:.16em;text-transform:uppercase;color:#e0937a}
+.pdc .pill{align-self:flex-start}
+.pdots{display:flex;justify-content:center;gap:7px;margin-top:12px}.pdots i{width:7px;height:7px;border-radius:50%;background:rgba(243,235,223,.25);cursor:pointer;transition:all .3s}.pdots i.on{background:var(--gold);width:20px;border-radius:4px}
+.pdgw .swp{text-align:center;font:600 10.5px/1 'Josefin Sans';letter-spacing:.2em;text-transform:uppercase;color:var(--mute2);margin-top:10px}
 /* barra fissa in basso, come quella del sito */
 .qbar{position:fixed;left:50%;transform:translateX(-50%) translateY(150%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:15;width:calc(100% - 20px);max-width:540px;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 18px;border-radius:22px;background:rgba(21,18,15,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(243,235,223,.16);box-shadow:0 20px 40px rgba(0,0,0,.4);transition:transform .45s cubic-bezier(.2,.9,.3,1.2);color:var(--cream)}
 .qbar.on{transform:translateX(-50%) translateY(0)}
@@ -233,6 +255,7 @@ body.cl-on{background:#0b0907}body.cl-on .toast{top:140px}
  <div id="billC"></div>
  <div id="heroBox"></div>
  <div class="qinfo"><div id="acct"></div><div id="mine"></div></div>
+ <div id="pdgBox"></div>
  <nav class="cats" id="cats"></nav>
  <div id="menu"></div>
  <div class="qbar" id="cart"></div>
@@ -328,7 +351,7 @@ const ITEMS={
  cok:{n:'Coca Cola',p:4.5,c:'bib',bar:1},coz:{n:'Coca Zero',p:4.5,c:'bib',bar:1},gaz:{n:'Gazzosa Coldesina',p:4.5,c:'bib',bar:1},sue:{n:'Ramseier Süessmost',p:4.5,c:'bib',bar:1}};
 // momenti della giornata: ordine delle categorie e foto in alto
 const MOM={mat:{n:['Mattina','Morning','Morgen'],ic:'☕',cats:['col','caf','dol','bib'],img:'colazione.webp',k:['Buongiorno · dalle 7','Good morning · from 7am','Guten Morgen · ab 7 Uhr'],t:['Cappuccino e <i>dolci fatti in casa</i>','Cappuccino and <i>homemade cakes</i>','Cappuccino und <i>hausgemachter Kuchen</i>'],d:['Per partire bene, al bancone o in terrazza.','The right start, at the counter or on the terrace.','Der richtige Start, an der Bar oder auf der Terrasse.'],qa:['cap','cor']},
- pra:{n:['Pranzo','Lunch','Mittag'],ic:'🍝',cats:['pri','poke','sec','pan','pin','dol','bib','caf']},
+ pra:{n:['Pranzo','Lunch','Mittag'],ic:'🍝',cats:['pri','poke','sec','pan','pin','dol','bib','caf'],img:'pasta.webp',k:['A pranzo','At lunch','Am Mittag'],t:['Piatti freschi,<br><i>ogni giorno</i>','Fresh dishes,<br><i>every day</i>','Frische Gerichte,<br><i>jeden Tag</i>'],d:['Primi, poke, panuozzi e il piatto del giorno: la pausa pranzo allo Spuntino.','Pasta, poke, panuozzi and the dish of the day: lunch break at Spuntino.','Pasta, Poke, Panuozzi und der Tagesteller: Mittagspause im Spuntino.'],qa:['pkp','cae']},
  ape:{n:['Aperitivo','Aperitivo','Aperitivo'],ic:'🥂',cats:['ape','vin','pin','pan','bib','dol','caf'],img:'cocktail.webp',k:['Dalle 17','From 5pm','Ab 17 Uhr'],t:['Spritz e <i>taglieri</i> da condividere','Spritz and <i>boards</i> to share','Spritz und <i>Plättli</i> zum Teilen'],d:['Dentro o in terrazza, con gli amici.','Inside or on the terrace, with friends.','Drinnen oder auf der Terrasse, mit Freunden.'],qa:['apr','tag']}};
 // "Crea il tuo poke" visivo · ingredienti e prezzi DI ESEMPIO
 const BUILD={size:[[['Piccola','Small','Klein'],-3,.84],[['Media','Medium','Mittel'],0,.92],[['Grande','Large','Gross'],4,1]],
@@ -406,7 +429,7 @@ const LEAD={tavolo:['Scegli dal menu e ordina dal telefono: te lo portiamo al ta
  take:['Ordina adesso e passa a ritirare in Via Maggio 1, senza fare la coda.','Order now and pick it up at Via Maggio 1, no queue.','Jetzt bestellen und an der Via Maggio 1 abholen, ohne Anstehen.']};
 const CUE=['Sfoglia il menu','See the menu','Zum Menü'],TAKE=['Da asporto · Via Maggio 1','Takeaway · Via Maggio 1','Zum Mitnehmen · Via Maggio 1'];
 const ORD=['Il tuo ordine','Your order','Deine Bestellung'],SEE=['Vedi l\'ordine','View order','Ansehen'];
-const SEAL={pra:['Solo<br>oggi','piatto del giorno'],mat:['Fatti<br>in casa','ogni mattina'],ape:['Dalle<br>17','in terrazza']};
+const SEAL={pra:['Pausa<br>pranzo','da noi'],mat:['Fatti<br>in casa','ogni mattina'],ape:['Dalle<br>17','in terrazza']};
 function renderTop(){
  $$('#lang button').forEach(b=>{b.classList.toggle('on',+b.dataset.l==LI);b.onclick=()=>{LI=+b.dataset.l;document.documentElement.lang=['it','en','de'][LI];renderClient()}});
  $('#cdemo').innerHTML=`<b>Demo</b> prova i momenti:`+Object.entries(MOM).map(([k,m])=>`<button data-mo="${k}" class="${k==mom?'on':''}">${m.ic} ${it(m.n)}</button>`).join('')+`<span class="i">È il telefono del cliente dopo il QR. Il menu cambia da solo con l'ora. Prezzi veri dalla carta; quelli segnati "esempio" sono da confermare.</span>`;
@@ -420,9 +443,36 @@ function renderTop(){
 }
 function renderHero(){const m=MOM[mom],off=sold.includes('pdg'),sl=SEAL[mom];
  const card=(img,k,title,desc,acts)=>`<div class="feat"><div class="seal">${sl[0]}<span>${sl[1]}</span></div><div class="ph"><img src="../img/${img}" alt=""></div><div class="in"><div class="ebr">${k}</div><h2>${title}</h2><p>${desc}</p><div class="acts">${acts}</div></div></div>`;
- if(mom=='pra')$('#heroBox').innerHTML=card('pane.webp',t('pdgK'),PDG.n.replace('2.0','<em>2.0</em>'),tr(PDG.d),off?`<span class="soldout">${t('soldout')}</span>`:`<button class="pill" data-qa="pdg">+ ${t('add')} · ${pr(PDG.p)}</button>`);
- else $('#heroBox').innerHTML=card(m.img,tr(m.k),tr(m.t),tr(m.d),m.qa.filter(id=>!sold.includes(id)).map((id,i)=>`<button class="pill ${i?'gh':''}" data-qa="${id}">+ ${tr(ITEMS[id].n)} · ${pr(ITEMS[id].p)}</button>`).join(''));
+$('#heroBox').innerHTML=card(m.img,tr(m.k),tr(m.t),tr(m.d),m.qa.filter(id=>!sold.includes(id)).map((id,i)=>`<button class="pill ${i?'gh':''}" data-qa="${id}">+ ${tr(ITEMS[id].n)} · ${pr(ITEMS[id].p)}</button>`).join(''));
  $$('[data-qa]').forEach(b=>b.onclick=()=>addItem(b.dataset.qa));
+ renderPdg();
+}
+
+// ---- piatto del giorno: una carta per giorno (lun–ven), si scorre avanti e indietro; si apre su oggi ----
+// Oggi = Pulled Pork 2.0 (vero). Gli altri giorni sono ESEMPI finché lo Spuntino non manda il menu della settimana.
+const WEEK_EX=[{n:'Lasagna della casa',d:['al ragù, con besciamella e grana','with ragù, béchamel and grana','mit Ragù, Béchamel und Grana']},{n:'Risotto ai porcini',d:['con porcini trifolati e prezzemolo','with sautéed porcini and parsley','mit Steinpilzen und Petersilie']},{n:'Saltimbocca alla romana',d:['con patate al forno','with roast potatoes','mit Ofenkartoffeln']},{n:'Zuppa di pesce',d:['con crostoni di pane','with toasted bread','mit geröstetem Brot']},{n:'Gnocchi al pomodoro',d:['con basilico e burrata','with basil and burrata','mit Basilikum und Burrata']}];
+const DAYN=[['Lunedì','Monday','Montag'],['Martedì','Tuesday','Dienstag'],['Mercoledì','Wednesday','Mittwoch'],['Giovedì','Thursday','Donnerstag'],['Venerdì','Friday','Freitag']];
+const MON=[['gennaio','January','Januar'],['febbraio','February','Februar'],['marzo','March','März'],['aprile','April','April'],['maggio','May','Mai'],['giugno','June','Juni'],['luglio','July','Juli'],['agosto','August','August'],['settembre','September','September'],['ottobre','October','Oktober'],['novembre','November','November'],['dicembre','December','Dezember']];
+const PDT={k:['Piatto del giorno','Dish of the day','Tagesteller'],take:['Take away','Take away','Take away'],tk2:['bevanda inclusa','drink included','Getränk inklusive'],today:['Oggi','Today','Heute'],soon:['Lo trovi','Available on','Erhältlich am'],past:['Era il piatto di','Was the dish on','War der Teller am'],ex:['piatto di esempio','sample dish','Beispielgericht'],sw:['Scorri per la settimana','Swipe through the week','Woche durchblättern']};
+function renderPdg(){const box=$('#pdgBox');if(mom!='pra'){box.innerHTML='';return}
+ const now=new Date(),dow=(now.getDay()+6)%7,mon=new Date(now);mon.setDate(now.getDate()-Math.min(dow,4)-(dow>4?0:0));mon.setDate(now.getDate()-dow+(dow>4?7:0));
+ const todayI=dow>4?0:dow,off=sold.includes('pdg');let ex=0;
+ const cards=DAYN.map((dn,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const isT=i==todayI&&dow<=4,x=isT?{n:PDG.n,d:PDG.d,real:1}:WEEK_EX[ex++%WEEK_EX.length];
+  const st=isT?'today':(i<todayI&&dow<=4?'past':'soon');
+  return `<article class="pdc ${st}"><div class="h">${tr(PDT.k)}</div><div class="dt">${tr(dn)} ${d.getDate()} ${tr(MON[d.getMonth()])}${isT?` · <b>${tr(PDT.today)}</b>`:''}</div>
+   <h3>${x.n.replace(/(\d+\.\d+)$/,'<span>$1</span>')}</h3><p>${tr(x.d)}</p>
+   <div class="pr"><div class="blob"><b>${pr(PDG.p).replace('.00','.–')}</b><small>CHF</small></div><div class="tkw"><b>${tr(PDT.take)}</b><span>${tr(PDT.tk2)}</span></div></div>
+   ${isT?(off?`<span class="soldout">${t('soldout')}</span>`:`<button class="pill" data-qa2="pdg">+ ${t('add')}</button>`):`<div class="nx">${st=='past'?tr(PDT.past):tr(PDT.soon)} ${tr(dn).toLowerCase()}</div>`}
+   ${x.real?'':`<em class="exl">${tr(PDT.ex)}</em>`}</article>`});
+ box.innerHTML=`<div class="pdgw"><div class="pdgtop"><div class="ebr">${tr(PDT.k)}</div><div class="ar"><button data-dir="-1" aria-label="prev">‹</button><button data-dir="1" aria-label="next">›</button></div></div>
+  <div class="pdgs" id="pdgs">${cards.join('')}</div><div class="pdots">${cards.map((_,i)=>`<i data-i="${i}" class="${i==todayI?'on':''}"></i>`).join('')}</div><p class="swp">${tr(PDT.sw)}</p></div>`;
+ const sc=$('#pdgs'),go=i=>{const c=sc.children[i];if(c)sc.scrollTo({left:c.offsetLeft-sc.offsetLeft-18,behavior:'smooth'})};
+ requestAnimationFrame(()=>{const c=sc.children[todayI];sc.scrollLeft=c.offsetLeft-sc.offsetLeft-18});
+ const cur=()=>Math.round(sc.scrollLeft/(sc.children[0].offsetWidth+12));
+ sc.onscroll=()=>{const i=cur();$$('.pdots i').forEach((d,k)=>d.classList.toggle('on',k==i))};
+ $$('.pdgtop [data-dir]').forEach(b=>b.onclick=()=>go(Math.max(0,Math.min(4,cur()+ +b.dataset.dir))));
+ $$('.pdots i').forEach(d=>d.onclick=()=>go(+d.dataset.i));
+ $$('[data-qa2]').forEach(b=>b.onclick=()=>addItem('pdg'));
 }
 function renderAcct(){
  $('#acct').innerHTML=user?`<div class="acct"><span>${t('hi')} <b style="color:var(--cream);font-weight:600">${user.nome}</b> · ${t('saved')}</span><button id="out">${t('out')}</button></div><div class="promo"><div class="dots">${Array.from({length:10},(_,i)=>`<i class="${i<(user.pdg||0)%10?'on':''}"></i>`).join('')}</div><span style="flex:1">${t('promo')}</span></div>`
