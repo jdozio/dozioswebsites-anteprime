@@ -213,6 +213,12 @@ def brindisi(h,st):
 <p class="p" style="font-size:{31 if st else 29}px;margin-top:26px">Un brindisi insieme, gli ultimi regali, i pacchetti confezionati e un consiglio per i vini delle feste.</p></div>{foot(b)}'''
     return page(h,body)
 T['12-brindisi']=brindisi
+def brindisi2(h,st):
+    import re as _re
+    out=brindisi(h,st).replace('brindisi-916.png','brindisi2-916.png').replace('brindisi-45.png','brindisi2-45.png')
+    if not st: out=_re.sub(r'<p class="p"[^>]*>.*?</p>','',out)
+    return out
+T['12b-brindisi-elegante']=brindisi2
 
 T=dict(sorted(T.items()))
 only=sys.argv[2:] 
