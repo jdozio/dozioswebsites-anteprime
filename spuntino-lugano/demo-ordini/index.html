@@ -356,7 +356,7 @@ function renderMenu(){const off=id=>sold.includes(id),inCart=id=>cart.filter(l=>
  $$('#menu [data-a]').forEach(b=>b.onclick=()=>addItem(b.dataset.a));
  if($('#bc'))$('#bc').onclick=()=>builder();
 }
-function buildCard(){return `<button class="buildcard" id="bc"><img src="poke/anteprima.webp" alt="" width="86" height="86" style="flex:none"><div><b>${t('buildT')} 🥢</b><span>${t('buildD')}</span><em>${t('buildFrom')} · ${t('ex')}</em></div></button>`}
+function buildCard(){return `<button class="buildcard" id="bc"><img src="poke/anteprima.webp?v=2" alt="" width="86" height="86" style="flex:none"><div><b>${t('buildT')} 🥢</b><span>${t('buildD')}</span><em>${t('buildFrom')} · ${t('ex')}</em></div></button>`}
 function addItem(id){const x=ITEMS[id];if(x.one){custom(id);return}pushLine(cart,simple(id));renderCart();renderMenu();toast(t('tAdd')+': '+tr(x.n))}
 // editor di un piatto (cliente e cameriere)
 function custom(id,opt){const x=ITEMS[id];opt=opt||{};const S=opt.staff;const L=k=>S?it(T[k]):t(k);
