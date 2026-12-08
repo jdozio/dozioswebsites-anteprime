@@ -1,170 +1,531 @@
 {
  "salfresco": [
   {
-   "f": "salfresco1.webp",
-   "w": 281,
-   "h": 317
+   "f": "salfresco1.webp"
   },
   {
-   "f": "salfresco2.webp",
-   "w": 268,
-   "h": 297
+   "f": "salfresco2.webp"
   },
   {
-   "f": "salfresco3.webp",
-   "w": 267,
-   "h": 306
+   "f": "salfresco3.webp"
   },
   {
-   "f": "salfresco4.webp",
-   "w": 230,
-   "h": 259
+   "f": "salfresco4.webp"
   },
   {
-   "f": "salfresco5.webp",
-   "w": 277,
-   "h": 304
+   "f": "salfresco5.webp"
   },
   {
-   "f": "salfresco6.webp",
-   "w": 275,
-   "h": 295
+   "f": "salfresco6.webp"
   },
   {
-   "f": "salfresco7.webp",
-   "w": 279,
-   "h": 291
+   "f": "salfresco7.webp"
   },
   {
-   "f": "salfresco8.webp",
-   "w": 248,
-   "h": 254
+   "f": "salfresco8.webp"
   },
   {
-   "f": "salfresco9.webp",
-   "w": 275,
-   "h": 308
+   "f": "salfresco9.webp"
   },
   {
-   "f": "salfresco10.webp",
-   "w": 267,
-   "h": 288
+   "f": "salfresco10.webp"
   },
   {
-   "f": "salfresco11.webp",
-   "w": 264,
-   "h": 285
+   "f": "salfresco11.webp"
   },
   {
-   "f": "salfresco12.webp",
-   "w": 264,
-   "h": 270
+   "f": "salfresco12.webp"
+  }
+ ],
+ "salaff": [
+  {
+   "f": "salaff1.webp"
+  },
+  {
+   "f": "salaff2.webp"
+  },
+  {
+   "f": "salaff3.webp"
+  },
+  {
+   "f": "salaff4.webp"
+  },
+  {
+   "f": "salaff5.webp"
+  },
+  {
+   "f": "salaff6.webp"
+  },
+  {
+   "f": "salaff7.webp"
+  },
+  {
+   "f": "salaff8.webp"
+  }
+ ],
+ "pollo": [
+  {
+   "f": "pollo1.webp"
+  },
+  {
+   "f": "pollo2.webp"
+  },
+  {
+   "f": "pollo3.webp"
+  },
+  {
+   "f": "pollo4.webp"
+  },
+  {
+   "f": "pollo5.webp"
+  },
+  {
+   "f": "pollo6.webp"
+  },
+  {
+   "f": "pollo7.webp"
+  },
+  {
+   "f": "pollo8.webp"
+  },
+  {
+   "f": "pollo9.webp"
+  },
+  {
+   "f": "pollo10.webp"
+  },
+  {
+   "f": "pollo11.webp"
+  },
+  {
+   "f": "pollo12.webp"
+  }
+ ],
+ "ceci": [
+  {
+   "f": "ceci1.webp"
+  },
+  {
+   "f": "ceci2.webp"
+  },
+  {
+   "f": "ceci3.webp"
+  },
+  {
+   "f": "ceci4.webp"
+  },
+  {
+   "f": "ceci5.webp"
+  },
+  {
+   "f": "ceci6.webp"
+  },
+  {
+   "f": "ceci7.webp"
+  },
+  {
+   "f": "ceci8.webp"
+  },
+  {
+   "f": "ceci9.webp"
   }
  ],
  "avocado": [
   {
-   "f": "avocado1.webp",
-   "w": 499,
-   "h": 238
+   "f": "avocado1.webp"
   },
   {
-   "f": "avocado2.webp",
-   "w": 479,
-   "h": 212
+   "f": "avocado2.webp"
   },
   {
-   "f": "avocado3.webp",
-   "w": 485,
-   "h": 230
+   "f": "avocado3.webp"
   },
   {
-   "f": "avocado4.webp",
-   "w": 515,
-   "h": 230
+   "f": "avocado4.webp"
   },
   {
-   "f": "avocado5.webp",
-   "w": 488,
-   "h": 235
+   "f": "avocado5.webp"
   },
   {
-   "f": "avocado6.webp",
-   "w": 481,
-   "h": 225
+   "f": "avocado6.webp"
   },
   {
-   "f": "avocado7.webp",
-   "w": 488,
-   "h": 222
+   "f": "avocado7.webp"
   },
   {
-   "f": "avocado8.webp",
-   "w": 488,
-   "h": 220
+   "f": "avocado8.webp"
   },
   {
-   "f": "avocado9.webp",
-   "w": 491,
-   "h": 247
+   "f": "avocado9.webp"
   },
   {
-   "f": "avocado10.webp",
-   "w": 495,
-   "h": 240
+   "f": "avocado10.webp"
   }
  ],
  "edamame": [
   {
-   "f": "edamame1.webp",
-   "w": 321,
-   "h": 317
+   "f": "edamame1.webp"
   },
   {
-   "f": "edamame2.webp",
-   "w": 331,
-   "h": 338
+   "f": "edamame2.webp"
   },
   {
-   "f": "edamame3.webp",
-   "w": 298,
-   "h": 286
+   "f": "edamame3.webp"
   },
   {
-   "f": "edamame4.webp",
-   "w": 330,
-   "h": 303
+   "f": "edamame4.webp"
   },
   {
-   "f": "edamame5.webp",
-   "w": 336,
-   "h": 285
+   "f": "edamame5.webp"
   },
   {
-   "f": "edamame6.webp",
-   "w": 309,
-   "h": 267
+   "f": "edamame6.webp"
   },
   {
-   "f": "edamame7.webp",
-   "w": 329,
-   "h": 330
+   "f": "edamame7.webp"
   },
   {
-   "f": "edamame8.webp",
-   "w": 330,
-   "h": 310
+   "f": "edamame8.webp"
   },
   {
-   "f": "edamame9.webp",
-   "w": 322,
-   "h": 276
+   "f": "edamame9.webp"
   }
  ],
- "mayo": [
+ "wakame": [
   {
-   "f": "mayo1.webp",
-   "w": 1254,
-   "h": 239
+   "f": "wakame1.webp"
+  },
+  {
+   "f": "wakame2.webp"
+  },
+  {
+   "f": "wakame3.webp"
+  },
+  {
+   "f": "wakame4.webp"
+  },
+  {
+   "f": "wakame5.webp"
+  },
+  {
+   "f": "wakame6.webp"
+  },
+  {
+   "f": "wakame7.webp"
+  },
+  {
+   "f": "wakame8.webp"
+  }
+ ],
+ "cavolo": [
+  {
+   "f": "cavolo1.webp"
+  },
+  {
+   "f": "cavolo2.webp"
+  },
+  {
+   "f": "cavolo3.webp"
+  },
+  {
+   "f": "cavolo4.webp"
+  },
+  {
+   "f": "cavolo5.webp"
+  },
+  {
+   "f": "cavolo6.webp"
+  },
+  {
+   "f": "cavolo7.webp"
+  },
+  {
+   "f": "cavolo8.webp"
+  }
+ ],
+ "zucca": [
+  {
+   "f": "zucca1.webp"
+  },
+  {
+   "f": "zucca2.webp"
+  },
+  {
+   "f": "zucca3.webp"
+  },
+  {
+   "f": "zucca4.webp"
+  },
+  {
+   "f": "zucca5.webp"
+  },
+  {
+   "f": "zucca6.webp"
+  },
+  {
+   "f": "zucca7.webp"
+  },
+  {
+   "f": "zucca8.webp"
+  },
+  {
+   "f": "zucca9.webp"
+  },
+  {
+   "f": "zucca10.webp"
+  },
+  {
+   "f": "zucca11.webp"
+  },
+  {
+   "f": "zucca12.webp"
+  }
+ ],
+ "cetriolo": [
+  {
+   "f": "cetriolo1.webp"
+  },
+  {
+   "f": "cetriolo2.webp"
+  },
+  {
+   "f": "cetriolo3.webp"
+  },
+  {
+   "f": "cetriolo4.webp"
+  },
+  {
+   "f": "cetriolo5.webp"
+  },
+  {
+   "f": "cetriolo6.webp"
+  },
+  {
+   "f": "cetriolo7.webp"
+  },
+  {
+   "f": "cetriolo8.webp"
+  },
+  {
+   "f": "cetriolo9.webp"
+  },
+  {
+   "f": "cetriolo10.webp"
+  },
+  {
+   "f": "cetriolo11.webp"
+  },
+  {
+   "f": "cetriolo12.webp"
+  }
+ ],
+ "mango": [
+  {
+   "f": "mango1.webp"
+  },
+  {
+   "f": "mango2.webp"
+  },
+  {
+   "f": "mango3.webp"
+  },
+  {
+   "f": "mango4.webp"
+  },
+  {
+   "f": "mango5.webp"
+  },
+  {
+   "f": "mango6.webp"
+  },
+  {
+   "f": "mango7.webp"
+  },
+  {
+   "f": "mango8.webp"
+  },
+  {
+   "f": "mango9.webp"
+  },
+  {
+   "f": "mango10.webp"
+  },
+  {
+   "f": "mango11.webp"
+  },
+  {
+   "f": "mango12.webp"
+  }
+ ],
+ "mais": [
+  {
+   "f": "mais1.webp"
+  },
+  {
+   "f": "mais2.webp"
+  },
+  {
+   "f": "mais3.webp"
+  },
+  {
+   "f": "mais4.webp"
+  },
+  {
+   "f": "mais5.webp"
+  },
+  {
+   "f": "mais6.webp"
+  },
+  {
+   "f": "mais7.webp"
+  },
+  {
+   "f": "mais8.webp"
+  }
+ ],
+ "semi": [
+  {
+   "f": "semi1.webp"
+  },
+  {
+   "f": "semi2.webp"
+  },
+  {
+   "f": "semi3.webp"
+  },
+  {
+   "f": "semi4.webp"
+  },
+  {
+   "f": "semi5.webp"
+  },
+  {
+   "f": "semi6.webp"
+  },
+  {
+   "f": "semi7.webp"
+  },
+  {
+   "f": "semi8.webp"
+  },
+  {
+   "f": "semi9.webp"
+  },
+  {
+   "f": "semi10.webp"
+  },
+  {
+   "f": "semi11.webp"
+  },
+  {
+   "f": "semi12.webp"
+  },
+  {
+   "f": "semi13.webp"
+  },
+  {
+   "f": "semi14.webp"
+  },
+  {
+   "f": "semi15.webp"
+  },
+  {
+   "f": "semi16.webp"
+  },
+  {
+   "f": "semi17.webp"
+  },
+  {
+   "f": "semi18.webp"
+  },
+  {
+   "f": "semi19.webp"
+  },
+  {
+   "f": "semi20.webp"
+  },
+  {
+   "f": "semi21.webp"
+  },
+  {
+   "f": "semi22.webp"
+  },
+  {
+   "f": "semi23.webp"
+  },
+  {
+   "f": "semi24.webp"
+  },
+  {
+   "f": "semi25.webp"
+  },
+  {
+   "f": "semi26.webp"
+  },
+  {
+   "f": "semi27.webp"
+  },
+  {
+   "f": "semi28.webp"
+  },
+  {
+   "f": "semi29.webp"
+  },
+  {
+   "f": "semi30.webp"
+  },
+  {
+   "f": "semi31.webp"
+  },
+  {
+   "f": "semi32.webp"
+  },
+  {
+   "f": "semi33.webp"
+  },
+  {
+   "f": "semi34.webp"
+  },
+  {
+   "f": "semi35.webp"
+  },
+  {
+   "f": "semi36.webp"
+  },
+  {
+   "f": "semi37.webp"
+  },
+  {
+   "f": "semi38.webp"
+  },
+  {
+   "f": "semi39.webp"
+  },
+  {
+   "f": "semi40.webp"
+  },
+  {
+   "f": "semi41.webp"
+  }
+ ],
+ "wasabi": [
+  {
+   "f": "wasabi1.webp"
+  }
+ ],
+ "pepe": [
+  {
+   "f": "pepe1.webp"
+  }
+ ],
+ "sesamo": [
+  {
+   "f": "sesamo1.webp"
+  }
+ ],
+ "soya": [
+  {
+   "f": "soya1.webp"
   }
  ]
 }

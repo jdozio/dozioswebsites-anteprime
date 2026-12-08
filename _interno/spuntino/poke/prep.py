@@ -56,27 +56,42 @@ Image.fromarray(mix.astype('uint8'), 'RGBA').save(f'{OUT}/misto.webp', quality=8
 
 # pezzi
 meta = {}
-def pieces(name, key, maxside=360, th=0.10):
+def pieces(name, key, maxside=360, th=0.10, white=False, minarea=3000, close=0):
     im = Image.open(f'{SRC}/{name}.png').convert('RGB'); a = A(im)
-    m = mask_obj(a, th); m = nd.binary_fill_holes(m)
+    if white: m = a.min(-1) < 0.80; m = nd.binary_opening(m, iterations=2)
+    else: m = mask_obj(a, th)
+    if close: m = nd.binary_closing(m, iterations=close)
+    m = nd.binary_fill_holes(m)
     lab, k = nd.label(m); out = []
     for j in range(1, k + 1):
         pm = lab == j
-        if pm.sum() < 3000: continue
+        if pm.sum() < minarea: continue
         ys, xs = np.nonzero(pm); x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
-        if x0 <= 1 or y0 <= 1 or x1 >= im.width - 1 or y1 >= im.height - 1:
-            if key != 'mayo': continue          # pezzo tagliato dal bordo: scarto
+        if (x0 <= 1 or y0 <= 1 or x1 >= im.width - 1 or y1 >= im.height - 1) and key != 'wasabi': continue
         pad = 6; x0, y0, x1, y1 = max(0, x0 - pad), max(0, y0 - pad), min(im.width, x1 + pad), min(im.height, y1 + pad)
         c = im.crop((x0, y0, x1, y1)).convert('RGBA')
         al = Image.fromarray((nd.binary_erosion(pm[y0:y1, x0:x1], iterations=1) * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(1.0))
         c.putalpha(al)
         s = min(1, maxside / max(c.size)); c = c.resize((round(c.width * s), round(c.height * s)), Image.LANCZOS)
         fn = f'{key}{len(out) + 1}.webp'; c.save(f'{OUT}/{fn}', quality=88, method=6)
-        out.append({'f': fn, 'w': int(x1 - x0), 'h': int(y1 - y0)})
+        out.append({'f': fn})
     meta[key] = out; print(key, len(out), 'pezzi')
 
 pieces('10-salmone', 'salfresco', 300)
+pieces('11-salmone-affumicato', 'salaff', 360)
+pieces('12-pollo', 'pollo', 300)
+pieces('13-ceci', 'ceci', 300)
 pieces('20-avocado', 'avocado', 420)
 pieces('21-edamame', 'edamame', 320)
-pieces('30-mayo-wasabi', 'mayo', 1000)
+pieces('22-wakame', 'wakame', 360, th=0.08, close=3)
+pieces('23-cavolo', 'cavolo', 360, close=3)
+pieces('24-zucca', 'zucca', 280)
+pieces('25-cetriolo', 'cetriolo', 280)
+pieces('26-mango', 'mango', 280)
+pieces('27-mais', 'mais', 320)
+pieces('40-sesamo', 'semi', 60, minarea=400)
+pieces('30-mayo-wasabi', 'wasabi', 1000)
+pieces('31-mayo-pepe', 'pepe', 1000)
+pieces('32-mayo-sesamo', 'sesamo', 1000)
+pieces('33-soya', 'soya', 1000, white=True)
 json.dump(meta, open(f'{OUT}/pezzi.json', 'w'), indent=1)

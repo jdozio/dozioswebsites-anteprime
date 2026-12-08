@@ -80,7 +80,8 @@ select,input,textarea{font:inherit;padding:11px;border-radius:10px;border:1.5px 
 .cnt{font-size:13px;color:var(--mute);margin:-4px 0 8px}
 /* ===== POKE VISIVO ===== */
 .pk{max-width:560px}.pk .sh{padding-top:12px}
-.pktop{position:sticky;top:-12px;z-index:2;background:var(--paper);padding:6px 0 4px;margin:-6px 0 0}
+.pktop{position:sticky;top:-12px;z-index:2;background:radial-gradient(120% 90% at 40% 35%,#2b241e 0%,#15120f 62%,#0b0907 100%);color:var(--cream);padding:12px 14px 10px;margin:-12px -16px 0}.pktop .pkh button{background:#2a241f;color:var(--cream)}.pktop .pkprice{color:#cfc4b6}.pktop .pkprice b{color:var(--cream)}.pktop .steps button{background:#2a241f;color:#b9ad9f}.pktop .steps button.on{background:var(--cream);color:var(--ink)}.pktop .steps button.done:not(.on){color:#9fd0a8}#pkSt{transition:width .3s}
+.tile .ph{width:58px;height:58px;margin:0 auto 6px;border-radius:50%;background:#15120f center/78% no-repeat;display:block}
 .pkh{display:flex;justify-content:space-between;align-items:center}.pkh h2{font:400 24px/1 Fraunces}.pkh button{background:#efe6d8;width:34px;height:34px;border-radius:50%;font-size:18px}
 .bowlwrap{display:flex;justify-content:center;margin:4px 0 0}
 #bowl{width:min(78vw,300px);height:auto;overflow:visible}
@@ -200,6 +201,7 @@ select,input,textarea{font:inherit;padding:11px;border-radius:10px;border:1.5px 
 <div class="sheet" id="sheet"><div class="sh" id="sh"></div></div>
 <div class="toast" id="toast"></div>
 
+<script src="poke/poke.js?v=1"></script>
 <script>
 // ===================== DATI =====================
 // Prezzi veri dalla carta dello Spuntino. ex:1 = prezzo di esempio da confermare.
@@ -257,7 +259,7 @@ const MOM={mat:{n:['Mattina','Morning','Morgen'],ic:'☕',cats:['col','caf','dol
 const BUILD={size:[[['Piccola','Small','Klein'],15,.84],[['Media','Medium','Mittel'],18,.92],[['Grande','Large','Gross'],21,1]],
  base:[['riso',['Riso jasmine','Jasmine rice','Jasminreis']],['misto',['Metà riso, metà insalata','Half rice, half salad','Halb Reis, halb Salat']],['insalata',['Insalata','Salad','Salat']]],
  prot:[['salfresco',['Salmone fresco','Fresh salmon','Frischer Lachs']],['salaff',['Salmone affumicato','Smoked salmon','Räucherlachs']],['pollo',['Pollo alla griglia','Grilled chicken','Grillpoulet']],['ceci',['Ceci','Chickpeas','Kichererbsen']]],
- top:[['avocado',['Avocado','Avocado','Avocado']],['edamame',['Edamame','Edamame','Edamame']],['wakame',['Alghe wakame','Wakame','Wakame-Algen']],['cavolo',['Cavolo viola','Red cabbage','Rotkohl']],['zucca',['Zucca al forno','Roast pumpkin','Ofenkürbis']],['cetriolo',['Cetriolo','Cucumber','Gurke']],['mango',['Mango','Mango','Mango']],['mais',['Mais','Sweetcorn','Mais']]],
+ top:[['avocado',['Avocado','Avocado','Avocado']],['edamame',['Edamame','Edamame','Edamame']],['wakame',['Alghe wakame','Wakame','Wakame-Algen']],['cavolo',['Cavolo viola','Red cabbage','Rotkohl']],['zucca',['Zucca al forno','Roast pumpkin','Ofenkürbis']],['cetriolo',['Cetriolo','Cucumber','Gurke']],['mango',['Mango','Mango','Mango']],['mais',['Mais','Sweetcorn','Mais']],['semi',['Semi di sesamo','Sesame seeds','Sesamsamen']]],
  sal:[['wasabi',['Mayo al wasabi','Wasabi mayo','Wasabi-Mayo']],['pepe',['Mayo al pepe','Pepper mayo','Pfeffer-Mayo']],['sesamo',['Mayo al sesamo','Sesame mayo','Sesam-Mayo']],['soya',['Salsa soya','Soy sauce','Sojasauce']]],
  incTop:4,xTop:1.5,xProt:4,xSal:1};
 const T={
@@ -354,7 +356,7 @@ function renderMenu(){const off=id=>sold.includes(id),inCart=id=>cart.filter(l=>
  $$('#menu [data-a]').forEach(b=>b.onclick=()=>addItem(b.dataset.a));
  if($('#bc'))$('#bc').onclick=()=>builder();
 }
-function buildCard(){return `<button class="buildcard" id="bc">${bowlSVG({size:2,base:'riso',prot:['salfresco'],top:['avocado','edamame','cavolo','mango'],sal:['wasabi']},86,null,true)}<div><b>${t('buildT')} 🥢</b><span>${t('buildD')}</span><em>${t('buildFrom')} · ${t('ex')}</em></div></button>`}
+function buildCard(){return `<button class="buildcard" id="bc"><img src="poke/anteprima.webp" alt="" width="86" height="86" style="flex:none"><div><b>${t('buildT')} 🥢</b><span>${t('buildD')}</span><em>${t('buildFrom')} · ${t('ex')}</em></div></button>`}
 function addItem(id){const x=ITEMS[id];if(x.one){custom(id);return}pushLine(cart,simple(id));renderCart();renderMenu();toast(t('tAdd')+': '+tr(x.n))}
 // editor di un piatto (cliente e cameriere)
 function custom(id,opt){const x=ITEMS[id];opt=opt||{};const S=opt.staff;const L=k=>S?it(T[k]):t(k);
@@ -434,9 +436,7 @@ function bowlSVG(s,px,fresh,mini){const sc=BUILD.size[s.size][2],C=150,items=[..
  s.sal.forEach((id,i)=>{const R3=rng(id);let d=`M${C-95} ${C-40+i*28}`;for(let j=0;j<7;j++)d+=` Q${C-80+j*28} ${C-70+i*28+(j%2?60:0)} ${C-66+j*28} ${C-40+i*28+(j%2?30:-10)}`;
   g+=`<path d="${d}" fill="none" stroke="${SAUCE[id]}" stroke-width="${mini?4:3.4}" stroke-linecap="round" stroke-linejoin="round" opacity=".95" class="${fresh&&fresh.includes(id)?'drz':''}" transform="rotate(${-25+i*50} ${C} ${C})"/>`});
  g+='</g></g>';return `<svg ${mini?'':'id="bowl"'} viewBox="-6 -6 312 330" width="${px}" height="${px*1.06}" aria-hidden="true">${g}</svg>`}
-function icon(id,isSauce){if(isSauce)return `<svg width="46" height="46" viewBox="-23 -23 46 46"><circle r="21" fill="#f3ebdf"/><path d="M-14 4q4-12 8 0t8 0 8 0" fill="none" stroke="${SAUCE[id]}" stroke-width="5" stroke-linecap="round"/></svg>`;
- if(['riso','misto','insalata'].includes(id))return bowlSVG({size:2,base:id,prot:[],top:[],sal:[]},46,null,true);
- const P=[[-7,-6,20],[7,-3,-30],[-1,8,70]];return `<svg width="46" height="46" viewBox="-23 -23 46 46"><circle r="21" fill="#f3ebdf"/>${P.map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(.8)">${PIECE[id]()}</g>`).join('')}</svg>`}
+function icon(id){const base=['riso','misto','insalata'].includes(id);return `<span class="ph" style="background-image:url(poke/${base?id+'.webp':pokePiece('',id)})${base?';background-size:cover':''}"></span>`}
 function builder(opt){opt=opt||{};let s={size:1,base:'riso',prot:[],top:[],sal:[]},step=0,fresh=[];
  const S=opt.staff,L=k=>S?it(T[k]):t(k),nmI=a=>S?a[1][0]:tr(a[1]);
  const price=()=>BUILD.size[s.size][1]+Math.max(0,s.prot.length-1)*BUILD.xProt+Math.max(0,s.top.length-BUILD.incTop)*BUILD.xTop+Math.max(0,s.sal.length-1)*BUILD.xSal;
@@ -450,23 +450,20 @@ function builder(opt){opt=opt||{};let s={size:1,base:'riso',prot:[],top:[],sal:[
   if(step==2)body=`<p class="cnt" style="margin-top:10px">${BUILD.incTop}${L('incT')}${pr(BUILD.xTop)} · ${L('chosen')} ${s.top.length}</p><div class="tiles">${BUILD.top.map(b=>`<button class="tile ${s.top.includes(b[0])?'on':''}" data-bt="${b[0]}">${icon(b[0])}${nmI(b)}</button>`).join('')}</div>`;
   if(step==3)body=`<p class="cnt" style="margin-top:10px">${L('inc1')}${pr(BUILD.xSal)}</p><div class="tiles">${BUILD.sal.map(b=>`<button class="tile ${s.sal.includes(b[0])?'on':''}" data-bs="${b[0]}">${icon(b[0],1)}${nmI(b)}</button>`).join('')}</div><h3>${L('note')}</h3><input id="nt" maxlength="60" placeholder="${L('noteP')}">`;
   const note=$('#nt')?$('#nt').value:'';
-  sh.innerHTML=`<div class="pktop"><div class="pkh"><h2>${L('buildT')}</h2><button id="nob" aria-label="close">✕</button></div>
-   <div class="bowlwrap">${bowlSVG(s,300,fresh)}</div>
-   <div class="pkprice">${S?BUILD.size[s.size][0][0]:tr(BUILD.size[s.size][0])} · <b>${chf(price())}</b> · <span style="color:var(--brick)">${L('exP')}</span></div>
-   <div class="steps">${STEPS.map((n,i)=>`<button data-st="${i}" class="${i==step?'on':''} ${done[i]?'done':''}">${i+1}. ${n}${done[i]&&i?' ✓':''}</button>`).join('')}</div></div>
-   ${body}
-   <div class="pkfoot">${step<3?`<button class="send" id="nx">${L('next')}</button>`:`<button class="send" id="okb" ${ok?'':'disabled'}>${ok?L('add')+' · '+chf(price()):L('need')}</button>`}</div>`;
+  $('#pkInfo').innerHTML=`<div class="pkprice">${S?BUILD.size[s.size][0][0]:tr(BUILD.size[s.size][0])} · <b>${chf(price())}</b> · <span style="color:var(--gold)">${L('exP')}</span></div>
+   <div class="steps">${STEPS.map((n,i)=>`<button data-st="${i}" class="${i==step?'on':''} ${done[i]?'done':''}">${i+1}. ${n}${done[i]&&i?' ✓':''}</button>`).join('')}</div>`;
+  $('#pkDyn').innerHTML=`${body}<div class="pkfoot">${step<3?`<button class="send" id="nx">${L('next')}</button>`:`<button class="send" id="okb" ${ok?'':'disabled'}>${ok?L('add')+' · '+chf(price()):L('need')}</button>`}</div>`;
+  $('#pkSt').style.width=`min(${[64,70,76][s.size]}vw,${[250,272,295][s.size]}px)`;stage.set(s);
   if($('#nt')&&note)$('#nt').value=note;sh.scrollTop=y;fresh=[];
   $$('[data-st]').forEach(b=>b.onclick=()=>{step=+b.dataset.st;draw()});
   $$('[data-bz]').forEach(b=>b.onclick=()=>{s.size=+b.dataset.bz;draw()});$$('[data-bb]').forEach(b=>b.onclick=()=>{s.base=b.dataset.bb;draw()});
   $$('[data-bp]').forEach(b=>b.onclick=()=>tog('prot',b.dataset.bp));$$('[data-bt]').forEach(b=>b.onclick=()=>tog('top',b.dataset.bt));$$('[data-bs]').forEach(b=>b.onclick=()=>tog('sal',b.dataset.bs));
   if($('#nx'))$('#nx').onclick=()=>{step++;draw();sh.scrollTop=0};
-  $('#nob').onclick=closeSheet;
   if($('#okb'))$('#okb').onclick=()=>{const f=(arr,k)=>s[k].map(v=>arr.find(a=>a[0]==v)[1][0]);
    const l={id:'poke',name:'Il tuo poke · '+BUILD.size[s.size][0][0],base:price(),rm:[],add:[],note:$('#nt').value.trim(),desc:[BUILD.base.find(b=>b[0]==s.base)[1][0],...f(BUILD.prot,'prot'),...f(BUILD.top,'top'),...f(BUILD.sal,'sal')].join(', ').toLowerCase()};
    closeSheet();if(opt.list){pushLine(opt.list,l);opt.after();toast('Poke aggiunto');return}pushLine(cart,l);renderCart();afterCustom(l)};
  };
- $('#sheet').classList.add('pk');openSheet('');draw()}
+ $('#sheet').classList.add('pk');openSheet(`<div class="pktop"><div class="pkh"><h2>${L('buildT')}</h2><button id="nob" aria-label="close">✕</button></div><div class="bowlwrap"><div id="pkSt"></div></div><div id="pkInfo"></div></div><div id="pkDyn"></div>`);const stage=PokeStage($('#pkSt'),'poke/');$('#nob').onclick=closeSheet;draw()}
 // ===================== CONTO DEL TAVOLO =====================
 function bill(key){const os=orders.filter(o=>!o.paid&&billKey(o)==key);const units=[];
  os.forEach(o=>o.lines.forEach((l,i)=>{for(let k=0;k<l.q;k++)units.push({o,i,l,k,pd:k<(l.pd||0)})}));

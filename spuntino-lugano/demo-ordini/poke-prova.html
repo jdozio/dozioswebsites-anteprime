@@ -38,12 +38,7 @@ button{font:inherit;border:0;cursor:pointer;color:inherit;-webkit-tap-highlight-
 </style></head><body><div class="wrap">
 <div class="table">
  <div class="hd"><h1>Crea il tuo poke</h1><span>prova foto</span></div>
- <div class="stage" id="stage">
-  <img class="b" src="poke/vuota.webp" alt="">
-  <img class="fill" data-base="riso" src="poke/riso.webp" alt="">
-  <img class="fill" data-base="insalata" src="poke/insalata.webp" alt="">
-  <img class="fill" data-base="misto" src="poke/misto.webp" alt="">
-  <div class="pcs" id="pcs"></div>
+ <div class="stage" id="stage"></div>
  </div>
  <div class="price" id="price"></div>
  <div class="steps" id="steps"></div>
@@ -51,59 +46,21 @@ button{font:inherit;border:0;cursor:pointer;color:inherit;-webkit-tap-highlight-
 <div class="body" id="body"></div>
 <div class="foot"><button id="go">Avanti →</button></div>
 </div>
+<script src="poke/poke.js?v=1"></script>
 <script>
-// Prova: solo gli ingredienti già fotografati; gli altri sono "in arrivo". Prezzi di esempio.
+// Ingredienti e prezzi DI ESEMPIO, da sostituire con quelli veri dello Spuntino.
 const ING={
  base:[['riso','Riso jasmine','riso.webp'],['insalata','Insalata','insalata.webp'],['misto','Metà e metà','misto.webp']],
- prot:[['salfresco','Salmone fresco'],['salaff','Salmone affumicato',0],['pollo','Pollo alla griglia',0],['ceci','Ceci',0]],
- top:[['avocado','Avocado'],['edamame','Edamame'],['wakame','Alghe wakame',0],['cavolo','Cavolo viola',0],['zucca','Zucca al forno',0],['mango','Mango',0]],
- sal:[['mayo','Mayo al wasabi'],['pepe','Mayo al pepe',0],['sesamo','Mayo al sesamo',0],['soya','Salsa soya',0]]};
-// grandezza dei pezzi in % della ciotola e quanti ne cadono nello spicchio
-const LOOK={salfresco:{w:11.5,n:12,big:1},avocado:{w:25,n:5,fan:1},edamame:{w:12,n:8},mayo:{w:70}};
+ prot:[['salfresco','Salmone fresco'],['salaff','Salmone affumicato'],['pollo','Pollo alla griglia'],['ceci','Ceci']],
+ top:[['avocado','Avocado'],['edamame','Edamame'],['wakame','Alghe wakame'],['cavolo','Cavolo viola'],['zucca','Zucca al forno'],['cetriolo','Cetriolo'],['mango','Mango'],['mais','Mais'],['semi','Semi di sesamo']],
+ sal:[['wasabi','Mayo al wasabi'],['pepe','Mayo al pepe'],['sesamo','Mayo al sesamo'],['soya','Salsa soya']]};
 const SIZE=[['Piccola',15],['Media',18],['Grande',21]];
-let PZ={},s={size:1,base:null,prot:[],top:[],sal:[]},step=0;
+let s={size:1,base:null,prot:[],top:[],sal:[]},step=0;
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
-PZ={"salfresco":[{"f":"salfresco1.webp"},{"f":"salfresco2.webp"},{"f":"salfresco3.webp"},{"f":"salfresco4.webp"},{"f":"salfresco5.webp"},{"f":"salfresco6.webp"},{"f":"salfresco7.webp"},{"f":"salfresco8.webp"},{"f":"salfresco9.webp"},{"f":"salfresco10.webp"},{"f":"salfresco11.webp"},{"f":"salfresco12.webp"}],"avocado":[{"f":"avocado1.webp"},{"f":"avocado2.webp"},{"f":"avocado3.webp"},{"f":"avocado4.webp"},{"f":"avocado5.webp"},{"f":"avocado6.webp"},{"f":"avocado7.webp"},{"f":"avocado8.webp"},{"f":"avocado9.webp"},{"f":"avocado10.webp"}],"edamame":[{"f":"edamame1.webp"},{"f":"edamame2.webp"},{"f":"edamame3.webp"},{"f":"edamame4.webp"},{"f":"edamame5.webp"},{"f":"edamame6.webp"},{"f":"edamame7.webp"},{"f":"edamame8.webp"},{"f":"edamame9.webp"}],"mayo":[{"f":"mayo1.webp"}]};Object.values(PZ).flat().forEach(p=>{const i=new Image();i.src='poke/'+p.f});
-function rng(str){let h=2166136261;for(const c of str)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+const stage=PokeStage($('#stage'),'poke/');
 const price=()=>SIZE[s.size][1]+Math.max(0,s.prot.length-1)*4+Math.max(0,s.top.length-4)*1.5+Math.max(0,s.sal.length-1);
-// ---- composizione: spicchi come in un vero poke ----
-let shown={};   // id -> elementi già in ciotola
-function layout(){
- const items=[...s.prot,...s.top],N=items.length,pcs=$('#pcs');
- const want={};
- items.forEach((id,i)=>{
-  const a0=-Math.PI/2-Math.PI/N+i/N*Math.PI*2,a1=a0+Math.PI*2/N,L=LOOK[id],R=rng(id+':'+N+':'+i),list=PZ[id]||[],pos=[];
-  const n=N==1?Math.round(L.n*1.6):L.n;
-  for(let k=0;k<n;k++){let best=null;
-   for(let t=0;t<30;t++){const a=a0+.16+(a1-a0-.32)*R(),r=(N==1?0:7)+R()*(N==1?31:29),x=50+Math.cos(a)*r,y=50+Math.sin(a)*r;
-    const d=Math.min(99,...pos.map(p=>Math.hypot(p.x-x,p.y-y)));if(!best||d>best.d)best={x,y,a,d};if(d>L.w*.5)break}
-   pos.push(best)}
-  want[id]=pos.map((p,k)=>({...p,f:list[k%list.length].f,rot:L.fan?(p.a*180/Math.PI+90+(R()-.5)*30):(R()*360),w:L.w*(.9+R()*.2)}));
- });
- // togli quello che non c'è più
- Object.keys(shown).forEach(id=>{if(!want[id]){shown[id].forEach(e=>{e.classList.add('out');setTimeout(()=>e.remove(),360)});delete shown[id]}});
- // sposta quelli che restano (cambia il numero di spicchi) e fai cadere i nuovi
- Object.entries(want).forEach(([id,pos])=>{
-  const isNew=!shown[id];if(isNew)shown[id]=[];
-  pos.forEach((p,k)=>{let e=shown[id][k];
-   if(!e){e=document.createElement('img');e.className='pc';e.src='poke/'+p.f;e.alt='';pcs.appendChild(e);shown[id][k]=e;
-    if(isNew){e.classList.add('in');e.style.animationDelay=(k*55)+'ms'}}
-   e.style.left=p.x+'%';e.style.top=p.y+'%';e.style.width=p.w+'%';e.style.setProperty('--r',p.rot.toFixed(0)+'deg');
-   if(!isNew){e.style.transition='left .5s,top .5s';}
-  });
-  shown[id].slice(pos.length).forEach(e=>e.remove());shown[id].length=pos.length;
- });
- // salse sopra a tutto
- const sv=$$('.sauce');sv.forEach(e=>{if(!s.sal.includes(e.dataset.id))e.remove()});
- s.sal.forEach((id,i)=>{if($(`.sauce[data-id="${id}"]`))return;const g=document.createElement('div');g.className='sauce';g.dataset.id=id;g.style.setProperty('--r',(-28+i*56)+'deg');
-  // una striscia grande al centro e due più piccole ai lati
-  [[0,LOOK[id].w,0],[-17,LOOK[id].w*.62,250],[17,LOOK[id].w*.62,450]].forEach(([dy,w,dl])=>{const e=document.createElement('img');e.src='poke/'+PZ[id][0].f;e.style.cssText=`width:${w}%;top:${50+dy}%;animation-delay:${dl}ms`;g.appendChild(e)});
-  pcs.appendChild(g)});
- $$('.sauce').forEach(e=>pcs.appendChild(e));
-}
-function setBase(b){s.base=b;$$('.fill').forEach(e=>{const on=e.dataset.base==b;if(on&&!e.classList.contains('on')){e.classList.remove('on');void e.offsetWidth}e.classList.toggle('on',on)})}
-function tile(k,[id,name,av],sel,photo){const soon=av===0,ph=photo?`poke/${photo}`:(PZ[id]?'poke/'+PZ[id][0].f:'');
- return `<button class="tile ${sel?'on':''} ${soon?'soon':''}" data-k="${k}" data-id="${id}" ${soon?'disabled':''}><span class="ph" style="background-image:url(${ph})${photo?';background-size:cover':''}"></span>${name}${soon?'<small>foto in arrivo</small>':''}</button>`}
+function tile(k,[id,name],sel,photo){const ph=photo?'poke/'+photo:pokePiece('poke/',id);
+ return `<button class="tile ${sel?'on':''}" data-k="${k}" data-id="${id}"><span class="ph" style="background-image:url(${ph})${photo?';background-size:cover':''}"></span>${name}</button>`}
 const STEPS=['Base','Proteina','Condimenti','Salsa'];
 function draw(){
  const done=[s.base,s.prot.length,s.top.length,s.sal.length];
@@ -114,15 +71,15 @@ function draw(){
  if(step==1)h=`<p class="cnt">1 inclusa · ogni altra +4.00</p><div class="tiles">${ING.prot.map(b=>tile('prot',b,s.prot.includes(b[0]))).join('')}</div>`;
  if(step==2)h=`<p class="cnt">4 inclusi · ogni altro +1.50 · scelti ${s.top.length}</p><div class="tiles">${ING.top.map(b=>tile('top',b,s.top.includes(b[0]))).join('')}</div>`;
  if(step==3)h=`<p class="cnt">1 inclusa · ogni altra +1.00</p><div class="tiles">${ING.sal.map(b=>tile('sal',b,s.sal.includes(b[0]))).join('')}</div>`;
- h+=`<p class="note">Prova con le prime 7 foto (ChatGPT): ciotola, riso, insalata, salmone, avocado, edamame, mayo al wasabi. Gli altri ingredienti arrivano con le prossime foto.</p>`;
+ h+=`<p class="note">Foto ChatGPT. Ingredienti e prezzi di esempio: si cambiano con quelli veri dello Spuntino.</p>`;
  $('#body').innerHTML=h;
  $('#go').textContent=step<3?'Avanti →':(s.prot.length&&s.sal.length?'Aggiungi · CHF '+price().toFixed(2):'Scegli una proteina e una salsa');
  $$('[data-st]').forEach(b=>b.onclick=()=>{step=+b.dataset.st;draw()});
  $$('[data-sz]').forEach(b=>b.onclick=()=>{s.size=+b.dataset.sz;$('#stage').style.width=`min(${[76,80,84][s.size]}vw,${[360,380,400][s.size]}px)`;draw()});
  $$('.tile').forEach(b=>b.onclick=()=>{const k=b.dataset.k,id=b.dataset.id;
-  if(k=='base'){setBase(id);if(!(s.prot.length||s.top.length))setTimeout(()=>{step=1;draw()},650)}
-  else{s[k]=s[k].includes(id)?s[k].filter(z=>z!=id):[...s[k],id];if(!s.base)setBase('riso');layout()}
-  draw()});
+  if(k=='base'){s.base=id;if(!(s.prot.length||s.top.length))setTimeout(()=>{step=1;draw()},650)}
+  else s[k]=s[k].includes(id)?s[k].filter(z=>z!=id):[...s[k],id];
+  stage.set(s);draw()});
 }
 $('#go').onclick=()=>{if(step<3){step++;draw();scrollTo(0,0)}else if(s.prot.length&&s.sal.length)alert('Nella demo vera il poke va nel carrello.')};
 draw();
