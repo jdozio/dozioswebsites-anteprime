@@ -19,3 +19,5 @@ S = "Top-down food photograph shot exactly from above (camera perfectly perpendi
 20-avocado: S + " Subject: 10 separate thin slices of ripe avocado (half-moon slices, green with a lighter yellow-green inner edge), spread out in a loose grid with clear black space between every piece, none touching, each fully visible."
 21-edamame: S + " Subject: 9 small separate clusters of shelled bright green edamame beans (4 to 6 beans per cluster), spread out in a loose grid with clear black space between the clusters, none touching, each fully visible."
 30-mayo-wasabi: S + " Subject: one single thin zigzag drizzle of pale green wasabi mayonnaise, as if piped from a squeeze bottle, glossy, going from the left edge to the right edge of the frame with 6 to 7 zigzags, smooth continuous line about 6 mm thick. Nothing else."
+
+## 8.12 sera — Jacopo: avocado più grande (fatto), salsa in 3 strisce: una grande al centro + 2 più piccole (fatto). Prompt per le altre 13 mandati in chat (stesso S; soya su sfondo bianco; sesamo solo bianco).
