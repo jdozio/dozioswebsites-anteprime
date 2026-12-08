@@ -201,6 +201,19 @@ T['09-racconti-guiborat']=darkphoto('vite-antica.webp','40% 50%','45% 50%','Racc
 T['10-weekend']=darkphoto('tessere/rossi.webp','50% 40%','50% 40%','Per il weekend','Brasato e<br><em>Barolo</em>','Il nostro consiglio su uvarara.ch')
 T['11-novita']=darkphoto('vini-riflessi.webp','62% 50%','62% 50%','Novità in cantina','Arrivi<br><em>d\'autunno</em>','Nuove etichette su uvarara.ch')
 
+def brindisi(h,st):
+    b=340 if st else 84
+    body=f'''<img class="bg" src="{G}{'degustazione-916' if st else 'degustazione-45'}.png">
+<div class="sh" style="background:linear-gradient(180deg,rgba(20,16,14,.35) 0%,rgba(20,16,14,0) 18%,rgba(20,16,14,0) {44 if st else 34}%,rgba(20,16,14,.85) {60 if st else 52}%,#14100e {74 if st else 70}%)"></div>
+<div class="txt" style="bottom:{b+150}px"><div class="k">{GR}Aspettando le feste</div>
+<h1 style="font-size:{96 if st else 90}px;margin-top:24px">Le feste iniziano<br>con un <em>brindisi</em></h1>
+<div style="display:flex;margin-top:32px;border:1.5px solid rgba(243,237,227,.3);border-radius:18px;width:max-content;overflow:hidden">
+<div style="padding:20px 32px;background:var(--grape);color:#fff;text-align:center"><div style="font:500 20px/1 Jost;letter-spacing:.26em">LUNEDÌ</div><div style="font:500 60px/1 'Cormorant Garamond';margin-top:6px">21.12</div></div>
+<div style="padding:20px 32px;font:400 29px/1.45 Jost;color:rgba(243,237,227,.88)">dalle 8:00 alle 18:00<br>Via Ponteggia 21 · Cadempino</div></div>
+<p class="p" style="font-size:{31 if st else 29}px;margin-top:26px">Un brindisi insieme, gli ultimi regali, i pacchetti confezionati e un consiglio per i vini delle feste.</p></div>{foot(b)}'''
+    return page(h,body)
+T['12-brindisi']=brindisi
+
 T=dict(sorted(T.items()))
 only=sys.argv[2:] 
 with sync_playwright() as p:
