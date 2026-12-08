@@ -513,16 +513,20 @@ function renderMine(){const m=saved.filter(s=>user&&s.u==user.nome);
  $$('[data-re]').forEach(b=>b.onclick=()=>{pushLine(cart,{...saved[b.dataset.re].l,q:1});renderCart();renderMenu();toast(t('tAdd'))});}
 function catOrder(){const first=MOM[mom].cats;return[...first,...Object.keys(CAT).filter(c=>!first.includes(c))]}
 const CATD={pri:['Su richiesta, anche pasta senza glutine.','Gluten-free pasta on request.','Auf Wunsch glutenfreie Pasta.'],pan:['Panuozzo fatto in casa. Contorno a scelta +4.–','Homemade panuozzo. Side +4.–','Hausgemachter Panuozzo. Beilage +4.–'],pin:['Impasto senza glutine +3.–','Gluten-free dough +3.–','Glutenfreier Teig +3.–'],poke:['Base di riso jasmine, avocado, wakame, edamame, cavolo viola, sesamo e soya.','Jasmine rice, avocado, wakame, edamame, red cabbage, sesame and soy.','Jasminreis, Avocado, Wakame, Edamame, Rotkohl, Sesam und Soja.']};
+function pillTo(x,sm){const bar=$('#cats');bar.scrollTo({left:x.offsetLeft-bar.clientWidth/2+x.offsetWidth/2,behavior:sm?'smooth':'auto'})}
 function renderMenu(){const offK=id=>svc.kc&&isK(id),off=id=>sold.includes(id)||offK(id),inCart=id=>cart.filter(l=>l.id==id).reduce((a,l)=>a+l.q,0);
  const cats=catOrder();if(!curCat)curCat=cats[0];
  $('#cats').innerHTML=cats.map(c=>`<button data-c="${c}" class="${c==curCat?'on':''}">${tr(CAT[c])}</button>`).join('');
- $$('#cats button').forEach(b=>b.onclick=()=>{curCat=b.dataset.c;$$('#cats button').forEach(x=>x.classList.toggle('on',x==b));b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});const h=document.getElementById('c-'+curCat);if(h)h.scrollIntoView({behavior:'smooth'})});
+ $$('#cats button').forEach(b=>b.onclick=()=>{curCat=b.dataset.c;$$('#cats button').forEach(x=>x.classList.toggle('on',x==b));pillTo(b,true);
+  const h=document.getElementById('c-'+curCat);if(!h)return;
+  // blocco l'evidenziazione automatica finché la pagina non è arrivata, così lo scorrimento non si interrompe
+  window._navLock=Date.now()+1400;const bar=$('#cats');window.scrollTo({top:h.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(bar).top)+bar.offsetHeight+14),behavior:'smooth'})});
  $('#menu').innerHTML=cats.map(c=>`<div class="sec" data-sec="${c}"><div class="ebr" id="c-${c}">${tr(CAT[c])}</div><h2>${tr(CAT[c])}</h2>${CATD[c]?`<p class="cd">${tr(CATD[c])}</p>`:''}${c=='poke'&&!off('poke')?buildCard():''}${KCATS.includes(c)&&svc.kc?`<p class="cd" style="color:#e0937a">${tr(KT.off)}</p>`:''}`+Object.entries(ITEMS).filter(([,x])=>x.c==c).map(([id,x])=>{const q=inCart(id);
   return `<div class="item ${off(id)?'off':''}"><div class="t"><div class="nl"><span class="nr">${NUM[id]}</span><b>${tr(x.n)}</b><span class="ld"></span><span class="p">${pr(x.p)}</span></div>${x.d?`<small>${tr(x.d)}</small>`:''}${x.rm||x.add||x.one?`<span class="tag">✎ ${t('pers')}</span>`:''}${x.ex?`<span class="tag ex">${t('ex')}</span>`:''}${off(id)?`<span class="soldout">${offK(id)?tr(KT.off):t('soldout')}</span>`:''}</div><button class="add ${q?'has':''}" data-a="${id}" ${off(id)?'disabled':''} aria-label="${t('add')}">${q||'+'}</button></div>`}).join('')+'</div>').join('');
  $$('#menu [data-a]').forEach(b=>b.onclick=()=>addItem(b.dataset.a));
  if($('#bc'))$('#bc').onclick=()=>builder();
  // la pillola attiva segue lo scorrimento
- if(!window._catObs){window._catObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const c=e.target.dataset.sec;if(c&&c!=curCat){curCat=c;$$('#cats button').forEach(x=>{x.classList.toggle('on',x.dataset.c==c);if(x.dataset.c==c)x.scrollIntoView({inline:'center',block:'nearest'})})}}})},{rootMargin:'-45% 0px -50% 0px'})}
+ if(!window._catObs){window._catObs=new IntersectionObserver(es=>{if(Date.now()<(window._navLock||0))return;es.forEach(e=>{if(e.isIntersecting){const c=e.target.dataset.sec;if(c&&c!=curCat){curCat=c;$$('#cats button').forEach(x=>{x.classList.toggle('on',x.dataset.c==c);if(x.dataset.c==c)pillTo(x)})}}})},{rootMargin:'-45% 0px -50% 0px'})}
  window._catObs.disconnect();$$('#menu .sec').forEach(s=>window._catObs.observe(s));
 }
 function buildCard(){return `<button class="buildcard" id="bc"><img src="poke/anteprima-l.webp" alt=""><div class="tx"><div class="ebr">${t('buildFrom')}</div><b>${t('buildT').replace(/poke$/i,'<em>poke</em>').replace(/Poke$/,'<em>Poke</em>')}</b><span class="d">${t('buildD')}</span><span class="pill gd">${LI==0?'Componi':LI==1?'Build it':'Los geht\'s'} →</span><small>${t('ex')}</small></div></button>`}
