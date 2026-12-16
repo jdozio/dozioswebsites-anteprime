@@ -475,5 +475,22 @@ Pagina unica con 4 schede: Cliente (tavolo o takeaway), Cameriere, Cucina (iPad)
 - **Organizza la tua festa (#festa)**, sezione chiara: 4 passi (1 tipo: compleanno con nome/anni, nubilato/celibato, laurea, aziendale, battesimo/comunione, anniversario, aperitivo di gruppo, altro con testo libero · 2 data (preavviso min 3 gg), inizio, persone, durata, dove · 3 da mangiare, da bere, extra multipli con scritta torta, budget a persona · 4 nome, telefono, e-mail, note + "come si conferma": proposta → acconto 30% con TWINT/carta → disdetta gratuita fino a 14 gg prima, con casella da spuntare). Invio su WhatsApp (messaggio ordinato con emoji) o e-mail. Valori in `CFG` (acconto, disdetta, minDays, chinGroup) = ESEMPI, li decide lo Spuntino.
 - **Nella bozza** il link WhatsApp non ha numero (WhatsApp chiede a chi mandarlo) e l'e-mail non ha destinatario, così le prove non arrivano al bar. Sul sito vero: `WA_BOZZA=WA`, `MAIL_BOZZA='spuntino2.0@gmail.com'`.
 - Nel modulo Prenota della bozza, "Festa privata" e "Fondue chinoise" portano alle sezioni nuove; le card degli Eventi pure.
+- **Correzioni del 16.12 sera (richieste di Jacopo):** Tavolo solo colazione, pranzo, aperitivo ("la cena no, mai"); un solo pulsante **"Evento / festa privata"** che porta a #festa (gli eventi in programma si prenotano dalle loro card: modo `evento` nascosto, con quel pulsante evidenziato); nel modulo festa "Standing dinner" al posto di "Cena seduta"; in fondo al modulo festa riquadro grande **"Richieste particolari"** (esempi: metà degli ospiti arriva alle 22 e l'altra metà a mezzanotte · il DJ lo portiamo noi · il catering lo facciamo noi), nel messaggio come "📝 Richieste particolari". La chinoise gli piace così.
+- **Sito vero (`index.html`): ha ancora "Cena" tra i momenti del Tavolo.** Toglierla solo se Jacopo lo conferma.
 - **Fase 2 (proposta):** pannello eventi con calendario delle date libere, conferma con un tocco e link di pagamento dell'acconto (TWINT/carta), promemoria automatici.
 - **Altre idee di Jacopo (16.12), da proporre:** regalo di compleanno (data di nascita nell'account del QR → messaggio il giorno prima + buono nell'account); messaggi quando si passa vicino (sito: impossibile; app vera o tessera Apple/Google Wallet); "torna a trovarci" basato sulle visite (non sui passaggi); newsletter/e-mail promozionali con consenso (UWG art. 3 cpv. 1 lett. o).
+
+## 15. Fedeltà: la visione di Jacopo (16.12.2026)
+Idea sua, non richiesta dal cliente; i numeri sono esempi suoi, li decide lo Spuntino.
+- Account con consenso a notifiche ed e-mail promozionali.
+- Tessera nel Wallet: ogni 10 caffè l'11° gratis; piatto del giorno: ogni 10 l'11° gratis, oppure ogni 5 il 6° al 50%.
+- Regalo di compleanno = il piatto che il cliente ordina di più (porta amici); agli amici 10%, oppure 10–20% sul conto.
+- Wallet + posizione quando passa vicino ("una volta su 4").
+- Una settimana prima del compleanno: invito a festeggiare allo Spuntino con sconto sulla festa (es. 1000 → 950/900/850).
+- Statistiche: chi è tornato e se grazie alle promo, per capire quali promo funzionano e quando.
+- Promo per il cliente più fedele / che spende di più.
+- Regalo personalizzato dallo storico: es. 7 caffè + 3 poke composte → "la tua poke ti aspetta gratis".
+
+**Fatti verificati (16.12):** iPhone: quando la tessera viene aggiornata, un campo con `changeMessage` fa comparire un messaggio sulla schermata di blocco (senza app). Google Wallet: messaggi con notifica (`TEXT_AND_NOTIFY`), max 3 per tessera ogni 24 h. Notifiche "vicino al locale": iPhone sì (il telefono decide quando); Google le annuncia ma i servizi che le usano le danno come non affidabili e senza testo personalizzato. I passaggi davanti al locale non si possono contare.
+
+**Proposte mandate a Jacopo (16.12):** timbri registrati scansionando la tessera alla cassa o in automatico con gli ordini QR; posizione attiva solo quando c'è un premio pronto; regalo di compleanno valido una finestra di giorni (weekend chiuso), al tavolo, data di nascita solo giorno e mese; amici: 10% su tutto il conto (più semplice alla cassa); invito alla festa ~4 settimane prima + promemoria 1 settimana prima, meglio un regalo (brindisi o torta offerti) che uno sconto in %; clienti top premiati in privato (tessera "Gold"), niente classifiche pubbliche; statistiche per promo con 1 cliente su 10 che non la riceve (gruppo di confronto); consensi separati e non pre-spuntati. Da chiedere se costruirla nella demo.

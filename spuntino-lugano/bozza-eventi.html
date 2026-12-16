@@ -315,6 +315,8 @@ section{position:relative}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.paint .stroke{--a:360deg}.paint .word,.hero .h-anim,.rv{opacity:1;transform:none}}
 
 /* ===== BOZZA · nuove sezioni (chinoise, feste) ===== */
+.what{grid-template-columns:repeat(3,1fr)}
+@media (max-width:560px){.what{grid-template-columns:repeat(3,1fr);gap:8px}.what button{padding:14px 6px 12px;font-size:11px;letter-spacing:.04em}}
 .nav ul a{white-space:nowrap}
 @media (max-width:1200px){.nav .wrap{gap:18px}.nav ul{gap:18px;letter-spacing:.14em}.nav .status{display:none}}
 .draftbar{position:absolute;top:88px;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 28px);padding:9px 16px;border-radius:99px;background:rgba(21,18,15,.72);border:1px solid rgba(216,166,76,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:400 13px/1.3 var(--sans);color:rgba(243,235,223,.85);text-align:center}
@@ -390,6 +392,11 @@ section{position:relative}
 .xmail{display:block;text-align:center;margin-top:14px;font-size:14px;color:#7a6f63;text-decoration:underline}
 .xsum{margin-top:6px;font-size:14px;color:#7a6f63}
 .hint.info{color:#5f6b3e}
+.xnotes{margin-top:18px;background:#fffaf5;border:1.5px dashed #e0c9b5;border-radius:16px;padding:16px}
+.xnotes label{font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--brick)}
+.xnotes p{font-size:14px;color:#7a6f63;margin:8px 0 10px}
+.xnotes textarea{font:400 16px/1.4 var(--sans);color:var(--ink);background:#fff;border:1.5px solid #e3d8c8;border-radius:12px;padding:14px;width:100%;min-height:120px;resize:vertical;outline:0}
+.xnotes textarea:focus{border-color:var(--brick)}
 @media (max-width:1020px){.chin-grid,.party-grid{grid-template-columns:1fr;gap:44px}.chin-pic{max-width:520px;width:100%;margin:0 auto}.pphoto{display:none}}
 @media (max-width:560px){.chin,.party{padding:96px 0}.xtiles{grid-template-columns:1fr 1fr}.pfeats{grid-template-columns:1fr 1fr}.pf{padding:12px;font-size:11px}.draftbar{top:82px;font-size:12px}.chin-pic .ring{width:96px;height:96px;font-size:16px}}
 @media (prefers-reduced-motion:reduce){.snow{display:none}}
@@ -681,7 +688,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
    <h2 data-i="b1">Niente telefonate. <em>Un messaggio e sei dei nostri.</em></h2>
    <p class="lead" data-i="b2">Scegli cosa vuoi prenotare, compila due campi e ti apriamo WhatsApp con il messaggio già pronto.</p>
    <ol class="how">
-    <li><div><b data-i="h1t">Scegli</b><span data-i="h1p">Tavolo, evento, festa privata o fondue chinoise.</span></div></li>
+    <li><div><b data-i="h1t">Scegli</b><span data-i="h1p">Tavolo, evento / festa privata o fondue chinoise.</span></div></li>
     <li><div><b data-i="h2t">Invia</b><span data-i="h2p">WhatsApp si apre con tutti i dettagli: premi Invia.</span></div></li>
     <li><div><b data-i="h3t">Conferma</b><span data-i="h3p">Lo staff ti risponde in chat e conferma la prenotazione.</span></div></li>
    </ol>
@@ -690,8 +697,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
    <div id="form">
     <div class="what" role="group" aria-label="Cosa vuoi prenotare">
      <button type="button" data-w="tavolo" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9h18M5 9v11M19 9v11M8 9V5h8v4"/></svg><span data-i="wt">Tavolo</span></button>
-     <button type="button" data-w="evento" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span data-i="we">Evento</span></button>
-     <button type="button" data-w="privato" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 21h16M5 21v-8h14v8M12 13V9M12 6.5c-1-1.2 0-3 0-3s1 1.8 0 3z"/></svg><span data-i="wp">Festa privata</span></button>
+     <button type="button" data-w="privato" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 21h16M5 21v-8h14v8M12 13V9M12 6.5c-1-1.2 0-3 0-3s1 1.8 0 3z"/></svg><span data-i="wp">Evento / festa privata</span></button>
      <button type="button" data-w="fondue" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 11h16a8 8 0 0 1-16 0zM8 7l2 4M16 4l-3 7M12 3v8"/></svg><span data-i="wf">Fondue chinoise</span></button>
     </div>
     <div class="fgrid">
@@ -769,7 +775,7 @@ tabs:['Cucina','Bowl & insalatone','Panuozzi & pinse','Dolci','Bollicine & vini'
 pendT:'La carta della cucina sta per arrivare',pendP:'Stiamo aggiornando il menu dei piatti. Nel frattempo ti raccontiamo cosa trovi:',pendC:['Colazione con dolci fatti in casa','Pranzo con piatti freschi','Tapas & taglieri','Fondue chinoise a volontà'],
 evs:{natale:'Aperitivo di Natale · 23 dicembre',morning:'Morning Clubbing (prossima data)',brunch:'Sunday Brunch 2.0 (prossima data)',cinema:'Cinema sotto le stelle (prossima data)',altro:'Altro evento'},
 tipi:['Compleanno','Evento aziendale','Standing dinner','Altro'],
-moms:['Colazione','Pranzo','Aperitivo','Cena'],
+moms:['Colazione','Pranzo','Aperitivo'],
 hWe:'Sabato e domenica apriamo solo per gli eventi: scegli un giorno dal lunedì al venerdì, oppure scrivi nelle note.',hDate:'Scegli una data.',hName:'Scrivi il tuo nome.',hPast:'La data è già passata.',
 msgHi:'Ciao Spuntino 2.0! 👋',msg:{tavolo:'Vorrei prenotare un tavolo',evento:'Vorrei prenotare per un evento',privato:'Vorrei organizzare una festa privata, potete farmi un preventivo?',fondue:'Vorrei prenotare la fondue chinoise a volontà'},
 lbl:{ev:'Evento',tipo:'Tipo',mom:'Momento',date:'Data',time:'Ora',ppl:'Persone',name:'Nome',note:'Note'},msgEnd:'Grazie!',
@@ -797,13 +803,13 @@ s0:'About us',s1:'A family story, <em>version 2.0.</em>',s2:'Spuntino was born i
 ch1y:'Via Pelli',ch1t:'Where it began',ch1p:'Almost twenty years of family-run Spuntino in the centre of Lugano.',ch2t:'Via Maggio 1',ch2p:'The move to Cassarate, into the courtyard of Mario Botta\'s building: Spuntino 2.0 is born, with the terrace and the big mural.',ch3t:'Alessia &amp; Eduardo',ch3p:'The new generation: two siblings carrying the family story forward, with the same wish to make everyone feel at home.',
 fa0:'The family',fa1:'Who welcomes you <em>at Spuntino.</em>',fa2:'Two siblings behind the bar, and a four-legged host.',ro1:'The soul of Spuntino',pa1:'For her the bar is the heart of the place: a great espresso, a good meal, a tasty aperitivo and, above all, a few smiles.',ro2:'The brother, back in the family',pa2:'Four years running his own place and two winter seasons in Gstaad\'s luxury hospitality. He brings new ideas, experience and energy to Spuntino.',ro3:'The mascot',pa3:'Spuntino 2.0\'s four-legged host.',a_gen:'Gennaro, the poodle mascot of Spuntino 2.0',
 b0:'Book',b1:'No phone calls. <em>One message and you\'re in.</em>',b2:'Choose what you want to book, fill in two fields and we open WhatsApp with your message ready to go.',
-h1t:'Choose',h1p:'Table, event, private party or fondue chinoise.',h2t:'Send',h2p:'WhatsApp opens with all the details: just tap Send.',h3t:'Confirmed',h3p:'Our staff replies in the chat to confirm.',
-wt:'Table',we:'Event',wp:'Private party',wf:'Fondue chinoise',lev:'Which event',ltipo:'Type of party',lmom:'Moment',ldate:'Date',ltime:'Time',lppl:'Guests',lname:'Name',lnote:'Notes (optional)',pnote:'Terrace, high chair, allergies, a surprise…',
+h1t:'Choose',h1p:'Table, event / private party or fondue chinoise.',h2t:'Send',h2p:'WhatsApp opens with all the details: just tap Send.',h3t:'Confirmed',h3p:'Our staff replies in the chat to confirm.',
+wt:'Table',we:'Event',wp:'Event / private party',wf:'Fondue chinoise',lev:'Which event',ltipo:'Type of party',lmom:'Moment',ldate:'Date',ltime:'Time',lppl:'Guests',lname:'Name',lnote:'Notes (optional)',pnote:'Terrace, high chair, allergies, a surprise…',
 send:'Send on WhatsApp',small:'Your booking is confirmed once our staff replies in the chat.',dn1:'Almost done!',dn2:'We opened WhatsApp with your message ready: tap Send. We\'ll reply in the chat to confirm.',dn3:'Reopen WhatsApp',dn4:'New booking',
 v0:'Find us',v1:'In Cassarate, in the courtyard of Mario Botta\'s red-brick building, with the terrace on the little square.',tel:'Phone',ft:'Breakfast, lunch, aperitivi, tapas &amp; smile',mb1:'Call',
 days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],today:'Today',chiuso:'Closed · open for events',
 evs:{natale:'Christmas Aperitivo · 23 December',morning:'Morning Clubbing (next date)',brunch:'Sunday Brunch 2.0 (next date)',cinema:'Cinema under the stars (next date)',altro:'Other event'},
-tipi:['Birthday','Company event','Standing dinner','Other'],moms:['Breakfast','Lunch','Aperitivo','Dinner'],
+tipi:['Birthday','Company event','Standing dinner','Other'],moms:['Breakfast','Lunch','Aperitivo'],
 hWe:'On weekends we only open for events: pick a weekday, or write in the notes.',hDate:'Pick a date.',hName:'Write your name.',hPast:'That date has already passed.',
 msgHi:'Hi Spuntino 2.0! 👋',msg:{tavolo:"I'd like to book a table",evento:"I'd like to book for an event",privato:"I'd like to organise a private party, could you send me a quote?",fondue:"I'd like to book the all-you-can-eat fondue chinoise"},
 lbl:{ev:'Event',tipo:'Type',mom:'Moment',date:'Date',time:'Time',ppl:'Guests',name:'Name',note:'Notes'},msgEnd:'Thank you!',
@@ -815,17 +821,17 @@ xq0:'Che cosa festeggiamo?',xtypes:['Compleanno','Addio al nubilato o celibato',
 xlAltro:'Che evento è?',xpAltro:'Es. festa di fine stagione, presentazione…',xlWho:'Chi festeggiamo?',xpWho:'Es. Giulia',xlAge:'Quanti anni compie? (facoltativo)',
 xq1:'Quando e quanti siete?',xlStart:'Inizio',xlDur:'Quanto dura',xdur:['2 ore','3 ore','4 ore','Tutta la sera'],xlDove:'Dove',xdove:['Dentro','In terrazza','Tutto il locale, solo per voi'],
 xhMin:n=>'Per preparare tutto al meglio, scegli una data tra almeno '+n+' giorni.',xhWe:'Sabato e domenica apriamo apposta per la tua festa.',
-xq2:'Di cosa hai bisogno?',xlFood:'Da mangiare',xfood:['Aperitivo con taglieri','Buffet finger food','Cena seduta','Brunch','Niente, solo da bere'],xlDrink:'Da bere',xdrink:['Bollicine per il brindisi','Bevande a consumo','Open bar a persona'],
+xq2:'Di cosa hai bisogno?',xlFood:'Da mangiare',xfood:['Aperitivo con taglieri','Buffet finger food','Standing dinner','Brunch','Niente, solo da bere'],xlDrink:'Da bere',xdrink:['Bollicine per il brindisi','Bevande a consumo','Open bar a persona'],
 xlExtra:'Extra',xmulti:'anche più di uno',xextra:['Torta','Decorazioni e palloncini','Fiori','DJ o musica','Proiettore e microfono','Menu bambini'],xlCake:'Scritta sulla torta (facoltativo)',xpCake:'Es. Buon compleanno Giulia!',
 xlBud:'Budget indicativo a persona',xbud:['fino a 30.–','30–50.–','50–80.–','oltre 80.–','Non so ancora'],xopt:'facoltativo',
-xq3:'Ultima cosa: a chi rispondiamo?',xlName:'Nome e cognome',xlTel:'Telefono (facoltativo)',xlMail:'E-mail (facoltativo)',xpNote:'Allergie, una sorpresa, orari particolari…',
+xq3:'Ultima cosa: a chi rispondiamo?',xlName:'Nome e cognome',xlTel:'Telefono (facoltativo)',xlMail:'E-mail (facoltativo)',xlNote:'Richieste particolari',xhNote:'Tutto quello che dobbiamo sapere: orari, chi porta cosa, allergie, sorprese.',xpNote:'Es. metà degli ospiti arriva alle 22 e l\'altra metà a mezzanotte · il DJ lo portiamo noi · il catering lo facciamo noi · è una sorpresa!',
 xrulesT:'Come si conferma la festa',xrules:['Ti mandiamo una proposta con menu e prezzo, in chat o per e-mail.',a=>'Per bloccare la data si versa un acconto del '+a+'%*, con TWINT o carta.',d=>'Disdetta gratuita fino a '+d+' giorni prima*. Dopo, l\'acconto resta allo Spuntino.'],
 xok:'Ho letto come funzionano acconto e disdetta.',xstar:'* Valori di esempio: li decide lo Spuntino.',
 xback:'← Indietro',xnext:'Avanti →',xsendW:'Invia su WhatsApp',xsendM:'oppure invia per e-mail',
 xneed0:'Scegli il tipo di evento.',xneedAltro:'Scrivi che evento è.',xneedOk:'Spunta la casella per continuare.',
 xdoneT:'Richiesta pronta!',xdoneW:'Si è aperto WhatsApp con il messaggio già scritto: premi Invia. Lo Spuntino ti risponde con la proposta e il prezzo.',xdoneM:'Si è aperta la tua e-mail con il messaggio già scritto: premi Invia. Lo Spuntino ti risponde con la proposta e il prezzo.',
 xdraft:'Bozza: WhatsApp ti chiede a chi mandare il messaggio. Sul sito vero va dritto allo Spuntino.',xagain:'Riapri WhatsApp',xnew:'Nuova richiesta',
-xintro:'Vorrei organizzare una festa da voi:',xml:{ev:'Evento',date:'Data',ppl:'Persone',food:'Da mangiare',drink:'Da bere',extra:'Extra',bud:'Budget',name:'Nome',note:'Note'},xfrom:'dalle',xperP:'a persona',xyears:n=>n+' anni',xend:'Aspetto la vostra proposta. Grazie!',xsubj:'Richiesta per una festa allo Spuntino',
+xintro:'Vorrei organizzare una festa da voi:',xml:{ev:'Evento',date:'Data',ppl:'Persone',food:'Da mangiare',drink:'Da bere',extra:'Extra',bud:'Budget',name:'Nome',note:'Richieste particolari'},xfrom:'dalle',xperP:'a persona',xyears:n=>n+' anni',xend:'Aspetto la vostra proposta. Grazie!',xsubj:'Richiesta per una festa allo Spuntino',
 cintro:'Vorrei prenotare la fondue chinoise a volontà:',ckids:n=>n===1?'di cui 1 bambino':'di cui '+n+' bambini',cpNote:'Allergie, un compleanno, un seggiolone…',
 xn:'Feste'});
 Object.assign(T.en,{xsteps:['Event','Date','Extras','Details'],xstep:(n,t)=>'Step '+n+' of '+t,
@@ -833,17 +839,17 @@ xq0:'What are we celebrating?',xtypes:['Birthday','Hen or stag party','Graduatio
 xlAltro:'What kind of event?',xpAltro:'E.g. end-of-season party, product launch…',xlWho:'Who are we celebrating?',xpWho:'E.g. Giulia',xlAge:'Turning… (optional)',
 xq1:'When, and how many of you?',xlStart:'Starts at',xlDur:'How long',xdur:['2 hours','3 hours','4 hours','All evening'],xlDove:'Where',xdove:['Inside','On the terrace','The whole place, just for you'],
 xhMin:n=>'So we can get everything ready, pick a date at least '+n+' days from now.',xhWe:'On Saturday and Sunday we open just for your party.',
-xq2:'What do you need?',xlFood:'Food',xfood:['Aperitivo with sharing boards','Finger-food buffet','Seated dinner','Brunch','Nothing, just drinks'],xlDrink:'Drinks',xdrink:['Bubbles for the toast','Pay as you drink','Open bar per person'],
+xq2:'What do you need?',xlFood:'Food',xfood:['Aperitivo with sharing boards','Finger-food buffet','Standing dinner','Brunch','Nothing, just drinks'],xlDrink:'Drinks',xdrink:['Bubbles for the toast','Pay as you drink','Open bar per person'],
 xlExtra:'Extras',xmulti:'pick as many as you like',xextra:['Cake','Decorations & balloons','Flowers','DJ or music','Projector & microphone',"Kids' menu"],xlCake:'Writing on the cake (optional)',xpCake:'E.g. Happy birthday Giulia!',
 xlBud:'Rough budget per person',xbud:['up to 30.–','30–50.–','50–80.–','over 80.–','Not sure yet'],xopt:'optional',
-xq3:'Last thing: who do we reply to?',xlName:'Full name',xlTel:'Phone (optional)',xlMail:'E-mail (optional)',xpNote:'Allergies, a surprise, special timings…',
+xq3:'Last thing: who do we reply to?',xlName:'Full name',xlTel:'Phone (optional)',xlMail:'E-mail (optional)',xlNote:'Special requests',xhNote:'Anything we should know: timings, who brings what, allergies, surprises.',xpNote:'E.g. half the guests arrive at 10pm, the rest at midnight · we are bringing our own DJ · we will handle the catering · it is a surprise!',
 xrulesT:'How your party is confirmed',xrules:['We send you a proposal with menu and price, in the chat or by e-mail.',a=>'To lock in the date you pay a '+a+'%* deposit, by TWINT or card.',d=>'Free cancellation up to '+d+' days before*. After that, the deposit is kept.'],
 xok:"I've read how the deposit and cancellation work.",xstar:'* Example values: Spuntino sets them.',
 xback:'← Back',xnext:'Next →',xsendW:'Send on WhatsApp',xsendM:'or send by e-mail',
 xneed0:'Pick the type of event.',xneedAltro:'Tell us what kind of event it is.',xneedOk:'Tick the box to continue.',
 xdoneT:'Request ready!',xdoneW:'WhatsApp is open with your message ready: tap Send. Spuntino will reply with a proposal and a price.',xdoneM:'Your e-mail is open with the message ready: tap Send. Spuntino will reply with a proposal and a price.',
 xdraft:'Draft: WhatsApp asks who to send the message to. On the real site it goes straight to Spuntino.',xagain:'Reopen WhatsApp',xnew:'New request',
-xintro:"I'd like to throw a party at your place:",xml:{ev:'Event',date:'Date',ppl:'Guests',food:'Food',drink:'Drinks',extra:'Extras',bud:'Budget',name:'Name',note:'Notes'},xfrom:'from',xperP:'per person',xyears:n=>'turning '+n,xend:'Looking forward to your proposal. Thank you!',xsubj:'Party request at Spuntino',
+xintro:"I'd like to throw a party at your place:",xml:{ev:'Event',date:'Date',ppl:'Guests',food:'Food',drink:'Drinks',extra:'Extras',bud:'Budget',name:'Name',note:'Special requests'},xfrom:'from',xperP:'per person',xyears:n=>'turning '+n,xend:'Looking forward to your proposal. Thank you!',xsubj:'Party request at Spuntino',
 cintro:"I'd like to book the all-you-can-eat fondue chinoise:",ckids:n=>n===1?'including 1 child':'including '+n+' children',cpNote:'Allergies, a birthday, a high chair…',
 xn:'Parties',
 xc0:'Fondue chinoise · all you can eat',xc1:'Booking only',xc2:'The broth is bubbling. <em>The meat keeps coming.</em>',xc3:'Our marinated beef, classic beef and venison, cooked in the hot broth in the middle of the table, with homemade sauces and sides. You chat, you cook, you fill your plate as many times as you like.',
@@ -932,12 +938,12 @@ function fillSelects(){
  const mo=$('#mom'),mi=mo.selectedIndex;mo.innerHTML=tx('moms').map((t,i)=>`<option value="${i}">${t}</option>`).join('');if(mi>0)mo.selectedIndex=mi;
  fillTimes();
 }
-const RANGES=[[7,11],[11.5,14.5],[17,20],[19,23.5]];
+const RANGES=[[7,11],[11.5,14.5],[17,20]];
 function fillTimes(){const t=$('#time'),cur=t.value;let r=[7,23.5];
  if(W==='tavolo')r=RANGES[Math.max(0,$('#mom').selectedIndex)];else if(W==='fondue')r=[18,22];else if(W==='privato')r=[7,23];
  let o='';for(let h=r[0];h<=r[1];h+=.5){const s=String(Math.floor(h)).padStart(2,'0')+':'+(h%1?'30':'00');o+=`<option>${s}</option>`}t.innerHTML=o;
  if([...t.options].some(x=>x.value===cur))t.value=cur;else if(W==='tavolo'&&$('#mom').selectedIndex===2)t.value='18:00';else if(W==='fondue')t.value='19:30';}
-function setW(w){W=w;document.querySelectorAll('.what button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w));
+function setW(w){W=w;document.querySelectorAll('.what button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w||(w==='evento'&&b.dataset.w==='privato')));
  $('#fEv').classList.toggle('hide',w!=='evento');$('#fTipo').classList.toggle('hide',w!=='privato');$('#fMom').classList.toggle('hide',w!=='tavolo');
  const isNat=w==='evento'&&$('#ev').value==='natale';$('#fDate').classList.toggle('hide',w==='evento');$('#fTime').classList.toggle('hide',w==='evento');
  if(w==='privato'&&P<8)setP(15);else if(w!=='privato'&&P>30)setP(2);
@@ -1011,7 +1017,7 @@ function renderFesta(){const c=$('#xw');if(!c)return;
    <div class="xgrp"><label>${tx('xlBud')}<small>${tx('xopt')}</small></label>${chips('bud',tx('xbud'),F.bud)}</div>`}
  if(n===3){const R=tx('xrules');h+=`<h3 class="xq">${tx('xq3')}</h3><div class="fgrid"><div class="f full"><label for="xName">${tx('xlName')}</label><input id="xName" data-k="name" autocomplete="name" value="${esc(F.name)}" placeholder="Mario Rossi"></div>
    <div class="f"><label for="xTel">${tx('xlTel')}</label><input id="xTel" data-k="tel" type="tel" autocomplete="tel" value="${esc(F.tel)}" placeholder="+41 79 …"></div><div class="f"><label for="xMail">${tx('xlMail')}</label><input id="xMail" data-k="mail" type="email" autocomplete="email" value="${esc(F.mail)}" placeholder="nome@email.ch"></div>
-   <div class="f full"><label for="xNote">${tx('lnote')}</label><textarea id="xNote" data-k="note" placeholder="${tx('xpNote')}">${esc(F.note)}</textarea></div></div>
+   </div><div class="xnotes"><label for="xNote">${tx('xlNote')}</label><p>${tx('xhNote')}</p><textarea id="xNote" data-k="note" rows="5" placeholder="${tx('xpNote')}">${esc(F.note)}</textarea></div>
    <div class="xrules"><b>${tx('xrulesT')}</b><ol><li>${R[0]}</li><li>${R[1](CFG.acconto)}</li><li>${R[2](CFG.disdetta)}</li></ol><label class="xcheck"><input type="checkbox" id="xOk" ${F.ok?'checked':''}><span>${tx('xok')}</span></label><p class="xsum xstar">${tx('xstar')}</p></div>`}
  h+=`</div><p class="hint" id="xh"></p><div class="xnav">${n>0?`<button type="button" class="xback" id="xBack">${tx('xback')}</button>`:''}${n<3?`<button type="button" class="btn btn-wa" id="xNext">${tx('xnext')}</button>`:`<button type="button" class="btn btn-wa xsend" id="xSend">${WA_SVG}<span>${tx('xsendW')}</span></button>`}</div>${n===3?`<a href="#" class="xmail" id="xMail2">${tx('xsendM')}</a>`:''}`;
  c.innerHTML=h;xLast=n;
