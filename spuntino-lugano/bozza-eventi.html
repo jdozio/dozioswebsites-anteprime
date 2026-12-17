@@ -999,6 +999,7 @@ const minISO=()=>{const d=new Date();d.setDate(d.getDate()+CFG.minDays);return i
 let F,xLast=-1;
 function xReset(){F={step:0,type:null,altro:'',who:'',age:'',date:'',time:'19:00',ppl:20,dur:null,dove:null,food:null,drink:null,extra:[],cake:'',bud:null,name:'',tel:'',mail:'',note:'',ok:false,sent:null,msg:'',url:''}}
 xReset();
+if(/[?&]festa=compleanno/.test(location.search))F.type='bday';   // arrivo dalla tessera fedeltà: invito al compleanno
 function chips(g,arr,val,multi){return `<div class="xchips" data-g="${g}">${arr.map((t,i)=>`<button type="button" data-i2="${i}" aria-pressed="${multi?val.includes(i):val===i}">${t}</button>`).join('')}</div>`}
 function renderFesta(){const c=$('#xw');if(!c)return;
  if(F.sent){c.innerHTML=`<div class="done"><div class="xok"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><h3>${tx('xdoneT')}</h3><p>${F.sent==='wa'?tx('xdoneW'):tx('xdoneM')}</p>${F.sent==='wa'?`<p class="xdraft">${tx('xdraft')}</p>`:''}<pre>${esc(F.msg)}</pre>${F.sent==='wa'?`<a class="btn btn-wa" href="${F.url}" target="_blank" rel="noopener">${tx('xagain')}</a>`:''}<p class="small"><a href="#" id="xNew" style="text-decoration:underline">${tx('xnew')}</a></p></div>`;

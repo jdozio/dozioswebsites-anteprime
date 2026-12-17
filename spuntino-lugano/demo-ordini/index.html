@@ -247,10 +247,90 @@ body.cl-on{background:#0b0907}body.cl-on .toast{top:140px}
 .pkbest{display:flex;gap:14px;align-items:center;background:var(--ink);color:var(--cream);border-radius:16px;padding:12px;margin-bottom:12px}.pkbest .bw{width:132px;flex:none}.pkbest b{font:400 22px/1.1 Fraunces;display:block;margin:4px 0}.pkbest .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}.pkbest p{font-size:13px;line-height:1.4;color:#d9cfc2}
 .combo{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0e9df;font-size:14px}.combo .rk{font:500 20px/1 Fraunces;width:24px;color:var(--brick)}.combo .ing{flex:1;display:flex;flex-wrap:wrap;gap:4px}.combo .ing span{display:inline-flex;align-items:center;gap:4px;background:#f3ebdf;border-radius:14px;padding:3px 8px 3px 3px;font-size:12px}.combo .ing i{width:20px;height:20px;border-radius:50%;background:#15120f center/80% no-repeat;display:inline-block}.combo .n{text-align:right;font-weight:600;white-space:nowrap}.combo .n small{display:block;font-weight:400;color:var(--mute);font-size:11px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:700px){.two{grid-template-columns:1fr}.tables{grid-template-columns:repeat(6,1fr)}}
+/* ===== FEDELTÀ · tessera, timbri, regali ===== */
+/* cliente: invito e tessera piccola */
+.tess0{margin:22px 0 0;padding:22px 20px 20px;border-radius:22px;background:radial-gradient(120% 100% at 85% 0%,#3a2a1e,#1d1915 70%);border:1px solid var(--line2);position:relative;overflow:hidden}
+.tess0 .stk{position:absolute;right:-14px;top:-14px;width:108px;height:108px;background:url(img/cerchio-oro.webp) center/contain no-repeat;transform:rotate(12deg);display:grid;place-items:center;font:italic 400 16px/1 Fraunces;color:#2a1a12;text-align:center;padding:14px 10px 0 0}
+.tess0 .th{font:400 31px/1.04 Fraunces;color:var(--cream);margin:14px 0 8px;max-width:11ch}
+.tess0 p{font-size:14px;line-height:1.5;color:#d8cec1;max-width:32ch}
+.tess0 .acts{display:flex;gap:16px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.lk2{background:none;color:var(--gold);font:600 11.5px/1 'Josefin Sans';letter-spacing:.16em;text-transform:uppercase;padding:6px 0}
+.tmini{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,#2c2219,#15120f);border:1px solid rgba(216,166,76,.38);color:var(--cream);text-align:left;position:relative}
+.tmini .st{width:46px;height:46px;flex:none;background:url(img/cerchio-oro.webp) center/contain no-repeat;display:grid;place-items:center;color:#2a1a12;font:400 18px/1 Fraunces}
+.tmini .tx{flex:1;min-width:0}.tmini .tx b{display:block;font:400 19px/1.1 Fraunces;font-weight:400}.tmini .tx small{display:block;font:600 10.5px/1.4 'Josefin Sans';letter-spacing:.12em;text-transform:uppercase;color:var(--mute2);margin-top:5px}
+.tmini .go{font:600 11px/1 'Josefin Sans';letter-spacing:.16em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.tmini .bd{position:absolute;top:-9px;right:14px;background:var(--brick);color:#fff;font:600 10.5px/1 'Josefin Sans';letter-spacing:.08em;padding:5px 9px;border-radius:99px}
+/* tessera come nel Wallet */
+.pass{margin:12px auto 0;max-width:340px;border-radius:18px;padding:14px 16px 16px;background:radial-gradient(120% 70% at 20% 0%,#3a2a1e 0%,#1f1915 55%,#15120f 100%);color:var(--cream);box-shadow:0 24px 50px -20px rgba(21,18,15,.7);position:relative;overflow:hidden}
+.pass.gold{background:radial-gradient(120% 70% at 20% 0%,#5c4720 0%,#2b2217 55%,#15120f 100%);box-shadow:0 0 0 1.5px rgba(216,166,76,.75),0 24px 50px -20px rgba(21,18,15,.7)}
+.pass .p1{display:flex;justify-content:space-between;align-items:center}.pass .p1 img{height:24px;width:auto}
+.pass small{display:block;font:600 9.5px/1.2 'Josefin Sans';letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.pass .hf{text-align:right}.pass .hf b{font:400 22px/1 Fraunces}
+.pass .strip{margin:14px -16px 12px;padding:12px 16px;background:rgba(243,235,223,.06);border-top:1px solid rgba(243,235,223,.08);border-bottom:1px solid rgba(243,235,223,.08)}
+.srow{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.srow+.srow{margin-top:8px}
+.sp{aspect-ratio:1;display:grid;place-items:center;position:relative}
+.sp:before{content:'';position:absolute;inset:0;background:url(../img/cerchio.png) center/contain no-repeat;opacity:.14}
+.sp.on:before{background-image:url(img/cerchio-oro.webp);opacity:1}
+.sp svg{position:relative;width:56%;height:56%;opacity:0}.sp.on svg{opacity:1}
+.pass .pf{display:flex;gap:16px;margin-top:10px}.pass .pf div{flex:1;min-width:0}.pass .pf b{display:block;font:400 18px/1.2 Fraunces;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pass .qrw{margin:14px auto 0;width:128px;text-align:center}.pass .qr{width:128px;height:128px;display:block;border-radius:8px}.pass .qrw small{color:var(--mute2);margin-top:7px;letter-spacing:.16em}
+.wbt{display:flex;gap:8px;margin:12px 0 4px}.wb{flex:1;padding:12px 10px;border-radius:12px;background:#15120f;color:#fff;font:600 13px/1.2 'Josefin Sans'}.wb.g{background:#fff;color:#15120f;border:1.5px solid var(--line)}
+.gift{display:grid;grid-template-columns:30px 1fr;gap:4px 12px;align-items:start;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-top:8px}.gift .gi{font-size:26px;flex:none}.gift div{flex:1;line-height:1.35;font-size:15px}.gift small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.gift button{grid-column:2;justify-self:start;margin-top:6px;padding:10px 14px;border-radius:10px;background:var(--brick);color:#fff;font-weight:600;font-size:13px;flex:none}.gift button:disabled{background:#cfc6ba}
+.howl{list-style:none;padding:0;font-size:14.5px;line-height:1.45}.howl li{padding:8px 0;border-bottom:1px solid #eee5d8;display:flex;gap:10px}.howl li span{flex:none;width:22px}
+.cons{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.35;padding:9px 0;cursor:pointer}.cons input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--brick)}
+.tgl{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #eee5d8;font-size:14.5px;line-height:1.35}
+.geob{width:100%;margin-top:12px;padding:13px;border-radius:12px;background:#fff;border:1.5px dashed var(--gold);font-weight:600;font-size:14px;color:var(--ink)}
+.nlist div{font-size:13.5px;padding:9px 0;border-bottom:1px solid #eee5d8;line-height:1.35}.nlist small{color:var(--mute);margin-left:6px}.nlist a{display:inline-block;margin-top:6px;color:var(--brick);font-weight:600;text-decoration:none}
+/* notifica in alto e schermata di blocco (come sul telefono) */
+.ntf{position:fixed;left:50%;top:calc(82px + env(safe-area-inset-top));transform:translate(-50%,-190%);width:calc(100% - 20px);max-width:520px;z-index:45;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:20px;background:rgba(242,238,232,.95);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#15120f;box-shadow:0 18px 40px rgba(0,0,0,.4);transition:transform .55s cubic-bezier(.2,.9,.3,1.15);cursor:pointer}
+.ntf:not(.on){opacity:0;visibility:hidden;pointer-events:none}.ntf.on{transform:translate(-50%,0)}.ntf>div,.lock .lc>div{flex:1;min-width:0}
+.ntf img,.lock .lc img{width:38px;height:38px;border-radius:10px;background:#15120f;padding:3px;flex:none;object-fit:contain}
+.nh{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:#6a6058;text-transform:uppercase;letter-spacing:.06em}.nh b{font-weight:600}
+.nt{font-weight:600;font-size:15px;margin-top:3px;line-height:1.25}.nb{font-size:14px;line-height:1.35;margin-top:2px;color:#2a2420}
+.lock{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;padding:calc(48px + env(safe-area-inset-top)) 18px calc(34px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(11,9,7,.5),rgba(11,9,7,.82)),url(../img/terrazza-sera.webp) center/cover;color:#fff;text-align:center;cursor:pointer}
+.lock.on{display:flex;animation:lkin .35s ease-out}@keyframes lkin{from{opacity:0}}
+.lock .cap0{font:600 10.5px/1 'Josefin Sans';letter-spacing:.2em;text-transform:uppercase;background:rgba(255,255,255,.16);padding:7px 11px;border-radius:99px}
+.lock .tm{font:200 86px/1 'Josefin Sans';margin-top:26px;letter-spacing:-.02em}.lock .dt{font-size:17px;opacity:.9;margin-top:6px}
+.lock .lc{margin-top:auto;width:100%;max-width:420px;display:flex;gap:12px;align-items:flex-start;text-align:left;padding:12px 14px;border-radius:20px;background:rgba(242,238,232,.92);color:#15120f;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:lkc .6s .25s both cubic-bezier(.2,.9,.3,1.2)}@keyframes lkc{from{transform:translateY(40px);opacity:0}}
+.lock .cap{font-size:12.5px;opacity:.75;margin-top:14px}
+/* conto: tessera del cliente */
+.tcard{background:#fff8ea;border:1.5px solid #ecd29a;border-radius:14px;padding:10px 12px;margin:10px 0}.tcard .th{display:flex;align-items:center;gap:8px;font-size:15px;flex-wrap:wrap}.tcard .th small{color:var(--mute);font-size:12px}.tcard .th button{margin-left:auto;background:none;color:var(--brick);font-weight:600;font-size:13px}.tcard .ts{font-size:13px;color:#5d544b;margin-top:5px;line-height:1.35}
+.tbd{display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-size:14px;line-height:1.35}.tbd input{width:18px;height:18px;flex:none;accent-color:var(--brick);width:18px}
+.tscan{width:100%;margin:10px 0;padding:12px;border-radius:12px;background:#fff;border:1.5px dashed #d9c08a;font-size:14.5px;color:var(--ink)}
+/* bar: scheda Fedeltà */
+.fgrid{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:start}@media(max-width:760px){.fgrid{grid-template-columns:1fr}}
+.cam{position:relative;height:150px;border-radius:16px;background:#15120f;overflow:hidden}
+.cam b{position:absolute;left:50%;top:18px;width:98px;height:98px;margin-left:-49px;border:2px solid rgba(216,166,76,.85);border-radius:14px;transition:all .3s}
+.cam i{position:absolute;left:50%;width:98px;margin-left:-49px;height:2px;background:var(--gold);box-shadow:0 0 12px var(--gold);animation:scanl 1.8s ease-in-out infinite}@keyframes scanl{0%,100%{top:24px}50%{top:108px}}
+.cam span{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:13px;color:#cfc4b6}
+.cam.got b{border-color:#6fbf86;background:rgba(63,125,78,.22)}.cam.got i{display:none}.cam.got span{color:#a7dcb5;font-weight:600}
+.mch{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.mch button{padding:9px 12px;border-radius:20px;background:#fff;border:1.5px solid var(--line);font-size:14px}.mch button.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.mp{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px}
+.mp .mh{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.mp .mh b{font:500 24px/1.1 Fraunces;margin-right:6px}
+.chip{display:inline-block;padding:4px 9px;border-radius:99px;font-size:12px;font-weight:600;background:#f3ebdf}.chip.bd{background:#fde3d6;color:#8a3416}.chip.gd{background:#f6e6c2;color:#6b4d12}.chip.zz{background:#e9e6f3;color:#4a4270}
+.prog{display:grid;gap:10px;margin:12px 0 4px}.prog>div{display:flex;align-items:center;gap:10px;font-size:14px;flex-wrap:wrap}.prog>div>span:first-child{width:140px;flex:none}.prog b{margin-left:auto;font:500 18px/1 Fraunces}
+.dt5{display:flex;gap:4px;flex-wrap:wrap}.dt5 i{width:14px;height:14px;border-radius:50%;border:1.5px solid #d9cdbb;display:block}.dt5 i.on{background:var(--gold);border-color:var(--gold)}
+.rw{display:flex;align-items:center;gap:10px;background:#fff8ea;border:1.5px solid #ecd29a;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:15px}.rw span{flex:1;line-height:1.3}.rw small{display:block;color:var(--mute);font-size:12px;margin-top:2px}.rw button{padding:10px 16px;border-radius:10px;background:var(--ok);color:#fff;font-weight:600;flex:none}
+.bigs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.bigs button{padding:18px 10px;border-radius:14px;background:var(--ink);color:var(--cream);font-weight:600;font-size:16px;line-height:1.2;position:relative}.bigs button:disabled{opacity:.35}.bigs button small{display:block;font-weight:400;font-size:12px;color:#cfc4b6;margin-top:4px}
+.plus1{position:absolute;left:50%;top:6px;transform:translateX(-50%);font:500 28px/1 Fraunces;color:var(--gold);animation:plus1 .9s ease-out forwards;pointer-events:none}@keyframes plus1{to{transform:translate(-50%,-50px);opacity:0}}
+.lk3{display:block;background:none;color:var(--brick);font-weight:600;font-size:13.5px;padding:8px 0 0}
+.lg{font-size:14px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:4px 12px}.lg>div{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #eee5d8;line-height:1.35}.lg>div:last-child{border:0}.lg .t{width:52px;color:var(--mute);flex:none}.lg .u{opacity:.45;text-decoration:line-through}.lg small{color:var(--mute)}
+.sug{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:8px}.sug .h{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}.sug .h b{font-size:16px}.sug .h span{font-size:13px;color:var(--mute)}
+.sug p{font-size:14px;color:#5d544b;line-height:1.4;margin:6px 0}.sug .msg{background:#f6f1e9;border-radius:10px;padding:9px 11px;font-size:13.5px;line-height:1.4;margin:8px 0}.sug .msg b{display:block}
+.sug .ch{font-size:12.5px;color:var(--mute)}.sug .acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}.sug .acts button{padding:10px 14px;border-radius:10px;background:var(--brick);color:#fff;font-weight:600;font-size:14px}.sug .okk{color:var(--ok);font-weight:600;font-size:14px}
+.tl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tl span{font-size:12.5px;padding:5px 9px;border-radius:8px;background:#f3ebdf;line-height:1.3}.tl span.done{background:#e3f0e6;color:#2d5e3a}.tl span.now{background:#fde3d6;color:#8a3416}
+.pv{padding:12px 0;border-bottom:1px solid #f0e9df}.pv:last-of-type{border:0}.pv .h{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;flex-wrap:wrap}.pv .h b{font-weight:600}.pv .h span{color:var(--mute);font-size:13px}
+.pv .mt{font-size:12px;color:var(--mute);margin-top:4px}
+.pv .r{display:flex;align-items:center;gap:8px;margin-top:5px;font-size:12.5px}.pv .r .k{width:104px;flex:none;color:#5d544b}.pv .r .tr{flex:1;height:14px;border-radius:4px;background:#f6f1e9;overflow:hidden}.pv .r .fl{display:block;height:100%;border-radius:4px}.pv .r .v{width:40px;text-align:right;font-weight:600}
+.pv .eff{display:inline-block;margin-top:7px;font-size:12.5px;font-weight:600;padding:3px 8px;border-radius:6px;background:#e3f0e6;color:#2d5e3a}.pv .eff.lo{background:#f6efd9;color:#6b5512}.pv .eff.no{background:#f3ebdf;color:#6f655b}
+.lgd{display:flex;gap:16px;font-size:12.5px;color:#5d544b;margin:4px 0 2px;flex-wrap:wrap}.lgd i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.set{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eee5d8;font-size:15px}.set div{flex:1;line-height:1.35}.set small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}.set input[type=number]{width:78px;flex:none;text-align:center}.set select{width:auto;flex:none;max-width:52%}
+.tops{width:100%;border-collapse:collapse;font-size:14px}.tops td,.tops th{padding:8px 6px;border-bottom:1px solid #f0e9df;text-align:left}.tops th{font-size:12px;color:var(--mute);font-weight:600}.tops td.n{text-align:right;font-weight:600;white-space:nowrap}
 </style><script>if('scrollRestoration' in history)history.scrollRestoration='manual';window.addEventListener('load',()=>window.scrollTo(0,0));</script>
 </head><body>
 <header class="top"><h1>Spuntino 2.0<small>demo ordini · v2</small></h1>
-<nav class="tabs"><button data-v="cliente" class="on">📱 Cliente</button><button data-v="cameriere">🧾 Cameriere<span class="badge" id="wbg" hidden>0</span></button><button data-v="bar">🍹 Bar<span class="badge" id="bbg" hidden>0</span></button><button data-v="cucina">🍳 Cucina<span class="badge" id="nb" hidden>0</span></button><button data-v="stat">📊 Statistiche</button></nav></header>
+<nav class="tabs"><button data-v="cliente" class="on">📱 Cliente</button><button data-v="cameriere">🧾 Cameriere<span class="badge" id="wbg" hidden>0</span></button><button data-v="bar">🍹 Bar<span class="badge" id="bbg" hidden>0</span></button><button data-v="cucina">🍳 Cucina<span class="badge" id="nb" hidden>0</span></button><button data-v="fed">🎟️ Fedeltà</button><button data-v="stat">📊 Statistiche</button></nav></header>
 
 <section class="view on" id="v-cliente">
  <div class="cdemo" id="cdemo"></div>
@@ -299,6 +379,8 @@ body.cl-on{background:#0b0907}body.cl-on .toast{top:140px}
  <h3>Esauriti · un tocco e spariscono dal menu del QR</h3><div class="sold" id="sold"></div>
 </section>
 
+<section class="view" id="v-fed"></section>
+
 <section class="view" id="v-stat">
  <div class="note"><b>Dati di esempio</b> per mostrare come appaiono le statistiche: nella versione vera si riempiono da sole con gli ordini e i pagamenti reali.</div>
  <div class="seg" id="per"><button data-p="7">Settimana</button><button data-p="30" class="on">Mese</button><button data-p="365">Anno</button></div>
@@ -313,6 +395,7 @@ body.cl-on{background:#0b0907}body.cl-on .toast{top:140px}
 </section>
 <div class="sheet" id="sheet"><div class="sh" id="sh"></div></div>
 <div class="toast" id="toast"></div>
+<div class="ntf" id="ntf" role="status"></div><div class="lock" id="lock"></div>
 
 <script src="poke/poke.js?v=1"></script>
 <script>
@@ -423,7 +506,7 @@ let mom=null;
 function toast(s){const e=$('#toast');e.textContent=s;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
 const save=()=>{sv('sp2_orders',orders);sv('sp2_pays',pays)};
 document.body.classList.add('cl-on');
-$$('.tabs button').forEach(b=>b.onclick=()=>{document.body.classList.toggle('cl-on',b.dataset.v=='cliente');$$('.tabs button').forEach(x=>x.classList.toggle('on',x==b));$$('.view').forEach(v=>v.classList.toggle('on',v.id=='v-'+b.dataset.v));if(b.dataset.v=='stat')stats();window.scrollTo(0,0)});
+$$('.tabs button').forEach(b=>b.onclick=()=>{document.body.classList.toggle('cl-on',b.dataset.v=='cliente');$$('.tabs button').forEach(x=>x.classList.toggle('on',x==b));$$('.view').forEach(v=>v.classList.toggle('on',v.id=='v-'+b.dataset.v));if(b.dataset.v=='stat')stats();if(b.dataset.v=='fed')renderFed();if(b.dataset.v=='cliente')setTimeout(showNotes,450);window.scrollTo(0,0)});
 // ===================== RIGHE D'ORDINE =====================
 const nm=id=>ITEMS[id]?it(ITEMS[id].n):id;            // nome in italiano per cucina/cameriere
 const short=n=>n.replace('Piatto del giorno · ','PDG · ');
@@ -437,10 +520,10 @@ const simple=id=>{const x=ITEMS[id];return{id,name:nm(id),base:x.p,rm:[],add:[],
 const total=list=>list.reduce((s,l)=>s+linePrice(l)*l.q,0);
 const count=list=>list.reduce((a,l)=>a+l.q,0);
 function cartRows(list,key,client){return list.map((l,i)=>{const x=ITEMS[l.id]||{};const label=client&&ITEMS[l.id]?tr(x.n):l.name;
- return `<div class="cl"><div class="nm">${client?label:short(label)}${lineDesc(l).length?'<small>'+lineDesc(l).join(' · ')+'</small>':''}<small>${chf(linePrice(l)*l.q)}</small>${x.rm||x.add||x.one||x.c=='pdg'?`<button class="edit" data-ed="${key}:${i}">${client?t('edit'):'✏️ modifica'}</button>`:''}</div>
- <div class="qty"><button data-dec="${key}:${i}">−</button><b>${l.q}</b><button data-inc="${key}:${i}">+</button><button class="x" data-del="${key}:${i}">✕</button></div></div>`}).join('')}
+ return `<div class="cl"><div class="nm">${client?label:short(label)}${lineDesc(l).length?'<small>'+(client?lineDesc(l).map(giftLoc):lineDesc(l)).join(' · ')+'</small>':''}<small>${chf(linePrice(l)*l.q)}</small>${(x.rm||x.add||x.one||x.c=='pdg')&&!l.rw&&!l.gf?`<button class="edit" data-ed="${key}:${i}">${client?t('edit'):'✏️ modifica'}</button>`:''}</div>
+ <div class="qty"><button data-dec="${key}:${i}">−</button><b>${l.q}</b>${l.rw||l.gf?'':`<button data-inc="${key}:${i}">+</button>`}<button class="x" data-del="${key}:${i}">✕</button></div></div>`}).join('')}
 function bindQty(root,rerender){const L=k=>k=='c'?cart:wcart;
- root.querySelectorAll('[data-inc]').forEach(b=>b.onclick=()=>{const[k,i]=b.dataset.inc.split(':');L(k)[i].q++;rerender()});
+ root.querySelectorAll('[data-inc]').forEach(b=>b.onclick=()=>{const[k,i]=b.dataset.inc.split(':');if(L(k)[i].rw||L(k)[i].gf)return;L(k)[i].q++;rerender()});
  root.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>{const[k,i]=b.dataset.dec.split(':');const l=L(k);l[i].q--;if(l[i].q<1)l.splice(i,1);rerender()});
  root.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const[k,i]=b.dataset.del.split(':');L(k).splice(i,1);rerender()});
  root.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{const[k,i]=b.dataset.ed.split(':');const LL=L(k);custom(LL[i].id,{list:LL,idx:+i,after:rerender,staff:k=='w'})});}
@@ -455,7 +538,7 @@ const ORD=['Il tuo ordine','Your order','Deine Bestellung'],SEE=['Vedi l\'ordine
 const SEAL={pra:['Pausa<br>pranzo','da noi'],mat:['Fatti<br>in casa','ogni mattina'],ape:['Dalle<br>17','in terrazza']};
 function renderTop(){
  $$('#lang button').forEach(b=>{b.classList.toggle('on',+b.dataset.l==LI);b.onclick=()=>{LI=+b.dataset.l;document.documentElement.lang=['it','en','de'][LI];renderClient()}});
- $('#cdemo').innerHTML=`<b>Demo</b> simula l'ora:`+Object.entries(MOM).map(([k,m])=>`<button data-mo="${k}" class="${k==clock?'on':''}">${m.ic} ${it(m.n)}</button>`).join('')+`<span class="i">È il telefono del cliente dopo il QR: il menu si apre da solo sul momento giusto. ${svc.kc?'<b style="letter-spacing:0;text-transform:none;font-size:12px">Cucina chiusa</b> (dalla scheda Cucina): a pranzo si apre l\'aperitivo.':'Prova anche a chiudere la cucina prima dalla scheda Cucina.'} Prezzi veri dalla carta; quelli "esempio" sono da confermare.</span>`;
+ $('#cdemo').innerHTML=`<b>Demo</b> simula l'ora:`+Object.entries(MOM).map(([k,m])=>`<button data-mo="${k}" class="${k==clock?'on':''}">${m.ic} ${it(m.n)}</button>`).join('')+`<span class="i">È il telefono del cliente dopo il QR: il menu si apre da solo sul momento giusto. ${svc.kc?'<b style="letter-spacing:0;text-transform:none;font-size:12px">Cucina chiusa</b> (dalla scheda Cucina): a pranzo si apre l\'aperitivo.':'Prova anche a chiudere la cucina prima dalla scheda Cucina.'} Prezzi veri dalla carta; quelli "esempio" sono da confermare. <b style="letter-spacing:0;text-transform:none;font-size:12px">Nuovo:</b> la tessera fedeltà, poco più in basso.</span>`;
  $$('#cdemo button').forEach(b=>b.onclick=()=>{clock=b.dataset.mo;mom=autoMom();curCat=null;renderClient();window.scrollTo({top:0,behavior:'smooth'})});
  $('#qwhere').innerHTML=mode=='tavolo'?`${t('tavolo')} <select id="tavS" aria-label="${t('tavolo')}">${Array.from({length:12},(_,i)=>`<option value="${i+1}" ${form.tav==i+1?'selected':''}>${i+1}</option>`).join('')}</select>`:tr(TAKE);
  if($('#tavS'))$('#tavS').onchange=e=>{form.tav=+e.target.value;renderClient()};
@@ -504,15 +587,6 @@ function renderPdg(){const box=$('#pdgBox');if(mom!='pra'){box.innerHTML='';retu
  $$('.pdots i').forEach(d=>d.onclick=()=>go(+d.dataset.i));
  $$('[data-qa2]').forEach(b=>b.onclick=()=>addItem('pdg'));
 }
-function renderAcct(){
- $('#acct').innerHTML=user?`<div class="acct"><span>${t('hi')} <b style="color:var(--cream);font-weight:600">${user.nome}</b> · ${t('saved')}</span><button id="out">${t('out')}</button></div><div class="promo"><div class="dots">${Array.from({length:10},(_,i)=>`<i class="${i<(user.pdg||0)%10?'on':''}"></i>`).join('')}</div><span style="flex:1">${t('promo')}</span></div>`
- :`<div class="acct"><span>${t('inv')}</span><button id="in">${t('in')} →</button></div>`;
- if($('#in'))$('#in').onclick=login;if($('#out'))$('#out').onclick=()=>{user=null;sv('sp2_user',null);renderClient()};
-}
-function login(){openSheet(`<h2>${t('in')}</h2><p class="sub">Nella versione vera: nome e telefono, con un codice via SMS. Qui basta il nome.</p>
- <div class="row" style="margin-top:12px"><input id="lnome" placeholder="${t('name')}" value="${form.nome||''}"></div><div class="row"><input id="ltel" placeholder="+41 … (non serve nella demo)"></div>
- <button class="send" id="lgo">${t('in')}</button><button class="ghost" id="lno">${t('cancel')}</button>`);
- $('#lgo').onclick=()=>{const n=$('#lnome').value.trim();if(!n)return;user={nome:n,pdg:3};form.nome=n;sv('sp2_user',user);closeSheet();renderClient()};$('#lno').onclick=closeSheet}
 function renderMine(){const m=saved.filter(s=>user&&s.u==user.nome);
  $('#mine').innerHTML=user&&m.length?`<div class="ebr" style="margin-top:22px">${t('mine')}</div>`+m.map(s=>`<div class="mine"><div>${ITEMS[s.l.id]?tr(ITEMS[s.l.id].n):s.l.name}<small>${lineDesc(s.l).join(' · ')}</small></div><button class="pill" style="padding:11px 14px" data-re="${saved.indexOf(s)}">${t('again')}</button></div>`).join(''):'';
  $$('[data-re]').forEach(b=>b.onclick=()=>{pushLine(cart,{...saved[b.dataset.re].l,q:1});renderCart();renderMenu();toast(t('tAdd'))});}
@@ -556,7 +630,7 @@ function drawCart(){const n=count(cart),sl=slots();if(!sl.includes(form.ora))for
  $('#send').onclick=()=>{const nome=(form.nome||'Cliente').trim();
   const o=mk({id:Date.now(),t:mode=='tavolo'?'Tavolo '+form.tav:'TAKEAWAY '+form.ora,lines:cart.map(l=>({...l})),nome,via:mode=='tavolo'?'QR tavolo':'Takeaway',at:new Date().toTimeString().slice(0,5)});
   orders.unshift(o);save();myOrder=o.id;sv('sp2_my',myOrder);
-  if(user){user.pdg=(user.pdg||0)+cart.filter(l=>l.id=='pdg').reduce((a,l)=>a+l.q,0);sv('sp2_user',user)}
+  if(user){loyOrder(o);save()}
   cart=[];closeSheet();renderAll();toast(t('tSent'));setTimeout(()=>{const s=$('#stat0');if(s)s.scrollIntoView({behavior:'smooth',block:'center'})},150)};
 }
 // editor di un piatto (cliente e cameriere)
@@ -701,14 +775,21 @@ function bill(key){const os=orders.filter(o=>!o.paid&&billKey(o)==key);const uni
  const tot=units.reduce((s,u)=>s+linePrice(u.l),0),paidU=units.filter(u=>u.pd).reduce((s,u)=>s+linePrice(u.l),0),parts=pays.filter(p=>p.key==key&&p.open).reduce((s,p)=>s+p.part,0);
  return{os,units,tot,paid:paidU+parts,rest:Math.max(0,tot-paidU-parts)}}
 const billKey=o=>o.t.startsWith('Tavolo')?o.t:'tk:'+o.id;
-function openBill(key,label){let sel=new Set(),mode2='all',split=2;
+function openBill(key,label){let sel=new Set(),mode2='all',split=2,picking=false;
  const draw=()=>{const b=bill(key);if(!b.units.length){closeSheet();return}
+  if(picking){cardPick(key,()=>{picking=false;draw()});return}
   const selAmt=[...sel].reduce((s,ix)=>s+linePrice(b.units[ix].l),0);
   let amt=mode2=='all'?b.rest:mode2=='items'?selAmt:Math.min(b.rest,Math.round(b.tot/split*20)/20);if(mode2=='eq'&&b.rest-amt<0.1)amt=b.rest;const partN=pays.filter(p=>p.key==key&&p.open&&p.eq).length+1;
+  // tessera del cliente: dall'ordine col QR oppure scansionata dal cameriere
+  const qc=(b.os.find(o=>o.cust)||{}).cust,cid=BCARD[key]=='none'?null:(BCARD[key]||qc),m=cid?mGet(cid):null,fromQR=!!m&&!BCARD[key]&&cid==qc;
+  const bdc=!!m&&bdOn(m)&&m.bdD!=bdNext(m).y,disc=bdc&&BDISC[key]&&mode2=='all'?r5(b.rest*LS.bdOff/100):0;if(disc)amt=Math.max(0,r5(amt-disc));
+  const plan=m?stampPlan(b,mode2,sel,split,partN):null;
   $('#sh').innerHTML=`<h2>Conto · ${label}</h2><p class="sub">Tutto quello che il tavolo ha ordinato (QR e cameriere). Tocca il cerchio per scegliere cosa paga una persona.</p>
   ${b.units.map((u,ix)=>`<div class="bl ${u.pd?'pd':''}"><span class="n">${short(u.l.name)}${lineDesc(u.l).length?'<small>'+lineDesc(u.l).join(' · ')+'</small>':''}</span><span>${pr(linePrice(u.l))}</span>${u.pd?'<span style="width:34px;text-align:center">✓</span>':`<button class="pick ${sel.has(ix)?'on':''}" data-pk="${ix}">${sel.has(ix)?'✓':''}</button>`}</div>`).join('')}
   ${b.paid?`<div class="bl"><span class="n">Già pagato</span><span>− ${pr(b.paid)}</span></div>`:''}
-  <div class="bigtot"><span>Da pagare</span><b>${chf(b.rest)}</b></div>
+  ${disc?`<div class="bl"><span class="n">🎂 Sconto compleanno −${LS.bdOff}%</span><span>− ${pr(disc)}</span></div>`:''}
+  <div class="bigtot"><span>Da pagare</span><b>${chf(Math.max(0,b.rest-disc))}</b></div>
+  ${cardBox(m,fromQR,plan,bdc,key,mode2)}
   <div class="seg"><button data-m2="all" class="${mode2=='all'?'on':''}">Tutto</button><button data-m2="items" class="${mode2=='items'?'on':''}">Solo i piatti scelti${sel.size?' ('+sel.size+')':''}</button><button data-m2="eq" class="${mode2=='eq'?'on':''}">In parti uguali</button></div>
   ${mode2=='eq'?`<div class="seg">${[2,3,4,5,6].map(n=>`<button data-sp="${n}" class="${split==n?'on':''}">÷ ${n}</button>`).join('')}</div><p class="hint">Parte ${Math.min(partN,split)} di ${split} · ${chf(amt)} a testa (arrotondato a 5 centesimi)</p>`:''}
   ${mode2=='items'&&!sel.size?'<p class="hint">Tocca i cerchi accanto ai piatti di questa persona.</p>':''}
@@ -716,11 +797,14 @@ function openBill(key,label){let sel=new Set(),mode2='all',split=2;
   <button class="ghost" id="bclose">Chiudi</button>`;
   $$('[data-pk]').forEach(x=>x.onclick=()=>{const ix=+x.dataset.pk;sel.has(ix)?sel.delete(ix):sel.add(ix);mode2=sel.size?'items':'all';draw()});
   $$('[data-m2]').forEach(x=>x.onclick=()=>{mode2=x.dataset.m2;draw()});$$('[data-sp]').forEach(x=>x.onclick=()=>{split=+x.dataset.sp;draw()});
+  if($('#tcScan'))$('#tcScan').onclick=()=>{picking=true;draw()};if($('#tcCh'))$('#tcCh').onclick=()=>{picking=true;draw()};if($('#tcBd'))$('#tcBd').onchange=e=>{BDISC[key]=e.target.checked;draw()};
   $$('[data-pay]').forEach(x=>x.onclick=()=>payFlow(x.dataset.pay,amt,()=>{
+   const st=m?stampApply(plan,m,fromQR?'QR':'cameriere'):'';
+   if(disc){pays.push({key,amt:disc,m:'disc',at:new Date().toTimeString().slice(0,5),part:disc,eq:false,open:true});m.bdD=bdNext(m).y;logE(m,{k:'usa',n:1,src:'cameriere',what:'sconto compleanno −'+LS.bdOff+'%'});mSave(m);delete BDISC[key]}
    if(mode2=='items'){[...sel].forEach(ix=>{const u=b.units[ix];u.l.pd=(u.l.pd||0)+1});}
    pays.push({key,amt,m:x.dataset.pay,at:new Date().toTimeString().slice(0,5),part:mode2=='eq'||mode2=='all'?amt:0,eq:mode2=='eq',open:true});
-   const nb=bill(key);if(nb.rest<0.03){nb.os.forEach(o=>o.paid=1);pays.forEach(p=>{if(p.key==key)p.open=false});save();closeSheet();renderAll();toast('✓ '+label+' pagato e chiuso');return}
-   save();sel=new Set();mode2=mode2=='eq'?'eq':'all';renderAll();draw();toast('Pagamento registrato · restano '+chf(nb.rest))},draw));
+   const nb=bill(key);if(nb.rest<0.03){nb.os.forEach(o=>o.paid=1);pays.forEach(p=>{if(p.key==key)p.open=false});delete BCARD[key];sv('sp2_bcard',BCARD);save();closeSheet();renderAll();toast('✓ '+label+' pagato e chiuso'+(st?' · '+st:''));return}
+   save();sel=new Set();mode2=mode2=='eq'?'eq':'all';renderAll();draw();toast('Pagamento registrato · restano '+chf(nb.rest)+(st?' · '+st:''))},draw));
   $('#bclose').onclick=closeSheet};
  openSheet('');draw()}
 function payFlow(m,amt,done,back){
@@ -813,8 +897,8 @@ function renderKitchen(){renderSvc();renderOuts();
 function setSt(id,st){const o=orders.find(x=>x.id==id);if(o){o.st=st;if(st=='acc')o.mod=0;save();renderAll()}}
 function openSheet(h){$('#sh').innerHTML=h;$('#sh').dataset.k='';$('#sheet').classList.add('on');$('#sh').scrollTop=0}function closeSheet(){$('#sheet').classList.remove('on','pk')}
 $('#sheet').onclick=e=>{if(e.target.id=='sheet')closeSheet()};
-function renderAll(){renderClient();renderWaiter();renderBar();renderKitchen()}
-window.addEventListener('storage',()=>{outs=ld('sp2_outs',{});orders=ld('sp2_orders',[]);sold=ld('sp2_sold',[]);pays=ld('sp2_pays',[]);svc=ld('sp2_svc',svc);barista=ld('sp2_barista',false);renderAll()});
+function renderAll(){renderClient();renderWaiter();renderBar();renderKitchen();if($('#v-fed').classList.contains('on')&&fedTab!='regole')renderFed()}
+window.addEventListener('storage',()=>{outs=ld('sp2_outs',{});orders=ld('sp2_orders',[]);sold=ld('sp2_sold',[]);pays=ld('sp2_pays',[]);svc=ld('sp2_svc',svc);barista=ld('sp2_barista',false);loyReload();renderAll()});
 // ===================== STATISTICHE (esempio) =====================
 let per=30;$$('#per button').forEach(b=>b.onclick=()=>{per=+b.dataset.p;$$('#per button').forEach(x=>x.classList.toggle('on',x==b));stats()});
 function rnd(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
@@ -861,5 +945,388 @@ function stats(){
  $('#days').innerHTML=bars({'Lunedì':wd[0],'Martedì':wd[1],'Mercoledì':wd[2],'Giovedì':wd[3],'Venerdì':wd[4]},5);$('#chan').innerHTML=bars(ch,3);$('#payst').innerHTML=bars(py,3,1);
  pokeStats(per);
 }
+// ===================== FEDELTÀ · tessera, timbri, regali, statistiche =====================
+// Regola di base: il cliente da solo non può darsi timbri. Arrivano solo con un pagamento
+// (ordine QR o conto incassato dal cameriere) o con un tocco del personale al banco.
+// Premi e regali li segna come usati sempre il personale (o l'ordine che li contiene).
+// Valori DI ESEMPIO: li decide lo Spuntino (scheda Fedeltà → Regole).
+const LS0={caf:10,pdgMode:'5h',welcome:1,bdWin:7,bdOff:10,partyW:4,geo:1,ctrl:10,maxDay:6,byName:1};
+let LS=Object.assign({},LS0,ld('sp2_loyset',{}));
+const COF=['esp','mac','cap','dec','gin'],isCof=id=>COF.includes(id);   // contano come "caffè"
+const pdgGoal=()=>LS.pdgMode=='5h'?5:10;
+const dISO=d=>{const z=new Date(d);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
+const TODAY=()=>dISO(new Date()),hm=()=>new Date().toTimeString().slice(0,5);
+const addD=(n,b)=>{const d=b?new Date(b+'T12:00'):new Date();d.setDate(d.getDate()+n);return dISO(d)};
+const dayDiff=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
+const DAY7=[...DAYN,['Sabato','Saturday','Samstag'],['Domenica','Sunday','Sonntag']];
+const fmtDM=(d,m,staff)=>staff?d+' '+MON[m][0]:(LI==2?d+'. '+tr(MON[m]):d+' '+tr(MON[m]));
+const fmtISO=(s,staff)=>{const d=new Date(s+'T12:00');return fmtDM(d.getDate(),d.getMonth(),staff)};
+const r5=n=>Math.round(n*20)/20,uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const FT={tk:['Tessera Spuntino','Spuntino card','Spuntino-Karte'],stk:['Senza<br>app','No<br>app','Ohne<br>App'],
+ teH:[c=>`Ogni ${c} caffè,<br><em>uno è offerto.</em>`,c=>`Every ${c} coffees,<br><em>one is on us.</em>`,c=>`Alle ${c} Kaffees<br><em>einer gratis.</em>`],
+ teP:['E per il compleanno il tuo piatto preferito è un regalo nostro. La tessera va nel Wallet del telefono.',"And on your birthday your favourite dish is on us. The card lives in your phone's Wallet.",'Und zum Geburtstag schenken wir dir dein Lieblingsgericht. Die Karte kommt ins Wallet deines Handys.'],
+ create:['Crea la tessera','Get the card','Karte holen'],have:['Ho già la tessera','I already have one','Ich habe schon eine'],
+ open:['Apri','Open','Öffnen'],gift1:['regalo','gift','Geschenk'],giftN:['regali','gifts','Geschenke'],
+ prem:['Premi','Rewards','Prämien'],cafL:['Caffè','Coffee','Kaffee'],pdgL:['Piatto del giorno','Dish of the day','Tagesteller'],memb:['Socio','Member','Mitglied'],lvl:['Livello','Level','Stufe'],
+ wA:['＋ Wallet · iPhone','＋ Wallet · iPhone','＋ Wallet · iPhone'],wG:['＋ Google Wallet','＋ Google Wallet','＋ Google Wallet'],
+ wNote:['Demo: nella versione vera la tessera si salva nel Wallet del telefono, senza scaricare app.',"Demo: in the real version the card is saved to your phone's Wallet, no app to download.",'Demo: In der echten Version wird die Karte im Wallet gespeichert, ohne App.'],
+ yg:['Pronti per te','Ready for you','Bereit für dich'],useQR:["Aggiungi all'ordine",'Add to order','Zur Bestellung'],inC:['Nel carrello ✓','In cart ✓','Im Warenkorb ✓'],
+ orShow:['oppure mostra la tessera al banco','or show the card at the counter','oder zeig die Karte an der Bar'],until:['fino al','until','bis'],
+ bdF:[p=>`e gli amici al tavolo hanno il ${p}% sul conto`,p=>`and friends at your table get ${p}% off`,p=>`und Freunde am Tisch bekommen ${p}%`],
+ how:['Come funziona','How it works','So funktioniert es'],
+ h1:[c=>`Ogni ${c} caffè, il successivo è offerto.`,c=>`Every ${c} coffees, the next one is on us.`,c=>`Nach ${c} Kaffees ist der nächste gratis.`],
+ h2h:['Ogni 5 piatti del giorno, il 6° è a metà prezzo.','Every 5 dishes of the day, the 6th is half price.','Nach 5 Tagestellern ist der 6. zum halben Preis.'],
+ h2f:["Ogni 10 piatti del giorno, l'11° è offerto.",'Every 10 dishes of the day, the 11th is on us.','Nach 10 Tagestellern ist der 11. gratis.'],
+ h3:[(w,p)=>`Compleanno: il tuo piatto preferito è offerto, da ${w} giorni prima a ${w} giorni dopo. Gli amici al tavolo: −${p}%.`,(w,p)=>`Birthday: your favourite dish is on us, from ${w} days before to ${w} days after. Friends at your table: −${p}%.`,(w,p)=>`Geburtstag: dein Lieblingsgericht gratis, ${w} Tage davor bis ${w} Tage danach. Freunde am Tisch: −${p}%.`],
+ h4:['I timbri arrivano da soli quando il conto è pagato, oppure al banco mostrando la tessera.','Stamps arrive automatically when the bill is paid, or at the counter by showing your card.','Stempel kommen automatisch, wenn die Rechnung bezahlt ist, oder an der Bar mit der Karte.'],
+ h5:['Quando hai un premio pronto e passi vicino, la tessera compare sul telefono. Altrimenti resta in silenzio.','When a reward is ready and you walk past, the card shows up on your phone. Otherwise it stays quiet.','Wenn eine Prämie bereit ist und du vorbeigehst, erscheint die Karte auf dem Handy. Sonst bleibt sie still.'],
+ geoBtn:['Demo: passo davanti allo Spuntino','Demo: I walk past Spuntino','Demo: Ich gehe am Spuntino vorbei'],
+ geoNo:['Nessun premio pronto: la tessera non si fa vedere, così non disturba.',"No reward ready: the card stays quiet, so it won't bother you.",'Keine Prämie bereit: die Karte bleibt still und stört nicht.'],
+ geoOff:['Lo Spuntino ha spento i messaggi vicino al locale.','Spuntino has switched off nearby messages.','Spuntino hat die Hinweise in der Nähe ausgeschaltet.'],
+ geoNoC:['Hai spento le notifiche della tessera: nessun messaggio.','You turned off card notifications: no messages.','Du hast die Karten-Mitteilungen ausgeschaltet: keine Hinweise.'],
+ lockCap:['Così appare sul telefono (demo)','How it looks on the phone (demo)','So erscheint es auf dem Handy (Demo)'],lockTap:['Tocca per chiudere','Tap to close','Tippen zum Schliessen'],
+ ch:['Le tue scelte','Your choices','Deine Einstellungen'],cMail:['Offerte e novità via e-mail','Offers and news by e-mail','Angebote und News per E-Mail'],cPush:['Notifiche della tessera: premi pronti e regali','Card notifications: rewards and gifts','Karten-Mitteilungen: Prämien und Geschenke'],
+ bdL:['Compleanno','Birthday','Geburtstag'],noBd:['non indicato','not set','nicht angegeben'],
+ nl:['Notifiche ricevute','Notifications received','Erhaltene Mitteilungen'],party:['Organizza la festa →','Plan the party →','Party planen →'],
+ suH:['Crea la tua tessera','Get your card','Hol dir deine Karte'],
+ suSub:['Un minuto. Nella versione vera arriva un codice via SMS: niente password.','One minute. In the real version you get a code by SMS: no password.','Eine Minute. In der echten Version kommt ein Code per SMS: kein Passwort.'],
+ tel:['Telefono','Phone','Telefon'],mailP:['E-mail (facoltativa)','E-mail (optional)','E-Mail (optional)'],
+ bdQ:['Compleanno, facoltativo: solo giorno e mese','Birthday, optional: day and month only','Geburtstag, optional: nur Tag und Monat'],day:['Giorno','Day','Tag'],month:['Mese','Month','Monat'],
+ demoBd:['Demo: per vedere subito il regalo di compleanno scegli','Demo: to see the birthday gift right away pick','Demo: um das Geburtstagsgeschenk gleich zu sehen, wähle'],
+ consN:['Puoi cambiare idea quando vuoi. Ogni e-mail ha il link per disiscriversi.','You can change your mind anytime. Every e-mail has an unsubscribe link.','Du kannst es jederzeit ändern. Jede E-Mail hat einen Abmeldelink.'],
+ needN:['Scrivi il tuo nome','Enter your name','Gib deinen Namen ein'],
+ inCart:["Aggiunto all'ordine",'Added to your order','Zur Bestellung hinzugefügt'],notNow:['Adesso non è disponibile: usalo più tardi','Not available right now: use it later','Gerade nicht verfügbar: später einlösen'],
+ pickC:['Quale caffè?','Which coffee?','Welcher Kaffee?'],
+ rCaf:['Caffè offerto','Free coffee','Kaffee gratis'],rPdgH:['Piatto del giorno a metà prezzo','Dish of the day, half price','Tagesteller zum halben Preis'],rPdgF:['Piatto del giorno offerto','Free dish of the day','Tagesteller gratis'],
+ gPoke:['La tua poke, offerta','Your poke, on us','Deine Poke, gratis'],gBd:['Regalo di compleanno','Birthday gift','Geburtstagsgeschenk'],
+ paid:['I timbri arrivano quando il conto è pagato.','Stamps arrive once the bill is paid.','Stempel kommen, sobald die Rechnung bezahlt ist.']};
+const NT={now:['adesso','now','jetzt'],
+ stT:[(n,k)=>`+${n} ${k=='caf'?(n==1?'timbro caffè':'timbri caffè'):(n==1?'timbro piatto del giorno':'timbri piatto del giorno')}`,(n,k)=>`+${n} ${k=='caf'?'coffee stamp':'dish-of-the-day stamp'}${n==1?'':'s'}`,(n,k)=>`+${n} ${k=='caf'?'Kaffee-Stempel':'Tagesteller-Stempel'}`],
+ stB:[(c,g)=>`Sei a ${c} su ${g}.`,(c,g)=>`You're at ${c} of ${g}.`,(c,g)=>`Du hast ${c} von ${g}.`],
+ rCafT:['☕ Il prossimo caffè lo offriamo noi','☕ Your next coffee is on us','☕ Der nächste Kaffee geht auf uns'],
+ rPdgHT:['🍽️ Il prossimo piatto del giorno è a metà prezzo','🍽️ Your next dish of the day is half price','🍽️ Der nächste Tagesteller kostet die Hälfte'],
+ rPdgFT:['🍽️ Il prossimo piatto del giorno lo offriamo noi','🍽️ Your next dish of the day is on us','🍽️ Der nächste Tagesteller geht auf uns'],
+ rB:['Tessera completa! Mostrala al banco o usala dal QR.','Card complete! Show it at the counter or use it from the QR menu.','Karte voll! Zeig sie an der Bar oder nutze sie im QR-Menü.'],
+ wT:['Benvenuto nella tessera Spuntino','Welcome to the Spuntino card','Willkommen bei der Spuntino-Karte'],wB:['Il primo timbro te lo regaliamo noi.','Your first stamp is on us.','Den ersten Stempel schenken wir dir.'],
+ gpT:['🥢 La tua poke ti aspetta','🥢 Your poke is waiting','🥢 Deine Poke wartet'],
+ gpB:[(d,u)=>`Quella che componi sempre (${d}): offerta da noi fino al ${u}.`,(d,u)=>`The one you always build (${d}): on us until ${u}.`,(d,u)=>`Die, die du immer zusammenstellst (${d}): gratis bis ${u}.`],
+ gfT:['🎁 Il tuo piatto preferito ti aspetta','🎁 Your favourite dish is waiting','🎁 Dein Lieblingsgericht wartet'],
+ gfB:[(x,u)=>`${x}: offerto da noi fino al ${u}.`,(x,u)=>`${x}: on us until ${u}.`,(x,u)=>`${x}: gratis bis ${u}.`],
+ gmT:['💛 Ci manchi!','💛 We miss you!','💛 Wir vermissen dich!'],gmB:[u=>`Il prossimo caffè lo offriamo noi, fino al ${u}.`,u=>`Your next coffee is on us, until ${u}.`,u=>`Der nächste Kaffee geht auf uns, bis ${u}.`],
+ gtT:['⭐ Grazie, sei di casa','⭐ Thank you, you are one of us','⭐ Danke, du gehörst dazu'],gtB:[(x,u)=>`La tua tessera ora è Gold e ${x} è offerto da noi fino al ${u}.`,(x,u)=>`Your card is now Gold and ${x} is on us until ${u}.`,(x,u)=>`Deine Karte ist jetzt Gold und ${x} geht bis ${u} auf uns.`],
+ bT:['🎂 Buon compleanno in anticipo!','🎂 Happy early birthday!','🎂 Alles Gute im Voraus!'],
+ bB:[(x,f,u,p)=>`${x} è un regalo nostro, dal ${f} al ${u}. E gli amici al tavolo hanno il ${p}% sul conto.`,(x,f,u,p)=>`${x} is on us, from ${f} to ${u}. And friends at your table get ${p}% off.`,(x,f,u,p)=>`${x} schenken wir dir, vom ${f} bis ${u}. Und Freunde am Tisch bekommen ${p}%.`],
+ pT:['🎉 Festeggia il compleanno da noi','🎉 Celebrate your birthday with us','🎉 Feier deinen Geburtstag bei uns'],
+ pB:[w=>`Mancano ${w} settimane: organizza la festa allo Spuntino. Il brindisi lo offriamo noi.`,w=>`${w} weeks to go: throw your party at Spuntino. The toast is on us.`,w=>`Noch ${w} Wochen: feier im Spuntino. Das Anstossen geht auf uns.`],
+ prT:['🎉 Manca una settimana','🎉 One week to go','🎉 Noch eine Woche'],prB:['Hai già deciso dove festeggiare? Da noi il brindisi è offerto.','Decided where to celebrate yet? With us the toast is free.','Schon entschieden, wo du feierst? Bei uns ist das Anstossen gratis.'],
+ geoT:['📍 Sei vicino allo Spuntino','📍 You are near Spuntino','📍 Du bist beim Spuntino'],
+ geoB:[x=>`Hai un premio pronto: ${x}. Mostra la tessera al banco.`,x=>`You have a reward ready: ${x}. Show your card at the counter.`,x=>`Du hast eine Prämie bereit: ${x}. Zeig die Karte an der Bar.`]};
+
+// ---- clienti: il telefono della demo ("me") + clienti di esempio per provare banco e regali ----
+const mNew=o=>Object.assign({id:'',nome:'',tel:'',mail:'',bd:null,cons:{mail:false,push:false},since:TODAY(),caf:0,pdg:0,cafT:0,pdgT:0,rew:[],gifts:[],hist:[],log:[],sent:{},gold:0,lastV:null,bdG:0,bdD:0},o);
+const SM0=[   // compleanno (bo) e ultima visita (lo) contati da oggi, così la demo è sempre attuale
+ {id:'s1',nome:'Giulia Bernasconi',bo:4,caf:7,pdg:3,fav:'pkn',favN:6,usual:['cap','cor'],cons:{mail:true,push:true},lo:-1,vis:31,spent:520},
+ {id:'s2',nome:'Marco Rezzonico',bo:41,caf:9,pdg:1,fav:'poke',pk:{base:'riso',prot:['salfresco'],top:['avocado','mango','edamame','semi'],sal:['soya']},favN:3,cafN:7,usual:['esp'],cons:{mail:false,push:true},lo:-2,vis:24,spent:410},
+ {id:'s3',nome:'Sara Fumagalli',bo:120,caf:0,pdg:2,rew:[{id:'rs3',k:'caf'}],fav:'cae',favN:4,usual:['mac','tor'],cons:{mail:true,push:true},lo:0,vis:19,spent:330},
+ {id:'s4',nome:'Luca Pedrazzini',bo:200,caf:3,pdg:4,fav:'pdg',favN:9,usual:['esp'],cons:{mail:true,push:false},lo:-3,vis:27,spent:610},
+ {id:'s5',nome:'Elena Cattaneo',bo:26,caf:5,pdg:0,fav:'pap',favN:3,usual:['cap'],cons:{mail:true,push:true},lo:-34,vis:9,spent:150},
+ {id:'s6',nome:'Davide Ghisletta',bo:300,caf:6,pdg:2,fav:'pbu',favN:12,usual:['esp','acq'],cons:{mail:true,push:true},lo:0,vis:58,spent:1340}];
+const MUT=['caf','pdg','cafT','pdgT','rew','gifts','log','sent','gold','lastV','bdG','bdD'];
+let MST=ld('sp2_mem',{}),LOG=ld('sp2_loylog',[]),NOTES=ld('sp2_notes',[]),BCARD=ld('sp2_bcard',{}),BDISC={};
+function sampleM(s){const b=new Date();b.setDate(b.getDate()+s.bo);
+ return Object.assign(mNew({id:s.id,nome:s.nome,bd:{d:b.getDate(),m:b.getMonth()},cons:s.cons,caf:s.caf,pdg:s.pdg,rew:(s.rew||[]).map(r=>({...r,at:TODAY()})),lastV:addD(s.lo),since:addD(-200)}),{fav:s.fav,favN:s.favN,pk:s.pk,cafN:s.cafN,usual:s.usual,vis:s.vis,spent:s.spent,sample:1},MST[s.id]||{})}
+if(user&&!user.id){user=mNew({id:'me',nome:user.nome,cons:{mail:false,push:true}});sv('sp2_user',user)}
+const allM=()=>[...(user?[user]:[]),...SM0.map(sampleM)];
+const mGet=id=>id=='me'?user:(s=>s?sampleM(s):null)(SM0.find(s=>s.id==id));
+function mSave(m){if(m.id=='me'){user=m;sv('sp2_user',user);return}const o={};MUT.forEach(k=>o[k]=m[k]);MST[m.id]=o;sv('sp2_mem',MST)}
+function loyReload(){user=ld('sp2_user',null);MST=ld('sp2_mem',{});LOG=ld('sp2_loylog',[]);NOTES=ld('sp2_notes',[]);BCARD=ld('sp2_bcard',{});LS=Object.assign({},LS0,ld('sp2_loyset',{}))}
+function logE(m,e){const x=Object.assign({eid:uid('e'),d:TODAY(),at:hm(),id:m.id,who:m.nome},e);m.log.unshift(x);m.log=m.log.slice(0,60);LOG.unshift({...x});LOG=LOG.slice(0,200);sv('sp2_loylog',LOG);return x}
+
+// ---- premi e regali ----
+const actR=m=>m.rew.filter(r=>!r.used),actG=m=>m.gifts.filter(g=>!g.used&&g.until>=TODAY());
+const rewName=(r,staff)=>{const L=a=>staff?a[0]:tr(a);return L(r.k=='caf'?FT.rCaf:r.k=='pdgH'?FT.rPdgH:FT.rPdgF)};
+const itemName=(id,pk,staff)=>id=='pdg'?(staff?'Piatto del giorno':tr(FT.pdgL)):id=='poke'?(staff?'il suo poke':tr(T.yourPoke)):(staff?short(nm(id)):tr(ITEMS[id].n));
+const giftName=(g,staff)=>{const L=a=>staff?a[0]:tr(a);if(g.k=='poke')return L(FT.gPoke);if(g.k=='miss')return L(FT.rCaf);if(g.k=='bday')return L(FT.gBd)+': '+itemName(g.item,g.pk,staff);return itemName(g.item,g.pk,staff)};
+const pkList=(pk,staff)=>[[BUILD.base,[pk.base]],[BUILD.prot,pk.prot],[BUILD.top,pk.top],[BUILD.sal,pk.sal]].flatMap(([arr,v])=>(v||[]).map(x=>{const a=arr.find(y=>y[0]==x);return a?(staff?a[1][0]:tr(a[1])):x}));
+const pkKey=pk=>pk?[pk.base,...[...pk.prot].sort(),...[...pk.top].sort(),...[...pk.sal].sort()].join('+'):'';
+function giftLine(id,pk,tag){if(id=='poke')return{id:'poke',pk:JSON.parse(JSON.stringify(pk)),name:'Il tuo poke · Media',base:0,rm:[],add:[],note:'',desc:tag+' · '+pkList(pk,1).join(', ').toLowerCase()};const l=simple(id);l.base=0;l.desc=tag;return l}
+const canOrder=id=>id=='poke'?!(sold.includes('poke')||svc.kc):!(sold.includes(id)||(svc.kc&&isK(id))||blocked(id));
+function favOf(m){if(m.sample)return{id:m.fav,pk:m.pk,n:m.favN};const c={};
+ (m.hist||[]).forEach(h=>{const x=ITEMS[h.id];if(h.id!='poke'&&(!x||x.bar))return;const k=h.id=='poke'?'poke:'+pkKey(h.pk):h.id;(c[k]=c[k]||{id:h.id,pk:h.pk,n:0}).n+=h.q||1});
+ return Object.values(c).sort((a,b)=>b.n-a.n)[0]||{id:'pdg',n:0}}
+function pokeFav(m){if(m.sample)return m.fav=='poke'?{pk:m.pk,n:m.favN}:null;const c={};(m.hist||[]).filter(h=>h.id=='poke'&&h.pk).forEach(h=>{const k=pkKey(h.pk);(c[k]=c[k]||{pk:h.pk,n:0}).n+=h.q||1});return Object.values(c).sort((a,b)=>b.n-a.n)[0]||null}
+function usualOf(m){if(m.sample)return(m.usual||[]).map(id=>short(nm(id))).join(' + ');const c={};(m.hist||[]).forEach(h=>{if(h.id!='poke'&&ITEMS[h.id])c[h.id]=(c[h.id]||0)+(h.q||1)});return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([id])=>short(nm(id))).join(' + ')}
+
+// ---- timbri: arrivano solo da un pagamento o dal tocco del personale ----
+function addStamps(m,k,n,src,quiet){if(n<=0)return null;const goal=k=='caf'?LS.caf:pdgGoal(),made=[];
+ for(let i=0;i<n;i++){m[k]++;m[k+'T']=(m[k+'T']||0)+1;if(m[k]>=goal){m[k]=0;const r={id:uid('r'),k:k=='caf'?'caf':(LS.pdgMode=='5h'?'pdgH':'pdgF'),at:TODAY()};m.rew.push(r);made.push(r.id)}}
+ m.lastV=TODAY();const e=logE(m,{k,n,src,made});mSave(m);
+ if(m.id=='me'&&!quiet){if(made.length)made.forEach(id=>pushNote({k:'rew',r:m.rew.find(x=>x.id==id).k}));}
+ return e}
+const todayBanco=m=>m.log.filter(x=>x.src=='banco'&&!x.undone&&x.d==TODAY()&&(x.k=='caf'||x.k=='pdg')).reduce((a,x)=>a+x.n,0);
+function undoLast(m){const e=m.log.find(x=>x.src=='banco'&&!x.undone&&x.d==TODAY()&&(x.k=='caf'||x.k=='pdg'));if(!e)return false;
+ if((e.made||[]).some(id=>(m.rew.find(r=>r.id==id)||{}).used))return'used';
+ const goal=e.k=='caf'?LS.caf:pdgGoal();m.rew=m.rew.filter(r=>!(e.made||[]).includes(r.id));
+ m[e.k]=Math.max(0,m[e.k]-e.n+goal*(e.made||[]).length);m[e.k+'T']=Math.max(0,(m[e.k+'T']||0)-e.n);e.undone=1;
+ const L=LOG.find(x=>x.eid==e.eid);if(L)L.undone=1;sv('sp2_loylog',LOG);mSave(m);return true}
+// ordine dal QR fatto con la tessera: storico (per i regali su misura) e premi/regali usati
+function loyOrder(o){if(!user)return;o.cust='me';const d=TODAY();
+ o.lines.forEach(l=>{if(l.rw){const r=user.rew.find(x=>x.id==l.rw);if(r&&!r.used){r.used=d;logE(user,{k:'usa',n:1,src:'QR',what:rewName(r,1)})}}
+  else if(l.gf){const g=user.gifts.find(x=>x.id==l.gf);if(g&&!g.used){g.used=d;logE(user,{k:'usa',n:1,src:'QR',what:giftName(g,1)})}}
+  else user.hist.push({id:l.id,pk:l.pk,q:l.q,d})});
+ user.hist=user.hist.slice(-200);mSave(user)}
+// conto pagato: quali caffè e piatti del giorno danno il timbro (seguono i piatti pagati, anche col conto diviso)
+function stampPlan(b,mode2,sel,split,partN){const el=l=>!l.rw&&!l.gf&&(isCof(l.id)||l.id=='pdg'),free=l=>Math.max(0,Math.min(l.q-(l.pd||0),l.q-(l.sd||0)));
+ const cnt=new Map(),add=(l,n)=>{if(n>0)cnt.set(l,(cnt.get(l)||0)+n)};
+ if(mode2=='items')[...sel].forEach(ix=>{const l=b.units[ix].l;if(el(l)&&(l.sd||0)+(cnt.get(l)||0)<l.q)add(l,1)});
+ else{const lines=[...new Set(b.units.filter(u=>!u.pd).map(u=>u.l))].filter(el);
+  if(mode2=='all')lines.forEach(l=>add(l,free(l)));
+  else{let take=Math.ceil(lines.reduce((a,l)=>a+free(l),0)/Math.max(1,split-partN+1));lines.forEach(l=>{const n=Math.min(free(l),take);add(l,n);take-=n})}}
+ let caf=0,pdg=0;cnt.forEach((n,l)=>{if(l.id=='pdg')pdg+=n;else caf+=n});return{caf,pdg,cnt}}
+function stampApply(plan,m,src){if(!plan||!(plan.caf||plan.pdg))return'';plan.cnt.forEach((n,l)=>l.sd=(l.sd||0)+n);
+ if(plan.caf)addStamps(m,'caf',plan.caf,src);if(plan.pdg)addStamps(m,'pdg',plan.pdg,src);
+ return(plan.caf?'☕ +'+plan.caf:'')+(plan.caf&&plan.pdg?' ':'')+(plan.pdg?'🍽️ +'+plan.pdg:'')+' a '+m.nome.split(' ')[0]}
+function cardBox(m,fromQR,plan,bdc,key,mode2){if(!m)return`<button class="tscan" id="tcScan">🎟️ Il cliente ha la tessera? <b>Scansiona</b></button>`;
+ const pl=plan&&(plan.caf||plan.pdg)?'Con questo pagamento: '+(plan.caf?'☕ +'+plan.caf:'')+(plan.caf&&plan.pdg?' · ':'')+(plan.pdg?'🍽️ +'+plan.pdg:'')+(plan.caf+plan.pdg==1?' timbro':' timbri'):'Nessun caffè o piatto del giorno in questo pagamento.';
+ const n=actR(m).length+actG(m).length;
+ return`<div class="tcard"><div class="th">🎟️ <b>${m.nome}</b><small>${fromQR?"dall'ordine col QR":'tessera scansionata'}</small><button id="tcCh">${fromQR?'altra tessera':'cambia'}</button></div><div class="ts">${pl}</div>
+ ${n?`<div class="ts">🎁 ${n==1?'1 premio o regalo pronto':n+' tra premi e regali pronti'}: si usano dal banco (scheda Fedeltà) o dal QR.</div>`:''}
+ ${bdc?`<label class="tbd"><input type="checkbox" id="tcBd" ${BDISC[key]?'checked':''} ${mode2=='all'?'':'disabled'}><span>🎂 Compleanno di ${m.nome.split(' ')[0]}: −${LS.bdOff}% su tutto il conto${mode2=='all'?'':' (quando il tavolo paga tutto insieme)'}</span></label>`:''}</div>`}
+function cardPick(key,back){const ms=allM();
+ $('#sh').innerHTML=`<h2>Scansiona la tessera</h2><p class="sub">Il cliente mostra la tessera dal Wallet e il cameriere la inquadra col suo telefono. Demo: tocca una tessera.</p>
+ <div class="cam" style="margin-top:10px"><b></b><i></i><span>Inquadra il QR della tessera</span></div>
+ <div class="mch" style="margin-top:10px">${ms.map(x=>`<button data-pc="${x.id}">${x.id=='me'?'📱 '+x.nome:x.nome}</button>`).join('')}</div>
+ <button class="ghost" id="pcNo">Nessuna tessera</button><button class="ghost" id="pcBk">← Indietro</button>`;
+ $$('[data-pc]').forEach(b=>b.onclick=()=>{BCARD[key]=b.dataset.pc;sv('sp2_bcard',BCARD);back()});
+ $('#pcNo').onclick=()=>{BCARD[key]='none';sv('sp2_bcard',BCARD);back()};$('#pcBk').onclick=back}
+
+// ---- compleanno ----
+function bdNext(m){if(!m||!m.bd)return null;const t=new Date();t.setHours(12,0,0,0);let d=new Date(t.getFullYear(),m.bd.m,m.bd.d,12);
+ if((d-t)/864e5<-LS.bdWin)d=new Date(t.getFullYear()+1,m.bd.m,m.bd.d,12);return{date:dISO(d),days:Math.round((d-t)/864e5),y:d.getFullYear()}}
+const bdOn=m=>{const b=bdNext(m);return!!b&&Math.abs(b.days)<=LS.bdWin};
+function ensureBday(m){const ff=favOf(m);if(ff.n)m.gifts.forEach(g=>{if(g.k=='bday'&&!g.used&&(g.item!=ff.id||pkKey(g.pk)!=pkKey(ff.pk))){g.item=ff.id;g.pk=ff.pk;mSave(m)}});const b=bdNext(m);if(!b||Math.abs(b.days)>LS.bdWin||m.bdG==b.y)return;const f=favOf(m),from=addD(-LS.bdWin,b.date),until=addD(LS.bdWin,b.date);
+ m.gifts.push({id:uid('g'),k:'bday',item:f.id,pk:f.pk,at:TODAY(),from,until});m.bdG=b.y;logE(m,{k:'regalo',n:1,src:'automatico',what:'compleanno'});mSave(m);
+ if(m.id=='me')pushNote({k:'bday',item:f.id,pk:f.pk,from,until})}
+
+// ---- notifiche sul telefono (simulate): solo con il consenso ----
+let ntfT=0;
+function pushNote(n){if(!user||!user.cons.push)return;Object.assign(n,{id:uid('n'),at:hm(),d:TODAY(),seen:0});NOTES.unshift(n);NOTES=NOTES.slice(0,30);sv('sp2_notes',NOTES);showNotes()}
+function noteText(n){const L=a=>tr(a);switch(n.k){
+ case'stamp':return{t:tr(NT.stT)(n.n,n.kind),b:tr(NT.stB)(n.c,n.g)};
+ case'rew':return{t:L(n.r=='caf'?NT.rCafT:n.r=='pdgH'?NT.rPdgHT:NT.rPdgFT),b:L(NT.rB)};
+ case'welcome':return{t:L(NT.wT),b:L(NT.wB)};
+ case'gift':{const u=fmtISO(n.until);if(n.g=='poke')return{t:L(NT.gpT),b:tr(NT.gpB)(pkList(n.pk).join(', ').toLowerCase(),u)};if(n.g=='miss')return{t:L(NT.gmT),b:tr(NT.gmB)(u)};if(n.g=='top')return{t:L(NT.gtT),b:tr(NT.gtB)(itemName(n.item,n.pk),u)};return{t:L(NT.gfT),b:tr(NT.gfB)(itemName(n.item,n.pk),u)}}
+ case'bday':return{t:L(NT.bT),b:tr(NT.bB)(itemName(n.item,n.pk),fmtISO(n.from),fmtISO(n.until),LS.bdOff)};
+ case'party':return{t:L(NT.pT),b:tr(NT.pB)(n.w)};
+ case'partyR':return{t:L(NT.prT),b:L(NT.prB)}}
+ return{t:'',b:''}}
+const ntfHTML=(head,x)=>`<img src="../img/logo.png" alt=""><div><div class="nh"><b>${head}</b><span>${tr(NT.now)}</span></div><div class="nt">${x.t}</div><div class="nb">${x.b}</div></div>`;
+function showNotes(){const el=$('#ntf');if(!el||!$('#v-cliente').classList.contains('on')||el.classList.contains('on')||$('#lock').classList.contains('on'))return;
+ const n=NOTES.slice().reverse().find(x=>!x.seen);if(!n)return;n.seen=1;sv('sp2_notes',NOTES);el.innerHTML=ntfHTML('Spuntino 2.0',noteText(n));el.classList.add('on');
+ el.onclick=()=>{hideNote();openTess()};clearTimeout(ntfT);ntfT=setTimeout(hideNote,4800)}
+function hideNote(){$('#ntf').classList.remove('on');clearTimeout(ntfT);setTimeout(showNotes,700)}
+function geoSim(){if(!LS.geo){toast(tr(FT.geoOff));return}if(!user.cons.push){toast(tr(FT.geoNoC));return}
+ const R=actR(user),G=actG(user);if(!R.length&&!G.length){toast(tr(FT.geoNo));return}
+ const d=new Date();closeSheet();
+ $('#lock').innerHTML=`<div class="cap0">${tr(FT.lockCap)}</div><div class="tm">${hm()}</div><div class="dt">${tr(DAY7[(d.getDay()+6)%7])} ${fmtDM(d.getDate(),d.getMonth())}</div><div class="lc">${ntfHTML('Wallet',{t:tr(NT.geoT),b:tr(NT.geoB)((x=>LI==2?x:x.charAt(0).toLowerCase()+x.slice(1))(R.length?rewName(R[0]):giftName(G[0])))})}</div><div class="cap">${tr(FT.lockTap)}</div>`;
+ $('#lock').classList.add('on');$('#lock').onclick=()=>{$('#lock').classList.remove('on');openTess()}}
+
+// ---- tessera disegnata come nel Wallet ----
+const ICUP='<svg viewBox="0 0 24 24" fill="none" stroke="#2a1a12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1 1 1.2 1 2.4M12 3.5c0 1 1 1.2 1 2.4"/></svg>';
+const IPLATE='<svg viewBox="0 0 24 24" fill="none" stroke="#2a1a12" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="6.5"/><circle cx="12" cy="13" r="3"/><path d="M3 4v5M5 4v5M3 9h2M4 9v11M21 4c-1.5 1-2 3-2 6h2v10"/></svg>';
+const stampsH=(c,g,ic)=>`<div class="srow">${Array.from({length:g},(_,i)=>`<span class="sp ${i<c?'on':''}">${ic}</span>`).join('')}</div>`;
+function qrSVG(seed){const N=25,r=rng('qr'+seed),inF=(x,y)=>(x<8&&y<8)||(x>=N-8&&y<8)||(x<8&&y>=N-8);let s='';
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(inF(x,y))continue;if(y==6||x==6?(x+y)%2==0:r()<.5)s+=`M${x} ${y}h1v1h-1z`}
+ const fin=(x,y)=>`<path d="M${x} ${y}h7v7h-7zM${x+1} ${y+1}v5h5v-5z" fill-rule="evenodd"/><rect x="${x+2}" y="${y+2}" width="3" height="3"/>`;
+ return`<svg class="qr" viewBox="-2 -2 ${N+4} ${N+4}" shape-rendering="crispEdges" aria-label="QR"><rect x="-2" y="-2" width="${N+4}" height="${N+4}" fill="#fff"/><g fill="#15120f"><path d="${s}"/>${fin(0,0)}${fin(N-7,0)}${fin(0,N-7)}</g></svg>`}
+const memNo=m=>String(1000+Math.floor(rng('n'+m.id+m.nome)()*8999)).padStart(4,'0');
+function passHTML(m){const n=actR(m).length+actG(m).length;
+ return`<div class="pass ${m.gold?'gold':''}"><div class="p1"><img src="../img/wordmark-light.png" alt="Spuntino 2.0"><div class="hf"><small>${tr(FT.prem)}</small><b>${n}</b></div></div>
+ <div class="strip">${stampsH(m.caf,LS.caf,ICUP)}${stampsH(m.pdg,pdgGoal(),IPLATE)}</div>
+ <div class="pf"><div><small>${tr(FT.cafL)}</small><b>${m.caf} / ${LS.caf}</b></div><div><small>${tr(FT.pdgL)}</small><b>${m.pdg} / ${pdgGoal()}</b></div></div>
+ <div class="pf"><div><small>${tr(FT.memb)}</small><b>${m.nome}</b></div>${m.gold?`<div style="flex:none"><small>${tr(FT.lvl)}</small><b>Gold</b></div>`:''}</div>
+ <div class="qrw">${qrSVG(m.id+m.nome)}<small>N° ${memNo(m)}</small></div></div>`}
+
+// ---- cliente: invito, iscrizione, tessera ----
+function renderAcct(){if(user)ensureBday(user);
+ if(!user){$('#acct').innerHTML=`<div class="tess0"><div class="stk">${tr(FT.stk)}</div><div class="ebr">${tr(FT.tk)}</div><div class="th">${tr(FT.teH)(LS.caf)}</div><p>${tr(FT.teP)}</p><div class="acts"><button class="pill gd" id="in">${tr(FT.create)} →</button>${ld('sp2_acct',null)?`<button class="lk2" id="in2">${tr(FT.have)}</button>`:''}</div></div>`;
+  $('#in').onclick=()=>signup();if($('#in2'))$('#in2').onclick=()=>{user=ld('sp2_acct',null);form.nome=user.nome;sv('sp2_user',user);renderClient()};return}
+ const n=actR(user).length+actG(user).length;
+ $('#acct').innerHTML=`<div class="acct"><span>${t('hi')} <b style="color:var(--cream);font-weight:600">${user.nome}</b> · ${t('saved')}</span><button id="out">${t('out')}</button></div>
+ <button class="tmini" id="tOpen">${n?`<span class="bd">🎁 ${n} ${n==1?tr(FT.gift1):tr(FT.giftN)}</span>`:''}<span class="st">${user.caf}</span><span class="tx"><b>${tr(FT.tk)}</b><small>☕ ${user.caf}/${LS.caf} · 🍽️ ${user.pdg}/${pdgGoal()}${user.gold?' · Gold':''}</small></span><span class="go">${tr(FT.open)} →</span></button>`;
+ $('#out').onclick=logout;$('#tOpen').onclick=openTess;
+ if($('#sheet').classList.contains('on')&&$('#sh').dataset.k=='tess')openTess(1)}
+function logout(){sv('sp2_acct',user);user=null;sv('sp2_user',null);cart=cart.filter(l=>!l.rw&&!l.gf);closeSheet();renderClient()}
+function signup(){const s=new Date();s.setDate(s.getDate()+3);
+ openSheet(`<div class="ebr ebr-d">${tr(FT.tk)}</div><h2 style="margin-top:8px">${tr(FT.suH)}</h2><p class="sub">${tr(FT.suSub)}</p>
+ <div class="row" style="margin-top:12px"><input id="lnome" placeholder="${t('name')}" value="${form.nome||''}" autocomplete="given-name"></div>
+ <div class="row"><input id="ltel" inputmode="tel" placeholder="${tr(FT.tel)} · +41 …"></div><div class="row"><input id="lmail" type="email" placeholder="${tr(FT.mailP)}"></div>
+ <p class="cnt" style="margin:12px 0 6px">${tr(FT.bdQ)}</p>
+ <div class="row"><select id="lbd"><option value="">${tr(FT.day)}</option>${Array.from({length:31},(_,i)=>`<option>${i+1}</option>`).join('')}</select><select id="lbm"><option value="">${tr(FT.month)}</option>${MON.map((m,i)=>`<option value="${i}">${tr(m)}</option>`).join('')}</select></div>
+ <p class="hint">${tr(FT.demoBd)} <button class="lk2" style="color:var(--brick);padding:2px 0;text-transform:none;letter-spacing:0;font-size:13px;text-decoration:underline" id="bdSug">${fmtDM(s.getDate(),s.getMonth())}</button></p>
+ <label class="cons"><input type="checkbox" id="cPush"><span>${tr(FT.cPush)}</span></label><label class="cons"><input type="checkbox" id="cMail"><span>${tr(FT.cMail)}</span></label>
+ <p class="hint">${tr(FT.consN)}</p><button class="send" id="lgo">${tr(FT.create)}</button><button class="ghost" id="lno">${t('cancel')}</button>`);
+ $('#bdSug').onclick=()=>{$('#lbd').value=s.getDate();$('#lbm').value=s.getMonth()};$('#lno').onclick=closeSheet;
+ $('#lgo').onclick=()=>{const nome=$('#lnome').value.trim();if(!nome){toast(tr(FT.needN));$('#lnome').focus();return}const d=+$('#lbd').value,mo=$('#lbm').value;
+  user=mNew({id:'me',nome,tel:$('#ltel').value.trim(),mail:$('#lmail').value.trim(),bd:d&&mo!==''?{d,m:+mo}:null,cons:{mail:$('#cMail').checked,push:$('#cPush').checked}});
+  form.nome=nome;sv('sp2_user',user);NOTES=[];sv('sp2_notes',NOTES);
+  if(LS.welcome){addStamps(user,'caf',1,'benvenuto',true);pushNote({k:'welcome'})}
+  ensureBday(user);closeSheet();renderClient();openTess()}}
+function openTess(keep){if(!user){signup();return}const m=user,R=actR(m),G=actG(m),y=keep?$('#sh').scrollTop:0,inCart=id=>cart.some(l=>l.rw==id||l.gf==id),b=bdNext(m);
+ const gi=g=>g.k=='bday'?'🎂':g.k=='poke'?'🥢':g.k=='miss'?'☕':'🎁';
+ openSheet(`<div class="ebr ebr-d">${tr(FT.tk)}</div>${passHTML(m)}
+ <div class="wbt"><button class="wb" data-wal="1">${tr(FT.wA)}</button><button class="wb g" data-wal="1">${tr(FT.wG)}</button></div><p class="hint">${tr(FT.wNote)}</p>
+ ${R.length||G.length?`<h3>${tr(FT.yg)}</h3><p class="hint">${tr(FT.orShow).replace(/^./,c=>c.toUpperCase())}.</p>`+R.map(r=>`<div class="gift"><span class="gi">${r.k=='caf'?'☕':'🍽️'}</span><div>${rewName(r)}</div><button data-ur="${r.id}" ${inCart(r.id)?'disabled':''}>${inCart(r.id)?tr(FT.inC):tr(FT.useQR)}</button></div>`).join('')
+  +G.map(g=>`<div class="gift"><span class="gi">${gi(g)}</span><div>${giftName(g)}<small>${tr(FT.until)} ${fmtISO(g.until)}${g.k=='bday'?' · '+tr(FT.bdF)(LS.bdOff):''}</small></div><button data-ug="${g.id}" ${inCart(g.id)?'disabled':''}>${inCart(g.id)?tr(FT.inC):tr(FT.useQR)}</button></div>`).join(''):''}
+ <button class="geob" id="geoB">📍 ${tr(FT.geoBtn)}</button>
+ <h3>${tr(FT.how)}</h3><ul class="howl"><li><span>☕</span>${tr(FT.h1)(LS.caf)}</li><li><span>🍽️</span>${tr(LS.pdgMode=='5h'?FT.h2h:FT.h2f)}</li><li><span>🎂</span>${tr(FT.h3)(LS.bdWin,LS.bdOff)}</li><li><span>🎟️</span>${tr(FT.h4)}</li>${LS.geo?`<li><span>📍</span>${tr(FT.h5)}</li>`:''}</ul>
+ <h3>${tr(FT.ch)}</h3><div class="tgl"><span>${tr(FT.cPush)}</span><button class="tg ${m.cons.push?'on':''}" data-cs="push" aria-label="push"></button></div><div class="tgl"><span>${tr(FT.cMail)}</span><button class="tg ${m.cons.mail?'on':''}" data-cs="mail" aria-label="e-mail"></button></div>
+ <div class="tgl"><span>${tr(FT.bdL)}</span><span style="color:var(--mute)">${m.bd?fmtDM(m.bd.d,m.bd.m):tr(FT.noBd)}</span></div>
+ ${NOTES.length?`<h3>${tr(FT.nl)}</h3><div class="nlist">${NOTES.slice(0,6).map(n=>{const x=noteText(n);return`<div><b>${x.t}</b><small>${n.d==TODAY()?n.at:fmtISO(n.d)}</small><br>${x.b}${n.k=='party'||n.k=='partyR'?`<br><a href="../bozza-eventi.html?festa=compleanno#festa" target="_blank" rel="noopener">${tr(FT.party)}</a>`:''}</div>`}).join('')}</div>`:''}
+ <button class="ghost" id="tOut">${t('out')}</button><button class="ghost" id="tX">OK</button>`);
+ $('#sh').dataset.k='tess';$('#sh').scrollTop=y;
+ $$('[data-wal]').forEach(x=>x.onclick=()=>toast(tr(FT.wNote)));$('#geoB').onclick=geoSim;$('#tOut').onclick=logout;$('#tX').onclick=closeSheet;
+ $$('[data-cs]').forEach(x=>x.onclick=()=>{m.cons[x.dataset.cs]=!m.cons[x.dataset.cs];mSave(m);openTess(1)});
+ $$('[data-ur]').forEach(x=>x.onclick=()=>useReward(x.dataset.ur));$$('[data-ug]').forEach(x=>x.onclick=()=>useGift(x.dataset.ug))}
+function useReward(id){const r=user.rew.find(x=>x.id==id);if(!r)return;
+ if(r.k!='caf'){if(!canOrder('pdg')){toast(tr(FT.notNow));return}const l=simple('pdg');l.base=r.k=='pdgH'?r5(ITEMS.pdg.p/2):0;l.desc=r.k=='pdgH'?'🎁 premio tessera −50%':'🎁 premio tessera';l.rw=id;pushLine(cart,l);renderCart();renderMenu();toast(tr(FT.inCart));openTess(1);return}
+ const ok=COF.filter(canOrder);if(!ok.length){toast(tr(FT.notNow));return}
+ openSheet(`<h2>${tr(FT.pickC)}</h2><p class="sub">${rewName(r)}</p><div class="chips" style="margin-top:12px">${ok.map(c=>`<button data-cc="${c}">${tr(ITEMS[c].n)}</button>`).join('')}</div><button class="ghost" id="ccx">← ${t('cancel')}</button>`);
+ $$('[data-cc]').forEach(x=>x.onclick=()=>{const l=simple(x.dataset.cc);l.base=0;l.desc='🎁 premio tessera';l.rw=id;pushLine(cart,l);renderCart();renderMenu();toast(tr(FT.inCart));openTess()});$('#ccx').onclick=()=>openTess()}
+function useGift(id){const g=user.gifts.find(x=>x.id==id);if(!g)return;
+ if(g.k=='miss'){const ok=COF.filter(canOrder);if(!ok.length){toast(tr(FT.notNow));return}
+  openSheet(`<h2>${tr(FT.pickC)}</h2><p class="sub">${giftName(g)}</p><div class="chips" style="margin-top:12px">${ok.map(c=>`<button data-cc="${c}">${tr(ITEMS[c].n)}</button>`).join('')}</div><button class="ghost" id="ccx">← ${t('cancel')}</button>`);
+  $$('[data-cc]').forEach(x=>x.onclick=()=>{const l=simple(x.dataset.cc);l.base=0;l.desc='🎁 regalo tessera';l.gf=id;pushLine(cart,l);renderCart();renderMenu();toast(tr(FT.inCart));openTess()});$('#ccx').onclick=()=>openTess();return}
+ if(!canOrder(g.item)){toast(tr(FT.notNow));return}const l=giftLine(g.item,g.pk,g.k=='bday'?'🎁 regalo di compleanno':'🎁 regalo tessera');l.gf=id;pushLine(cart,l);renderCart();renderMenu();toast(tr(FT.inCart));openTess(1)}
+
+// ===================== BAR · scheda Fedeltà =====================
+let fedTab='banco',scanId=null;
+const dotsH=(c,g)=>`<span class="dt5">${Array.from({length:g},(_,i)=>`<i class="${i<c?'on':''}"></i>`).join('')}</span>`;
+const chanH=m=>m.cons.push||m.cons.mail?[m.cons.push?'📱 notifica sulla tessera':'',m.cons.mail?'✉️ e-mail':''].filter(Boolean).join(' · '):'nessun consenso: niente messaggi, lo trova aprendo la tessera';
+const agoTxt=at=>{const[h,mi]=at.split(':').map(Number),n=new Date(),d=n.getHours()*60+n.getMinutes()-(h*60+mi);return d<1?' (adesso)':d<60?` (${d} min fa)`:''};
+function logRow(e){const w=e.k=='caf'?'☕ +'+e.n:e.k=='pdg'?'🍽️ +'+e.n:e.k=='usa'?'🎁 usato: '+e.what:e.k=='msg'?'✉️ '+e.what:'🎁 '+e.what;
+ return`<div class="${e.undone?'u':''}"><span class="t">${e.d==TODAY()?e.at:fmtISO(e.d,1)}</span><span>${e.who} · ${w} <small>· ${e.src}${e.undone?' · annullato':''}</small></span></div>`}
+function renderFed(){const v=$('#v-fed');if(!v)return;allM().forEach(ensureBday);
+ const tabs=[['banco','🎟️ Banco'],['regali','🎁 Regali'],['stat','📊 Statistiche'],['regole','⚙️ Regole']];
+ v.innerHTML=`<div class="note"><b>Tessera fedeltà.</b> Giulia, Marco, Sara, Luca, Elena e Davide sono <b>clienti di esempio</b>. Il telefono della scheda Cliente è un cliente vero di questa demo: crea lì la tessera e prova. I valori sono esempi, li decide lo Spuntino.</div>
+ <div class="seg" id="fseg">${tabs.map(([k,n])=>`<button data-ft="${k}" class="${fedTab==k?'on':''}">${n}</button>`).join('')}</div><div id="fbox"></div>`;
+ $$('#fseg button').forEach(b=>b.onclick=()=>{fedTab=b.dataset.ft;renderFed()});
+ ({banco:fedBanco,regali:fedRegali,stat:fedStat,regole:fedRegole})[fedTab]()}
+function fedBanco(){const ms=allM(),m=scanId?mGet(scanId):null;
+ $('#fbox').innerHTML=`<p class="hint" style="margin:8px 0 12px;font-size:14px">Il tablet sta sul banco con la fotocamera accesa. Il cliente avvicina la tessera, qui compare chi è e il barista tocca cosa ha preso. <b style="color:var(--ink)">Senza quel tocco non arriva nessun timbro.</b> Gli ordini col QR e i conti incassati dal cameriere danno i timbri da soli.</p>
+ <div class="fgrid"><div><div class="cam ${m?'got':''}"><b></b><i></i><span>${m?'✓ '+m.nome:'Avvicina la tessera al tablet'}</span></div>
+  <p class="hint" style="margin:10px 0 2px">Demo: tocca una tessera per simulare la scansione.</p>
+  <div class="mch">${ms.map(x=>`<button data-scan="${x.id}" class="${x.id==scanId?'on':''}">${x.id=='me'?'📱 '+x.nome+' (tu)':x.nome}</button>`).join('')}</div>
+  ${LS.byName?`<div class="numadd" style="margin-top:10px"><input id="fq" list="fql" placeholder="Senza telefono? Cerca per nome"><datalist id="fql">${ms.map(x=>`<option value="${x.nome}">`).join('')}</datalist><button id="fqg">Apri</button></div>`:''}
+ </div><div>${m?mPanel(m):'<div class="empty">Qui compare il cliente dopo la scansione: timbri, premi pronti, regali e compleanno.</div>'}</div></div>
+ <h3>Ultimi movimenti</h3><div class="lg">${LOG.slice(0,12).map(logRow).join('')||'<p class="hint" style="margin:10px 0">Ancora nessun movimento in questa demo.</p>'}</div>`;
+ $$('[data-scan]').forEach(b=>b.onclick=()=>{scanId=b.dataset.scan;fedBanco();if(audio)beep()});
+ if($('#fqg')){const go=()=>{const q=$('#fq').value.trim().toLowerCase();const f=ms.find(x=>x.nome.toLowerCase().includes(q));if(!q||!f){toast('Nessun cliente con questo nome');return}scanId=f.id;fedBanco()};$('#fqg').onclick=go;$('#fq').onkeydown=e=>{if(e.key=='Enter')go()}}
+ if(!m)return;
+ $$('[data-stp]').forEach(b=>b.onclick=()=>{const k=b.dataset.stp,mm=mGet(scanId);if(todayBanco(mm)>=LS.maxDay){toast('Limite di timbri di oggi raggiunto');return}
+  const e=addStamps(mm,k,1,'banco');fedBanco();const nb=$(`[data-stp="${k}"]`);if(nb){const p=document.createElement('span');p.className='plus1';p.textContent='+1';nb.appendChild(p)}
+  if(e&&e.made.length)toast('🎁 Tessera completa! '+(k=='caf'?'Caffè offerto':LS.pdgMode=='5h'?'Piatto del giorno a metà prezzo':'Piatto del giorno offerto')+' pronto per '+mm.nome.split(' ')[0]);else toast((k=='caf'?'☕':'🍽️')+' +1 a '+mm.nome.split(' ')[0])});
+ $$('[data-urw]').forEach(b=>b.onclick=()=>{const mm=mGet(scanId),r=mm.rew.find(x=>x.id==b.dataset.urw);if(!r)return;r.used=TODAY();logE(mm,{k:'usa',n:1,src:'banco',what:rewName(r,1)});mSave(mm);fedBanco();toast('🎁 Usato: '+rewName(r,1)+(r.k=='pdgH'?' · battete '+pr(r5(ITEMS.pdg.p/2))+' sul POS':' · non battetelo sul POS'))});
+ $$('[data-ugf]').forEach(b=>b.onclick=()=>{const mm=mGet(scanId),g=mm.gifts.find(x=>x.id==b.dataset.ugf);if(!g)return;g.used=TODAY();logE(mm,{k:'usa',n:1,src:'banco',what:giftName(g,1)});mSave(mm);fedBanco();toast('🎁 Usato: '+giftName(g,1)+' · non battetelo sul POS')});
+ if($('#fUndo'))$('#fUndo').onclick=()=>{const r=undoLast(mGet(scanId));toast(r=='used'?'Non si può: il premio di quel timbro è già stato usato':r?'Ultimo timbro annullato':'Niente da annullare');fedBanco()};
+ $('#fDone').onclick=()=>{scanId=null;fedBanco()}}
+function mPanel(m){const R=actR(m),G=actG(m),b=bdNext(m),tb=todayBanco(m),cap=tb>=LS.maxDay,u=usualOf(m),away=m.lastV?dayDiff(m.lastV,TODAY()):0;
+ const last=m.log.find(x=>(x.k=='caf'||x.k=='pdg')&&!x.undone),undo=m.log.find(x=>x.src=='banco'&&!x.undone&&x.d==TODAY()&&(x.k=='caf'||x.k=='pdg'));
+ const chips=(b&&Math.abs(b.days)<=LS.bdWin?`<span class="chip bd">🎂 ${b.days==0?'compleanno oggi!':b.days>0?'compleanno tra '+b.days+(b.days==1?' giorno':' giorni'):'compleanno '+(-b.days)+(b.days==-1?' giorno fa':' giorni fa')}</span>`:'')+(m.gold?'<span class="chip gd">⭐ Gold</span>':'')+(away>=30?`<span class="chip zz">💤 non veniva da ${away} giorni</span>`:'');
+ const left=(c,g)=>g-c==1?'completa la tessera!':'ne mancano '+(g-c);
+ return`<div class="mp"><div class="mh"><b>${m.nome}</b>${chips}</div>${u?`<p class="hint" style="margin:6px 0 0">Di solito: <b style="color:var(--ink)">${u}</b></p>`:''}
+ <div class="prog"><div><span>☕ Caffè</span>${dotsH(m.caf,LS.caf)}<b>${m.caf}/${LS.caf}</b></div><div><span>🍽️ Piatto del giorno</span>${dotsH(m.pdg,pdgGoal())}<b>${m.pdg}/${pdgGoal()}</b></div></div>
+ ${R.map(r=>`<div class="rw"><span>🎁 <b>${rewName(r,1)}</b><small>premio pronto · ${r.k=='pdgH'?'battete '+pr(r5(ITEMS.pdg.p/2))+' invece di '+pr(ITEMS.pdg.p):'non battetelo sul POS'}</small></span><button data-urw="${r.id}">Usa</button></div>`).join('')}
+ ${G.map(g=>`<div class="rw"><span>🎁 <b>${giftName(g,1)}</b><small>${g.k=='bday'?'regalo di compleanno, e −'+LS.bdOff+'% agli amici al tavolo · ':''}valido fino al ${fmtISO(g.until,1)}</small></span><button data-ugf="${g.id}">Usa</button></div>`).join('')}
+ <div class="bigs"><button data-stp="caf" ${cap?'disabled':''}>☕ +1 caffè<small>${left(m.caf,LS.caf)}</small></button><button data-stp="pdg" ${cap?'disabled':''}>🍽️ +1 piatto del giorno<small>${left(m.pdg,pdgGoal())}</small></button></div>
+ <p class="hint" style="margin:10px 0 0">${last?'Ultimo timbro: '+(last.d==TODAY()?'oggi alle '+last.at+agoTxt(last.at):fmtISO(last.d,1))+' · ':''}dal banco oggi ${tb} di max ${LS.maxDay}${cap?' · <b style="color:var(--brick)">limite raggiunto</b>':''}</p>
+ ${undo?`<button class="lk3" id="fUndo">↶ Annulla l'ultimo timbro (${undo.k=='caf'?'☕':'🍽️'} alle ${undo.at})</button>`:''}
+ <button class="ghost" id="fDone">Fatto · prossimo cliente</button></div>`}
+function sendGift(m,k,o){const g={id:uid('g'),k,item:o.item,pk:o.pk,at:TODAY(),until:addD(14)};if(k=='top')m.gold=1;
+ m.gifts.push(g);m.sent[k]=TODAY();logE(m,{k:'regalo',n:1,src:'regali',what:giftName(g,1)});mSave(m);
+ if(m.id=='me')pushNote({k:'gift',g:k,item:g.item,pk:g.pk,until:g.until});
+ toast(m.id=='me'?'🎁 Mandato: guarda il telefono nella scheda Cliente':'🎁 Mandato a '+m.nome.split(' ')[0]+' (esempio)');fedRegali()}
+function sendParty(m,rem){const b=bdNext(m);if(!b)return;m.sent[(rem?'partyR':'party')+b.y]=TODAY();logE(m,{k:'msg',n:1,src:'regali',what:rem?'promemoria festa':'invito festa'});mSave(m);
+ if(m.id=='me')pushNote({k:rem?'partyR':'party',w:Math.max(1,Math.round(b.days/7))});
+ toast(m.id=='me'?'🎉 Mandato: guarda il telefono nella scheda Cliente':'🎉 Mandato a '+m.nome.split(' ')[0]+' (esempio)');fedRegali()}
+function fedRegali(){const ms=allM(),gAct=(m,k)=>actG(m).find(g=>g.k==k),pkTxt=pk=>pkList(pk,1).join(', ').toLowerCase();let h='';
+ // 1. regali su misura (dallo storico degli ordini)
+ const me=ms.find(m=>m.id=='me'),cards=[];
+ if(me){const pf=pokeFav(me),f=favOf(me);if(pf)cards.push({m:me,k:'poke',pk:pf.pk,why:`Ha composto ${pf.n==1?'un poke':pf.n+' poke'} dal QR: ${pkTxt(pf.pk)}.`});else if(f.n>=1&&f.id!='pdg'||f.n>=2)cards.push({m:me,k:'fav',item:f.id,pk:f.pk,why:`Il piatto che ordina di più: ${itemName(f.id,f.pk,1)} (${f.n} ${f.n==1?'volta':'volte'}).`});}
+ const s2=ms.find(m=>m.id=='s2'),s3=ms.find(m=>m.id=='s3');
+ cards.push({m:s2,k:'poke',pk:s2.pk,why:`${s2.cafN} caffè e ${s2.favN} poke composte nell'ultimo mese, sempre uguale: ${pkTxt(s2.pk)}.`});
+ cards.push({m:s3,k:'fav',item:'cae',why:'Il piatto che ordina di più: Insalata Caesar (4 volte nell\'ultimo mese).'});
+ h+=`<h3>Regali su misura</h3><p class="hint">Il sistema guarda cosa ordina ogni cliente e propone il regalo giusto. Voi decidete se mandarlo.</p>`;
+ if(!me)h+=`<div class="sug"><p>📱 <b>Il telefono della demo</b> non ha ancora la tessera: creala nella scheda Cliente, ordina (meglio un poke composto) e incassa dal cameriere. Qui comparirà il suo regalo su misura.</p></div>`;
+ else if(!cards.some(c=>c.m.id=='me'))h+=`<div class="sug"><p>📱 <b>${me.nome}</b>: ordina qualcosa dal QR, meglio un poke composto, e qui compare il regalo su misura.</p></div>`;
+ h+=cards.map(c=>{const a=gAct(c.m,c.k),x=c.k=='poke'?{t:'🥢 La tua poke ti aspetta',b:`Quella che componi sempre (${pkTxt(c.pk)}): offerta da noi fino al ${fmtISO(addD(14),1)}.`}:{t:'🎁 Il tuo piatto preferito ti aspetta',b:`${itemName(c.item,c.pk,1)}: offerto da noi fino al ${fmtISO(addD(14),1)}.`};
+  return`<div class="sug"><div class="h"><b>${c.m.id=='me'?'📱 '+c.m.nome+' (tu)':c.m.nome}</b><span>${c.k=='poke'?'il suo poke':'piatto preferito'}</span></div><p>${c.why}</p><div class="msg"><b>${x.t}</b>${x.b}</div>
+  <div class="acts">${a?`<span class="okk">✓ Mandato · valido fino al ${fmtISO(a.until,1)}</span>`:`<button data-sg="${c.m.id}" data-k="${c.k}" data-it="${c.item||''}">Manda il regalo</button>`}<span class="ch">${chanH(c.m)}</span></div></div>`}).join('');
+ // 2. compleanni
+ const bds=ms.map(m=>({m,b:bdNext(m)})).filter(x=>x.b&&x.b.days>=-LS.bdWin&&x.b.days<=LS.partyW*7+7).sort((a,b)=>a.b.days-b.b.days);
+ h+=`<h3>Compleanni</h3><p class="hint">Tutto parte da solo alla data giusta. Nella demo potete provarlo subito.</p>`+(bds.length?bds.map(({m,b})=>{const f=favOf(m),inv=addD(-LS.partyW*7,b.date),rem=addD(-7,b.date),gf=addD(-LS.bdWin,b.date),gt=addD(LS.bdWin,b.date);
+  const pS=m.sent['party'+b.y],rS=m.sent['partyR'+b.y],gOn=b.days<=LS.bdWin,pDue=b.days>7&&!pS,rDue=b.days>0&&b.days<=7&&!rS;
+  return`<div class="sug"><div class="h"><b>${m.id=='me'?'📱 '+m.nome+' (tu)':m.nome}</b><span>${b.days==0?'oggi!':b.days>0?'tra '+b.days+(b.days==1?' giorno':' giorni'):(-b.days)+' giorni fa'} · ${fmtISO(b.date,1)}</span></div>
+  <p>Piatto preferito: <b>${itemName(f.id,f.pk,1)}</b>${f.n?' · ordinato '+f.n+(f.n==1?' volta':' volte'):''}</p>
+  <div class="tl"><span class="${pS?'done':b.days<=LS.partyW*7&&b.days>7?'now':''}">🎉 Invito alla festa · ${LS.partyW} settimane prima (${fmtISO(inv,1)})${pS?' ✓':''}</span><span class="${rS?'done':b.days<=7&&b.days>0?'now':''}">⏰ Promemoria · una settimana prima (${fmtISO(rem,1)})${rS?' ✓':''}</span><span class="${gOn?'done':''}">🎁 Regalo dal ${fmtISO(gf,1)} al ${fmtISO(gt,1)}${gOn?' · attivo':''}</span></div>
+  <div class="acts">${pDue&&b.days<=LS.partyW*7?`<button data-pa="${m.id}">Manda l'invito adesso</button>`:''}${pDue&&b.days>LS.partyW*7?`<button data-pa="${m.id}" style="background:var(--ink)">Prova l'invito adesso</button>`:''}${rDue?`<button data-pr="${m.id}">Manda il promemoria</button>`:''}<span class="ch">${chanH(m)}</span></div></div>`}).join(''):'<p class="hint">Nessun compleanno nelle prossime settimane.</p>');
+ // 3. ci manchi
+ const miss=ms.filter(m=>m.lastV&&dayDiff(m.lastV,TODAY())>=30);
+ h+=`<h3>Ci manchi</h3><p class="hint">Chi non viene da 30 giorni riceve un caffè offerto, valido 14 giorni.</p>`+(miss.length?miss.map(m=>{const a=gAct(m,'miss');return`<div class="sug"><div class="h"><b>${m.nome}</b><span>ultima visita ${dayDiff(m.lastV,TODAY())} giorni fa</span></div><p>Prima veniva ${m.vis||'qualche'} volte in 90 giorni.</p><div class="msg"><b>💛 Ci manchi!</b>Il prossimo caffè lo offriamo noi, fino al ${fmtISO(addD(14),1)}.</div><div class="acts">${a?`<span class="okk">✓ Mandato · valido fino al ${fmtISO(a.until,1)}</span>`:`<button data-sg="${m.id}" data-k="miss" data-it="cap">Manda</button>`}<span class="ch">${chanH(m)}</span></div></div>`}).join(''):'<p class="hint">Nessuno: tutti i clienti sono passati di recente.</p>');
+ // 4. clienti migliori (solo per voi)
+ const top=ms.filter(m=>m.sample).sort((a,b)=>b.vis-a.vis).slice(0,3);
+ h+=`<h3>Clienti migliori · solo per voi</h3><p class="hint">Niente classifiche pubbliche: un grazie in privato, la tessera diventa Gold e il piatto preferito è offerto.</p>`+top.map((m,i)=>{const f=favOf(m);return`<div class="sug"><div class="h"><b>${i+1}. ${m.nome}${m.gold?' ⭐':''}</b><span>${m.vis} visite in 90 giorni · CHF ${m.spent.toLocaleString('de-CH')}</span></div><p>Preferito: ${itemName(f.id,f.pk,1)}</p><div class="acts">${m.gold?'<span class="okk">✓ Già Gold</span>':`<button data-sg="${m.id}" data-k="top" data-it="${f.id}">⭐ Rendi Gold e regala il preferito</button>`}<span class="ch">${chanH(m)}</span></div></div>`}).join('');
+ $('#fbox').innerHTML=h;
+ $$('[data-sg]').forEach(b=>b.onclick=()=>{const m=mGet(b.dataset.sg),k=b.dataset.k;let o={item:b.dataset.it||null};if(k=='poke')o={item:'poke',pk:(pokeFav(m)||{}).pk};if((k=='fav'&&m.id=='me')||k=='top'){const f=favOf(m);o={item:f.id,pk:f.pk}}sendGift(m,k,o)});
+ $$('[data-pa]').forEach(b=>b.onclick=()=>sendParty(mGet(b.dataset.pa),0));$$('[data-pr]').forEach(b=>b.onclick=()=>sendParty(mGet(b.dataset.pr),1))}
+function fedStat(){// dati DI ESEMPIO (seme fisso): nella versione vera si riempiono da soli
+ const r=rnd(4242),bin=(n,p)=>{let k=0;for(let i=0;i<n;i++)if(r()<p)k++;return k},pc=(a,b)=>b?Math.round(a/b*100):0,ctrlN=s=>Math.max(3,Math.round(s*LS.ctrl/(100-LS.ctrl)));
+ const P=[{n:'🥢 La tua poke ti aspetta',d:'regalo su misura dallo storico',s:72,u:46,a:69,c:8,b:38,m:'tornati entro 14 giorni'},
+  {n:'💤 Ci manchi · caffè offerto',d:'dopo 30 giorni senza visite',s:54,u:17,a:33,c:6,b:17,m:'tornati entro 14 giorni'},
+  {n:'📍 Premio pronto + tessera vicino al locale',d:'la tessera compare quando passano davanti',s:58,u:49,a:84,c:6,b:67,m:'premio usato entro 7 giorni'},
+  {n:'⭐ Clienti migliori · sorpresa',d:'Gold + piatto preferito · pochi clienti, numeri da prendere con cautela',s:12,u:11,a:92,c:3,b:67,m:'tornati entro 14 giorni'}].map(p=>({...p,e:p.a-p.b}));
+ const send=[46,41,36,29,21].map(v=>v+Math.round(r()*4-2)),use={'Colazione':31,'Pranzo':52,'Aperitivo':17};
+ const live=LOG.filter(e=>!e.undone),lc=k=>live.filter(e=>e.k==k).reduce((a,e)=>a+e.n,0);
+ const pv=p=>`<div class="pv"><div class="h"><b>${p.n}</b><span>${p.s} mandate · ${p.u} usate (${pc(p.u,p.s)}%)</span></div><div class="mt">${p.d} · ${p.m}</div>
+  <div class="r"><span class="k">con la promo</span><span class="tr"><span class="fl" style="width:${p.a}%;background:#b4532e" title="${p.a}% su ${p.s} clienti"></span></span><span class="v">${p.a}%</span></div>
+  <div class="r"><span class="k">confronto (${p.c})</span><span class="tr"><span class="fl" style="width:${p.b}%;background:#b9aea2" title="${p.b}% su ${p.c} clienti senza promo"></span></span><span class="v">${p.b}%</span></div>
+  <span class="eff ${p.e>=10?'':p.e>=4?'lo':'no'}">${p.e>0?'+':''}${p.e} punti · ${p.e>=10?'funziona':p.e>=4?'funziona poco':'non serve'}</span></div>`;
+ const bars=(o,max)=>Object.entries(o).map(([k,v])=>`<div class="bar"><span class="nm">${k}</span><span class="tr"><span class="fl" style="width:${v/max*100}%" title="${v}%"></span></span><span class="n">${v}%</span></div>`).join('');
+ const top=SM0.map(sampleM).sort((a,b)=>b.vis-a.vis);
+ $('#fbox').innerHTML=`<div class="note slim" style="margin:10px 0 0">📊 <b>Dati di esempio</b> per mostrare come appaiono, ultimi 90 giorni. Nella versione vera si riempiono da soli con i timbri e i regali.</div>
+ <div class="kpis" style="margin-top:10px">${[[186,'iscritti alla tessera · +23 nel mese'],['64%','consenso alle e-mail'],['71%','notifiche della tessera attive'],['63%','tornati negli ultimi 30 giorni']].map(([v,l])=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('')}</div>
+ <div class="card"><h3 style="margin-top:4px">Le promo funzionano davvero?</h3><p class="hint" style="margin:0 0 6px">A ${LS.ctrl==10?'1 cliente su 10':LS.ctrl+'% dei clienti'}, scelto a caso, la promo non viene mandata. Se chi la riceve torna di più, la promo funziona; se tornano uguale, sarebbero tornati comunque.</p>
+  <div class="lgd"><span><i style="background:#b4532e"></i>con la promo</span><span><i style="background:#b9aea2"></i>gruppo di confronto, senza promo</span></div>${P.map(pv).join('')}</div>
+ <div class="two"><div class="card"><h3 style="margin-top:4px">Quando mandarle</h3><p class="hint" style="margin:0 0 4px">Quante promo vengono usate, secondo il giorno in cui partono</p>${bars({'Lunedì':send[0],'Martedì':send[1],'Mercoledì':send[2],'Giovedì':send[3],'Venerdì':send[4]},60)}</div>
+  <div class="card"><h3 style="margin-top:4px">Quando le usano</h3><p class="hint" style="margin:0 0 4px">Momento della giornata in cui arrivano con il premio o il regalo</p>${bars(use,60)}<p class="hint" style="margin:10px 0 0">💡 Le promo partite a inizio settimana funzionano di più, e si usano soprattutto a pranzo: conviene mandarle il lunedì mattina.</p></div></div>
+ <div class="card"><h3 style="margin-top:4px">Compleanni</h3><div class="kpis">${[[21,'regali di compleanno mandati'],['17 · 81%','usati'],['3,6','persone al tavolo in media'],['CHF 112','conto medio del tavolo'],['19 → 4','inviti alla festa → feste prenotate'],["CHF 3'860",'incasso delle feste']].map(([v,l])=>`<div class="kpi"><div class="v" style="font-size:24px">${v}</div><div class="l">${l}</div></div>`).join('')}</div></div>
+ <div class="card"><h3 style="margin-top:4px">Timbri e premi</h3><div class="kpis">${[["1'412",'timbri caffè'],[486,'timbri piatto del giorno'],[118,'premi usati (☕ 97 · 🍽️ 21)'],['CHF 521','valore dei premi regalati'],['≈ 9%','costo sul prezzo di caffè e piatti del giorno']].map(([v,l])=>`<div class="kpi"><div class="v" style="font-size:24px">${v}</div><div class="l">${l}</div></div>`).join('')}</div></div>
+ <div class="card"><h3 style="margin-top:4px">Clienti migliori · solo per voi</h3><table class="tops"><tr><th>Cliente</th><th>Preferito</th><th style="text-align:right">Visite</th><th style="text-align:right">Speso</th></tr>${top.slice(0,5).map(m=>{const f=favOf(m);return`<tr><td>${m.nome}${m.gold?' ⭐':''}</td><td>${itemName(f.id,f.pk,1)}</td><td class="n">${m.vis}</td><td class="n">CHF ${m.spent.toLocaleString('de-CH')}</td></tr>`}).join('')}</table></div>
+ <div class="card"><h3 style="margin-top:4px">Da questa demo (dati veri)</h3><p style="font-size:15px;line-height:1.5">☕ ${lc('caf')} timbri caffè · 🍽️ ${lc('pdg')} timbri piatto del giorno · 🎁 ${live.filter(e=>e.k=='usa').length} premi e regali usati · ✉️ ${live.filter(e=>e.k=='regalo'||e.k=='msg').length} regali e messaggi mandati</p></div>
+ <p class="hint" style="margin-top:10px">Con pochi clienti i numeri ballano: contano le tendenze di più mesi, non la singola settimana.</p>`}
+function fedRegole(){const tg=(id,on)=>`<button class="tg ${on?'on':''}" id="${id}" aria-label="${id}"></button>`,f=(l,s,i)=>`<div class="set"><div>${l}<small>${s}</small></div>${i}</div>`;
+ $('#fbox').innerHTML=`<div class="card" style="margin-top:12px">
+ ${f('☕ Caffè: ogni quanti, uno offerto',`costa al bar circa il ${(100/(+LS.caf+1)).toFixed(1).replace('.',',')}% del prezzo dei caffè`,`<input type="number" id="r_caf" min="5" max="20" value="${LS.caf}">`)}
+ ${f('🍽️ Piatto del giorno','ogni 5 il 6° a metà prezzo costa circa l\'8,3% e premia prima; ogni 10 l\'11° offerto costa circa il 9,1%',`<select id="r_pdg"><option value="5h" ${LS.pdgMode=='5h'?'selected':''}>ogni 5 → il 6° a metà</option><option value="10f" ${LS.pdgMode=='10f'?'selected':''}>ogni 10 → l'11° offerto</option></select>`)}
+ ${f('🎁 Timbro di benvenuto','una tessera già iniziata si completa più spesso',tg('r_wel',LS.welcome))}
+ ${f('🎂 Regalo di compleanno valido','giorni prima e dopo il compleanno (nel weekend siete chiusi)',`<input type="number" id="r_bdw" min="1" max="21" value="${LS.bdWin}">`)}
+ ${f('🎂 Sconto agli amici al tavolo','% su tutto il conto, una volta all\'anno',`<input type="number" id="r_bdo" min="0" max="30" value="${LS.bdOff}">`)}
+ ${f('🎉 Invito alla festa','settimane prima del compleanno, più un promemoria una settimana prima',`<input type="number" id="r_pw" min="2" max="8" value="${LS.partyW}">`)}
+ ${f('📍 Tessera vicino al locale','compare solo quando c\'è un premio o un regalo pronto; spento = mai',tg('r_geo',LS.geo))}
+ ${f('🧪 Gruppo di confronto','% di clienti, scelti a caso, che non ricevono la promo',`<input type="number" id="r_ctl" min="0" max="30" value="${LS.ctrl}">`)}
+ ${f('🛡️ Massimo timbri al giorno dal banco','per tessera: ferma gli errori e i furbi',`<input type="number" id="r_max" min="1" max="20" value="${LS.maxDay}">`)}
+ ${f('🔎 Ricerca per nome al banco','per chi ha dimenticato il telefono',tg('r_nam',LS.byName))}
+ <button class="send" id="r_save" style="margin-top:14px">Salva le regole</button><button class="ghost" id="r_def">Torna ai valori di esempio</button><button class="ghost" id="r_rst" style="color:var(--brick)">Azzera la demo della tessera (timbri, regali, notifiche)</button></div>
+ <p class="hint" style="margin-top:10px">Tutti i numeri sono esempi: li decide lo Spuntino.</p>`;
+ $$('#fbox .tg').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+ const num=(id,a,b)=>Math.min(b,Math.max(a,Math.round(+$(id).value||0)));
+ $('#r_save').onclick=()=>{LS={caf:num('#r_caf',5,20),pdgMode:$('#r_pdg').value,welcome:$('#r_wel').classList.contains('on')?1:0,bdWin:num('#r_bdw',1,21),bdOff:num('#r_bdo',0,30),partyW:num('#r_pw',2,8),geo:$('#r_geo').classList.contains('on')?1:0,ctrl:num('#r_ctl',0,30),maxDay:num('#r_max',1,20),byName:$('#r_nam').classList.contains('on')?1:0};
+  sv('sp2_loyset',LS);renderClient();renderFed();toast('Regole salvate')};
+ $('#r_def').onclick=()=>{LS={...LS0};sv('sp2_loyset',LS);renderClient();renderFed();toast('Valori di esempio ripristinati')};
+ $('#r_rst').onclick=()=>{MST={};LOG=[];NOTES=[];BCARD={};['sp2_mem','sp2_loylog','sp2_notes','sp2_bcard','sp2_acct'].forEach(k=>sv(k,k=='sp2_mem'||k=='sp2_bcard'?{}:k=='sp2_acct'?null:[]));
+  if(user){user=mNew({id:'me',nome:user.nome,tel:user.tel,mail:user.mail,bd:user.bd,cons:user.cons});sv('sp2_user',user)}scanId=null;renderClient();renderFed();toast('Demo della tessera azzerata')}}
+
+const giftLoc=d=>!d.startsWith('🎁')?d:d.replace(/^🎁 (premio tessera|regalo di compleanno|regalo tessera)/,(_,k)=>tr(k=='premio tessera'?['🎁 premio della tessera','🎁 card reward','🎁 Kartenprämie']:k=='regalo di compleanno'?['🎁 regalo di compleanno','🎁 birthday gift','🎁 Geburtstagsgeschenk']:['🎁 regalo della tessera','🎁 card gift','🎁 Kartengeschenk']));
+
 renderAll();
 </script></body></html>
