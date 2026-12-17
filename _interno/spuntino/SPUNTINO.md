@@ -506,3 +506,10 @@ Scheda **🎟️ Fedeltà** nuova + tessera nel lato Cliente (`demo-ordini/index
 - Clienti di esempio: Giulia (compleanno tra 4 giorni, 7/10), Marco (9/10, poke salmone fresco/avocado/mango), Sara (caffè offerto pronto), Luca (4/5 PDG), Elena (34 giorni senza visite), Davide (58 visite, top). Date relative a oggi.
 - `bozza-eventi.html?festa=compleanno#festa` apre il modulo festa con "Compleanno" già scelto (link dall'invito nella tessera).
 - Per la versione vera: tessere Apple/Google Wallet (account sviluppatore Apple o piattaforma esterna), notifiche via aggiornamento della tessera (iPhone) e messaggi Google (max 3/24h).
+
+## 17. Guida, pagamento dal QR, mancia, recensione (17.12.2026)
+- Jacopo: la demo era troppo confusa da spiegare al proprietario → pulsante **❓ Guida** in alto (la demo in breve: 5 parti + "prova tutto in 2 minuti") e in cima a ogni scheda un riquadro **ℹ️ Come funziona** (cosa vede, passi numerati, "perché serve al locale"; si chiude e resta chiuso). Lato cliente: "ℹ️ Come funziona" nella barra demo.
+- **Pagare dal QR** ("Conto del tavolo" → "Paga dal telefono"): prima "Vuoi lasciare una mancia oggi?" 5/10/15%/No grazie (stile McDonald's, solo la domanda), poi TWINT o carta (simulato). Il conto si chiude, i timbri vanno alla tessera; le mance compaiono in "Fine servizio" (mance dal QR, per il personale). La cucina tiene il ticket anche se il cliente ha già pagato.
+- **Recensione Google**: dopo il primo pagamento dal QR "Ti è piaciuto?"; "Più tardi" → richiesta di nuovo dopo 3 pagamenti, al massimo 2 promemoria; "L'ho già lasciata" ferma tutto. Si chiede a tutti allo stesso modo e senza regali in cambio (regole Google: niente filtri sui soli contenti, niente incentivi). Link demo = ricerca Google Maps; versione vera = link diretto "scrivi recensione" della scheda.
+- Pulsante **🎟️** sempre visibile in alto sul telefono del cliente (apre tessera/iscrizione).
+- **Da fare dopo (chiesto da Jacopo):** grafica vera della tessera fedeltà del cliente.

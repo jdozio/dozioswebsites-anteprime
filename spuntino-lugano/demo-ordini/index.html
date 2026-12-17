@@ -327,14 +327,25 @@ body.cl-on{background:#0b0907}body.cl-on .toast{top:140px}
 .lgd{display:flex;gap:16px;font-size:12.5px;color:#5d544b;margin:4px 0 2px;flex-wrap:wrap}.lgd i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .set{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eee5d8;font-size:15px}.set div{flex:1;line-height:1.35}.set small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}.set input[type=number]{width:78px;flex:none;text-align:center}.set select{width:auto;flex:none;max-width:52%}
 .tops{width:100%;border-collapse:collapse;font-size:14px}.tops td,.tops th{padding:8px 6px;border-bottom:1px solid #f0e9df;text-align:left}.tops th{font-size:12px;color:var(--mute);font-weight:600}.tops td.n{text-align:right;font-weight:600;white-space:nowrap}
+/* guida e pagamento dal QR */
+.guide{background:#fff;border:1.5px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:14.5px;line-height:1.45}
+.guide summary{cursor:pointer;font-size:15px;list-style:none}.guide summary::-webkit-details-marker{display:none}.guide summary:after{content:'▾';float:right;color:var(--mute)}.guide:not([open]) summary:after{content:'▸'}
+.guide p{margin:8px 0 0;color:#4a423b}.guide ol{margin:8px 0 0;padding-left:22px}.guide li{margin:5px 0}.guide .why{background:#f6f1e9;border-radius:10px;padding:8px 10px}
+.gbtn{position:absolute;right:14px;top:8px;background:var(--gold);color:var(--ink);font:600 12px/1 'Josefin Sans';letter-spacing:.1em;text-transform:uppercase;padding:7px 11px;border-radius:99px}
+.gi2{background:none;border:1px solid var(--gold)!important;color:var(--gold)!important;margin-right:6px}
+.gov{display:grid;gap:8px;margin-top:12px}.gov button{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px}.gov span{font-size:24px}.gov div{flex:1;line-height:1.3}.gov small{display:block;color:var(--mute);font-size:13px;margin-top:2px}.gov i{color:var(--brick);font-style:normal;font-weight:700}
+.gtry{padding-left:22px;font-size:14.5px;line-height:1.45}.gtry li{margin:6px 0}
+.qcard{margin-left:auto;margin-right:10px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(216,166,76,.6);background:rgba(216,166,76,.12);font-size:18px}
+.tips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 4px}.tips button{padding:14px 4px;border-radius:14px;background:#fff;border:1.5px solid var(--line);font-weight:600;font-size:17px;line-height:1.2}.tips button small{display:block;font-weight:400;font-size:12px;color:var(--mute);margin-top:3px}.tips button.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}.tips button.on small{color:#cfc4b6}.tips button:last-child{font-size:13px}
+.rev{margin-top:14px;padding:16px;border-radius:16px;background:#fff;border:1.5px solid var(--line);text-align:center}.rev b{font:400 24px/1.1 Fraunces;font-weight:400}.rev p{color:#5d544b;font-size:14.5px;line-height:1.45;margin:8px 0 12px}.rvb{display:flex;gap:8px;margin-top:8px}.rvb button{flex:1;padding:11px;border-radius:12px;background:#f3ebdf;font-size:14px}
 </style><script>if('scrollRestoration' in history)history.scrollRestoration='manual';window.addEventListener('load',()=>window.scrollTo(0,0));</script>
 </head><body>
-<header class="top"><h1>Spuntino 2.0<small>demo ordini · v2</small></h1>
+<header class="top"><button class="gbtn" id="gOpen">❓ Guida</button><h1>Spuntino 2.0<small>demo ordini · v2</small></h1>
 <nav class="tabs"><button data-v="cliente" class="on">📱 Cliente</button><button data-v="cameriere">🧾 Cameriere<span class="badge" id="wbg" hidden>0</span></button><button data-v="bar">🍹 Bar<span class="badge" id="bbg" hidden>0</span></button><button data-v="cucina">🍳 Cucina<span class="badge" id="nb" hidden>0</span></button><button data-v="fed">🎟️ Fedeltà</button><button data-v="stat">📊 Statistiche</button></nav></header>
 
 <section class="view on" id="v-cliente">
  <div class="cdemo" id="cdemo"></div>
- <div class="qtop" id="qtop"><img src="../img/wordmark-light.png" alt="Spuntino 2.0"><div class="lang" id="lang"><button data-l="0" class="on">IT</button><button data-l="1">EN</button><button data-l="2">DE</button></div></div>
+ <div class="qtop" id="qtop"><img src="../img/wordmark-light.png" alt="Spuntino 2.0"><button class="qcard" id="qcard" aria-label="Tessera">🎟️</button><div class="lang" id="lang"><button data-l="0" class="on">IT</button><button data-l="1">EN</button><button data-l="2">DE</button></div></div>
  <section class="qhero" id="qhero">
   <div class="bg"><img src="../img/murale-tavola.webp" alt=""></div>
   <div class="paint" aria-hidden="true"><img class="stroke" src="../img/cerchio.png" alt=""><img class="word" src="../img/logo.png" alt=""></div>
@@ -356,7 +367,7 @@ body.cl-on{background:#0b0907}body.cl-on .toast{top:140px}
 </section>
 
 <section class="view" id="v-cameriere">
- <div class="note">Il cameriere usa <b>il suo telefono</b>. In alto <b>Da portare</b> (suona e vibra quando la cucina segna Pronto). Sceglie il tavolo, tocca i prodotti per categoria (bordo giallo = va al bar) e tocca <b>Invia ordine</b>: sotto vede dove va ogni cosa. In fondo, <b>Conti aperti</b>: apri un tavolo e incassi con POS (carta/TWINT) o contanti, anche diviso.</div>
+ <div id="g-cameriere"></div>
  <div id="bring"></div>
  <h3>Nuovo ordine · tavolo</h3><div class="tables" id="tables"></div>
  <h3>Tocca per aggiungere</h3><div class="numadd"><input id="numIn" inputmode="numeric" placeholder="N° del piatto, es. 18" aria-label="numero del piatto"><button id="numGo">Aggiungi</button></div><div class="wcats" id="wcats"></div><div class="quick" id="quick"></div>
@@ -367,11 +378,13 @@ body.cl-on{background:#0b0907}body.cl-on .toast{top:140px}
 </section>
 
 <section class="view" id="v-bar">
+ <div id="g-bar"></div>
  <div id="barSw"></div>
  <div class="grid" id="barT"></div>
 </section>
 
 <section class="view" id="v-cucina">
+ <div id="g-cucina"></div>
  <div class="kbar" id="svcBar"></div><div id="kcBox"></div><div id="svcSum"></div>
  <p class="hint">In cucina arrivano solo i piatti. Caffè e bibite vanno al bar (o al cameriere).</p>
  <div class="grid" id="tickets"></div>
@@ -382,7 +395,7 @@ body.cl-on{background:#0b0907}body.cl-on .toast{top:140px}
 <section class="view" id="v-fed"></section>
 
 <section class="view" id="v-stat">
- <div class="note"><b>Dati di esempio</b> per mostrare come appaiono le statistiche: nella versione vera si riempiono da sole con gli ordini e i pagamenti reali.</div>
+ <div id="g-stat"></div>
  <div class="seg" id="per"><button data-p="7">Settimana</button><button data-p="30" class="on">Mese</button><button data-p="365">Anno</button></div>
  <div class="kpis" id="kpis"></div>
  <div class="two"><div class="card"><h3 style="margin-top:4px">Più venduti</h3><div id="top"></div></div>
@@ -538,8 +551,9 @@ const ORD=['Il tuo ordine','Your order','Deine Bestellung'],SEE=['Vedi l\'ordine
 const SEAL={pra:['Pausa<br>pranzo','da noi'],mat:['Fatti<br>in casa','ogni mattina'],ape:['Dalle<br>17','in terrazza']};
 function renderTop(){
  $$('#lang button').forEach(b=>{b.classList.toggle('on',+b.dataset.l==LI);b.onclick=()=>{LI=+b.dataset.l;document.documentElement.lang=['it','en','de'][LI];renderClient()}});
- $('#cdemo').innerHTML=`<b>Demo</b> simula l'ora:`+Object.entries(MOM).map(([k,m])=>`<button data-mo="${k}" class="${k==clock?'on':''}">${m.ic} ${it(m.n)}</button>`).join('')+`<span class="i">È il telefono del cliente dopo il QR: il menu si apre da solo sul momento giusto. ${svc.kc?'<b style="letter-spacing:0;text-transform:none;font-size:12px">Cucina chiusa</b> (dalla scheda Cucina): a pranzo si apre l\'aperitivo.':'Prova anche a chiudere la cucina prima dalla scheda Cucina.'} Prezzi veri dalla carta; quelli "esempio" sono da confermare. <b style="letter-spacing:0;text-transform:none;font-size:12px">Nuovo:</b> la tessera fedeltà, poco più in basso.</span>`;
- $$('#cdemo button').forEach(b=>b.onclick=()=>{clock=b.dataset.mo;mom=autoMom();curCat=null;renderClient();window.scrollTo({top:0,behavior:'smooth'})});
+ $('#cdemo').innerHTML=`<b>Demo</b> simula l'ora:`+Object.entries(MOM).map(([k,m])=>`<button data-mo="${k}" class="${k==clock?'on':''}">${m.ic} ${it(m.n)}</button>`).join('')+`<span class="i"><button class="gi2" id="gCl">ℹ️ Come funziona</button>${svc.kc?'<b style="letter-spacing:0;text-transform:none;font-size:12px">Cucina chiusa</b>: a pranzo si apre l\'aperitivo.':'Tocca un momento per simulare l\'ora.'}</span>`;
+ $('#gCl').onclick=()=>{openSheet(guideBox('cliente').replace('<details','<details open'));$('#sh').insertAdjacentHTML('beforeend','<button class="ghost" onclick="closeSheet()">OK</button>')};
+ $$('#cdemo button:not(#gCl)').forEach(b=>b.onclick=()=>{clock=b.dataset.mo;mom=autoMom();curCat=null;renderClient();window.scrollTo({top:0,behavior:'smooth'})});
  $('#qwhere').innerHTML=mode=='tavolo'?`${t('tavolo')} <select id="tavS" aria-label="${t('tavolo')}">${Array.from({length:12},(_,i)=>`<option value="${i+1}" ${form.tav==i+1?'selected':''}>${i+1}</option>`).join('')}</select>`:tr(TAKE);
  if($('#tavS'))$('#tavS').onchange=e=>{form.tav=+e.target.value;renderClient()};
  $('#qh1').innerHTML=tr(H1[mom]);$('#qlead').textContent=tr(LEAD[mode]);$('#cueT').textContent=tr(CUE);
@@ -702,7 +716,7 @@ function renderStatus(){const o=orders.find(x=>x.id==myOrder&&!x.paid);if(!o){$(
 }
 function renderBillC(){if(mode!='tavolo'){$('#billC').innerHTML='';return}const b=bill('Tavolo '+form.tav);
  $('#billC').innerHTML=b.tot>0?`<button class="billbtn" id="bcB"><span>${t('billT').replace('🧾 ','')} ${form.tav}</span><b>${chf(b.rest)}</b></button>`:'';
- if($('#bcB'))$('#bcB').onclick=()=>{openSheet(`<div class="ebr ebr-d">${t('tavolo')} ${form.tav}</div><h2 style="margin-top:8px">${t('billT').replace('🧾 ','')}</h2><p class="sub">${t('payT')}</p>`+b.units.map(u=>`<div class="bl ${u.pd?'pd':''}"><span class="n">${ITEMS[u.l.id]?tr(ITEMS[u.l.id].n):u.l.name}</span><span>${pr(linePrice(u.l))}</span></div>`).join('')+(b.paid?`<div class="bl"><span class="n">${t('paid')}</span><span>− ${pr(b.paid)}</span></div>`:'')+`<div class="bigtot"><span>${t('total')}</span><b>${chf(b.rest)}</b></div><p class="hint">Più avanti: pagare da qui con TWINT o carta, anche solo la propria parte.</p><button class="ghost" id="bx">OK</button>`);$('#bx').onclick=closeSheet}}
+ if($('#bcB'))$('#bcB').onclick=()=>{openSheet(`<div class="ebr ebr-d">${t('tavolo')} ${form.tav}</div><h2 style="margin-top:8px">${t('billT').replace('🧾 ','')}</h2><p class="sub">${t('payT')}</p>`+b.units.map(u=>`<div class="bl ${u.pd?'pd':''}"><span class="n">${ITEMS[u.l.id]?tr(ITEMS[u.l.id].n):u.l.name}</span><span>${pr(linePrice(u.l))}</span></div>`).join('')+(b.paid?`<div class="bl"><span class="n">${t('paid')}</span><span>− ${pr(b.paid)}</span></div>`:'')+`<div class="bigtot"><span>${t('total')}</span><b>${chf(b.rest)}</b></div><button class="send" id="bpay" style="margin-top:10px">${tr(PT.pay)} →</button><button class="ghost" id="bx">OK</button>`);$('#bx').onclick=closeSheet;$('#bpay').onclick=()=>payQR('Tavolo '+form.tav)}}
 function renderClient(){if(!mom)mom=autoMom();renderTop();renderHero();renderAcct();renderStatus();renderBillC();renderMine();renderMenu();renderCart()}
 addEventListener('scroll',()=>{const q=$('#qtop');if(q)q.classList.toggle('sc',scrollY>40)},{passive:true});
 // ===================== POKE VISIVO (SVG) =====================
@@ -879,13 +893,13 @@ function renderSvc(){const now=()=>new Date().toTimeString().slice(0,5);
  if($('#kcOpen'))$('#kcOpen').onclick=()=>{svc.kc=false;sv('sp2_svc',svc);mom=autoMom();renderAll();toast('Cucina riaperta')};
  if($('#snd'))$('#snd').onclick=()=>{sound();renderSvc()};
  if($('#go'))$('#go').onclick=()=>{sound();svc={on:true,since:now(),kc:false};sv('sp2_svc',svc);mom=autoMom();$('#svcSum').innerHTML='';renderAll();toast('Servizio iniziato: ordini aperti')};
- if($('#stop'))$('#stop').onclick=()=>{const pos=pays.filter(p=>p.m=='pos').reduce((s,p)=>s+p.amt,0),cash=pays.filter(p=>p.m=='cash').reduce((s,p)=>s+p.amt,0),open=[...new Set(orders.filter(o=>!o.paid).map(billKey))];
+ if($('#stop'))$('#stop').onclick=()=>{const pos=pays.filter(p=>p.m=='pos'||p.m=='qr').reduce((s,p)=>s+p.amt,0),tips=pays.reduce((s,p)=>s+(p.tip||0),0),cash=pays.filter(p=>p.m=='cash').reduce((s,p)=>s+p.amt,0),open=[...new Set(orders.filter(o=>!o.paid).map(billKey))];
   svc={on:false,since:svc.since,end:now()};sv('sp2_svc',svc);
-  $('#svcSum').innerHTML=`<div class="card" style="margin-bottom:12px"><b>Chiusura servizio ${svc.since}–${svc.end}</b><div class="kpis" style="margin-top:10px"><div class="kpi"><div class="v">${chf(pos+cash)}</div><div class="l">incassato</div></div><div class="kpi"><div class="v">${chf(pos)}</div><div class="l">carta / TWINT (deve tornare col POS)</div></div><div class="kpi"><div class="v">${chf(cash)}</div><div class="l">contanti: tanti devono esserci nel cassetto</div></div></div><p class="hint" style="margin:10px 0 0">${open.length?'⚠️ Conti ancora aperti: '+open.map(k=>k.startsWith('tk:')?'takeaway':k).join(', ')+'. ':''}Gli ordini dal QR restano chiusi fino al prossimo servizio.</p></div>`;
+  $('#svcSum').innerHTML=`<div class="card" style="margin-bottom:12px"><b>Chiusura servizio ${svc.since}–${svc.end}</b><div class="kpis" style="margin-top:10px"><div class="kpi"><div class="v">${chf(pos+cash)}</div><div class="l">incassato</div></div><div class="kpi"><div class="v">${chf(pos)}</div><div class="l">carta / TWINT (POS e QR)</div></div><div class="kpi"><div class="v">${chf(cash)}</div><div class="l">contanti: tanti devono esserci nel cassetto</div></div><div class="kpi"><div class="v">${chf(tips)}</div><div class="l">mance dal QR, per il personale</div></div></div><p class="hint" style="margin:10px 0 0">${open.length?'⚠️ Conti ancora aperti: '+open.map(k=>k.startsWith('tk:')?'takeaway':k).join(', ')+'. ':''}Gli ordini dal QR restano chiusi fino al prossimo servizio.</p></div>`;
   renderAll();toast('Servizio chiuso')};
 }
 function renderKitchen(){renderSvc();renderOuts();
- const act=orders.filter(o=>o.st&&!o.paid&&(o.st!='ready'||!o.served)).slice(0,24),nw=orders.filter(o=>o.st=='new').length;
+ const act=orders.filter(o=>o.st&&(o.st!='ready'||!o.served))   // anche se il cliente ha già pagato dal QR.slice(0,24),nw=orders.filter(o=>o.st=='new').length;
  $('#nb').hidden=!nw;$('#nb').textContent=nw;
  $('#tickets').innerHTML=act.length?act.map(o=>`<div class="tk ${o.st}"><div class="h"><span class="w">${o.t}</span><span class="o">${o.at} · ${o.via}</span></div>${o.mod?'<span class="mod">MODIFICATO</span>':''}<ul>${food(o).map(l=>`<li>${NUM[l.id]?'<span class="wn">'+NUM[l.id]+'</span> ':''}${l.q}× ${short(l.name)}${lineDesc(l).map(d=>'<small>'+d+'</small>').join('')}</li>`).join('')}</ul><div class="who">${o.nome}</div>${o.st=='new'?`<button class="b-acc" data-acc="${o.id}">Accetto</button>`:o.st=='acc'?`<button class="b-rdy" data-rdy="${o.id}">Pronto ✓</button>`:'<div class="who">✓ Pronto · in attesa del cameriere</div>'}</div>`).join(''):'<div class="empty">Nessun piatto da preparare. Invia un ordine dalla scheda Cliente o Cameriere.</div>';
  $$('[data-acc]').forEach(b=>b.onclick=()=>setSt(b.dataset.acc,'acc'));$$('[data-rdy]').forEach(b=>b.onclick=()=>setSt(b.dataset.rdy,'ready'));
@@ -1208,10 +1222,10 @@ function logRow(e){const w=e.k=='caf'?'☕ +'+e.n:e.k=='pdg'?'🍽️ +'+e.n:e.k
  return`<div class="${e.undone?'u':''}"><span class="t">${e.d==TODAY()?e.at:fmtISO(e.d,1)}</span><span>${e.who} · ${w} <small>· ${e.src}${e.undone?' · annullato':''}</small></span></div>`}
 function renderFed(){const v=$('#v-fed');if(!v)return;allM().forEach(ensureBday);
  const tabs=[['banco','🎟️ Banco'],['regali','🎁 Regali'],['stat','📊 Statistiche'],['regole','⚙️ Regole']];
- v.innerHTML=`<div class="note"><b>Tessera fedeltà.</b> Giulia, Marco, Sara, Luca, Elena e Davide sono <b>clienti di esempio</b>. Il telefono della scheda Cliente è un cliente vero di questa demo: crea lì la tessera e prova. I valori sono esempi, li decide lo Spuntino.</div>
+ v.innerHTML=guideBox('fed_'+fedTab)+`<p class="hint" style="margin:-4px 0 10px">Giulia, Marco, Sara, Luca, Elena e Davide sono clienti di esempio; il telefono della scheda Cliente è un cliente vero di questa demo.</p>
  <div class="seg" id="fseg">${tabs.map(([k,n])=>`<button data-ft="${k}" class="${fedTab==k?'on':''}">${n}</button>`).join('')}</div><div id="fbox"></div>`;
  $$('#fseg button').forEach(b=>b.onclick=()=>{fedTab=b.dataset.ft;renderFed()});
- ({banco:fedBanco,regali:fedRegali,stat:fedStat,regole:fedRegole})[fedTab]()}
+ ({banco:fedBanco,regali:fedRegali,stat:fedStat,regole:fedRegole})[fedTab]();bindGuides(v)}
 function fedBanco(){const ms=allM(),m=scanId?mGet(scanId):null;
  $('#fbox').innerHTML=`<p class="hint" style="margin:8px 0 12px;font-size:14px">Il tablet sta sul banco con la fotocamera accesa. Il cliente avvicina la tessera, qui compare chi è e il barista tocca cosa ha preso. <b style="color:var(--ink)">Senza quel tocco non arriva nessun timbro.</b> Gli ordini col QR e i conti incassati dal cameriere danno i timbri da soli.</p>
  <div class="fgrid"><div><div class="cam ${m?'got':''}"><b></b><i></i><span>${m?'✓ '+m.nome:'Avvicina la tessera al tablet'}</span></div>
@@ -1328,5 +1342,58 @@ function fedRegole(){const tg=(id,on)=>`<button class="tg ${on?'on':''}" id="${i
 
 const giftLoc=d=>!d.startsWith('🎁')?d:d.replace(/^🎁 (premio tessera|regalo di compleanno|regalo tessera)/,(_,k)=>tr(k=='premio tessera'?['🎁 premio della tessera','🎁 card reward','🎁 Kartenprämie']:k=='regalo di compleanno'?['🎁 regalo di compleanno','🎁 birthday gift','🎁 Geburtstagsgeschenk']:['🎁 regalo della tessera','🎁 card gift','🎁 Kartengeschenk']));
 
+// ===================== GUIDA (come funziona, per spiegarlo al proprietario) =====================
+const GUIDE={
+ cliente:{t:'Il telefono del cliente',w:'Il cliente inquadra il QR sul tavolo: si apre il menu del momento giusto. Ordina e paga dal telefono, senza aspettare.',s:['Scegli dal menu e tocca <b>+</b> (prova anche "Crea il tuo poke")','Tocca <b>Vedi l\'ordine</b> e invia: i piatti vanno in cucina, le bibite al bar','Tocca <b>Conto del tavolo</b> e paga: prima chiede la mancia, poi una recensione','In alto <b>🎟️</b>: la tessera fedeltà. I timbri arrivano da soli quando il conto è pagato'],p:'Meno attese per il cliente, nessun errore nelle comande, il personale non corre al tavolo per ordini e conto.'},
+ cameriere:{t:'Il telefono del cameriere',w:'Il cameriere usa il suo telefono: prende gli ordini al tavolo, sa cosa portare e incassa.',s:['In alto <b>Da portare</b>: suona quando la cucina segna Pronto o le bibite sono pronte','Scegli il tavolo, tocca i prodotti (o scrivi il numero del piatto) e <b>Invia ordine</b>: i piatti vanno in cucina, le bibite al bar','In fondo <b>Conti aperti</b>: incassa con POS o contanti, anche diviso, e scansiona la tessera fedeltà del cliente'],p:'Niente foglietti e niente giri in cucina: ogni comanda arriva giusta e il conto del tavolo è sempre aggiornato.'},
+ bar:{t:'Il bancone',w:'Se al bancone c\'è un barista, qui arrivano caffè e bibite di tutti gli ordini, dal QR e dal cameriere.',s:['Accendi <b>Al bancone c\'è un barista</b>','Prepara le bibite e tocca <b>Pronte</b>','Il cameriere le vede in <b>Da portare</b> e le porta al tavolo'],p:'Il barista sa sempre cosa preparare, anche nei momenti di punta.'},
+ cucina:{t:'Lo schermo della cucina',w:'Un tablet in cucina mostra solo i piatti da preparare, con il numero del piatto e le modifiche.',s:['<b>Inizia servizio</b> e attiva il suono','Sui nuovi ordini tocca <b>Accetto</b>, poi <b>Pronto</b>: il cameriere viene avvisato','Se un piatto o un ingrediente finisce, segnalo: sparisce dal QR oppure si propone un sostituto','Se chiudete prima, <b>Chiudi la cucina</b>: il QR passa da solo all\'aperitivo'],p:'La cucina lavora con comande chiare e il QR non vende mai piatti finiti.'},
+ stat:{t:'Le statistiche',w:'Cosa si vende, quando arriva la gente, come paga. Qui sono dati di esempio; nella versione vera si riempiono da soli.',s:['Scegli settimana, mese o anno','Guarda i più venduti, gli orari di punta e i giorni','Guarda i poke composti più amati: il preferito può diventare un piatto del menu'],p:'Decidere menu, personale e orari con i numeri, non a sensazione.'},
+ fed_banco:{t:'Tessera fedeltà · il banco',w:'Un tablet sul banco legge la tessera che il cliente ha nel Wallet del telefono.',s:['Il cliente avvicina la tessera al tablet (qui: tocca un nome per simularlo)','Compare il cliente: tocca <b>☕ +1</b> o <b>🍽️ +1</b>. Senza il tocco del barista non arriva nessun timbro','Se ha un premio o un regalo pronto, tocca <b>Usa</b> e non lo batti sul POS'],p:'I clienti tornano più spesso, e i timbri non si possono imbrogliare: arrivano solo con un pagamento o con il vostro tocco.'},
+ fed_regali:{t:'Tessera fedeltà · i regali',w:'Il sistema guarda cosa ordina ogni cliente e propone il regalo giusto. Voi decidete se mandarlo.',s:['<b>Regali su misura</b>: per esempio "la tua poke ti aspetta"','<b>Compleanni</b>: invito alla festa, promemoria e piatto preferito in regalo, in automatico','<b>Ci manchi</b>: un caffè a chi non viene da 30 giorni','<b>Clienti migliori</b>: un grazie in privato, la tessera diventa Gold'],p:'Messaggi personali che fanno tornare la gente, mandati solo a chi ha dato il consenso.'},
+ fed_stat:{t:'Tessera fedeltà · i risultati',w:'Per ogni promo: quante sono partite, quante sono state usate e se la gente torna davvero. Dati di esempio.',s:['A 1 cliente su 10, a caso, la promo non viene mandata: è il gruppo di confronto','Se chi riceve la promo torna di più, la promo funziona','Si vede anche il giorno migliore per mandarle'],p:'Si tengono le promo che portano clienti e si tolgono quelle che costano e basta.'},
+ fed_regole:{t:'Tessera fedeltà · le regole',w:'Lo Spuntino decide tutto: quanti timbri, quali regali, quanto sconto. I numeri qui sono esempi.',s:['Cambia i valori','Tocca <b>Salva le regole</b>: la tessera dei clienti si aggiorna subito'],p:'Nessuna regola fissa: si adatta al vostro locale.'}};
+const guideBox=k=>{const g=GUIDE[k];return`<details class="guide" ${ld('sp2_gx',{})[k]?'':'open'} data-g="${k}"><summary>ℹ️ Come funziona · <b>${g.t}</b></summary><p>${g.w}</p><ol>${g.s.map(x=>`<li>${x}</li>`).join('')}</ol><p class="why"><b>Perché serve al locale:</b> ${g.p}</p></details>`};
+function bindGuides(root){(root||document).querySelectorAll('details.guide').forEach(d=>d.ontoggle=()=>{const x=ld('sp2_gx',{});x[d.dataset.g]=!d.open;sv('sp2_gx',x)})}
+function goTab(v){const b=$(`.tabs button[data-v="${v}"]`);if(b)b.click()}
+function openGuide(){const P=[['cliente','📱','Ordini dal QR','Il cliente ordina e paga dal telefono, con mancia e recensione.'],['cameriere','🧾','Cameriere','Prende gli ordini, sa cosa portare, incassa anche diviso.'],['cucina','🍳','Cucina e bar','Comande chiare su un tablet; i piatti finiti spariscono dal QR.'],['fed','🎟️','Tessera fedeltà','Timbri, regali su misura e compleanni: i clienti tornano.'],['stat','📊','Statistiche','Cosa si vende e quando, per decidere con i numeri.']];
+ openSheet(`<div class="ebr ebr-d">Guida</div><h2 style="margin-top:8px">La demo <em>in breve</em></h2><p class="sub">Un unico sistema per il locale: ogni scheda in alto è lo schermo di una persona diversa.</p>
+ <div class="gov">${P.map(([v,i,n,d])=>`<button data-gv="${v}"><span>${i}</span><div><b>${n}</b><small>${d}</small></div><i>→</i></button>`).join('')}</div>
+ <h3>Prova tutto in 2 minuti</h3><ol class="gtry"><li><b>Cliente</b>: crea la tessera 🎟️, aggiungi un cappuccino e invia l'ordine</li><li><b>Bar</b>: le bibite vanno direttamente al cameriere (o al barista, se lo accendi)</li><li><b>Cliente</b>: tocca <i>Conto del tavolo</i> → mancia → paga → recensione</li><li><b>Fedeltà</b>: scansiona la tua tessera al banco e completa i timbri</li><li><b>Cliente</b>: arriva il premio, aggiungilo all'ordine</li></ol>
+ <p class="hint">Ogni scheda ha in cima il riquadro <b>ℹ️ Come funziona</b>: cosa si fa e perché serve al locale.</p><button class="ghost" id="gx">OK</button>`);
+ $$('[data-gv]').forEach(b=>b.onclick=()=>{closeSheet();goTab(b.dataset.gv)});$('#gx').onclick=closeSheet}
+
+// ===================== PAGARE DAL QR: mancia e recensione =====================
+const PT={pay:['Paga dal telefono','Pay from your phone','Mit dem Handy bezahlen'],tipQ:['Vuoi lasciare una mancia oggi?','Would you like to leave a tip today?','Möchtest du heute Trinkgeld geben?'],tipS:['Va tutta al personale. Nessun obbligo.','It all goes to the staff. No obligation.','Es geht alles ans Team. Keine Pflicht.'],no:['No, grazie','No, thanks','Nein, danke'],tipL:['mancia','tip','Trinkgeld'],
+ how:['Come vuoi pagare?','How would you like to pay?','Wie möchtest du bezahlen?'],card:['Carta · Apple Pay · Google Pay','Card · Apple Pay · Google Pay','Karte · Apple Pay · Google Pay'],demo:['Demo: nessun pagamento vero.','Demo: no real payment.','Demo: keine echte Zahlung.'],
+ ok:['Pagato, grazie!','Paid, thank you!','Bezahlt, danke!'],okS:['La ricevuta è nel telefono. Il tavolo è libero quando volete.','The receipt is on your phone. Take your time.','Die Quittung ist auf dem Handy. Lasst euch Zeit.'],tipT:['Grazie per la mancia di','Thanks for your tip of','Danke für das Trinkgeld von'],
+ rvT:['Ti è piaciuto?','Did you enjoy it?','Hat es dir gefallen?'],rvS:['Una recensione su Google aiuta tantissimo un locale piccolo come il nostro. Ci vuole un minuto.','A Google review helps a small place like ours a lot. It takes one minute.','Eine Google-Bewertung hilft einem kleinen Lokal wie unserem sehr. Es dauert eine Minute.'],
+ rvGo:['⭐ Lascia una recensione','⭐ Leave a review','⭐ Bewertung schreiben'],rvDone:["L'ho già lasciata",'I already did','Schon gemacht'],rvLater:['Più tardi','Later','Später']};
+const REVIEW_URL='https://www.google.com/maps/search/?api=1&query=Spuntino+2.0+Via+Maggio+1+Lugano'; // versione vera: link diretto "scrivi una recensione" della scheda Google
+let RV=ld('sp2_rev',{n:0,next:1,rem:0,st:''});
+function payQR(key){let tip=null,step=0;
+ const draw=()=>{const b=bill(key);if(step<2&&(!b.units.length||b.rest<0.03)){closeSheet();return}const amt=b.rest,tv=tip?r5(amt*tip/100):0;
+  if(step==0){$('#sh').innerHTML=`<div class="ebr ebr-d">${t('tavolo')} ${form.tav}</div><h2 style="margin-top:8px">${tr(PT.tipQ)}</h2><p class="sub">${tr(PT.tipS)}</p>
+   <div class="tips">${[5,10,15,0].map(p=>`<button data-tp="${p}" class="${tip===p?'on':''}">${p?p+'%<small>CHF '+pr(r5(amt*p/100))+'</small>':tr(PT.no)}</button>`).join('')}</div>
+   <div class="bigtot"><span>${t('total')}</span><b>${chf(amt+tv)}</b></div>${tv?`<p class="hint">${chf(amt)} + ${tr(PT.tipL)} ${chf(tv)}</p>`:''}
+   <button class="send" id="pq" ${tip===null?'disabled':''}>${tr(PT.pay)} · ${chf(amt+tv)}</button><button class="ghost" id="pqx">${t('cancel')}</button>`;
+   $$('[data-tp]').forEach(x=>x.onclick=()=>{tip=+x.dataset.tp;draw()});$('#pq').onclick=()=>{step=1;draw()};$('#pqx').onclick=closeSheet;return}
+  if(step==1){$('#sh').innerHTML=`<h2>${tr(PT.how)}</h2><p class="sub">${chf(amt+tv)}${tv?' · '+tr(PT.tipL)+' '+chf(tv):''}</p><div class="pay"><button data-pm="twint">TWINT</button><button data-pm="card">${tr(PT.card)}</button></div><p class="hint" style="margin-top:8px">${tr(PT.demo)}</p><button class="ghost" id="pqb">← ${t('cancel')}</button>`;
+   $('#pqb').onclick=()=>{step=0;draw()};
+   $$('[data-pm]').forEach(x=>x.onclick=()=>{const qc=(b.os.find(o=>o.cust)||{}).cust,cid=BCARD[key]&&BCARD[key]!='none'?BCARD[key]:(qc||(user?'me':null)),m=cid?mGet(cid):null;
+    const st=m?stampApply(stampPlan(b,'all',new Set(),2,1),m,'QR'):'';
+    pays.push({key,amt,tip:tv,m:'qr',via:x.dataset.pm,at:new Date().toTimeString().slice(0,5),part:amt,eq:false,open:true});
+    b.os.forEach(o=>o.paid=1);pays.forEach(p=>{if(p.key==key)p.open=false});delete BCARD[key];sv('sp2_bcard',BCARD);save();
+    RV.n++;sv('sp2_rev',RV);step=2;draw._tv=tv;draw._st=st;renderAll();draw()});return}
+  const ask=RV.st==''&&RV.n>=RV.next;
+  $('#sh').innerHTML=`<div class="status" style="margin:4px 0 0"><div class="okw"><img src="../img/cerchio.png" alt=""><span>✓</span></div><div class="s">${tr(PT.ok)}</div><p>${tr(PT.okS)}</p>${draw._tv?`<p style="margin-top:6px">${tr(PT.tipT)} ${chf(draw._tv)} 💛</p>`:''}${draw._st&&user?`<p style="margin-top:6px">🎟️ ${draw._st.replace(/ a .*$/,'')}</p>`:''}</div>
+  ${ask?`<div class="rev"><b>${tr(PT.rvT)}</b><p>${tr(PT.rvS)}</p><a class="send" id="rvGo" href="${REVIEW_URL}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">${tr(PT.rvGo)}</a><div class="rvb"><button id="rvDone">${tr(PT.rvDone)}</button><button id="rvLater">${tr(PT.rvLater)}</button></div></div>`:''}
+  <button class="ghost" id="pqok">OK</button>`;
+  const fin=st=>{if(st)RV.st=st;sv('sp2_rev',RV)};
+  if(ask){$('#rvGo').onclick=()=>{fin('done');setTimeout(closeSheet,300)};$('#rvDone').onclick=()=>{fin('done');closeSheet()};$('#rvLater').onclick=()=>{RV.rem++;RV.next=RV.n+3;fin(RV.rem>2?'stop':'');closeSheet()}}
+  $('#pqok').onclick=()=>{if(ask){RV.rem++;RV.next=RV.n+3;fin(RV.rem>2?'stop':'')}closeSheet()}};
+ openSheet('');draw()}
+['cameriere','bar','cucina','stat'].forEach(k=>{const e=document.getElementById('g-'+k);if(e)e.innerHTML=guideBox(k)});bindGuides();
+$('#gOpen').onclick=openGuide;$('#qcard').onclick=()=>openTess();
 renderAll();
 </script></body></html>
