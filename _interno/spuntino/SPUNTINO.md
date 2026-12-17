@@ -513,3 +513,11 @@ Scheda **🎟️ Fedeltà** nuova + tessera nel lato Cliente (`demo-ordini/index
 - **Recensione Google**: dopo il primo pagamento dal QR "Ti è piaciuto?"; "Più tardi" → richiesta di nuovo dopo 3 pagamenti, al massimo 2 promemoria; "L'ho già lasciata" ferma tutto. Si chiede a tutti allo stesso modo e senza regali in cambio (regole Google: niente filtri sui soli contenti, niente incentivi). Link demo = ricerca Google Maps; versione vera = link diretto "scrivi recensione" della scheda.
 - Pulsante **🎟️** sempre visibile in alto sul telefono del cliente (apre tessera/iscrizione).
 - **Da fare dopo (chiesto da Jacopo):** grafica vera della tessera fedeltà del cliente.
+
+## 18. Piatto finito dopo l'ordine + spiegazioni complete (17.12.2026)
+- **Cucina:** pulsante "Finito" accanto a ogni piatto del ticket → il piatto sparisce subito dal QR (va negli esauriti), lo chef sceglie fino a 3 alternative e può spuntare "offriamo un caffè per scusarci".
+- **Ordine dal QR:** in cima allo stato dell'ordine del cliente: "Ci dispiace, X è appena finito" → alternative (con prezzo), "Scelgo altro dal menu", "Toglilo dall'ordine". Il conto si aggiorna da solo; il sostituto arriva in cucina con "al posto di X" e MODIFICATO. Con la tessera il caffè di scuse finisce nei regali.
+- **Cameriere:** se l'ordine l'ha preso lui → avviso rosso subito in "Da portare" (suono e vibrazione); se è del QR → riga tratteggiata "il cliente sta scegliendo" con il conto alla rovescia, dopo 2 minuti senza risposta diventa rossa ("passa al tavolo"). "Al tavolo / Vado io" apre le alternative già pronte e segna la scelta.
+- Da decidere con lo Spuntino: piatto finito a preparazione iniziata → meglio sempre il cameriere.
+- **Spiegazioni:** ogni scheda ha "ℹ️ Come funziona" con "Cosa c'è qui" (tutte le funzioni della scheda, una riga ciascuna), "Prova così" e "Perché serve al locale". Guida generale aggiornata con il piatto finito.
+- 17.12: corretto errore (commento che troncava la riga della cucina nella versione pubblicata alle 11:15 circa).
