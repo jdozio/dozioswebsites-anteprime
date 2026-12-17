@@ -614,7 +614,7 @@ tabs:['Cucina','Bowl & insalatone','Panuozzi & pinse','Dolci','Bollicine & vini'
 pendT:'La carta della cucina sta per arrivare',pendP:'Stiamo aggiornando il menu dei piatti. Nel frattempo ti raccontiamo cosa trovi:',pendC:['Colazione con dolci fatti in casa','Pranzo con piatti freschi','Tapas & taglieri','Fondue chinoise a volontà'],
 evs:{natale:'Aperitivo di Natale · 23 dicembre',morning:'Morning Clubbing (prossima data)',brunch:'Sunday Brunch 2.0 (prossima data)',cinema:'Cinema sotto le stelle (prossima data)',altro:'Altro evento'},
 tipi:['Compleanno','Evento aziendale','Standing dinner','Altro'],
-moms:['Colazione','Pranzo','Aperitivo','Cena'],
+moms:['Colazione','Pranzo','Aperitivo'],
 hWe:'Sabato e domenica apriamo solo per gli eventi: scegli un giorno dal lunedì al venerdì, oppure scrivi nelle note.',hDate:'Scegli una data.',hName:'Scrivi il tuo nome.',hPast:'La data è già passata.',
 msgHi:'Ciao Spuntino 2.0! 👋',msg:{tavolo:'Vorrei prenotare un tavolo',evento:'Vorrei prenotare per un evento',privato:'Vorrei organizzare una festa privata, potete farmi un preventivo?',fondue:'Vorrei prenotare la fondue chinoise a volontà'},
 lbl:{ev:'Evento',tipo:'Tipo',mom:'Momento',date:'Data',time:'Ora',ppl:'Persone',name:'Nome',note:'Note'},msgEnd:'Grazie!',
@@ -648,7 +648,7 @@ send:'Send on WhatsApp',small:'Your booking is confirmed once our staff replies 
 v0:'Find us',v1:'In Cassarate, in the courtyard of Mario Botta\'s red-brick building, with the terrace on the little square.',tel:'Phone',ft:'Breakfast, lunch, aperitivi, tapas &amp; smile',mb1:'Call',
 days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],today:'Today',chiuso:'Closed · open for events',
 evs:{natale:'Christmas Aperitivo · 23 December',morning:'Morning Clubbing (next date)',brunch:'Sunday Brunch 2.0 (next date)',cinema:'Cinema under the stars (next date)',altro:'Other event'},
-tipi:['Birthday','Company event','Standing dinner','Other'],moms:['Breakfast','Lunch','Aperitivo','Dinner'],
+tipi:['Birthday','Company event','Standing dinner','Other'],moms:['Breakfast','Lunch','Aperitivo'],
 hWe:'On weekends we only open for events: pick a weekday, or write in the notes.',hDate:'Pick a date.',hName:'Write your name.',hPast:'That date has already passed.',
 msgHi:'Hi Spuntino 2.0! 👋',msg:{tavolo:"I'd like to book a table",evento:"I'd like to book for an event",privato:"I'd like to organise a private party, could you send me a quote?",fondue:"I'd like to book the all-you-can-eat fondue chinoise"},
 lbl:{ev:'Event',tipo:'Type',mom:'Moment',date:'Date',time:'Time',ppl:'Guests',name:'Name',note:'Notes'},msgEnd:'Thank you!',
@@ -735,7 +735,7 @@ function fillSelects(){
  const mo=$('#mom'),mi=mo.selectedIndex;mo.innerHTML=tx('moms').map((t,i)=>`<option value="${i}">${t}</option>`).join('');if(mi>0)mo.selectedIndex=mi;
  fillTimes();
 }
-const RANGES=[[7,11],[11.5,14.5],[17,20],[19,23.5]];
+const RANGES=[[7,11],[11.5,14.5],[17,20]];
 function fillTimes(){const t=$('#time'),cur=t.value;let r=[7,23.5];
  if(W==='tavolo')r=RANGES[Math.max(0,$('#mom').selectedIndex)];else if(W==='fondue')r=[18,22];else if(W==='privato')r=[7,23];
  let o='';for(let h=r[0];h<=r[1];h+=.5){const s=String(Math.floor(h)).padStart(2,'0')+':'+(h%1?'30':'00');o+=`<option>${s}</option>`}t.innerHTML=o;
