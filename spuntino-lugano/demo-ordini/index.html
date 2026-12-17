@@ -899,7 +899,7 @@ function renderSvc(){const now=()=>new Date().toTimeString().slice(0,5);
   renderAll();toast('Servizio chiuso')};
 }
 function renderKitchen(){renderSvc();renderOuts();
- const act=orders.filter(o=>o.st&&(o.st!='ready'||!o.served))   // anche se il cliente ha già pagato dal QR.slice(0,24),nw=orders.filter(o=>o.st=='new').length;
+ const act=orders.filter(o=>o.st&&(o.st!='ready'||!o.served)).slice(0,24),nw=orders.filter(o=>o.st=='new').length;
  $('#nb').hidden=!nw;$('#nb').textContent=nw;
  $('#tickets').innerHTML=act.length?act.map(o=>`<div class="tk ${o.st}"><div class="h"><span class="w">${o.t}</span><span class="o">${o.at} · ${o.via}</span></div>${o.mod?'<span class="mod">MODIFICATO</span>':''}<ul>${food(o).map(l=>`<li>${NUM[l.id]?'<span class="wn">'+NUM[l.id]+'</span> ':''}${l.q}× ${short(l.name)}${lineDesc(l).map(d=>'<small>'+d+'</small>').join('')}</li>`).join('')}</ul><div class="who">${o.nome}</div>${o.st=='new'?`<button class="b-acc" data-acc="${o.id}">Accetto</button>`:o.st=='acc'?`<button class="b-rdy" data-rdy="${o.id}">Pronto ✓</button>`:'<div class="who">✓ Pronto · in attesa del cameriere</div>'}</div>`).join(''):'<div class="empty">Nessun piatto da preparare. Invia un ordine dalla scheda Cliente o Cameriere.</div>';
  $$('[data-acc]').forEach(b=>b.onclick=()=>setSt(b.dataset.acc,'acc'));$$('[data-rdy]').forEach(b=>b.onclick=()=>setSt(b.dataset.rdy,'ready'));
