@@ -342,6 +342,12 @@ body.cl-on{background:#0b0907}body.cl-on .toast{top:140px}
 .qcard{margin-left:auto;margin-right:10px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(216,166,76,.6);background:rgba(216,166,76,.12);font-size:18px}
 .tips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 4px}.tips button{padding:14px 4px;border-radius:14px;background:#fff;border:1.5px solid var(--line);font-weight:600;font-size:17px;line-height:1.2}.tips button small{display:block;font-weight:400;font-size:12px;color:var(--mute);margin-top:3px}.tips button.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}.tips button.on small{color:#cfc4b6}.tips button:last-child{font-size:13px}
 .rev{margin-top:14px;padding:16px;border-radius:16px;background:#fff;border:1.5px solid var(--line);text-align:center}.rev b{font:400 24px/1.1 Fraunces;font-weight:400}.rev p{color:#5d544b;font-size:14.5px;line-height:1.45;margin:8px 0 12px}.rvb{display:flex;gap:8px;margin-top:8px}.rvb button{flex:1;padding:11px;border-radius:12px;background:#f3ebdf;font-size:14px}
+.pass.p5{background:#2b1b12;padding:14px 16px 16px}.pass.p5.gold{background:#2b1b12}
+.strip5{position:relative;margin:12px -16px 10px;height:136px;background:radial-gradient(120% 120% at 50% 0%,#4a2e1d,#21140d)}
+.strip5 .lg5{position:absolute;left:10px;top:50%;width:104px;margin-top:-52px;transform:rotate(-6deg)}
+.strip5 .cups{position:absolute;left:124px;right:10px;top:22px;display:grid;gap:8px 6px}.strip5 .cups svg{width:100%;display:block}
+.strip5 .rdy{position:absolute;left:124px;right:10px;bottom:6px;text-align:center;font:italic 400 13px/1.2 Fraunces;color:var(--gold)}
+.qrrow{display:flex;gap:14px;align-items:center;margin-top:14px}.qrrow .qrw{margin:0;width:96px;flex:none}.qrrow .qr{width:96px;height:96px}.qrrow b{display:block;font:400 18px/1.2 Fraunces;margin-top:3px}
 </style><script>if('scrollRestoration' in history)history.scrollRestoration='manual';window.addEventListener('load',()=>window.scrollTo(0,0));</script>
 </head><body>
 <header class="top"><button class="gbtn" id="gOpen">❓ Guida</button><h1>Spuntino 2.0<small>demo ordini · v2</small></h1>
@@ -1159,12 +1165,13 @@ function qrSVG(seed){const N=25,r=rng('qr'+seed),inF=(x,y)=>(x<8&&y<8)||(x>=N-8&
  const fin=(x,y)=>`<path d="M${x} ${y}h7v7h-7zM${x+1} ${y+1}v5h5v-5z" fill-rule="evenodd"/><rect x="${x+2}" y="${y+2}" width="3" height="3"/>`;
  return`<svg class="qr" viewBox="-2 -2 ${N+4} ${N+4}" shape-rendering="crispEdges" aria-label="QR"><rect x="-2" y="-2" width="${N+4}" height="${N+4}" fill="#fff"/><g fill="#15120f"><path d="${s}"/>${fin(0,0)}${fin(N-7,0)}${fin(0,N-7)}</g></svg>`}
 const memNo=m=>String(1000+Math.floor(rng('n'+m.id+m.nome)()*8999)).padStart(4,'0');
-function passHTML(m){const n=actR(m).length+actG(m).length;
- return`<div class="pass ${m.gold?'gold':''}"><div class="p1"><img src="../img/wordmark-light.png" alt="Spuntino 2.0"><div class="hf"><small>${tr(FT.prem)}</small><b>${n}</b></div></div>
- <div class="strip">${stampsH(m.caf,LS.caf,ICUP)}${stampsH(m.pdg,pdgGoal(),IPLATE)}</div>
- <div class="pf"><div><small>${tr(FT.cafL)}</small><b>${m.caf} / ${LS.caf}</b></div><div><small>${tr(FT.pdgL)}</small><b>${m.pdg} / ${pdgGoal()}</b></div></div>
- <div class="pf"><div><small>${tr(FT.memb)}</small><b>${m.nome}</b></div>${m.gold?`<div style="flex:none"><small>${tr(FT.lvl)}</small><b>Gold</b></div>`:''}</div>
- <div class="qrw">${qrSVG(m.id+m.nome)}<small>N° ${memNo(m)}</small></div></div>`}
+const ROT5=[-8,5,-3,9,-6,4,-10,7,-2,6];
+const cupTop=(f,i)=>`<svg viewBox="0 0 40 40"><ellipse cx="20" cy="21" rx="17" ry="17" fill="${f?'#efe3d0':'rgba(243,235,223,.10)'}"/><circle cx="20" cy="20" r="13" fill="${f?'#6b3f22':'none'}" stroke="${f?'#4a2a16':'rgba(243,235,223,.38)'}" stroke-width="1.2" ${f?'':'stroke-dasharray="2 2"'}/>${f?`<path d="M20 13c-3.5 2-5 5-3 7.5 1 1.3 2 1.6 3 3.5 1-1.9 2-2.2 3-3.5 2-2.5.5-5.5-3-7.5z" fill="#f3e6d2" transform="rotate(${ROT5[i%10]*4} 20 20)"/>`:''}<path d="M36 18c3 0 3 6 0 6" fill="none" stroke="${f?'#efe3d0':'rgba(243,235,223,.22)'}" stroke-width="2"/></svg>`;
+function passHTML(m){const n=actR(m).length+actG(m).length,g=LS.caf,ready=actR(m).some(r=>r.k=='caf');
+ return`<div class="pass p5 ${m.gold?'gold':''}"><div class="p1"><img src="../img/wordmark-light.png" alt="Spuntino 2.0"><div class="hf"><small>${tr(FT.prem)}</small><b>${n}</b></div></div>
+ <div class="strip5"><img class="lg5" src="../img/logo.png" alt=""><div class="cups" style="grid-template-columns:repeat(${Math.ceil(g/2)},1fr)">${Array.from({length:g},(_,i)=>`<span>${cupTop(ready||i<m.caf,i)}</span>`).join('')}</div>${ready?`<div class="rdy">☕ ${tr(['il prossimo lo offriamo noi','the next one is on us','der nächste geht auf uns'])}</div>`:''}</div>
+ <div class="pf"><div><small>${tr(FT.cafL)}</small><b>${ready?g:m.caf} / ${g}</b></div><div><small>${tr(FT.pdgL)}</small><b>${m.pdg} / ${pdgGoal()}</b></div></div>
+ <div class="qrrow"><div class="qrw">${qrSVG(m.id+m.nome)}</div><div><small>${tr(FT.memb)}</small><b>${m.nome}</b><small style="margin-top:8px">N° ${memNo(m)}${m.gold?' · Gold':''}</small></div></div></div>`}
 
 // ---- cliente: invito, iscrizione, tessera ----
 function renderAcct(){if(user)ensureBday(user);

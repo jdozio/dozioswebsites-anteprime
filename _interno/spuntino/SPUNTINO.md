@@ -525,3 +525,8 @@ Scheda **🎟️ Fedeltà** nuova + tessera nel lato Cliente (`demo-ordini/index
 ## 19. Demo semplice (17.12.2026 sera)
 - `demo-ordini/semplice.html`: la versione del 12.12 (prima della tessera) per il primo incontro: Cliente (tavolo + asporto), Cameriere, Bar, Cucina. Tolte statistiche e accesso/piatti salvati; memoria separata (chiavi `sps_`). Niente tessera, mance, recensioni, piatto finito, guide. Idea di Jacopo: prima la semplice, poi la completa come "una cosa in più".
 - Prossimo: grafica della tessera Wallet (opzioni + prompt ChatGPT).
+
+## 20. Grafica della tessera (18.12.2026)
+- Jacopo ha scelto la **5A**: fondo marrone caffè, nella fascia il logo rotondo (cerchio a pennello) a sinistra e 10 tazzine viste dall'alto (piene con la schiuma = timbri), piatto del giorno come campo sotto, QR piccolo con nome e numero accanto. Con il premio pronto: tutte piene + "il prossimo lo offriamo noi". QR confermato (serve al banco; senza: numero/telefono o NFC, peggiori).
+- Scartate: vintage, nero e oro, Gennaro (sfondi fatti da Jacopo con ChatGPT), scontrino, rosso mattone (5C = tazzine sul rosso, alternativa).
+- Messa nella demo completa (passHTML).
