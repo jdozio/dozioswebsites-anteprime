@@ -76,7 +76,7 @@ window.byId=s=>V.find(v=>v.sku===s);
 const country=v=>(v.origin||'').split('/')[0].trim();
 window.country=country;
 // i vini usano la bottiglia scontornata, accessori e box la foto normale
-const SC=v=>v.kind!=='acc'&&v.kind!=='box';window.IMG=v=>SC(v)?'img/bottiglie/'+v.sku+'.webp':'img/vini/'+v.img;
+const SC=v=>v.kind!=='acc'&&v.kind!=='box';window.IMG=v=>SC(v)?'img/bottiglie/m/'+v.sku+'.webp':'img/vini/'+v.img;
 window.cardHTML=v=>{const promo=!!v.old;const av=v.avail==='disponibile'?'<span class="av">Disponibile</span>':v.avail==='limitata'?'<span class="av lim">Disponibilità limitata</span>':'<span class="av req">Su richiesta</span>';
  return `<article class="pc rv"><a class="ph" href="vino.html?sku=${v.sku}" aria-label="${v.producer} ${v.name}">${promo?`<span class="tag">${v.disc}</span>`:''}${v.vint?`<span class="vint">${v.vint}</span>`:''}<img ${SC(v)?'class="b" ':''}src="${IMG(v)}" alt="${v.producer} · ${v.name}" loading="lazy"></a>
  <div class="bd"><span class="pr">${v.producer}</span><h3><a href="vino.html?sku=${v.sku}">${v.name}</a></h3><span class="sub">${v.sub}</span><span class="org">${v.origin.replace(' / ',' · ')}</span>

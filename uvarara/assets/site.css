@@ -137,7 +137,7 @@ h2.t em,h1 em{font-style:italic;font-weight:400;color:var(--grape)}
 .price b small{font-size:13px;font-weight:500;margin-right:3px;color:var(--mute)}
 .price.promo b{color:var(--grape)}
 .av{font-size:13.5px;display:flex;align-items:center;gap:7px;margin-top:5px;color:#4f6b45}
-.av::before{content:"";width:8px;height:8px;border-radius:50%;background:#5f8f52}
+.av::before{flex:none;content:"";width:8px;height:8px;border-radius:50%;background:#5f8f52}
 .av.lim{color:#9a6a1c}.av.lim::before{background:#d39b2a}
 .av.req{color:var(--mute)}.av.req::before{background:#aaa}
 .add{height:46px;min-width:46px;padding:0 16px;border-radius:99px;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;font:500 13px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;transition:background .2s}
@@ -179,9 +179,9 @@ h2.t em,h1 em{font-style:italic;font-weight:400;color:var(--grape)}
 /* sections common */
 .sec{padding:120px 0}
 .sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
-.crumbs{font-size:14.5px;color:var(--mute);display:flex;gap:10px;flex-wrap:wrap;padding:22px 0}
+.crumbs{font-size:14.5px;color:#5c4b45;display:flex;gap:10px;flex-wrap:wrap;padding:22px 0}
 .crumbs a:hover{color:var(--grape)}
-.crumbs span{opacity:.5}
+.crumbs span{opacity:1}
 
 /* benefits strip */
 .benefits{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}

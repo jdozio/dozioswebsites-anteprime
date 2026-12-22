@@ -13,17 +13,17 @@
 .sb{display:flex;justify-content:center;padding-top:34px;position:relative}
 .sb img{height:min(690px,74vh);min-height:520px;width:auto;max-width:none;filter:drop-shadow(-20px 22px 22px rgba(66,40,24,.34))}
 .sb img.mul{height:auto;min-height:0;width:100%;max-width:420px;mix-blend-mode:multiply;filter:none}
-.off{display:inline-block;background:var(--grape);color:#fff;font:600 13.5px/1 var(--sans);letter-spacing:.05em;padding:8px 12px;border-radius:99px;margin:18px 0 0}
+.off{display:inline-block;background:var(--grape);color:#fff;font:600 13.5px/1 var(--sans);letter-spacing:.05em;padding:8px 12px;border-radius:99px;margin:14px 0 0}
 .filo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.filo path{fill:none;stroke:#8a6b4c;stroke-width:2.4;stroke-linecap:round}
 .tg2{position:relative;margin-top:44px;filter:drop-shadow(-8px 14px 18px rgba(66,40,24,.22));transform:rotate(-.5deg)}
 .tg2::before{content:"";position:absolute;inset:0;background:#fcf9f2;clip-path:polygon(17% 0,83% 0,100% 62px,100% 100%,0 100%,0 62px)}
 .tg2 .foro{position:absolute;left:50%;top:15px;width:25px;height:25px;margin-left:-12.5px;border-radius:50%;background:#e3dbc9;border:2.6px solid #8d8474;z-index:1}
-.tg2 .c{position:relative;padding:62px clamp(22px,3vw,42px) 32px;text-align:center}
-.tg2 .fc{height:62px;width:auto;display:block;margin:0 auto 6px}
+.tg2 .c{position:relative;padding:56px clamp(22px,3vw,42px) 34px;text-align:center}
+.tg2 .fc{height:50px;width:auto;display:block;margin:0 auto 4px}
 .tg2 h1{font-size:clamp(34px,3.6vw,50px);line-height:1.12;margin:6px 0 6px;text-wrap:balance}.tg2 h1.l{font-size:clamp(29px,2.9vw,39px)}
 .tg2 .sub{font-size:18.5px;line-height:1.45;color:#51483f}.tg2 .sub a{border-bottom:1px solid #b9ad97}
-.tg2 dl{margin:18px 0 0;border-top:1px solid #cfc6b3;text-align:left}.tg2 dl div{display:grid;grid-template-columns:128px 1fr;gap:10px;border-bottom:1px solid #e4dccc;padding:9px 0;font-size:17.5px;line-height:1.45}.tg2 dt{color:var(--mute)}.tg2 dd{margin:0}
-.rom{margin:18px 0 0;text-align:left;background:#f0eadc;padding:15px 18px 17px;border-left:3px solid var(--grape)}.rom b{font:600 13.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--grape)}.rom p{font:italic 400 20px/1.5 var(--serif);margin-top:8px}
+.tg2 dl{margin:22px 0 0;border-top:1px solid #cfc6b3;text-align:left}.tg2 dl div{display:grid;grid-template-columns:128px 1fr;gap:10px;border-bottom:1px solid #e4dccc;padding:9px 0;font-size:17.5px;line-height:1.45}.tg2 dt{color:var(--mute)}.tg2 dd{margin:0}
+.rom{margin:20px 0 0;text-align:left;background:#f0eadc;padding:15px 18px 17px;border-left:3px solid var(--grape)}.rom b{font:600 13.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--grape)}.rom p{font:italic 400 20px/1.5 var(--serif);margin-top:8px}
 .pz{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-top:20px;text-align:left}.pz s{display:block;font-size:16px;color:var(--mute)}.pz b{font:400 40px/1 var(--serif);white-space:nowrap}.pz.promo b{color:var(--grape)}.pz .av{margin:0 0 4px;font-size:15px;text-align:right;justify-content:flex-end}
 .cp{display:flex;gap:12px;margin-top:18px}.cp .qty{margin:0;height:54px;flex:none}.cp .qty button{width:44px;height:52px;font-size:21px}.cp .qty output{min-width:30px;font-size:18px}.cp .btn{flex:1;min-height:54px;padding:0 14px;letter-spacing:.08em}
 .iva{font-size:14.5px;color:var(--mute);margin-top:12px}
@@ -40,7 +40,8 @@
 .cons ul{list-style:none;display:grid;gap:16px;font-size:16.5px;line-height:1.55;color:#4b423c}.cons li{display:flex;gap:14px;align-items:flex-start}.cons li svg{width:26px;height:26px;flex:none;color:var(--grape);margin-top:2px}
 @media (max-width:1180px){.sg{grid-template-columns:minmax(0,.72fr) minmax(0,1fr)}.chi{grid-column:1/-1;max-width:none;justify-self:stretch;display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:center;padding-top:10px}.chi img{margin:0}}
 @media (max-width:900px){.dt{grid-template-columns:1fr;gap:44px;padding:60px 0 70px}}
-@media (max-width:720px){.sg{grid-template-columns:1fr;gap:0;padding:10px 0 60px}.sb{padding-top:24px}.sb img{height:430px;min-height:0}.tg2{margin-top:46px;transform:none}.tg2 .c{padding-bottom:28px}.tg2 dl div{grid-template-columns:108px 1fr;font-size:17px}.pz{flex-wrap:wrap}.pz .av{text-align:left;justify-content:flex-start;flex-basis:100%}.cp{flex-wrap:wrap}.cp .btn{flex-basis:100%}.chi{grid-template-columns:1fr;gap:18px;padding-top:44px}.chi img{aspect-ratio:4/3}.sheet dl{grid-template-columns:1fr}.sheet dt{border-bottom:0;padding-bottom:0}}
+@media (max-width:720px){.sg{grid-template-columns:minmax(0,1fr);gap:0;padding:10px 0 60px}.sb{padding-top:24px}.sb{padding-top:14px}.sb img{height:352px;min-height:0}.tg2{margin-top:36px;transform:none}.tg2 .c{padding:50px 20px 28px}.tg2 .fc{height:44px}.tg2 dl div{grid-template-columns:108px 1fr;font-size:17px}.pz b{font-size:37px}.pz{flex-wrap:wrap;gap:8px 14px}.pz .av{font-size:14.5px;white-space:nowrap}.cp{gap:8px}.cp .qty button{width:38px}.cp .qty output{min-width:24px}.cp .btn{padding:0 8px;letter-spacing:.05em}.chi{grid-template-columns:1fr;gap:18px;padding-top:44px}.chi img{aspect-ratio:4/3}.sheet dl{grid-template-columns:1fr}.sheet dt{border-bottom:0;padding-bottom:0}}
+@media (max-width:359px){.pz b{font-size:32px}.cp{flex-wrap:wrap}.cp .btn{flex-basis:100%}}
 </style>
 </head>
 <body data-page="vini">
@@ -70,12 +71,12 @@ document.getElementById('main').innerHTML=`
   <svg class="filo" id="filo" aria-hidden="true"><path/></svg>
   <div class="tg2" id="tg2"><i class="foro"></i><div class="c">${FC}
    <h1 class="${v.name.length>17?'l':''}">${v.name}</h1><p class="sub"><a href="vini.html?q=${encodeURIComponent(v.producer)}">${v.producer}</a>${v.sub?' · '+v.sub:''}${v.vint?' · '+v.vint:''}</p>
-   ${tag.length?`<dl>${tag.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl>`:''}
-   ${rom?`<div class="rom"><b>Romolo dice</b><p>${rom}</p></div>`:''}
    ${v.old?`<span class="off">${v.disc} · Racconti di Vigna</span>`:''}
    <div class="pz ${v.old?'promo':''}"><div>${v.old?`<s>invece di CHF ${v.old}</s>`:''}<b>CHF ${v.price}</b></div>${av}</div>
    <div class="cp"><span class="qty"><button id="m" aria-label="Meno">−</button><output id="qn">1</output><button id="p" aria-label="Più">+</button></span><button class="btn btn-grape" id="addb" data-add="${v.sku}" data-qty="1">${I.plus}<span>Aggiungi</span></button></div>
-   <p class="iva">${vino?'Bottiglia da 0,75 L, IVA inclusa':'IVA inclusa'}</p></div></div>
+   <p class="iva">${vino?'Bottiglia da 0,75 L, IVA inclusa':'IVA inclusa'}</p>
+   ${tag.length?`<dl>${tag.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl>`:''}
+   ${rom?`<div class="rom"><b>Romolo dice</b><p>${rom}</p></div>`:''}</div></div>
   ${v.pblurb?`<aside class="chi">${P&&P.img?`<img src="img/prod/${P.img}" alt="${v.producer}">`:`<img src="img/vite-antica.webp" alt="">`}<div><span class="kicker">Chi lo fa</span><h2>${v.producer}</h2><p>${v.pblurb}</p><a class="link" href="vini.html?q=${encodeURIComponent(v.producer)}">I suoi vini →</a></div></aside>`:''}
  </div>
 </div></section>
