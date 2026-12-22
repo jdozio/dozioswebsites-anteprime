@@ -1,0 +1,27 @@
+name: inpaint
+on:
+  workflow_dispatch:
+    inputs:
+      img: {description: 'path image', required: true}
+      mask: {description: 'path mask (white=remove)', required: true}
+      out: {description: 'output path', required: true}
+permissions: {contents: write}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.10'}
+      - run: pip install simple-lama-inpainting
+      - run: |
+          python - <<'PY'
+          from simple_lama_inpainting import SimpleLama
+          from PIL import Image
+          lama=SimpleLama()
+          img=Image.open("${{ inputs.img }}").convert("RGB");mask=Image.open("${{ inputs.mask }}").convert("L")
+          res=lama(img,mask);res=res.crop((0,0)+img.size);res.save("${{ inputs.out }}")
+          PY
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add "${{ inputs.out }}"; git commit -m "inpaint result"; git pull --rebase; git push

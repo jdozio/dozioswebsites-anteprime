@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Uvarara · Vini rari da Francia, Italia e Svizzera</title>
+<meta name="description" content="Oltre 70 cantine e più di 500 etichette selezionate da Uvarara: Champagne di vignaioli, Borgogna, Barolo, Brunello e piccoli produttori svizzeri. Consegna in Svizzera e Liechtenstein.">
+<meta name="theme-color" content="#14100e">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.hero{position:relative;min-height:calc(100svh - 160px);min-height:max(640px,calc(100svh - 160px));display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;color:var(--cream)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;z-index:-3;transform:scale(1.08);animation:zoom 16s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(20,16,14,.15) 0%,rgba(20,16,14,.1) 35%,rgba(20,16,14,.88) 100%),linear-gradient(90deg,rgba(20,16,14,.85),rgba(20,16,14,.35) 55%,rgba(20,16,14,0) 75%)}
+.hero .sweep{position:absolute;inset:-20%;z-index:-1;background:linear-gradient(105deg,transparent 40%,rgba(255,228,180,.16) 48%,rgba(255,240,210,.28) 50%,rgba(255,228,180,.16) 52%,transparent 60%);mix-blend-mode:screen;transform:translateX(-60%);animation:sweep 9s cubic-bezier(.45,0,.2,1) 1.2s infinite}
+@keyframes sweep{0%{transform:translateX(-60%)}55%,100%{transform:translateX(60%)}}
+.hero .in{padding:0 0 70px;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end}
+.hero h1{font-size:clamp(46px,6.6vw,104px);font-weight:400;line-height:.98;margin:18px 0 22px}
+.hero .lead{color:rgba(243,237,227,.86);max-width:50ch}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.hero .bunch{justify-self:end;text-align:right}
+.hero .bunch svg{width:min(150px,26vw);height:auto;filter:drop-shadow(0 10px 30px rgba(165,13,59,.4))}
+.hero .num{display:flex;gap:34px;justify-content:flex-end;margin-top:26px}
+.hero .num b{display:block;font:400 54px/1 var(--serif);color:#fff}
+.hero .num span{font:500 12px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(243,237,227,.7)}
+/* quick guide */
+.guide{padding:90px 0 40px}
+.guide h2{font-size:clamp(34px,3.6vw,50px);text-align:center}
+.guide p.lead{text-align:center;margin:12px auto 40px}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.tile{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;isolation:isolate;display:flex;align-items:flex-end;padding:20px;color:#fff;background:var(--night)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;z-index:-2;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(20,16,14,.85))}
+.tile:hover img{transform:scale(1.07)}
+.tile b{font:500 27px/1.05 var(--serif);display:block}
+.tile span{font-size:14px;opacity:.85}
+.tile.bt{background:var(--card)}.tile.bt img{object-fit:contain;mix-blend-mode:multiply;padding:4% 20% 48%}.tile.bt::after{background:linear-gradient(180deg,transparent 55%,rgba(20,16,14,.82))}
+.tile.solid{background:var(--grape)}.tile.solid::after{display:none}
+.tile.solid2{background:var(--card);color:var(--ink)}.tile.solid2::after{display:none}
+.tile .gx{position:absolute;top:18px;right:18px}
+/* promo */
+.promo{background:var(--night);color:var(--cream)}
+.promo .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.promo .art{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/4.6}
+.promo .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.promo .art .badge2{position:absolute;top:22px;left:22px;background:var(--grape);color:#fff;border-radius:50%;width:104px;height:104px;display:grid;place-items:center;text-align:center;font:500 13px/1.15 var(--sans);letter-spacing:.1em;text-transform:uppercase;transform:rotate(-10deg)}
+.promo .art .badge2 b{display:block;font:500 34px/1 var(--serif);letter-spacing:0}
+.mini{display:grid;gap:12px;margin-top:30px}
+.mrow{display:grid;grid-template-columns:70px 1fr auto auto;gap:18px;align-items:center;padding:12px 16px 12px 12px;background:var(--night2);border:1px solid var(--lineD);border-radius:16px;transition:border-color .2s}
+.mrow:hover{border-color:rgba(224,191,143,.5)}
+.mrow img{width:70px;height:70px;object-fit:contain;background:var(--card);border-radius:10px;padding:4px}
+.mrow b{font:500 22px/1.1 var(--serif);display:block}
+.mrow small{color:rgba(243,237,227,.6);font-size:14px}
+.mrow .price s{color:rgba(243,237,227,.5)}.mrow .price b{color:#fff;font:600 19px/1.1 var(--sans)}
+.mrow .price{background:none}
+.mrow .add{background:var(--cream);color:var(--night)}.mrow .add:hover{background:var(--grape);color:#fff}
+/* story strip */
+.story{display:grid;grid-template-columns:1fr 1fr;min-height:640px}
+.story>*{min-width:0}.story .img{position:relative;overflow:hidden}
+.story .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story .txt{padding:clamp(50px,7vw,110px);display:flex;flex-direction:column;justify-content:center;background:var(--cream)}
+.story blockquote{font:italic 400 clamp(28px,2.7vw,40px)/1.25 var(--serif);margin:26px 0}
+.story .sig{font:italic 500 30px/1 var(--serif);color:var(--grape);margin:6px 0 30px}
+/* origins */
+.orig .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.orig .tabs button{padding:14px 24px;border-radius:99px;border:1.5px solid var(--line);font:500 15px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;background:#fff}
+.orig .tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.orig .panel{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;align-items:start}
+.orig .regions{list-style:none;border-top:1px solid var(--line)}
+.orig .regions li{border-bottom:1px solid var(--line)}
+.orig .regions a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:18px 4px;transition:padding .25s,color .2s}
+.orig .regions a:hover{color:var(--grape);padding-left:14px}
+.orig .regions b{font:500 30px/1.1 var(--serif)}
+.orig .regions span{font-size:15px;color:var(--mute);text-align:right}
+.orig .pimg{border-radius:20px;overflow:hidden;aspect-ratio:4/3.2;position:relative}
+.orig .pimg img{width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+/* pro */
+.pro{background:linear-gradient(90deg,rgba(20,16,14,.92),rgba(20,16,14,.6)),url(img/cantina-bottiglie.webp) center/cover;color:var(--cream);border-radius:24px;padding:clamp(40px,6vw,80px);display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.pro .lead{color:rgba(243,237,227,.82)}.pro h2.t em{color:#e0bf8f}.pro h2.t{font-size:clamp(34px,3.6vw,52px)}
+@media (max-width:1100px){.tiles{grid-template-columns:repeat(3,1fr)}.promo .wrap,.orig .panel,.pro{grid-template-columns:1fr}.story{grid-template-columns:1fr}.story .img{min-height:420px}.hero .in{grid-template-columns:1fr}.hero .bunch{justify-self:start;text-align:left}.hero .num{justify-content:flex-start}}
+@media (max-width:720px){.hero .in{padding-bottom:44px}.hero .bunch svg{display:none}.hero .num{gap:22px}.hero .num b{font-size:40px}.tiles{grid-template-columns:1fr 1fr}.tile{aspect-ratio:2/3}.tile b{font-size:23px}.mrow{grid-template-columns:56px 1fr 48px;gap:6px 14px}.mrow img{width:56px;height:56px;grid-row:1/3}.mrow .price{grid-column:2;grid-row:2;flex-direction:row;align-items:baseline;gap:10px}.mrow .price b{font-size:17px}.mrow .add{grid-column:3;grid-row:1/3;width:48px;height:48px}.mrow b{font-size:19px}.promo .art{aspect-ratio:4/3.4}.promo .art .badge2{left:auto;right:14px;top:14px;width:84px;height:84px;font-size:11px}.promo .art .badge2 b{font-size:27px}.orig .regions b{font-size:24px}}
+
+/* hero 3D: bottiglia che gira con lo scroll */
+.h3d{position:relative;height:440vh;background:#120805;color:var(--cream)}
+.h3d-stage{position:sticky;top:var(--hh,84px);height:calc(100vh - var(--hh,84px));height:calc(100svh - var(--hh,84px));overflow:hidden}
+.h3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.h3d-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 55% 45%,transparent 45%,rgba(10,5,3,.55) 100%)}
+.h3d-tl{position:absolute;left:max(24px,calc((100vw - 1240px)/2));top:7vh;width:min(470px,40vw)}
+.h3d-tl h1{font:400 clamp(52px,5.3vw,80px)/.98 var(--serif);margin-top:18px;color:var(--cream)}
+.h3d-tl h1 em{font-style:italic;color:#e0bf8f}
+.h3d-br{position:absolute;right:max(24px,calc((100vw - 1240px)/2));bottom:7vh;width:min(440px,34vw)}
+.h3d-lead{font:italic 500 24px/1.3 var(--serif);margin:0 0 10px;color:var(--cream)}
+.h3d-txt{font-size:16.5px;line-height:1.6;color:rgba(243,237,227,.82);margin:0}
+.h3d-br .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.h3d-num{position:absolute;left:max(24px,calc((100vw - 1240px)/2));bottom:7vh;display:flex;gap:44px}
+.h3d-num b{display:block;font:400 48px/1 var(--serif);color:#e0bf8f}
+.h3d-num span{font:500 12px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(243,237,227,.72)}
+.js .h3d-rv{opacity:0;transform:translateY(14px);transition:opacity 1.4s cubic-bezier(.22,.61,.36,1),transform 1.4s cubic-bezier(.22,.61,.36,1)}
+.js .h3d .on .h3d-rv{opacity:1;transform:none}
+.js .h3d .on .h3d-rv.d1{transition-delay:.18s}.js .h3d .on .h3d-rv.d2{transition-delay:.36s}
+.h3d-hint{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;white-space:nowrap;font:500 13px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:rgba(243,237,227,.85);transition:opacity .8s}
+.h3d-hint i{display:block;width:1px;height:46px;background:linear-gradient(#d9b98a,transparent);animation:h3ddrop 2.4s ease-in-out infinite;transform-origin:top}
+@keyframes h3ddrop{0%{transform:scaleY(0);opacity:0}30%{opacity:1}100%{transform:scaleY(1);opacity:0}}
+.h3d-hint.off{opacity:0}
+@media (max-width:900px){
+ .h3d{height:400vh}
+ .h3d-tl{left:20px;right:20px;top:22px;width:auto}.h3d-tl h1{font-size:44px;margin-top:10px}
+ .h3d-br{left:20px;right:20px;bottom:92px;width:auto}.h3d-lead{font-size:20px;margin:0}.h3d-txt{display:none}
+ .h3d-br .ctas{margin-top:14px;gap:10px}
+ .h3d-num{left:20px;right:20px;bottom:22px;gap:0;justify-content:space-between}.h3d-num b{font-size:30px}.h3d-num span{font-size:10.5px}
+ .h3d-hint{bottom:22px}
+}
+html[data-lay=mezzo] .h3d-tl{left:32px;right:32px;top:30px}html[data-lay=mezzo] .h3d-tl h1{font-size:62px}html[data-lay=mezzo] .h3d-br{left:32px;right:32px;width:auto;max-width:560px}html[data-lay=mezzo] .h3d-txt{display:block;font-size:16px;margin-top:6px}html[data-lay=mezzo] .h3d-lead{font-size:22px}html[data-lay=mezzo] .h3d-num{left:32px;right:32px}
+html[data-lay=stretto] .h3d-tl h1{font-size:56px}html[data-lay=stretto] .h3d-txt{display:block;font-size:15px;margin-top:6px}html[data-lay=stretto] .h3d-lead{font-size:21px}
+html[data-lay=basso] .h3d{height:360vh}
+html[data-lay=basso] .h3d-tl{left:24px;right:auto;top:14px;width:46%}html[data-lay=basso] .h3d-tl .kicker{font-size:10px;letter-spacing:.22em}html[data-lay=basso] .h3d-tl h1{font-size:clamp(28px,9vh,46px);margin-top:6px}
+html[data-lay=basso] .h3d-br{left:24px;right:auto;bottom:14px;width:46%;max-width:none}html[data-lay=basso] .h3d-lead{font-size:16px;margin:0}html[data-lay=basso] .h3d-txt{display:none}
+html[data-lay=basso] .h3d-br .ctas{margin-top:8px;gap:8px;flex-wrap:nowrap}html[data-lay=basso] .h3d-br .btn{min-height:40px;padding:0 16px;font-size:11px}
+html[data-lay=basso][data-corto='1'] .h3d-tl .kicker{display:none}html[data-lay=basso][data-corto='1'] .h3d-tl h1{font-size:clamp(24px,8vh,40px);margin-top:0}html[data-lay=basso][data-corto='1'] .h3d-br{display:none}html[data-piccola='1'] .h3d-br{display:none}html[data-mini='1'] .h3d-tl{top:12px}html[data-mini='1'] .h3d-tl h1{font-size:clamp(28px,10vh,52px);margin-top:6px}html[data-mini='1'] .h3d-num{bottom:10px}html[data-mini='1'] .h3d-num b{font-size:24px}html[data-mini='1'] .h3d-num span{font-size:9.5px}html[data-lay=basso] .h3d-num{display:none}html[data-lay=basso] .h3d-hint{bottom:10px}
+html[data-girato='1'] .h3d-num{display:block;position:absolute;inset:0;pointer-events:none;gap:0}html[data-girato='1'] .h3d-num>div{position:absolute;text-align:right}html[data-girato='1'] .h3d-num>div:nth-child(1){left:24px;bottom:14px;text-align:left}html[data-girato='1'] .h3d-br{display:none}html[data-girato='1'] .h3d-num>div:nth-child(2){right:24px;bottom:14px}html[data-girato='1'] .h3d-num>div:nth-child(3){right:24px;top:14px}html[data-girato='1'] .h3d-num b{font-size:28px}html[data-girato='1'] .h3d-num span{font-size:10px}
+@media (prefers-reduced-motion:reduce){.h3d{height:auto}.h3d-stage{position:relative;top:0;height:calc(100svh - var(--hh,84px));min-height:620px}.js .h3d-rv{opacity:1;transform:none;transition:none}.h3d-hint{display:none}}
+</style>
+</head>
+<body data-page="home">
+<main>
+<section class="h3d" id="h3d">
+ <div class="h3d-stage" id="h3dStage">
+  <canvas id="h3dCv" aria-label="Bottiglia di vino che ruota mentre un nastro di cotone bordeaux le si avvolge intorno"></canvas>
+  <div class="h3d-vig" aria-hidden="true"></div>
+  <div class="h3d-tl" id="h3dT1">
+   <span class="kicker h3d-rv" style="color:#e0bf8f">Uvarara · Vini rari · Cadempino</span>
+   <h1 class="h3d-rv d1">Vini rari,<br><em>scelti uno<br>per uno.</em></h1>
+  </div>
+  <div class="h3d-br" id="h3dT2">
+   <p class="h3d-lead h3d-rv">Dietro ogni bottiglia un territorio, una famiglia e una storia.</p>
+   <p class="h3d-txt h3d-rv d1">Champagne di piccoli vignaioli, Borgogna, Barolo, Brunello e il meglio della Svizzera, selezionati da Romolo e consegnati a casa tua.</p>
+   <div class="ctas h3d-rv d2"><a class="btn btn-grape" href="vini.html">Scopri i vini</a><a class="btn btn-line" href="racconti.html">Racconti di Vigna</a></div>
+  </div>
+  <div class="h3d-num" id="h3dT3">
+   <div class="h3d-rv"><b>70+</b><span>cantine</span></div><div class="h3d-rv d1"><b>500+</b><span>etichette</span></div><div class="h3d-rv d2"><b>4</b><span>paesi</span></div>
+  </div>
+  <div class="h3d-hint" id="h3dHint" aria-hidden="true"><span>Scorri verso il basso</span><i></i></div>
+ </div>
+</section>
+
+<section class="guide"><div class="wrap">
+ <h2 class="rv">Cosa cerchi <em style="color:var(--grape);font-style:italic">oggi?</em></h2>
+ <p class="lead rv">Scegli da qui: in due clic sei ai vini giusti. Se preferisci, ti consigliamo noi al telefono.</p>
+ <div class="tiles">
+  <a class="tile rv" href="vini.html?t=bollicine"><img src="img/tessere/bollicine.webp" alt="Due calici di Champagne in una cantina scavata nel gesso"><div><b>Bollicine</b><span>Champagne, Franciacorta, Crémant</span></div></a>
+  <a class="tile rv" href="vini.html?t=rossi"><img src="img/tessere/rossi.webp" alt="Un calice di vino rosso in cantina, tra le botti"><div><b>Rossi</b><span>Borgogna, Barolo, Brunello</span></div></a>
+  <a class="tile rv" href="vini.html?t=bianchi"><img src="img/tessere/bianchi.webp" alt="Un calice di vino bianco con un grappolo di Chardonnay"><div><b>Bianchi</b><span>Chablis, Meursault, Vallese</span></div></a>
+  <a class="tile rv" href="vini.html?t=rosati"><img src="img/tessere/rosati.webp" alt="Un calice di rosato su un muretto in vigna al tramonto"><div><b>Rosati</b><span>Nebbiolo, Pinot Noir</span></div></a>
+  <a class="tile rv" href="vini.html?promo=1"><img src="img/tessere/promozione.webp" alt="Bottiglie in una vecchia cassa di legno con un nastro rosso"><div><b>In promozione</b><span>Le offerte del momento</span></div></a>
+  <a class="tile rv" href="vini.html"><img src="img/tessere/regalo.webp" alt="Una bottiglia incartata con un fiocco rosso"><div><b>Idee regalo</b><span>Una bottiglia per ogni occasione</span></div></a>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:70px"><div class="wrap">
+ <div class="benefits rv">
+  <div><i data-ic="truck"></i><p><b>Spedizione gratuita</b><span>da CHF 300 in Svizzera e Liechtenstein, consegna in 1–6 giorni lavorativi</span></p></div>
+  <div><i data-ic="pct"></i><p><b>Più compri, più risparmi</b><span>sconto dal 5% al 12% a partire da CHF 500</span></p></div>
+  <div><i data-ic="card"></i><p><b>Pagamento sicuro</b><span>TWINT, Visa, Mastercard e PostFinance</span></p></div>
+  <div><i data-ic="phone"></i><p><b>Un consiglio?</b><span>Chiamaci al 091 940 19 87, lunedì–venerdì</span></p></div>
+ </div>
+</div></section>
+
+<section class="sec promo dark"><div class="wrap">
+ <a class="art rv" href="racconti.html"><img src="img/promo-racconti.webp" alt="Champagne Guiborat Téthys e Nicolas Maillart Montchenot su due blocchi di gesso"><span class="badge2"><span>fino al<b>-13%</b></span></span></a>
+ <div class="rv">
+  <span class="kicker">Promozione · Racconti di Vigna</span>
+  <h2 class="t">Due interpretazioni <em>della Champagne.</em></h2>
+  <p class="lead">Guiborat a Cramant, nel cuore della Côte des Blancs; Nicolas Maillart a Écueil, sulla Montagne de Reims. Per accompagnare questo racconto, una selezione dei loro Champagne è disponibile a condizioni speciali.</p>
+  <div class="mini" id="promo"></div>
+  <p style="margin-top:28px"><a class="link" href="vini.html?promo=1" style="color:#e0bf8f">Tutte le promozioni →</a> &nbsp;&nbsp; <a class="link" href="racconti.html" style="color:var(--cream)">Leggi il racconto →</a></p>
+ </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="sec-h"><div class="rv"><span class="kicker" id="k1">La selezione</span><h2 class="t">Scelti per <em>voi.</em></h2><p class="lead">Una prima selezione dal catalogo: grandi nomi e piccole scoperte, da 15 a 150 franchi.</p></div><a class="link rv" href="vini.html">Vedi tutti i vini →</a></div>
+ <div class="grid" id="feat"></div>
+</div></section>
+
+<section class="story">
+ <div class="img"><img src="img/romolo-cantina.webp" alt="Romolo, fondatore di Uvarara, nella sua cantina" loading="lazy" style="object-position:40% 35%"></div>
+ <div class="txt rv">
+  <span class="kicker">La nostra storia</span>
+  <blockquote>«La mia ricerca è sempre stata dedicata a vini di grande qualità, proposti a un prezzo corretto e capaci di esprimere con chiarezza il proprio territorio.»</blockquote>
+  <p class="lead">Tutto nasce da una grande passione per il vino e dalla curiosità di scoprire realtà poco conosciute: piccoli produttori, spesso difficili da trovare, ma con cantine ineccepibili.</p>
+  <p class="sig">Romolo</p>
+  <p><a class="btn btn-line" href="chi-siamo.html">Leggi la storia di Uvarara</a></p>
+ </div>
+</section>
+
+<section class="sec orig"><div class="wrap">
+ <div class="sec-h"><div class="rv"><span class="kicker">Da dove arrivano</span><h2 class="t">Quattro paesi, <em>un solo criterio.</em></h2><p class="lead">Autenticità, qualità e un rapporto equilibrato tra valore e prezzo. Scegli una regione e scopri i suoi vignaioli.</p></div></div>
+ <div class="tabs rv" role="tablist" id="otabs"></div>
+ <div class="panel rv"><ul class="regions" id="regions"></ul><div class="pimg"><img id="pimg" src="img/champagne-vigne.webp" alt=""></div></div>
+</div></section>
+
+<section class="sec" style="padding-top:20px"><div class="wrap">
+ <div class="pro rv">
+  <div><span class="kicker" style="color:#e0bf8f">Per ristoratori e commercianti</span><h2 class="t">La vostra carta dei vini, <em>con noi.</em></h2><p class="lead">Uvarara seleziona e distribuisce vini pregiati e rari per la ristorazione e il commercio specializzato. I nostri rappresentanti vi accompagnano nella scelta, con degustazioni e consulenza per la carta dei vini.</p></div>
+  <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><a class="btn btn-light" href="servizio.html#contatto">Richiedi un contatto</a><a class="btn btn-line" href="tel:+41919401987">091 940 19 87</a></div>
+ </div>
+</div></section>
+</main>
+<script>
+(()=>{
+document.documentElement.classList.add('js');
+const root=document.getElementById('h3d');if(!root)return;
+const hdr=document.getElementById('hdr');
+const setHH=()=>document.documentElement.style.setProperty('--hh',(hdr?hdr.offsetHeight:84)+'px');setHH();
+const N=220, SET=(innerWidth<900)?'sd':'hd', FW=SET==='hd'?1920:1280, FH=SET==='hd'?1080:720, K=FW/1280, BG='#120805';
+const cv=document.getElementById('h3dCv'), cx=cv.getContext('2d'), hint=document.getElementById('h3dHint');
+const T=[document.getElementById('h3dT1'),document.getElementById('h3dT2'),document.getElementById('h3dT3')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const imgs=new Array(N);
+const POS={telefono:{x:-0.081,y:0.132,dim:1.00},mezzo:{x:-0.132,y:0.088,dim:1.16},stretto:{x:-0.094,y:0.152,dim:1.10},basso:{x:-0.132,y:0.233,dim:1.05},basso2:{x:-0.073,y:0.118,dim:0.95},girato:{x:-0.374,y:0.197,dim:1.22},computer:{x:0.002,y:-0.012,dim:0.78}};
+const FINE=matchMedia('(pointer:fine)').matches;
+const WLAY=()=>!mobile?'computer':innerWidth>=600?'mezzo':(FINE?'stretto':'telefono');
+const GIR=()=>innerHeight<600&&innerWidth>=600&&(!FINE||innerWidth/innerHeight>=1.6);   // telefono girato = finestra in un quarto di schermo
+const PICC=()=>FINE&&innerHeight<600&&!GIR();           // finestra piccola del computer
+const LAY=()=>GIR()?'girato':PICC()?(innerHeight<490?'basso2':'basso'):WLAY();   // chiave della posizione
+const EDIT=/[?&]sposta/.test(location.search);
+const src=i=>'prova-3d/'+SET+'/'+String(i+1).padStart(3,'0')+'.webp';
+function loadOne(i){return new Promise(r=>{const im=new Image();im.decoding='async';im.onload=()=>{im.ok=true;r()};im.onerror=r;im.src=src(i);imgs[i]=im;});}
+function get(i){for(let d=0;d<N;d++){if(imgs[i-d]&&imgs[i-d].ok)return imgs[i-d];if(imgs[i+d]&&imgs[i+d].ok)return imgs[i+d];}return null;}
+let W=0,H=0,dpr=1,mobile=false,shown=-1,target=0,cur=0;
+function feather(x,y,w,h){const f=Math.min(w,h)*(mobile?0.3:0.16),g=(a,b,c,d)=>{const gr=cx.createLinearGradient(a,b,c,d);gr.addColorStop(0,BG);gr.addColorStop(1,'rgba(18,8,5,0)');return gr};
+ if(y>-1){cx.fillStyle=g(0,y,0,y+f);cx.fillRect(x,y,w,f);} if(y+h<H+1){cx.fillStyle=g(0,y+h,0,y+h-f);cx.fillRect(x,y+h-f,w,f);}
+ if(x>-1){cx.fillStyle=g(x,0,x+f,0);cx.fillRect(x,y,f,h);} if(x+w<W+1){cx.fillStyle=g(x+w,0,x+w-f,0);cx.fillRect(x+w-f,y,f,h);}}
+function draw(force){
+ const x=Math.min(N-1,Math.max(0,cur*(N-1))), f=Math.floor(x), a=Math.round((x-f)*12)/12, key=f+a/100;
+ if(!force&&key===shown)return; const im=get(f); if(!im)return; shown=key;
+ const im2=(a>0&&f+1<N&&imgs[f+1]&&imgs[f+1].ok)?imgs[f+1]:null;
+ cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle=BG;cx.fillRect(0,0,W,H);
+ let dx,dy,dw,dh;
+ if(!mobile){const s=Math.max(W/FW,Math.min(H/FH,W/FW*1.06));dw=FW*s;dh=FH*s;dx=(W-dw)*0.56;dy=(H-dh)/2;}
+ else{const st=cv.getBoundingClientRect().top, bt=T[1].getBoundingClientRect().top-st; const kk=T[0].querySelector('.kicker'),kb=(kk.offsetParent?kk.getBoundingClientRect().bottom:T[0].querySelector('h1').getBoundingClientRect().top)-st, tb=T[0].querySelector('h1').getBoundingClientRect().bottom-st; const s=Math.min((W-12)/(800*K),(tb+44-kb)/(461*K)); dw=FW*s;dh=FH*s; dx=W-8-932*K*s; dy=tb+44-555*K*s;}
+ {const P=POS[LAY()];const cxm=dx+dw/2,cym=dy+dh/2;dw*=P.dim;dh*=P.dim;dx=cxm-dw/2+P.x*W;dy=cym-dh/2+P.y*H;}
+ cx.drawImage(im,dx,dy,dw,dh); if(im2){cx.globalAlpha=a;cx.drawImage(im2,dx,dy,dw,dh);cx.globalAlpha=1;}
+ feather(dx,dy,dw,dh);}
+function size(){mobile=innerWidth<900;const D=document.documentElement.dataset,Lk=LAY(),L=PICC()?WLAY():(Lk==='girato'?'basso':Lk);if(D.lay!==L)D.lay=L;D.piccola=PICC()?'1':'0';D.girato=Lk==='girato'?'1':'0';D.mini=PICC()&&innerHeight<340?'1':'0';D.corto=innerHeight<330&&!PICC()?'1':'0';setHH();dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);draw(true);}
+function onScroll(){const r=root.getBoundingClientRect(),total=root.offsetHeight-cv.clientHeight;const p=Math.min(1,Math.max(0,-r.top/Math.max(1,total)));target=Math.min(1,p/0.82);hint.classList.toggle('off',p>0.04);}
+let lastT=performance.now();function tick(now){now=now||performance.now();const dt=Math.min(64,now-lastT);lastT=now;const d=target-cur,k=1-Math.pow(1-(Math.abs(d)>0.12?0.16:0.07),dt/16.7);cur+=d*k;if(Math.abs(d)<0.0004)cur=target;draw(false);
+ T[0].classList.toggle('on',cur>0.14);T[1].classList.toggle('on',cur>0.42);T[2].classList.toggle('on',cur>0.62);requestAnimationFrame(tick);}
+if(reduce){ // animazioni disattivate: bottiglia ferma con il nastro, testi già visibili
+ loadOne(N-1).then(()=>{cur=1;size();});T.forEach(t=>t.classList.add('on'));addEventListener('resize',size);return;}
+if(EDIT){ // modalità "sposta la bottiglia": trascina, cambia grandezza, scegli il momento dell'animazione
+ const st=document.getElementById('h3dStage');st.style.touchAction='none';st.style.cursor='grab';st.style.userSelect='none';st.style.webkitUserSelect='none';
+ const k=LAY;
+ const box=document.createElement('div');box.style.cssText='position:fixed;left:6px;right:6px;bottom:6px;z-index:999;background:rgba(255,255,255,.93);color:#111;border-radius:12px;padding:6px 8px;font:12px/1.3 system-ui;box-shadow:0 6px 20px rgba(0,0,0,.4)';
+ box.innerHTML='<div style="display:flex;gap:6px;align-items:center"><button id="eMinus" style="font-size:20px;width:40px;height:38px">−</button><button id="ePlus" style="font-size:20px;width:40px;height:38px">+</button><input id="eT" type="range" min="0" max="1" step="0.005" value="0.5" style="flex:1;min-width:60px" aria-label="Momento"><button id="eCopy" style="height:38px;padding:0 10px;background:#a50d3b;color:#fff;border:0;border-radius:8px;font-size:13px">Copia</button></div><div id="eVal" style="font-family:monospace;font-size:11px;margin-top:3px"></div>';
+ if(innerHeight<600){box.style.bottom='auto';box.style.top='6px';box.style.left='auto';box.style.width='min(420px,60vw)';}
+ document.body.appendChild(box);
+ const show=()=>{const P=POS[k()];document.getElementById('eVal').textContent=k()+': x='+P.x.toFixed(3)+' y='+P.y.toFixed(3)+' dim='+P.dim.toFixed(2)+' (schermo '+innerWidth+'x'+innerHeight+')';draw(true);};
+ let drag=null;st.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};st.setPointerCapture(e.pointerId);});
+ st.addEventListener('pointermove',e=>{if(!drag)return;const P=POS[k()];P.x+=(e.clientX-drag.x)/W;P.y+=(e.clientY-drag.y)/H;drag={x:e.clientX,y:e.clientY};show();});
+ st.addEventListener('pointerup',()=>drag=null);
+ document.getElementById('ePlus').onclick=()=>{POS[k()].dim*=1.05;show();};document.getElementById('eMinus').onclick=()=>{POS[k()].dim/=1.05;show();};
+ const eT=document.getElementById('eT');eT.oninput=()=>{target=cur=+eT.value;draw(true);};
+ document.getElementById('eCopy').onclick=()=>{const t=document.getElementById('eVal').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{document.getElementById('eCopy').textContent='Copiato ✓'},()=>prompt('Copia questo testo:',t));};
+ T.forEach(t=>t.classList.add('on'));hint.style.display='none';
+ onScroll=()=>{};tick=()=>{draw(false);requestAnimationFrame(tick);};
+ setTimeout(()=>{scrollTo(0,root.getBoundingClientRect().top+scrollY+40);target=cur=0.5;show();},300);
+}
+loadOne(0).then(()=>{draw(true);const seen=new Set([0]),q=[];for(const st of [16,8,4,2,1])for(let i=0;i<N;i+=st)if(!seen.has(i)){seen.add(i);q.push(i);}if(!seen.has(N-1))q.splice(0,0,N-1);const run=()=>{const i=q.shift();if(i===undefined)return;loadOne(i).then(run)};for(let k=0;k<8;k++)run();});
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',size);
+size();onScroll();cur=target;requestAnimationFrame(tick);
+})();
+</script>
+<script src="assets/data.js"></script><script src="assets/produttori.js"></script><script src="assets/site.js"></script>
+<script>
+(()=>{const $=s=>document.querySelector(s);const I=window.ICON;
+document.querySelectorAll('[data-ic]').forEach(e=>e.outerHTML=I[e.dataset.ic]);
+const V=window.VINI;
+$('#promo').innerHTML=V.filter(v=>v.old).map(v=>`<div class="mrow"><img src="img/vini/${v.img}" alt=""><a href="vino.html?sku=${v.sku}"><b>${v.name}</b><small>${v.producer}${v.vint?' · '+v.vint:''} · ${v.sub}</small></a><div class="price promo"><s>CHF ${v.old}</s><b>CHF ${v.price}</b></div><button class="add" data-add="${v.sku}" aria-label="Aggiungi ${v.name}">${I.plus}</button></div>`).join('');
+const F=['3923-RO01','4354-BI01','1002-SP01','3641-RO01','4373-BI01','3611-RO01','4438-SP01','4149-RO02'];
+$('#feat').innerHTML=F.map(s=>cardHTML(byId(s))).join('');
+$('#k1').insertAdjacentHTML('afterbegin',GRAPE(16));
+// origins (dal testo "Chi siamo" + produttori reali)
+const P=window.PRODUTTORI;
+const O={Francia:{img:'champagne-vigne.webp',alt:'Vigneti in Champagne',r:[['Champagne','Champagne'],['Bourgogne','Borgogna'],['Alsazia','Alsazia'],['Côte du Rhône','Rodano e Châteauneuf-du-Pape'],['Bordeaux','Bordeaux']]},
+ Italia:{img:'vite-antica.webp',alt:'Vite antica con grappoli',r:[['Piemonte','Piemonte'],['Toscana','Toscana'],['Lombardia','Lombardia'],['Alto Adige','Alto Adige'],['Veneto','Veneto'],['Friuli','Friuli'],['Campania','Campania']]},
+ Svizzera:{img:'vigna-autunno.webp',alt:'Un vignaiolo tra i filari in autunno',r:[['Vallese','Vallese'],['Grigioni','Grigioni'],['Ticino','Ticino']]},
+ Germania:{img:'botti.webp',alt:'Botti in cantina',r:[['Mosella','Mosella']]}};
+const tabs=$('#otabs');tabs.innerHTML=Object.keys(O).map((k,i)=>`<button role="tab" aria-selected="${i===0}" data-k="${k}">${k}</button>`).join('');
+function show(k){tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));const o=O[k];const im=$('#pimg');im.style.opacity=0;setTimeout(()=>{im.src='img/'+o.img;im.alt=o.alt;im.style.opacity=1},250);
+ $('#regions').innerHTML=o.r.map(([key,label])=>{const ps=P.filter(p=>p.origin.includes(key)).map(p=>p.name);return `<li><a href="vini.html?q=${encodeURIComponent(key==='Côte du Rhône'?'Rhône':key)}"><b>${label}</b><span>${ps.slice(0,3).join(', ')}${ps.length>3?' e altri':''}</span></a></li>`}).join('')}
+tabs.onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)};show('Francia');
+observe();})();
+</script>
+</body>
+</html>
