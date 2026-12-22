@@ -209,8 +209,8 @@ html[data-girato='1'] .h3d-num{display:block;position:absolute;inset:0;pointer-e
 (()=>{
 document.documentElement.classList.add('js');
 const root=document.getElementById('h3d');if(!root)return;
-const hdr=document.getElementById('hdr');
-const setHH=()=>document.documentElement.style.setProperty('--hh',(hdr?hdr.offsetHeight:84)+'px');setHH();
+// la barra in alto viene creata dopo, da site.js: la cerco ogni volta
+const setHH=()=>{const h=document.getElementById('hdr');document.documentElement.style.setProperty('--hh',(h?h.offsetHeight:84)+'px')};setHH();document.addEventListener('DOMContentLoaded',()=>{setHH();size()});
 const N=220, SET=(innerWidth<900)?'sd':'hd', FW=SET==='hd'?1920:1280, FH=SET==='hd'?1080:720, K=FW/1280, BG='#1a070c';
 const cv=document.getElementById('h3dCv'), cx=cv.getContext('2d'), hint=document.getElementById('h3dHint');
 const T=[document.getElementById('h3dT1'),document.getElementById('h3dT2'),document.getElementById('h3dT3')];
