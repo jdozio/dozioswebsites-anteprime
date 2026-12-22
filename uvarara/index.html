@@ -4,55 +4,40 @@
 <meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Uvarara · Vini rari da Francia, Italia e Svizzera</title>
 <meta name="description" content="Oltre 70 cantine e più di 500 etichette selezionate da Uvarara: Champagne di vignaioli, Borgogna, Barolo, Brunello e piccoli produttori svizzeri. Consegna in Svizzera e Liechtenstein.">
-<meta name="theme-color" content="#14100e">
+<meta name="theme-color" content="#2a0a14">
 <link rel="stylesheet" href="assets/site.css">
 <style>
-.hero{position:relative;min-height:calc(100svh - 160px);min-height:max(640px,calc(100svh - 160px));display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;color:var(--cream)}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;z-index:-3;transform:scale(1.08);animation:zoom 16s ease-out forwards}
-@keyframes zoom{to{transform:scale(1)}}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(20,16,14,.15) 0%,rgba(20,16,14,.1) 35%,rgba(20,16,14,.88) 100%),linear-gradient(90deg,rgba(20,16,14,.85),rgba(20,16,14,.35) 55%,rgba(20,16,14,0) 75%)}
-.hero .sweep{position:absolute;inset:-20%;z-index:-1;background:linear-gradient(105deg,transparent 40%,rgba(255,228,180,.16) 48%,rgba(255,240,210,.28) 50%,rgba(255,228,180,.16) 52%,transparent 60%);mix-blend-mode:screen;transform:translateX(-60%);animation:sweep 9s cubic-bezier(.45,0,.2,1) 1.2s infinite}
-@keyframes sweep{0%{transform:translateX(-60%)}55%,100%{transform:translateX(60%)}}
-.hero .in{padding:0 0 70px;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end}
-.hero h1{font-size:clamp(46px,6.6vw,104px);font-weight:400;line-height:.98;margin:18px 0 22px}
-.hero .lead{color:rgba(243,237,227,.86);max-width:50ch}
-.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
-.hero .bunch{justify-self:end;text-align:right}
-.hero .bunch svg{width:min(150px,26vw);height:auto;filter:drop-shadow(0 10px 30px rgba(165,13,59,.4))}
-.hero .num{display:flex;gap:34px;justify-content:flex-end;margin-top:26px}
-.hero .num b{display:block;font:400 54px/1 var(--serif);color:#fff}
-.hero .num span{font:500 12px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(243,237,227,.7)}
 /* quick guide */
 .guide{padding:90px 0 40px}
 .guide h2{font-size:clamp(34px,3.6vw,50px);text-align:center}
 .guide p.lead{text-align:center;margin:12px auto 40px}
-.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
-.tile{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;isolation:isolate;display:flex;align-items:flex-end;padding:20px;color:#fff;background:var(--night)}
-.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;z-index:-2;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
-.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(20,16,14,.85))}
-.tile:hover img{transform:scale(1.07)}
-.tile b{font:500 27px/1.05 var(--serif);display:block}
-.tile span{font-size:14px;opacity:.85}
-.tile.bt{background:var(--card)}.tile.bt img{object-fit:contain;mix-blend-mode:multiply;padding:4% 20% 48%}.tile.bt::after{background:linear-gradient(180deg,transparent 55%,rgba(20,16,14,.82))}
-.tile.solid{background:var(--grape)}.tile.solid::after{display:none}
-.tile.solid2{background:var(--card);color:var(--ink)}.tile.solid2::after{display:none}
-.tile .gx{position:absolute;top:18px;right:18px}
+.guide .wrap{width:min(1330px,100% - 24px)}
+.nic{display:grid;grid-template-columns:repeat(6,1fr)}
+.nic a{display:block;text-align:center;padding-bottom:6px}
+.nic .n{position:relative;display:block;aspect-ratio:420/706;background-size:100% 100%;background-repeat:no-repeat}
+.nic .n img{position:absolute;bottom:9.3%;left:40%;height:59.5%;width:auto;max-width:none;transform:translateX(-50%);transform-origin:50% 100%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.nic .n img.ch{height:63%}.nic .n img.d1{left:64.8%;bottom:9.9%}.nic .n img.d2{left:38%}
+.nic a:hover .n img,.nic a:focus-visible .n img{transform:translateX(-50%) scale(1.035)}
+.nic .seal{position:absolute;left:50%;margin-left:-11.5%;top:9%;width:23%;aspect-ratio:1;border-radius:50%;background:var(--paper);color:var(--grape);display:grid;place-items:center;font:400 clamp(15px,1.35vw,19px)/1 var(--serif);transform:rotate(-8deg);box-shadow:0 6px 14px -6px rgba(42,10,20,.6)}
+.nic b{display:block;font:400 25px/1.15 var(--serif);margin:2px 0 6px;transition:color .2s}.nic a:hover b{color:var(--grape)}
+.nic .tx{display:block;font-size:15.5px;line-height:1.4;color:var(--mute);padding:0 10%}
 /* promo */
-.promo{background:var(--night);color:var(--cream)}
+.sec.promo{padding-top:40px}
 .promo .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
-.promo .art{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/4.6}
-.promo .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.promo .art{background:var(--sand);position:relative;border-radius:8px;overflow:hidden;aspect-ratio:4/4.6}
+.promo .art .dis{position:absolute;left:0;top:0;height:100%;width:52%;object-fit:cover;object-position:0 0;-webkit-mask-image:linear-gradient(90deg,#000 60%,transparent);mask-image:linear-gradient(90deg,#000 60%,transparent)}
+.promo .art .bo{position:absolute;bottom:7%;height:76%;width:auto;max-width:none;filter:drop-shadow(-14px 16px 16px rgba(60,40,25,.28));transition:transform .7s cubic-bezier(.2,.7,.2,1)}.promo .art .bo.a{left:34%}.promo .art .bo.b{left:64%}.promo .art:hover .bo{transform:translateY(-1.2%)}
 .promo .art .badge2{position:absolute;top:22px;left:22px;background:var(--grape);color:#fff;border-radius:50%;width:104px;height:104px;display:grid;place-items:center;text-align:center;font:500 13px/1.15 var(--sans);letter-spacing:.1em;text-transform:uppercase;transform:rotate(-10deg)}
 .promo .art .badge2 b{display:block;font:500 34px/1 var(--serif);letter-spacing:0}
 .mini{display:grid;gap:12px;margin-top:30px}
-.mrow{display:grid;grid-template-columns:70px 1fr auto auto;gap:18px;align-items:center;padding:12px 16px 12px 12px;background:var(--night2);border:1px solid var(--lineD);border-radius:16px;transition:border-color .2s}
-.mrow:hover{border-color:rgba(224,191,143,.5)}
+.mrow{display:grid;grid-template-columns:70px 1fr auto auto;gap:18px;align-items:center;padding:12px 16px 12px 12px;background:#fcfaf4;border:1px solid var(--line);border-radius:12px;transition:border-color .2s}
+.mrow:hover{border-color:#b9ad97}
 .mrow img{width:70px;height:70px;object-fit:contain;background:var(--card);border-radius:10px;padding:4px}
 .mrow b{font:500 22px/1.1 var(--serif);display:block}
-.mrow small{color:rgba(243,237,227,.6);font-size:14px}
-.mrow .price s{color:rgba(243,237,227,.5)}.mrow .price b{color:#fff;font:600 19px/1.1 var(--sans)}
+.mrow small{color:var(--mute);font-size:14px}
+.mrow .price{align-self:center;margin:0}.mrow .price s{color:var(--mute)}.mrow .price b{color:var(--grape);font:600 19px/1.1 var(--sans)}
 .mrow .price{background:none}
-.mrow .add{background:var(--cream);color:var(--night)}.mrow .add:hover{background:var(--grape);color:#fff}
+.mrow .add{background:var(--ink);color:#fff}.mrow .add:hover{background:var(--grape)}
 /* story strip */
 .story{display:grid;grid-template-columns:1fr 1fr;min-height:640px}
 .story>*{min-width:0}.story .img{position:relative;overflow:hidden}
@@ -60,32 +45,41 @@
 .story .txt{padding:clamp(50px,7vw,110px);display:flex;flex-direction:column;justify-content:center;background:var(--cream)}
 .story blockquote{font:italic 400 clamp(28px,2.7vw,40px)/1.25 var(--serif);margin:26px 0}
 .story .sig{font:italic 500 30px/1 var(--serif);color:var(--grape);margin:6px 0 30px}
-/* origins */
-.orig .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
-.orig .tabs button{padding:14px 24px;border-radius:99px;border:1.5px solid var(--line);font:500 15px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;background:#fff}
-.orig .tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.orig .panel{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;align-items:start}
-.orig .regions{list-style:none;border-top:1px solid var(--line)}
-.orig .regions li{border-bottom:1px solid var(--line)}
-.orig .regions a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:18px 4px;transition:padding .25s,color .2s}
-.orig .regions a:hover{color:var(--grape);padding-left:14px}
-.orig .regions b{font:500 30px/1.1 var(--serif)}
-.orig .regions span{font-size:15px;color:var(--mute);text-align:right}
-.orig .pimg{border-radius:20px;overflow:hidden;aspect-ratio:4/3.2;position:relative}
-.orig .pimg img{width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+/* cassa di legno (ferma: l'animazione viene dopo) */
+.cassa{background:#e9e3d5;overflow:hidden}.cassa .wrap{display:grid;grid-template-columns:400px 1fr;align-items:center;min-height:660px}
+.cassa .lead{margin-bottom:10px}.cq{min-height:1.6em;font:italic 400 20px/1.5 var(--serif);color:var(--grape);margin-bottom:14px}
+.cim{position:relative;width:min(1010px,72vw);justify-self:end;margin-right:-7vw}.cim img{width:100%;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 88%,transparent),linear-gradient(0deg,transparent,#000 11%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 88%,transparent),linear-gradient(0deg,transparent,#000 11%);mask-composite:intersect}
+.cim svg{position:absolute;inset:0;width:100%;height:100%}.cim polygon{fill:rgba(255,250,240,0);stroke:transparent;stroke-width:5;stroke-linejoin:round;transition:fill .25s,stroke .25s;cursor:pointer}.cim a:hover polygon,.cim a:focus-visible polygon{fill:rgba(255,250,240,.16);stroke:rgba(255,250,240,.85)}.cim a:focus-visible{outline:none}
+@media (max-width:1100px){.cassa .wrap{grid-template-columns:minmax(0,1fr);padding:80px 0 30px}.cim{width:min(900px,124vw);justify-self:center;margin:0}}
+@media (max-width:720px){.cassa .wrap{padding:64px 0 14px}.cim{width:142vw;margin:-6px 0 0 -14vw;justify-self:start}}
+
+/* grappolo dei vignaioli */
+.gr3{background:linear-gradient(var(--paper),#e4dfd0 9%,#e4dfd0 93%,var(--paper));padding:100px 0 90px}
+.gr3 .wrap{display:grid;grid-template-columns:minmax(0,470px) minmax(0,1fr);grid-template-areas:"t g" "l g";grid-template-rows:auto 1fr;column-gap:26px}.gt{grid-area:t}.gl{grid-area:l}.gw{grid-area:g;align-self:center}
+.gr3 h2.t{font-size:clamp(36px,4vw,54px)}.gr3 .lead{margin-bottom:22px}
+.cerca{display:flex;align-items:center;gap:10px;background:#fcfaf4;border:1.5px solid #cfc6b3;border-radius:99px;padding:0 20px;height:54px;margin-bottom:14px}.cerca svg{width:20px;height:20px;color:var(--mute);flex:none}.cerca input{flex:1;min-width:0;border:0;background:none;outline:0;font-size:17px}.cerca:focus-within{border-color:var(--grape)}
+.paesi{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.paesi button{font:500 15.5px/1 var(--sans);padding:12px 17px;border-radius:99px;border:1.5px solid #cfc6b3;background:#fcfaf4;transition:all .2s}.paesi button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.gre{list-style:none;border-top:1px solid #cfc6b3;margin-bottom:26px}.gre li{display:grid;grid-template-columns:136px 1fr;gap:14px;border-bottom:1px solid #d3cab8;padding:10px 0;align-items:baseline}
+.gre button{font:400 20px/1.25 var(--serif);text-align:left;transition:color .2s}.gre button:hover,.gre li.on button{color:var(--grape)}.gre li.on button{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.gre span{font-size:16px;line-height:1.5;color:#51483f}.gre span a{border-bottom:1px solid transparent;transition:color .2s,border-color .2s}.gre span a:hover{color:var(--grape);border-color:currentColor}.gre .vuoto{display:block;padding:16px 0;color:var(--mute)}
+.gw svg{width:100%;height:auto;display:block;overflow:visible}.gw .rami{fill:none;stroke:#8d8474;stroke-width:1.5;stroke-linecap:round}.gw .rami path{transition:opacity .4s}.gw .gambo{stroke-width:2.8}
+.gw a{transition:opacity .4s;outline:0}.gw a circle{fill:none;stroke:#8d8474;stroke-width:1.3;transition:stroke .25s,stroke-width .25s}.gw a:hover circle,.gw a:focus-visible circle,.gw a.acc circle{stroke:var(--grape);stroke-width:3.4}
+.gw a.sp{opacity:.14}.gw .rami .sp{opacity:.3}.gw text{font:500 16px var(--sans);fill:#2b231f;text-anchor:middle;stroke:#e4dfd0;stroke-width:5px;paint-order:stroke;stroke-linejoin:round}.gw .m text{font-size:15px}.gw .m{display:none}
+@media (max-width:1100px){.gr3 .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "g" "l";grid-template-rows:none}.gw{max-width:760px;margin:auto;width:100%}}
+@media (max-width:620px){.gr3{padding:70px 0 60px}.gw .d{display:none}.gw .m{display:block}.gl{margin-top:26px}.gre li{grid-template-columns:104px 1fr}.gre button{font-size:18px}}
 /* pro */
-.pro{background:linear-gradient(90deg,rgba(20,16,14,.92),rgba(20,16,14,.6)),url(img/cantina-bottiglie.webp) center/cover;color:var(--cream);border-radius:24px;padding:clamp(40px,6vw,80px);display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.pro{background:linear-gradient(90deg,rgba(42,10,20,.95) 30%,rgba(42,10,20,.6)),url(img/vini-riflessi.webp) center 60%/cover;color:var(--cream);border-radius:8px;padding:clamp(40px,6vw,80px);display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
 .pro .lead{color:rgba(243,237,227,.82)}.pro h2.t em{color:#e0bf8f}.pro h2.t{font-size:clamp(34px,3.6vw,52px)}
-@media (max-width:1100px){.tiles{grid-template-columns:repeat(3,1fr)}.promo .wrap,.orig .panel,.pro{grid-template-columns:1fr}.story{grid-template-columns:1fr}.story .img{min-height:420px}.hero .in{grid-template-columns:1fr}.hero .bunch{justify-self:start;text-align:left}.hero .num{justify-content:flex-start}}
-@media (max-width:720px){.hero .in{padding-bottom:44px}.hero .bunch svg{display:none}.hero .num{gap:22px}.hero .num b{font-size:40px}.tiles{grid-template-columns:1fr 1fr}.tile{aspect-ratio:2/3}.tile b{font-size:23px}.mrow{grid-template-columns:56px 1fr 48px;gap:6px 14px}.mrow img{width:56px;height:56px;grid-row:1/3}.mrow .price{grid-column:2;grid-row:2;flex-direction:row;align-items:baseline;gap:10px}.mrow .price b{font-size:17px}.mrow .add{grid-column:3;grid-row:1/3;width:48px;height:48px}.mrow b{font-size:19px}.promo .art{aspect-ratio:4/3.4}.promo .art .badge2{left:auto;right:14px;top:14px;width:84px;height:84px;font-size:11px}.promo .art .badge2 b{font-size:27px}.orig .regions b{font-size:24px}}
+@media (max-width:1100px){.nic{grid-template-columns:repeat(3,1fr);row-gap:34px}.nic .seal{font-size:19px}.promo .wrap,.pro{grid-template-columns:1fr}.story{grid-template-columns:1fr}.story .img{min-height:420px}}
+@media (max-width:720px){.nic{grid-template-columns:1fr 1fr;row-gap:26px}.nic b{font-size:24px}.mrow{grid-template-columns:56px 1fr 48px;gap:6px 14px}.mrow img{width:56px;height:56px;grid-row:1/3}.mrow{align-items:start;grid-template-rows:auto auto;row-gap:8px}.mrow img,.mrow .add{align-self:center}.mrow .price{align-self:start;grid-column:2;grid-row:2;flex-direction:row;align-items:baseline;gap:10px}.mrow .price b{font-size:17px}.mrow .add{grid-column:3;grid-row:1/3;width:48px;height:48px}.mrow b{font-size:19px}.promo .art{aspect-ratio:4/3.4}.promo .art .badge2{left:auto;right:14px;top:14px;width:84px;height:84px;font-size:11px}.promo .art .badge2 b{font-size:27px}}
 
 /* hero 3D: bottiglia che gira con lo scroll */
-.h3d{position:relative;height:440vh;background:#120805;color:var(--cream)}
+.h3d{position:relative;height:440vh;background:#1a070c;color:var(--cream)}
 .h3d-stage{position:sticky;top:var(--hh,84px);height:calc(100vh - var(--hh,84px));height:calc(100svh - var(--hh,84px));overflow:hidden}
 .h3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.h3d-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 55% 45%,transparent 45%,rgba(10,5,3,.55) 100%)}
+.h3d-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 46% 62% at 15% 24%,rgba(158,66,38,.15),rgba(158,66,38,.05) 55%,transparent),radial-gradient(ellipse at 55% 45%,transparent 45%,rgba(14,3,7,.55) 100%)}
 .h3d-tl{position:absolute;left:max(24px,calc((100vw - 1240px)/2));top:7vh;width:min(470px,40vw)}
-.h3d-tl h1{font:400 clamp(52px,5.3vw,80px)/.98 var(--serif);margin-top:18px;color:var(--cream)}
+.h3d-tl h1{font:400 clamp(50px,5vw,76px)/1.02 var(--serif);margin-top:18px;color:var(--cream)}
 .h3d-tl h1 em{font-style:italic;color:#e0bf8f}
 .h3d-br{position:absolute;right:max(24px,calc((100vw - 1240px)/2));bottom:7vh;width:min(440px,34vw)}
 .h3d-lead{font:italic 500 24px/1.3 var(--serif);margin:0 0 10px;color:var(--cream)}
@@ -105,7 +99,7 @@
  .h3d{height:400vh}
  .h3d-tl{left:20px;right:20px;top:22px;width:auto}.h3d-tl h1{font-size:44px;margin-top:10px}
  .h3d-br{left:20px;right:20px;bottom:92px;width:auto}.h3d-lead{font-size:20px;margin:0}.h3d-txt{display:none}
- .h3d-br .ctas{margin-top:14px;gap:10px}
+ .h3d-br .ctas{margin-top:14px;gap:10px}.h3d-br .btn{padding:0 18px;letter-spacing:.07em;font-size:13.5px}
  .h3d-num{left:20px;right:20px;bottom:22px;gap:0;justify-content:space-between}.h3d-num b{font-size:30px}.h3d-num span{font-size:10.5px}
  .h3d-hint{bottom:22px}
 }
@@ -144,14 +138,14 @@ html[data-girato='1'] .h3d-num{display:block;position:absolute;inset:0;pointer-e
 
 <section class="guide"><div class="wrap">
  <h2 class="rv">Cosa cerchi <em style="color:var(--grape);font-style:italic">oggi?</em></h2>
- <p class="lead rv">Scegli da qui: in due clic sei ai vini giusti. Se preferisci, ti consigliamo noi al telefono.</p>
- <div class="tiles">
-  <a class="tile rv" href="vini.html?t=bollicine"><img src="img/tessere/bollicine.webp" alt="Due calici di Champagne in una cantina scavata nel gesso"><div><b>Bollicine</b><span>Champagne, Franciacorta, Crémant</span></div></a>
-  <a class="tile rv" href="vini.html?t=rossi"><img src="img/tessere/rossi.webp" alt="Un calice di vino rosso in cantina, tra le botti"><div><b>Rossi</b><span>Borgogna, Barolo, Brunello</span></div></a>
-  <a class="tile rv" href="vini.html?t=bianchi"><img src="img/tessere/bianchi.webp" alt="Un calice di vino bianco con un grappolo di Chardonnay"><div><b>Bianchi</b><span>Chablis, Meursault, Vallese</span></div></a>
-  <a class="tile rv" href="vini.html?t=rosati"><img src="img/tessere/rosati.webp" alt="Un calice di rosato su un muretto in vigna al tramonto"><div><b>Rosati</b><span>Nebbiolo, Pinot Noir</span></div></a>
-  <a class="tile rv" href="vini.html?promo=1"><img src="img/tessere/promozione.webp" alt="Bottiglie in una vecchia cassa di legno con un nastro rosso"><div><b>In promozione</b><span>Le offerte del momento</span></div></a>
-  <a class="tile rv" href="vini.html"><img src="img/tessere/regalo.webp" alt="Una bottiglia incartata con un fiocco rosso"><div><b>Idee regalo</b><span>Una bottiglia per ogni occasione</span></div></a>
+ <p class="lead rv">Scegli da qui: in due clic sei ai vini giusti. Se preferisci, ti consigliamo noi al&nbsp;telefono.</p>
+ <div class="nic">
+  <a class="rv" href="vini.html?t=bollicine"><span class="n" style="background-image:url(img/nicchie/bollicine.webp)"><img src="img/bottiglie/4341-SP01.webp" alt="Champagne Guiborat Téthys accanto a un calice" class="ch" loading="lazy"></span><b>Bollicine</b><span class="tx">Champagne, Franciacorta, Crémant</span></a>
+  <a class="rv" href="vini.html?t=rossi"><span class="n" style="background-image:url(img/nicchie/rossi.webp)"><img src="img/bottiglie/3611-RO01.webp" alt="Chambolle-Musigny Marchand Frères accanto a un calice di rosso" loading="lazy"></span><b>Rossi</b><span class="tx">Borgogna, Barolo, Brunello</span></a>
+  <a class="rv" href="vini.html?t=bianchi"><span class="n" style="background-image:url(img/nicchie/bianchi.webp)"><img src="img/bottiglie/4354-BI01.webp" alt="Meursault-Charmes Fabien Coche accanto a un calice di bianco" loading="lazy"></span><b>Bianchi</b><span class="tx">Chablis, Meursault, Vallese</span></a>
+  <a class="rv" href="vini.html?t=rosati"><span class="n" style="background-image:url(img/nicchie/rosati.webp)"><img src="img/bottiglie/3836-RO02.webp" alt="Il Rosato di Nervi Conterno accanto a un calice" loading="lazy"></span><b>Rosati</b><span class="tx">Nebbiolo, Pinot Noir</span></a>
+  <a class="rv" href="vini.html?promo=1"><span class="n" style="background-image:url(img/nicchie/promozione.webp)"><img src="img/bottiglie/3691-SP01.webp" alt="Champagne Nicolas Maillart Montchenot" class="ch d1" loading="lazy"><img src="img/bottiglie/1060-SP01.webp" alt="Champagne Nicolas Maillart Platine" class="ch d2" loading="lazy"><span class="seal">−13%</span></span><b>In promozione</b><span class="tx">Le offerte del momento</span></a>
+  <a class="rv" href="vini.html"><span class="n" style="background-image:url(img/nicchie/regalo.webp)"><img src="img/bottiglie/4316-RO01.webp" alt="Brunello Castelli Martinozzi accanto a una cassetta di legno" class="d2" loading="lazy"></span><b>Idee regalo</b><span class="tx">Una bottiglia per ogni occasione</span></a>
  </div>
 </div></section>
 
@@ -164,19 +158,24 @@ html[data-girato='1'] .h3d-num{display:block;position:absolute;inset:0;pointer-e
  </div>
 </div></section>
 
-<section class="sec promo dark"><div class="wrap">
- <a class="art rv" href="racconti.html"><img src="img/promo-racconti.webp" alt="Champagne Guiborat Téthys e Nicolas Maillart Montchenot su due blocchi di gesso"><span class="badge2"><span>fino al<b>-13%</b></span></span></a>
+<section class="sec promo"><div class="wrap">
+ <a class="art rv" href="racconti.html"><img class="dis" src="img/disegno-vite.webp" alt="" loading="lazy"><img class="bo a" src="img/bottiglie/4341-SP01.webp" alt="Champagne Guiborat Téthys" loading="lazy"><img class="bo b" src="img/bottiglie/1060-SP01.webp" alt="Champagne Nicolas Maillart Platine" loading="lazy"><span class="badge2"><span>fino al<b>-13%</b></span></span></a>
  <div class="rv">
   <span class="kicker">Promozione · Racconti di Vigna</span>
   <h2 class="t">Due interpretazioni <em>della Champagne.</em></h2>
   <p class="lead">Guiborat a Cramant, nel cuore della Côte des Blancs; Nicolas Maillart a Écueil, sulla Montagne de Reims. Per accompagnare questo racconto, una selezione dei loro Champagne è disponibile a condizioni speciali.</p>
   <div class="mini" id="promo"></div>
-  <p style="margin-top:28px"><a class="link" href="vini.html?promo=1" style="color:#e0bf8f">Tutte le promozioni →</a> &nbsp;&nbsp; <a class="link" href="racconti.html" style="color:var(--cream)">Leggi il racconto →</a></p>
+  <p style="margin-top:28px"><a class="link" href="vini.html?promo=1">Tutte le promozioni →</a> &nbsp;&nbsp; <a class="link" href="racconti.html">Leggi il racconto →</a></p>
  </div>
 </div></section>
 
-<section class="sec"><div class="wrap">
- <div class="sec-h"><div class="rv"><span class="kicker" id="k1">La selezione</span><h2 class="t">Scelti per <em>voi.</em></h2><p class="lead">Una prima selezione dal catalogo: grandi nomi e piccole scoperte, da 15 a 150 franchi.</p></div><a class="link rv" href="vini.html">Vedi tutti i vini →</a></div>
+<section class="cassa"><div class="wrap">
+ <div class="rv"><span class="kicker">La selezione</span><h2 class="t">Apri la <em>cassa.</em></h2><p class="lead">Sei bottiglie scelte da noi, che cambiano con la stagione. Tocca un’etichetta e vai alla sua scheda.</p><p class="cq" id="cq" aria-live="polite">&nbsp;</p><p><a class="btn btn-grape" href="vini.html">Vedi tutti i vini</a></p></div>
+ <div class="cim"><img src="img/cassa.webp" alt="Cassa di legno Uvarara aperta, con sei bottiglie nella lana di legno" loading="lazy" width="1400" height="933"><svg viewBox="0 0 1800 1200" aria-label="Le sei bottiglie nella cassa"><a href="vino.html?sku=3641-RO01" data-n="Rosso di Montalcino, Le Potazzine" aria-label="Rosso di Montalcino, Le Potazzine"><polygon points="330,780 471,808 632,493 505,471"/></a><a href="vino.html?sku=3923-RO01" data-n="Barolo, Giacomo Fenocchio" aria-label="Barolo, Giacomo Fenocchio"><polygon points="476,809 620,837 766,516 636,493"/></a><a href="vino.html?sku=3555-RO01" data-n="Marlot, Uvarara" aria-label="Marlot, Uvarara"><polygon points="626,838 774,868 903,539 771,516"/></a><a href="vino.html?sku=4316-RO01" data-n="Brunello di Montalcino, Castelli Martinozzi" aria-label="Brunello di Montalcino, Castelli Martinozzi"><polygon points="779,869 930,899 1043,563 908,540"/></a><a href="vino.html?sku=4361-RO01" data-n="Pommard 1er Cru, Fabien Coche" aria-label="Pommard 1er Cru, Fabien Coche"><polygon points="936,900 1091,931 1186,588 1048,564"/></a><a href="vino.html?sku=4055-RO01" data-n="Châteauneuf-du-Pape, Jérôme Gradassi" aria-label="Châteauneuf-du-Pape, Jérôme Gradassi"><polygon points="1097,932 1256,964 1332,613 1191,589"/></a></svg></div>
+</div></section>
+
+<section class="sec" style="padding-top:70px"><div class="wrap">
+ <div class="sec-h"><div class="rv"><span class="kicker" id="k1">Dal catalogo</span><h2 class="t">Scelti per <em>voi.</em></h2><p class="lead">Una prima selezione dal catalogo: grandi nomi e piccole scoperte, da 15 a 150 franchi.</p></div><a class="link rv" href="vini.html">Vedi tutti i vini →</a></div>
  <div class="grid" id="feat"></div>
 </div></section>
 
@@ -191,10 +190,12 @@ html[data-girato='1'] .h3d-num{display:block;position:absolute;inset:0;pointer-e
  </div>
 </section>
 
-<section class="sec orig"><div class="wrap">
- <div class="sec-h"><div class="rv"><span class="kicker">Da dove arrivano</span><h2 class="t">Quattro paesi, <em>un solo criterio.</em></h2><p class="lead">Autenticità, qualità e un rapporto equilibrato tra valore e prezzo. Scegli una regione e scopri i suoi vignaioli.</p></div></div>
- <div class="tabs rv" role="tablist" id="otabs"></div>
- <div class="panel rv"><ul class="regions" id="regions"></ul><div class="pimg"><img id="pimg" src="img/champagne-vigne.webp" alt=""></div></div>
+<section class="gr3" id="vignaioli"><div class="wrap">
+ <div class="gt rv"><span class="kicker">I nostri vignaioli</span><h2 class="t">Un grappolo rado, <em>un volto per acino.</em></h2><p class="lead">Tocca un volto e trovi i suoi vini. Scegli una regione e restano accesi solo i suoi vignaioli.</p>
+  <label class="cerca"><i data-ic="search"></i><span class="sr">Cerca una cantina o una regione</span><input id="gq" type="search" placeholder="Cerca una cantina o una regione" autocomplete="off"></label>
+  <div class="paesi" id="gch" role="group" aria-label="Paese"></div></div>
+ <div class="gw" id="gw"></div>
+ <div class="gl"><ul class="gre" id="gre"></ul><a class="btn btn-grape" href="produttori.html">Tutte le cantine</a></div>
 </div></section>
 
 <section class="sec" style="padding-top:20px"><div class="wrap">
@@ -210,7 +211,7 @@ document.documentElement.classList.add('js');
 const root=document.getElementById('h3d');if(!root)return;
 const hdr=document.getElementById('hdr');
 const setHH=()=>document.documentElement.style.setProperty('--hh',(hdr?hdr.offsetHeight:84)+'px');setHH();
-const N=220, SET=(innerWidth<900)?'sd':'hd', FW=SET==='hd'?1920:1280, FH=SET==='hd'?1080:720, K=FW/1280, BG='#120805';
+const N=220, SET=(innerWidth<900)?'sd':'hd', FW=SET==='hd'?1920:1280, FH=SET==='hd'?1080:720, K=FW/1280, BG='#1a070c';
 const cv=document.getElementById('h3dCv'), cx=cv.getContext('2d'), hint=document.getElementById('h3dHint');
 const T=[document.getElementById('h3dT1'),document.getElementById('h3dT2'),document.getElementById('h3dT3')];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -226,7 +227,7 @@ const src=i=>'prova-3d/'+SET+'/'+String(i+1).padStart(3,'0')+'.webp';
 function loadOne(i){return new Promise(r=>{const im=new Image();im.decoding='async';im.onload=()=>{im.ok=true;r()};im.onerror=r;im.src=src(i);imgs[i]=im;});}
 function get(i){for(let d=0;d<N;d++){if(imgs[i-d]&&imgs[i-d].ok)return imgs[i-d];if(imgs[i+d]&&imgs[i+d].ok)return imgs[i+d];}return null;}
 let W=0,H=0,dpr=1,mobile=false,shown=-1,target=0,cur=0;
-function feather(x,y,w,h){const f=Math.min(w,h)*(mobile?0.3:0.16),g=(a,b,c,d)=>{const gr=cx.createLinearGradient(a,b,c,d);gr.addColorStop(0,BG);gr.addColorStop(1,'rgba(18,8,5,0)');return gr};
+function feather(x,y,w,h){const f=Math.min(w,h)*(mobile?0.3:0.16),g=(a,b,c,d)=>{const gr=cx.createLinearGradient(a,b,c,d);gr.addColorStop(0,BG);gr.addColorStop(1,'rgba(26,7,12,0)');return gr};
  if(y>-1){cx.fillStyle=g(0,y,0,y+f);cx.fillRect(x,y,w,f);} if(y+h<H+1){cx.fillStyle=g(0,y+h,0,y+h-f);cx.fillRect(x,y+h-f,w,f);}
  if(x>-1){cx.fillStyle=g(x,0,x+f,0);cx.fillRect(x,y,f,h);} if(x+w<W+1){cx.fillStyle=g(x+w,0,x+w-f,0);cx.fillRect(x+w-f,y,f,h);}}
 function draw(force){
@@ -274,20 +275,37 @@ size();onScroll();cur=target;requestAnimationFrame(tick);
 (()=>{const $=s=>document.querySelector(s);const I=window.ICON;
 document.querySelectorAll('[data-ic]').forEach(e=>e.outerHTML=I[e.dataset.ic]);
 const V=window.VINI;
-$('#promo').innerHTML=V.filter(v=>v.old).map(v=>`<div class="mrow"><img src="img/vini/${v.img}" alt=""><a href="vino.html?sku=${v.sku}"><b>${v.name}</b><small>${v.producer}${v.vint?' · '+v.vint:''} · ${v.sub}</small></a><div class="price promo"><s>CHF ${v.old}</s><b>CHF ${v.price}</b></div><button class="add" data-add="${v.sku}" aria-label="Aggiungi ${v.name}">${I.plus}</button></div>`).join('');
+$('#promo').innerHTML=V.filter(v=>v.old).map(v=>`<div class="mrow"><img src="${IMG(v)}" alt=""><a href="vino.html?sku=${v.sku}"><b>${v.name}</b><small>${v.producer}${v.vint?' · '+v.vint:''} · ${v.sub}</small></a><div class="price promo"><s>CHF ${v.old}</s><b>CHF ${v.price}</b></div><button class="add" data-add="${v.sku}" aria-label="Aggiungi ${v.name}">${I.plus}</button></div>`).join('');
 const F=['3923-RO01','4354-BI01','1002-SP01','3641-RO01','4373-BI01','3611-RO01','4438-SP01','4149-RO02'];
 $('#feat').innerHTML=F.map(s=>cardHTML(byId(s))).join('');
 $('#k1').insertAdjacentHTML('afterbegin',GRAPE(16));
-// origins (dal testo "Chi siamo" + produttori reali)
-const P=window.PRODUTTORI;
-const O={Francia:{img:'champagne-vigne.webp',alt:'Vigneti in Champagne',r:[['Champagne','Champagne'],['Bourgogne','Borgogna'],['Alsazia','Alsazia'],['Côte du Rhône','Rodano e Châteauneuf-du-Pape'],['Bordeaux','Bordeaux']]},
- Italia:{img:'vite-antica.webp',alt:'Vite antica con grappoli',r:[['Piemonte','Piemonte'],['Toscana','Toscana'],['Lombardia','Lombardia'],['Alto Adige','Alto Adige'],['Veneto','Veneto'],['Friuli','Friuli'],['Campania','Campania']]},
- Svizzera:{img:'vigna-autunno.webp',alt:'Un vignaiolo tra i filari in autunno',r:[['Vallese','Vallese'],['Grigioni','Grigioni'],['Ticino','Ticino']]},
- Germania:{img:'botti.webp',alt:'Botti in cantina',r:[['Mosella','Mosella']]}};
-const tabs=$('#otabs');tabs.innerHTML=Object.keys(O).map((k,i)=>`<button role="tab" aria-selected="${i===0}" data-k="${k}">${k}</button>`).join('');
-function show(k){tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));const o=O[k];const im=$('#pimg');im.style.opacity=0;setTimeout(()=>{im.src='img/'+o.img;im.alt=o.alt;im.style.opacity=1},250);
- $('#regions').innerHTML=o.r.map(([key,label])=>{const ps=P.filter(p=>p.origin.includes(key)).map(p=>p.name);return `<li><a href="vini.html?q=${encodeURIComponent(key==='Côte du Rhône'?'Rhône':key)}"><b>${label}</b><span>${ps.slice(0,3).join(', ')}${ps.length>3?' e altri':''}</span></a></li>`}).join('')}
-tabs.onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)};show('Francia');
+// cassa: il nome del vino mentre si passa sulle bottiglie
+document.querySelectorAll('.cim a').forEach(a=>{const f=()=>$('#cq').textContent=a.dataset.n,g=()=>$('#cq').innerHTML='&nbsp;';a.onmouseenter=a.onfocus=f;a.onmouseleave=a.onblur=g});
+// grappolo dei vignaioli: volti, regioni e ricerca (dati di produttori.js)
+const P=window.PRODUTTORI,GD={"d":{"vb":"0 -84 860 1200","s":"M472 -26L471 -2L469 22L468 46L467 70L466 94L465 117L464 141L463 165L462 189L460 213L459 237L458 261L456 285L455 309L453 333L452 356L450 380L448 404L446 428L444 452L442 476L440 500L438 524L436 548L434 572L432 595L430 619L428 643L426 667L424 691L423 715L421 739L420 763L419 787L418 811L418 834L417 858L417 882L417 906M472 -26C474 -50 488 -62 510 -72","a":[["blazic",170,110,52,"M471 -14Q306 5 170 59"],["castelfeder",352,130,52,"M470 6Q405 25 352 79"],["terre-di-leone",508,108,46,"M471 -16Q491 3 508 63"],["thomas-studach",695,132,46,"M470 8Q594 27 695 87"],["le-potazzine",87,260,49,"M464 136Q257 155 87 212"],["cascina-luisin",261,277,46,"M463 153Q352 172 261 232"],["giacomo-fenocchio",435,255,46,"M464 131Q448 150 435 210"],["doyard",608,279,46,"M463 155Q543 174 608 234"],["sorentberg",775,252,52,"M464 128Q635 147 775 201"],["castelli-martinozzi",86,400,46,"M457 276Q253 295 86 355"],["giacomo-conterno",266,419,46,"M456 295Q352 314 266 374"],["marchand-freres",439,401,46,"M457 277Q447 296 439 356"],["leon-boesch",599,429,52,"M455 305Q534 324 599 378"],["r-renaudin",784,405,46,"M457 281Q636 300 784 360"],["cesani",177,574,49,"M444 450Q297 469 177 526"],["il-marroneto",339,551,46,"M446 427Q387 446 339 506"],["fabien-coche",526,570,49,"M445 446Q489 465 526 522"],["nicolas-maillart",688,553,46,"M446 429Q579 448 688 508"],["fattoria-poggerino",242,702,46,"M433 578Q328 597 242 657"],["piero-benevelli",426,723,49,"M431 599Q429 618 426 675"],["jean-luc-eric-burguet",624,697,49,"M434 573Q538 592 624 649"],["fabio-motta",336,844,46,"M423 720Q375 739 336 799"],["pinson",537,867,49,"M421 743Q485 762 537 819"],["mongioia",338,999,49,"M417 875Q374 894 338 951"],["odoul-coquard",510,1019,49,"M417 895Q468 914 510 971"]]},"m":{"vb":"0 -64 390 951","s":"M219 -22L218 -1L217 19L217 40L216 61L215 82L215 102L214 123L213 144L213 165L212 185L211 206L210 227L210 248L209 268L208 289L207 310L206 330L205 351L204 372L203 393L202 413L200 434L199 455L198 476L197 496L196 517L195 538L194 558L193 579L192 600L191 621L190 641L190 662L189 683L189 704L188 724L188 745M219 -22C220 -38 229 -48 245 -56","a":[["le-potazzine",123,96,41,"M219 -22Q166 -5 123 56"],["giacomo-fenocchio",264,80,43,"M219 -22Q244 -8 264 38"],["castelfeder",67,222,41,"M215 102Q133 120 67 182"],["fabien-coche",194,240,45,"M214 120Q203 138 194 196"],["thomas-studach",319,218,45,"M215 98Q272 116 319 174"],["terre-di-leone",127,363,43,"M210 243Q164 261 127 321"],["marchand-freres",264,375,41,"M209 255Q240 273 264 335"],["leon-boesch",64,502,45,"M203 382Q127 400 64 458"],["il-marroneto",192,519,45,"M202 399Q196 417 192 475"],["giacomo-conterno",326,502,41,"M203 382Q271 400 326 462"],["nicolas-maillart",124,641,43,"M196 521Q157 539 124 599"],["cesani",270,659,41,"M195 539Q236 557 270 619"],["pinson",66,778,41,"M190 658Q122 676 66 738"],["cascina-luisin",193,800,43,"M189 680Q191 698 193 758"],["doyard",319,778,43,"M190 658Q261 676 319 736"]]}};
+const NR={Bourgogne:'Borgogna','Côte du Rhône':'Rodano'},reg=p=>{const r=(p.origin.split(' / ')[1]||'').trim();return NR[r]||r},pae=p=>p.origin.split(' / ')[0].trim();
+const norm=t=>(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const bySlug=k=>P.find(p=>p.img===k+'.webp'),vai=p=>'vini.html?q='+encodeURIComponent(p.name);
+const due=n=>{n=n.replace(' - ',' ');const w=n.split(' ');if(n.length<=13||w.length<2)return[n];let b=1,m=99;for(let q=1;q<w.length;q++){const d=Math.abs(w.slice(0,q).join(' ').length-w.slice(q).join(' ').length);if(d<m){m=d;b=q}}return[w.slice(0,b).join(' '),w.slice(b).join(' ')]};
+const svg=(o,c)=>`<svg class="${c}" viewBox="${o.vb}" role="group" aria-label="I vignaioli"><g class="rami"><path class="gambo" d="${o.s}"/>${o.a.map(([k,x,y,r,p])=>`<path data-k="${k}" d="${p}"/>`).join('')}</g>${o.a.map(([k,x,y,r],i)=>{const p=bySlug(k);return `<a href="${vai(p)}" data-k="${k}" aria-label="${p.name}, ${reg(p)}"><clipPath id="${c}k${i}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><image href="img/volti/${k}.webp" x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" clip-path="url(#${c}k${i})"/><circle cx="${x}" cy="${y}" r="${r}"/>${due(p.name).map((t,j)=>`<text x="${x}" y="${y+r+19+j*17}">${t.replace('&','&amp;')}</text>`).join('')}</a>`}).join('')}</svg>`;
+const ORDR=['Champagne','Borgogna','Alsazia','Rodano','Piemonte','Toscana','Marche','Lombardia','Veneto','Friuli','Alto Adige','Campania','Vallese','Grigioni','Ticino','Mosella'];
+const st={c:'',r:'',q:''};
+$('#gch').innerHTML=['Tutti','Francia','Italia','Svizzera','Germania'].map(c=>`<button data-c="${c==='Tutti'?'':c}">${c}</button>`).join('');
+// la ricerca capisce anche il nome di un vino o di una zona ("Barolo" accende il Piemonte)
+const ZONE={Piemonte:'barolo barbaresco langhe gattinara nebbiolo barbera',Toscana:'montalcino brunello chianti montepulciano san gimignano vernaccia bolgheri',Borgogna:'chablis meursault pommard chambolle musigny gevrey cote d or',Rodano:'chateauneuf du pape hermitage ermitage cote rotie condrieu',Champagne:'bollicine',Alsazia:'gewurztraminer cremant',Lombardia:'franciacorta','Alto Adige':'sudtirol lagrein',Campania:'irpinia fiano',Friuli:'collio',Marche:'verdicchio',Veneto:'valpolicella',Vallese:'valais',Grigioni:'graubunden',Ticino:'merlot',Mosella:'mosel riesling'};
+const TX=new Map(P.map(p=>[p,norm([p.name,reg(p),p.origin,ZONE[reg(p)],...VINI.filter(v=>v.producer===p.name).map(v=>v.name)].join(' '))])),trova=p=>!st.q||TX.get(p).includes(st.q);
+const ok=p=>(!st.c||pae(p)===st.c)&&(!st.r||reg(p)===st.r)&&trova(p);
+function agg(){
+ document.querySelectorAll('#gch button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===st.c));
+ const vis=P.filter(p=>(!st.c||pae(p)===st.c)&&trova(p)),R=ORDR.filter(r=>vis.some(p=>reg(p)===r)),alt=st.q?vis.filter(p=>!p.origin):[];
+ const li=(r,ps)=>`<li class="${st.r===r?'on':''}">${r==='Altre'?'<b style="font:400 20px/1.25 var(--serif)">Altre</b>':`<button data-r="${r}" aria-pressed="${st.r===r}">${r}</button>`}<span>${ps.map(p=>`<a href="${vai(p)}">${p.name}</a>`).join(', ')}</span></li>`;
+ $('#gre').innerHTML=R.map(r=>li(r,vis.filter(p=>reg(p)===r))).join('')+(alt.length?li('Altre',alt):'')||`<li class="vuoto">Nessuna cantina con questo nome. <a href="vini.html?q=${encodeURIComponent($('#gq').value.trim())}">Cercalo tra i vini</a></li>`;
+ const f=st.c||st.r||st.q;document.querySelectorAll('#gw [data-k]').forEach(e=>{const y=ok(bySlug(e.dataset.k));e.classList.toggle('sp',!!f&&!y);e.classList.toggle('acc',!!f&&y)})}
+$('#gch').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.c=b.dataset.c;st.r='';agg()};
+$('#gre').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.r=st.r===b.dataset.r?'':b.dataset.r;agg()};
+$('#gq').oninput=e=>{st.q=norm(e.target.value.trim());st.r='';agg()};
+agg();
+const gio=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){gio.disconnect();$('#gw').innerHTML=svg(GD.d,'d')+svg(GD.m,'m');agg()}},{rootMargin:'900px 0px'});gio.observe($('#gw'));
 observe();})();
 </script>
 </body>

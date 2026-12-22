@@ -3,80 +3,100 @@
 <head>
 <meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vino · Uvarara · Vini rari</title>
-<meta name="theme-color" content="#14100e">
+<meta name="theme-color" content="#2a0a14">
 <link rel="stylesheet" href="assets/site.css">
 <style>
-.pd{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:start;padding-bottom:90px}
-.gal{position:sticky;top:110px;background:var(--card);border-radius:26px;aspect-ratio:1/1.02;display:grid;place-items:center;overflow:hidden;position:relative}
-.gal img{width:88%;height:88%;object-fit:contain;mix-blend-mode:multiply;transition:transform .6s}
-.gal:hover img{transform:scale(1.04)}
-.gal .vint{position:absolute;top:26px;right:30px;font:italic 400 64px/1 var(--serif);color:rgba(35,29,26,.18)}
-.gal .tag{position:absolute;top:26px;left:26px;background:var(--grape);color:#fff;font:600 14px/1 var(--sans);letter-spacing:.08em;padding:10px 14px;border-radius:99px}
-.info .pr{font:500 13.5px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--grape)}
-.info h1{font-size:clamp(40px,4.4vw,62px);font-weight:500;margin:12px 0 8px}
-.info .sub{font-size:19px;color:var(--mute)}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}
-.meta span{padding:9px 14px;border-radius:99px;background:var(--card);font-size:15px}
-.buy{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px}
-.buy .price b{font:600 36px/1 var(--sans)}
-.buy .price s{font-size:17px}
-.buy .row{display:flex;gap:14px;align-items:center;margin-top:20px;flex-wrap:wrap}
-.buy .qty{margin:0;height:56px}
-.buy .qty button{width:50px;height:54px;font-size:22px}
-.buy .qty output{min-width:40px;font-size:19px}
-.buy .btn{flex:1;min-height:56px}
-.buy ul{list-style:none;margin-top:20px;border-top:1px solid var(--line);padding-top:16px;display:grid;gap:10px;font-size:15.5px;color:#5b524b}
-.buy li{display:flex;gap:12px;align-items:flex-start}
-.buy li svg{width:22px;height:22px;flex:none;color:var(--grape);margin-top:2px}
-.sheet{margin-top:40px}
-.sheet h2{font-size:34px;margin-bottom:16px}
-.sheet dl{display:grid;grid-template-columns:180px 1fr;border-top:1px solid var(--line)}
+/* scena: bottiglia, cartellino legato al collo, chi lo fa */
+.sc{background:radial-gradient(90% 100% at 26% 45%,#f3eee2,#e6dfcf 62%,#dbd4c1);overflow:hidden}
+.sc .crumbs{padding:24px 0 0}
+.sg{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start;padding:34px 0 80px}
+.sb{display:flex;justify-content:center;padding-top:34px;position:relative}
+.sb img{height:min(690px,74vh);min-height:520px;width:auto;max-width:none;filter:drop-shadow(-20px 22px 22px rgba(66,40,24,.34))}
+.sb img.mul{height:auto;min-height:0;width:100%;max-width:420px;mix-blend-mode:multiply;filter:none}
+.off{display:inline-block;background:var(--grape);color:#fff;font:600 13.5px/1 var(--sans);letter-spacing:.05em;padding:8px 12px;border-radius:99px;margin:18px 0 0}
+.filo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.filo path{fill:none;stroke:#8a6b4c;stroke-width:2.4;stroke-linecap:round}
+.tg2{position:relative;margin-top:44px;filter:drop-shadow(-8px 14px 18px rgba(66,40,24,.22));transform:rotate(-.5deg)}
+.tg2::before{content:"";position:absolute;inset:0;background:#fcf9f2;clip-path:polygon(17% 0,83% 0,100% 62px,100% 100%,0 100%,0 62px)}
+.tg2 .foro{position:absolute;left:50%;top:15px;width:25px;height:25px;margin-left:-12.5px;border-radius:50%;background:#e3dbc9;border:2.6px solid #8d8474;z-index:1}
+.tg2 .c{position:relative;padding:62px clamp(22px,3vw,42px) 32px;text-align:center}
+.tg2 .fc{height:62px;width:auto;display:block;margin:0 auto 6px}
+.tg2 h1{font-size:clamp(34px,3.6vw,50px);line-height:1.12;margin:6px 0 6px;text-wrap:balance}.tg2 h1.l{font-size:clamp(29px,2.9vw,39px)}
+.tg2 .sub{font-size:18.5px;line-height:1.45;color:#51483f}.tg2 .sub a{border-bottom:1px solid #b9ad97}
+.tg2 dl{margin:18px 0 0;border-top:1px solid #cfc6b3;text-align:left}.tg2 dl div{display:grid;grid-template-columns:128px 1fr;gap:10px;border-bottom:1px solid #e4dccc;padding:9px 0;font-size:17.5px;line-height:1.45}.tg2 dt{color:var(--mute)}.tg2 dd{margin:0}
+.rom{margin:18px 0 0;text-align:left;background:#f0eadc;padding:15px 18px 17px;border-left:3px solid var(--grape)}.rom b{font:600 13.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--grape)}.rom p{font:italic 400 20px/1.5 var(--serif);margin-top:8px}
+.pz{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-top:20px;text-align:left}.pz s{display:block;font-size:16px;color:var(--mute)}.pz b{font:400 40px/1 var(--serif);white-space:nowrap}.pz.promo b{color:var(--grape)}.pz .av{margin:0 0 4px;font-size:15px;text-align:right;justify-content:flex-end}
+.cp{display:flex;gap:12px;margin-top:18px}.cp .qty{margin:0;height:54px;flex:none}.cp .qty button{width:44px;height:52px;font-size:21px}.cp .qty output{min-width:30px;font-size:18px}.cp .btn{flex:1;min-height:54px;padding:0 14px;letter-spacing:.08em}
+.iva{font-size:14.5px;color:var(--mute);margin-top:12px}
+.chi{padding-top:44px;max-width:340px;justify-self:end;width:100%}
+.chi img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;margin-bottom:20px;filter:grayscale(1) sepia(.16) contrast(1.06)}
+.chi h2{font-size:31px;line-height:1.2;margin:12px 0 10px}.chi p{font-size:17px;line-height:1.6;color:#4b423c}.chi .link{margin-top:18px}
+/* sotto */
+.dt{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:start;padding:80px 0 100px}
+.dt h2{font-size:34px;margin-bottom:18px}.nota{font:italic 400 23px/1.55 var(--serif);margin-bottom:34px;color:#3d342e}
+.sheet dl{display:grid;grid-template-columns:190px 1fr;border-top:1px solid var(--line)}
 .sheet dt,.sheet dd{padding:14px 0;border-bottom:1px solid var(--line)}
-.sheet dt{font:500 13px/1.6 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.prod{display:grid;grid-template-columns:.8fr 1.2fr;border-radius:24px;overflow:hidden;background:var(--night);color:var(--cream);margin-bottom:100px}
-.prod .im{position:relative;min-height:360px}
-.prod .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.prod .tx{padding:clamp(34px,5vw,64px);display:flex;flex-direction:column;justify-content:center}
-.prod h2{font-size:clamp(34px,3.4vw,50px);margin:12px 0 14px}
-.ask{display:flex;gap:16px;align-items:center;margin-top:24px;padding:18px 20px;border-radius:16px;background:var(--cream)}
-.ask svg{width:30px;height:30px;color:var(--grape);flex:none}
-@media (max-width:1000px){.pd{grid-template-columns:1fr;gap:30px}.gal{position:relative;top:0;aspect-ratio:1/.9}.prod{grid-template-columns:1fr}}
-@media (max-width:720px){.sheet dl{grid-template-columns:1fr}.sheet dt{border-bottom:0;padding-bottom:0}.buy .btn{flex-basis:100%}.gal .vint{font-size:44px}}
+.sheet dt{font:500 14px/1.6 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.cons{background:#fcfaf4;border:1px solid var(--line);border-radius:12px;padding:30px}
+.cons ul{list-style:none;display:grid;gap:16px;font-size:16.5px;line-height:1.55;color:#4b423c}.cons li{display:flex;gap:14px;align-items:flex-start}.cons li svg{width:26px;height:26px;flex:none;color:var(--grape);margin-top:2px}
+@media (max-width:1180px){.sg{grid-template-columns:minmax(0,.72fr) minmax(0,1fr)}.chi{grid-column:1/-1;max-width:none;justify-self:stretch;display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:center;padding-top:10px}.chi img{margin:0}}
+@media (max-width:900px){.dt{grid-template-columns:1fr;gap:44px;padding:60px 0 70px}}
+@media (max-width:720px){.sg{grid-template-columns:1fr;gap:0;padding:10px 0 60px}.sb{padding-top:24px}.sb img{height:430px;min-height:0}.tg2{margin-top:46px;transform:none}.tg2 .c{padding-bottom:28px}.tg2 dl div{grid-template-columns:108px 1fr;font-size:17px}.pz{flex-wrap:wrap}.pz .av{text-align:left;justify-content:flex-start;flex-basis:100%}.cp{flex-wrap:wrap}.cp .btn{flex-basis:100%}.chi{grid-template-columns:1fr;gap:18px;padding-top:44px}.chi img{aspect-ratio:4/3}.sheet dl{grid-template-columns:1fr}.sheet dt{border-bottom:0;padding-bottom:0}}
 </style>
 </head>
 <body data-page="vini">
-<main class="wrap" id="main"></main>
+<main id="main"></main>
 <script src="assets/data.js"></script><script src="assets/produttori.js"></script><script src="assets/site.js"></script>
 <script>
 (()=>{const I=ICON;const sku=new URLSearchParams(location.search).get('sku')||'1060-SP01';const v=byId(sku)||VINI[0];
 document.title=`${v.name} · ${v.producer} · Uvarara`;
 const K={bollicine:'Bollicine',rossi:'Vini rossi',bianchi:'Vini bianchi',rosati:'Vini rosati',acc:'Accessori'};
 const P=(window.PRODUTTORI||[]).find(p=>p.name.toLowerCase()===v.producer.toLowerCase());
-const av=v.avail==='disponibile'?'<span class="av">Disponibile, spedizione in 1–6 giorni lavorativi</span>':v.avail==='limitata'?'<span class="av lim">Disponibilità limitata</span>':'<span class="av req">Quantità su richiesta</span>';
-const rows=[['Vitigno',v.grape],['Età delle viti',v.age],['Vinificazione',v.vinif],['Affinamento',v.aff],['Dosaggio',v.dos],['Agricoltura',v.agri],['Grado alcolico',v.alc?v.alc.replace('.',',')+' % vol.':''],['Formato','0,75 L'],['Origine',v.origin.replace(' / ',' · ')],['N. articolo',v.sku]].filter(r=>r[1]);
-const same=VINI.filter(x=>x.sku!==v.sku&&(x.producer===v.producer||x.kind===v.kind)).sort((a,b)=>(b.producer===v.producer)-(a.producer===v.producer)).slice(0,4);
+const av=v.avail==='disponibile'?'<span class="av">Disponibile</span>':v.avail==='limitata'?'<span class="av lim">Disponibilità limitata</span>':'<span class="av req">Quantità su richiesta</span>';
+const paese=v.origin.split(' / '),zona=paese.length>1?paese[1]+', '+paese[0]:v.origin;
+const alc=v.alc?v.alc.replace('.',',')+' %':'';
+// cartellino: si riempie da solo con i dati del catalogo
+const tag=[['Uva',v.grape],['Zona',zona],['Età delle viti',v.age],['In cantina',v.aff],['Alcol',alc]].filter(r=>r[1]);
+const rows=[['Denominazione',v.sub],['Vitigno',v.grape],['Età delle viti',v.age],['Vinificazione',v.vinif],['Affinamento',v.aff],['Dosaggio',v.dos],['Agricoltura',v.agri],['Grado alcolico',alc?alc+' vol.':''],['Formato',v.kind==='acc'||v.kind==='box'?'':'0,75 L'],['Anche in',v.altro],['Origine',v.origin.replace(' / ',' · ')],['N. articolo',v.sku]].filter(r=>r[1]);
+const same=VINI.filter(x=>x.sku!==v.sku&&x.kind!=='box'&&(x.producer===v.producer||x.kind===v.kind)).sort((a,b)=>(b.producer===v.producer)-(a.producer===v.producer)).slice(0,4);
+const vino=v.kind!=='acc'&&v.kind!=='box';
+// "Romolo dice": compare solo nei vini scelti (campo romolo). Per ora un testo di esempio
+const rom=v.romolo?(v.romolo==='esempio'?'«Testo di esempio: due righe con le sue parole, per dire perché questo vino gli piace.»':'«'+v.romolo+'»'):'';
+const FC=`<svg class="fc" viewBox="0 0 100 168" aria-hidden="true"><rect x="2" y="2" width="96" height="164" rx="48" fill="none" stroke="#6d655c" stroke-width="3"/><path d="M20 52h19M61 52h19M50 62v40" stroke="#6d655c" stroke-width="3" stroke-linecap="round"/><g fill="#b5123d">${grapeDots(50,116,6.4)}</g></svg>`;
 document.getElementById('main').innerHTML=`
-<nav class="crumbs"><a href="index.html">Home</a><span>/</span><a href="vini.html?t=${v.kind}">${K[v.kind]||'Vini'}</a><span>/</span><span>${v.name}</span></nav>
-<div class="pd">
- <div class="gal">${v.old?`<span class="tag">${v.disc} · Racconti di Vigna</span>`:''}${v.vint?`<span class="vint">${v.vint}</span>`:''}<img src="img/vini/${v.img}" alt="${v.producer} · ${v.name}"></div>
- <div class="info">
-  <span class="pr">${v.producer}</span><h1>${v.name}</h1><p class="sub">${v.sub}${v.vint?' · '+v.vint:''}</p>
-  <div class="meta"><span>${v.origin.replace(' / ',' · ')}</span>${v.grape?`<span>${v.grape}</span>`:''}${/bio|demeter|biodinam/i.test(v.sub+v.agri)?'<span>Bio / biodinamico</span>':''}</div>
-  <div class="buy">
-   <div class="price ${v.old?'promo':''}">${v.old?`<s>invece di CHF ${v.old}</s>`:''}<b><small>CHF</small>${v.price}</b><span style="font-size:14px;color:var(--mute);margin-top:6px">Prezzo per bottiglia da 0,75 L, IVA inclusa</span></div>
-   <div style="margin-top:8px">${av}</div>
-   <div class="row"><span class="qty"><button id="m" aria-label="Meno">−</button><output id="q">1</output><button id="p" aria-label="Più">+</button></span><button class="btn btn-grape" id="addb" data-add="${v.sku}" data-qty="1">${I.plus}<span>Aggiungi al carrello</span></button></div>
-   <ul><li>${I.truck}<span>Spedizione gratuita da CHF 300 · sotto, CHF 15. Solo Svizzera e Liechtenstein.</span></li><li>${I.pct}<span>Sconto del 5% da CHF 500, 7% da CHF 1001, 10% da CHF 2001, 12% oltre CHF 7001${v.old?' (non cumulabile con questa promozione)':''}.</span></li></ul>
-  </div>
-  <div class="sheet"><h2>Scheda tecnica</h2><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>
-  <div class="ask">${I.phone}<span>Domande su questo vino? <a href="tel:+41919401987" style="font-weight:500;text-decoration:underline">091 940 19 87</a> · lun–ven 8.30–12.00 e 13.30–17.00</span></div>
+<section class="sc"><div class="wrap">
+ <nav class="crumbs"><a href="index.html">Home</a><span>/</span><a href="vini.html?t=${v.kind}">${K[v.kind]||'Vini'}</a><span>/</span><span>${v.name}</span></nav>
+ <div class="sg" id="sg">
+  <div class="sb"><img id="bt" class="${vino?'':'mul'}" src="${vino?'img/bottiglie/'+v.sku+'.webp':'img/vini/'+v.img}" alt="${v.producer} · ${v.name}"></div>
+  <svg class="filo" id="filo" aria-hidden="true"><path/></svg>
+  <div class="tg2" id="tg2"><i class="foro"></i><div class="c">${FC}
+   <h1 class="${v.name.length>17?'l':''}">${v.name}</h1><p class="sub"><a href="vini.html?q=${encodeURIComponent(v.producer)}">${v.producer}</a>${v.sub?' · '+v.sub:''}${v.vint?' · '+v.vint:''}</p>
+   ${tag.length?`<dl>${tag.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl>`:''}
+   ${rom?`<div class="rom"><b>Romolo dice</b><p>${rom}</p></div>`:''}
+   ${v.old?`<span class="off">${v.disc} · Racconti di Vigna</span>`:''}
+   <div class="pz ${v.old?'promo':''}"><div>${v.old?`<s>invece di CHF ${v.old}</s>`:''}<b>CHF ${v.price}</b></div>${av}</div>
+   <div class="cp"><span class="qty"><button id="m" aria-label="Meno">−</button><output id="qn">1</output><button id="p" aria-label="Più">+</button></span><button class="btn btn-grape" id="addb" data-add="${v.sku}" data-qty="1">${I.plus}<span>Aggiungi</span></button></div>
+   <p class="iva">${vino?'Bottiglia da 0,75 L, IVA inclusa':'IVA inclusa'}</p></div></div>
+  ${v.pblurb?`<aside class="chi">${P&&P.img?`<img src="img/prod/${P.img}" alt="${v.producer}">`:`<img src="img/vite-antica.webp" alt="">`}<div><span class="kicker">Chi lo fa</span><h2>${v.producer}</h2><p>${v.pblurb}</p><a class="link" href="vini.html?q=${encodeURIComponent(v.producer)}">I suoi vini →</a></div></aside>`:''}
  </div>
-</div>
-${v.pblurb?`<section class="prod dark rv"><div class="im">${P&&P.img?`<img src="img/prod/${P.img}" alt="${v.producer}" loading="lazy">`:`<img src="img/vite-antica.webp" alt="" loading="lazy">`}</div><div class="tx"><span class="kicker">Il produttore</span><h2>${v.producer}</h2><p class="lead">${v.pblurb}</p><p style="margin-top:24px"><a class="link" href="vini.html?q=${encodeURIComponent(v.producer)}" style="color:#e0bf8f">Tutti i vini di ${v.producer} →</a></p></div></section>`:''}
-<section style="padding-bottom:110px"><div class="sec-h"><div><span class="kicker">${GRAPE(16)} Potrebbe piacerti</span><h2 class="t" style="font-size:clamp(32px,3.4vw,48px)">Altri vini <em>da scoprire</em></h2></div><a class="link" href="vini.html?t=${v.kind}">Vedi tutti →</a></div><div class="grid">${same.map(cardHTML).join('')}</div></section>`;
-const q=document.getElementById('q'),b=document.getElementById('addb');
+</div></section>
+<div class="wrap">
+ <div class="dt">
+  <div class="sheet">${v.nota?`<h2>Com’è</h2><p class="nota">${v.nota}</p>`:''}<h2>Scheda tecnica</h2><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>
+  <div class="cons"><h2>Consegna e sconti</h2><ul><li>${I.truck}<span>Spedizione gratuita da CHF 300; sotto, CHF 15. In Svizzera e Liechtenstein, in 1–6 giorni lavorativi.</span></li><li>${I.pct}<span>Sconto del 5% da CHF 500, 7% da CHF 1001, 10% da CHF 2001, 12% oltre CHF 7001${v.old?' (non cumulabile con questa promozione)':''}.</span></li><li>${I.phone}<span>Domande su questo vino? <a href="tel:+41919401987" style="font-weight:500;text-decoration:underline">091 940 19 87</a>, lunedì–venerdì 8.30–12.00 e 13.30–17.00.</span></li></ul></div>
+ </div>
+ <section style="padding-bottom:110px"><div class="sec-h"><div><span class="kicker">${GRAPE(16)} Potrebbe piacerti</span><h2 class="t" style="font-size:clamp(32px,3.4vw,48px)">Altri vini <em>da scoprire</em></h2></div><a class="link" href="vini.html?t=${v.kind}">Vedi tutti →</a></div><div class="grid">${same.map(cardHTML).join('')}</div></section>
+</div>`;
+const q=document.getElementById("qn"),b=document.getElementById('addb');
 const set=n=>{n=Math.max(1,Math.min(48,n));q.textContent=n;b.dataset.qty=n};
 document.getElementById('m').onclick=()=>set(+q.textContent-1);document.getElementById('p').onclick=()=>set(+q.textContent+1);
+// il filo: due giri attorno al collo e poi fino al foro del cartellino
+const bt=document.getElementById('bt'),sg=document.getElementById('sg'),fl=document.getElementById('filo');
+function filo(){const o=sg.getBoundingClientRect(),r=bt.getBoundingClientRect(),f=document.querySelector('.foro').getBoundingClientRect();if(!r.height||!vino){fl.style.display='none';return}
+ const cx=r.left-o.left+r.width/2,y=r.top-o.top+r.height*.262,w=Math.max(13,r.width*.205),fx=f.left-o.left+f.width/2,fy=f.top-o.top+f.height/2,x1=cx+w;
+ const giro=`M${cx-w} ${y}Q${cx} ${y+w*.62} ${x1} ${y}M${cx-w} ${y-8}Q${cx} ${y-8+w*.62} ${x1} ${y-8}M${x1} ${y-3}`;
+ const col=innerWidth<=720;const giu=col?`C${x1+r.width*1.25} ${y+40} ${x1+r.width*.95} ${fy-150} ${fx+34} ${fy-52}S${fx} ${fy-16} ${fx} ${fy-3}`:`C${x1+(fx-x1)*.30} ${y+(fy>y?30:96)} ${x1+(fx-x1)*.34} ${fy-64} ${x1+(fx-x1)*.62} ${fy-74}S${fx-6} ${fy-46} ${fx} ${fy-3}`;
+ fl.querySelector('path').setAttribute('d',giro+giu)}
+bt.complete?filo():0;bt.onload=filo;addEventListener('resize',filo);document.fonts&&document.fonts.ready.then(filo);
 observe()})();
 </script>
 </body>
