@@ -143,6 +143,9 @@ em{font-style:italic;color:var(--gold)}
 body:not(.cl-on) .qbar{display:none}
 body.cl-on{background:#0b0907}body.cl-on .toast{top:140px}
 /* stato dell'ordine e conto */
+/* SMS simulato (asporto): altro orario, ordine pronto */
+.sms{position:fixed;left:50%;top:calc(82px + env(safe-area-inset-top));transform:translate(-50%,-190%);width:calc(100% - 20px);max-width:520px;z-index:18;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:20px;background:#f2eee8;color:var(--ink);box-shadow:0 18px 40px rgba(0,0,0,.4);transition:transform .55s cubic-bezier(.2,.9,.3,1.15);cursor:pointer;text-align:left}.sms:not(.on){opacity:0;visibility:hidden;pointer-events:none}.sms.on{transform:translate(-50%,0)}body:not(.cl-on) .sms{display:none}
+.sms>i{flex:none;width:38px;height:38px;border-radius:10px;background:var(--ok);display:grid;place-items:center;font-style:normal;font-size:20px}.sms div{flex:1;min-width:0}.sms b{display:flex;justify-content:space-between;font-weight:600;font-size:12.5px;color:#6a6058}.sms b span{font-weight:400}.sms p{font-size:15px;line-height:1.35;margin-top:3px}
 .status{margin:26px 18px 0;padding:24px 20px;border-radius:24px;background:var(--cream);color:var(--ink);text-align:center}
 .status .ok{width:86px;height:86px;margin:0 auto 12px;background:url(../img/cerchio.png) center/contain no-repeat;display:grid;place-items:center;filter:brightness(0) saturate(100%);}
 .status .okw{position:relative;width:86px;height:86px;margin:0 auto 12px}
@@ -151,7 +154,7 @@ body.cl-on{background:#0b0907}body.cl-on .toast{top:140px}
 .status .ebr{color:var(--brick)}.status .ebr:before{filter:brightness(0);opacity:.75}
 .status .s{font:400 30px/1.1 Fraunces;margin:12px 0 6px}
 .status p{color:#6f655b;font-size:15px}
-.status .lk{background:none;color:var(--brick);font:600 11.5px/1 'Josefin Sans';letter-spacing:.16em;text-transform:uppercase;margin-top:14px;padding:6px}
+.status .lk{background:none;color:var(--brick);font:600 11.5px/1 'Josefin Sans';letter-spacing:.16em;text-transform:uppercase;margin:14px auto 0;padding:6px;display:block}.status .pill{margin-top:18px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);margin-right:8px;animation:p 1s infinite;vertical-align:middle}.billbtn{display:flex;justify-content:space-between;align-items:center;margin:12px 18px 0;width:calc(100% - 36px);padding:16px 18px;border-radius:18px;border:1px solid var(--line2);background:none;color:var(--cream);font:600 11.5px/1 'Josefin Sans';letter-spacing:.16em;text-transform:uppercase}.billbtn b{font:400 22px/1 Fraunces;letter-spacing:0;text-transform:none}
 /* righe del carrello (anche cameriere) */
 .cbar{display:flex;align-items:center;gap:10px;width:100%;background:none;padding:6px 2px;text-align:left;color:inherit}.cbar b{flex:1;font-size:16px}.cbar span{color:var(--gold);font-weight:600;font-size:14px}
@@ -219,18 +222,19 @@ body.cl-on{background:#0b0907}body.cl-on .toast{top:140px}
 .cash{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.cash button{padding:10px 14px;border-radius:20px;background:#fff;border:1.5px solid var(--line);font-weight:600}
 .change{font:500 28px/1.1 Fraunces;text-align:center;margin:10px 0;color:var(--ok)}
 .seg{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}.seg button{padding:8px 12px;border-radius:20px;background:#fff;border:1.5px solid var(--line);font-size:14px}.seg button.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
-/* cucina / bar */
+/* cucina */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .tk{background:#fff;border-radius:14px;padding:14px;border:2px solid var(--line);display:flex;flex-direction:column;gap:8px}
 .tk.new{border-color:var(--brick);animation:blink 1s infinite}@keyframes blink{50%{background:#fff0e8}}
-.tk.acc{border-color:var(--gold)}.tk.ready{opacity:.55}.tk.barT{border-color:var(--gold)}
+.tk.acc{border-color:var(--gold)}.tk.prop{border:2px dashed var(--gold)}.tk.ready{opacity:.55}
 .tk .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.tk .w{font:700 20px/1 'Josefin Sans';letter-spacing:.04em}.tk .o{font-size:13px;color:var(--mute);text-align:right}
 .tk ul{list-style:none;padding:0;font-size:17px;line-height:1.4}.tk li small{display:block;font-size:14px;color:var(--brick);padding-left:18px;line-height:1.35}.bring a{color:inherit;white-space:nowrap}.tk .who{font-size:14px;color:var(--mute)}
 .tk button{padding:13px;border-radius:10px;font-weight:700;font-size:16px}.b-acc{background:var(--brick);color:#fff}.b-rdy{background:var(--ok);color:#fff}
+/* altro orario per l'asporto */
+.tk .b-alt{background:none;border:1.5px solid var(--line);font-weight:600;font-size:15px}.tk .alt{display:flex;flex-wrap:wrap;gap:8px}.tk .alt span{flex:1 0 100%;font-size:14px;color:var(--mute)}.tk .alt button{flex:1;padding:13px 4px;background:#fff;border:1.5px solid var(--gold)}
 .sold{display:flex;flex-wrap:wrap;gap:8px}.sold button{padding:10px 12px;border-radius:20px;background:#fff;border:1.5px solid var(--line);font-size:14px}.sold button.x{background:var(--brick);border-color:var(--brick);color:#fff;text-decoration:line-through}
 .empty{color:var(--mute);padding:24px;text-align:center;border:2px dashed var(--line);border-radius:14px}
 .sw{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px;font-size:15px;margin-bottom:12px}@media(max-width:620px){.sw{flex-wrap:wrap}.sw div{flex:1 1 200px!important}}.sw div{flex:1;line-height:1.35}.sw small{display:block;color:var(--mute);font-size:13px}
-.tg{width:52px;height:30px;border-radius:15px;background:#d8cfc2;position:relative;flex:none}.tg:after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}.tg.on{background:var(--ok)}.tg.on:after{left:25px}
 /* statistiche */
 .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.kpi{background:#fff;border-radius:14px;padding:14px;border:1px solid #e9e0d3}
 .kpi .v{font:500 30px/1 Fraunces}.kpi .l{font-size:13px;color:var(--mute);margin-top:6px}
@@ -240,7 +244,7 @@ body.cl-on{background:#0b0907}body.cl-on .toast{top:140px}
 </style><script>if('scrollRestoration' in history)history.scrollRestoration='manual';let toccata=false;['wheel','touchstart','pointerdown','keydown'].forEach(t=>addEventListener(t,()=>toccata=true,{passive:true,once:true}));addEventListener('load',()=>{if(!toccata)scrollTo(0,0)});</script>
 </head><body>
 <header class="top"><h1>Spuntino 2.0<small>demo ordini</small></h1>
-<nav class="tabs"><button data-v="cliente" class="on"><i>📱</i> Cliente</button><button data-v="cameriere"><i>🧾</i> Cameriere<span class="badge" id="wbg" hidden>0</span></button><button data-v="bar"><i>🍹</i> Bar<span class="badge" id="bbg" hidden>0</span></button><button data-v="cucina"><i>🍳</i> Cucina<span class="badge" id="nb" hidden>0</span></button></nav></header>
+<nav class="tabs"><button data-v="cliente" class="on"><i>📱</i> Cliente</button><button data-v="cucina"><i>🍳</i> Cucina<span class="badge" id="nb" hidden>0</span></button><button data-v="cameriere"><i>🧾</i> Cameriere<span class="badge" id="wbg" hidden>0</span></button></nav></header>
 
 <section class="view on" id="v-cliente">
  <div class="cdemo" id="cdemo"></div>
@@ -265,32 +269,28 @@ body.cl-on{background:#0b0907}body.cl-on .toast{top:140px}
 </section>
 
 <section class="view" id="v-cameriere">
- <div class="note">Il cameriere usa <b>il suo telefono</b>: in alto <b>Da portare</b>, poi sceglie il tavolo, tocca i prodotti e <b>Invia ordine</b>. In fondo <b>Conti aperti</b>: incassa con POS o contanti, anche diviso.</div>
+ <div class="note">Chi serve usa <b>il suo telefono</b>. In alto vede cosa <b>consegnare o portare</b>, sotto prende gli ordini ai tavoli, in fondo incassa i <b>conti aperti</b> con POS o contanti, anche divisi.</div>
  <div id="bring"></div>
  <h3>Nuovo ordine · tavolo</h3><div class="tables" id="tables"></div>
  <h3>Tocca per aggiungere</h3><div class="numadd"><input id="numIn" inputmode="numeric" placeholder="N° del piatto, es. 18" aria-label="numero del piatto"><button id="numGo">Aggiungi</button></div><div class="wcats" id="wcats"></div><div class="quick" id="quick"></div>
- <p class="legend"><i></i>va al bar · gli altri vanno in cucina</p>
+ <p class="legend"><i></i>caffè e bibite: li prepara chi serve · il resto va in cucina</p>
  <div id="sentBox"></div>
  <h3>Conti aperti</h3><div id="bills"></div>
  <div class="wcart" id="wcart"></div>
 </section>
 
-<section class="view" id="v-bar">
- <div id="barSw"></div>
- <div class="grid" id="barT"></div>
-</section>
-
 <section class="view" id="v-cucina">
  <div class="kbar" id="svcBar"></div><div id="svcSum"></div>
  <div class="grid" id="tickets"></div>
- <p class="hint" style="margin:10px 0 14px">In cucina arrivano solo i piatti. Caffè e bibite vanno al bar (o al cameriere).</p>
+ <p class="hint" style="margin:10px 0 14px">In cucina arrivano solo i piatti. Caffè e bibite li vede il cameriere.</p>
  <div id="kcBox"></div>
  <h3>Ingrediente finito · lo sostituite oppure i piatti spariscono</h3><div id="outsBox"></div>
- <h3>Esauriti · un tocco e spariscono dal menu del QR</h3><div class="sold" id="sold"></div>
+ <h3>Esauriti · un tocco e spariscono dal menu</h3><div class="sold" id="sold"></div>
 </section>
 
 <div class="sheet" id="sheet"><div class="sh" id="sh"></div></div>
 <div class="toast" id="toast"></div>
+<div class="sms" id="sms" role="status"></div>
 
 <script src="poke/poke.js?v=1"></script>
 <script>
@@ -363,7 +363,9 @@ const BUILD={size:[[['Piccola','Small','Klein'],-3,.84],[['Media','Medium','Mitt
  incTop:4,xTop:1.5,xSal:1};
 const ALC=['apr','cmp','neg','pro','lug','mon','mo3','mo5'];   // solo dai 18 anni (in Ticino vale per tutti gli alcolici)
 const T={
- alc:['Alcolici solo dai 18 anni: il personale può chiedere un documento.','Alcohol only from age 18: staff may ask for ID.','Alkohol erst ab 18 Jahren: das Personal kann einen Ausweis verlangen.'],telP:['Telefono, se dobbiamo avvisarti','Phone, in case we need to reach you','Telefon, falls wir dich erreichen müssen'],needTel:['Per il ritiro servono nome e telefono','We need your name and phone for pickup','Für die Abholung brauchen wir Name und Telefon'],
+ alc:['Alcolici solo dai 18 anni: il personale può chiedere un documento.','Alcohol only from age 18: staff may ask for ID.','Alkohol erst ab 18 Jahren: das Personal kann einen Ausweis verlangen.'],telP:['Telefono: ti avvisiamo con un SMS','Phone: we text you when it\'s ready','Telefon: wir schreiben dir eine SMS'],
+ prT:['Va bene alle {b}?','Is {b} okay?','Geht auch {b} Uhr?'],prD:['Alle {a} la cucina è piena.','The kitchen is full at {a}.','Um {a} Uhr ist die Küche voll.'],prY:['Va bene','That works','Passt'],prE:['✏️ Scelgo un altro orario','✏️ Pick another time','✏️ Andere Zeit wählen'],prN:['Annulla l\'ordine','Cancel the order','Bestellung stornieren'],tCan:['Ordine annullato','Order cancelled','Bestellung storniert'],
+ smP:['Alle {a} la cucina è piena. Va bene alle {b}? Rispondi dalla pagina del tuo ordine.','The kitchen is full at {a}. Is {b} okay? Reply on your order page.','Um {a} Uhr ist die Küche voll. Geht auch {b} Uhr? Antworte auf deiner Bestellseite.'],smR:['Il tuo ordine è pronto. Ti aspettiamo in Via Maggio 1.','Your order is ready. See you at Via Maggio 1.','Deine Bestellung ist fertig. Bis gleich an der Via Maggio 1.'],smN:['adesso','now','jetzt'],needTel:['Per il ritiro servono nome e telefono','We need your name and phone for pickup','Für die Abholung brauchen wir Name und Telefon'],
  tav:['Sei al','You are at','Sie sitzen an'],tavolo:['Tavolo','Table','Tisch'],mT:['🍽️ Al tavolo','🍽️ At the table','🍽️ Am Tisch'],mK:['🛍️ Da asporto','🛍️ Takeaway','🛍️ Zum Mitnehmen'],
  now:['Adesso è','Right now','Jetzt ist'],prova:['prova:','try:','teste:'],pdgK:['Piatto del giorno · oggi','Dish of the day · today','Tagesteller · heute'],pdgTag:['Solo oggi','Today only','Nur heute'],add:['Aggiungi','Add','Hinzufügen'],
  pers:['personalizzabile','customisable','anpassbar'],ex:['prezzo di esempio','sample price','Beispielpreis'],soldout:['esaurito','sold out','ausverkauft'],
@@ -391,19 +393,19 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const pul=s=>String(s??'').replace(/</g,'‹').replace(/>/g,'›').replace(/"/g,'”').replace(/`/g,'’');
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k),(_,v)=>typeof v=='string'?pul(v):v)??d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const chf=n=>'CHF '+(Math.round(n*100)/100).toFixed(2),pr=n=>n.toFixed(2);
-let orders=ld('sps_orders',[]),sold=ld('sps_sold',[]),pays=ld('sps_pays',[]),barista=ld('sps_barista',false);
-let mode='tavolo',cart=[],wcart=[],wtable=1,wcat='top',myOrder=ld('sps_my',null),audio=null,ring=null,copen=false,wopen=false,curCat=null;
+const leggi=()=>ld('sps_orders',[]).map(o=>o.dst=='bar'?{...o,dst:'todo'}:o);
+let orders=leggi(),sold=ld('sps_sold',[]),pays=ld('sps_pays',[]);
+let mode='take',cart=[],wcart=[],wtable=1,wcat='top',myOrder=ld('sps_my',null),audio=null,ring=null,copen=false,wopen=false,curCat=null;
 let form={nome:'',tav:4,ora:'',tel:ld('sps_tel','')};
 let svc=ld('sps_svc',{on:true,since:'07:00'});
-function zh(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',hour:'2-digit',hour12:false}).formatToParts(new Date());return +p.find(x=>x.type=='hour').value%24}
 const ora=()=>new Date().toLocaleTimeString('it-CH',{timeZone:'Europe/Zurich',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
-let clock=(h=>h<11?'mat':h<17?'pra':'ape')(zh());   // l'ora (nella demo si può simulare)
+let clock='pra';   // la demo si apre sempre a pranzo; il momento si cambia dalla striscia in alto
 const autoMom=()=>clock=='pra'&&svc.kc?'ape':clock;
 let mom=null;
 function toast(s){const e=$('#toast');e.textContent=s;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
 const save=()=>{sv('sps_orders',orders);sv('sps_pays',pays)};
 document.body.classList.add('cl-on');
-$$('.tabs button').forEach(b=>b.onclick=()=>{document.body.classList.toggle('cl-on',b.dataset.v=='cliente');$$('.tabs button').forEach(x=>x.classList.toggle('on',x==b));$$('.view').forEach(v=>v.classList.toggle('on',v.id=='v-'+b.dataset.v));scrollTo({top:0,behavior:'instant'});setTimeout(()=>{if(b.classList.contains('on')&&b.dataset.v!='cliente')scrollTo({top:0,behavior:'instant'})},60)});
+$$('.tabs button').forEach(b=>b.onclick=()=>{$('#toast').classList.remove('on');document.body.classList.toggle('cl-on',b.dataset.v=='cliente');$$('.tabs button').forEach(x=>x.classList.toggle('on',x==b));$$('.view').forEach(v=>v.classList.toggle('on',v.id=='v-'+b.dataset.v));scrollTo({top:0,behavior:'instant'});setTimeout(()=>{if(!b.classList.contains('on'))return;if(b.dataset.v!='cliente')scrollTo({top:0,behavior:'instant'});else{if($('#stat0').firstChild)$('#stat0').scrollIntoView({block:'center'});sms()}},60)});
 // ===================== RIGHE D'ORDINE =====================
 const nm=id=>ITEMS[id]?it(ITEMS[id].n):id;            // nome in italiano per cucina/cameriere
 const short=n=>n.replace('Piatto del giorno · ','PDG · ');
@@ -411,7 +413,7 @@ const sig=l=>JSON.stringify([l.id,l.name,l.rm,l.add,l.note,l.desc,l.opt,l.subs])
 const linePrice=l=>l.base+(l.add||[]).reduce((s,a)=>s+a.p,0);
 function lineDesc(l){const d=[];(l.subs||[]).forEach(x=>d.push(x.toUpperCase()));if(l.opt)d.push(l.opt);if(l.desc)d.push(l.desc);(l.rm||[]).forEach(x=>d.push('senza '+x));(l.add||[]).forEach(a=>d.push('+ '+a.n+(a.p?' ('+pr(a.p)+')':'')));if(l.note)d.push('nota: '+l.note);return d}
 const isBar=l=>!!(ITEMS[l.id]&&ITEMS[l.id].bar);const food=o=>o.lines.filter(l=>!isBar(l)),drinks=o=>o.lines.filter(isBar);
-function mk(o){o.st=food(o).length?(o.st||'new'):null;o.dst=drinks(o).length?(o.dst||(barista?'bar':'todo')):null;return o}
+function mk(o){o.st=food(o).length?(o.st||'new'):null;o.dst=drinks(o).length?(o.dst||'todo'):null;return o}
 function pushLine(list,l){const s=sig(l),e=list.find(x=>sig(x)==s);if(e)e.q+=l.q||1;else list.push({...l,q:l.q||1})}
 const simple=id=>{const x=ITEMS[id];return{id,name:nm(id),base:x.p,rm:[],add:[],note:'',opt:x.one?it(x.one.o[0]):''}};
 const total=list=>list.reduce((s,l)=>s+linePrice(l)*l.q,0);
@@ -438,12 +440,12 @@ function azzera(){openSheet(`<h2>Azzerare la demo?</h2><p class="sub">Cancella d
  $('#azN').onclick=closeSheet;$('#azS').onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('sps_')).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()}}
 function renderTop(){
  $$('#lang button').forEach(b=>{b.classList.toggle('on',+b.dataset.l==LI);b.onclick=()=>{LI=+b.dataset.l;document.documentElement.lang=['it','en','de'][LI];renderClient()}});
- $('#cdemo').innerHTML=`<b>Demo</b> simula l'ora:`+Object.entries(MOM).map(([k,m])=>`<button data-mo="${k}" class="${k==clock?'on':''}">${m.ic} ${it(m.n)}</button>`).join('')+`<button id="azz">↺ Azzera demo</button><span class="i">È il telefono del cliente dopo il QR. ${svc.kc?'<b style="letter-spacing:0;text-transform:none;font-size:12px">Cucina chiusa</b> (dalla scheda Cucina): a pranzo si apre l\'aperitivo.':''} Prezzi veri dalla carta; quelli "esempio" sono da confermare.</span>`;
+ $('#cdemo').innerHTML=`<b>Demo</b> simula l'ora:`+Object.entries(MOM).map(([k,m])=>`<button data-mo="${k}" class="${k==clock?'on':''}">${m.ic} ${it(m.n)}</button>`).join('')+`<button id="azz">↺ Azzera demo</button><span class="i">È il telefono del cliente: da asporto ordina dal sito, al tavolo dal QR. ${svc.kc?'<b style="letter-spacing:0;text-transform:none;font-size:12px">Cucina chiusa</b> (dalla scheda Cucina): a pranzo si apre l\'aperitivo.':''} Prezzi veri dalla carta; quelli "esempio" sono da confermare.</span>`;
  $('#azz').onclick=azzera;$$('#cdemo [data-mo]').forEach(b=>b.onclick=()=>{clock=b.dataset.mo;mom=autoMom();curCat=null;renderClient();window.scrollTo({top:0,behavior:'smooth'})});
  $('#qwhere').innerHTML=mode=='tavolo'?`${t('tavolo')} <select id="tavS" aria-label="${t('tavolo')}">${Array.from({length:12},(_,i)=>`<option value="${i+1}" ${form.tav==i+1?'selected':''}>${i+1}</option>`).join('')}</select>`:tr(TAKE);
  if($('#tavS'))$('#tavS').onchange=e=>{form.tav=+e.target.value;renderClient()};
  $('#qh1').innerHTML=tr(H1[mom]);$('#qlead').textContent=tr(LEAD[mode]);$('#cueT').textContent=tr(CUE);
- $('#modeBox').innerHTML=`<button data-m="tavolo" class="${mode=='tavolo'?'on':''}">${t('mT').replace('🍽️ ','')}</button><button data-m="take" class="${mode=='take'?'on':''}">${t('mK').replace('🛍️ ','')}</button>`;
+ $('#modeBox').innerHTML=`<button data-m="take" class="${mode=='take'?'on':''}">${t('mK').replace('🛍️ ','')}</button><button data-m="tavolo" class="${mode=='tavolo'?'on':''}">${t('mT').replace('🍽️ ','')}</button>`;
  $$('#modeBox button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;renderClient()});
  $('#cue').onclick=()=>$('#heroBox').scrollIntoView({behavior:'smooth'});
 }
@@ -574,7 +576,7 @@ function withSubs(id,line,done,staff){const list=affected(id);let i=0;line={...l
   $('#sbx').onclick=closeSheet};
  step()}
 function renderOuts(){const all=[...new Set([...Object.values(INGR).flat(),...['prot','top'].flatMap(k=>BUILD[k].map(b=>b[1][0].toLowerCase()))])].sort();
- const rows=Object.entries(outs).map(([o,O])=>{const ds=Object.keys(INGR).filter(id=>INGR[id].some(i=>matchOut(i,o)));return `<div class="outr"><div><b>${o}</b> ${O.subs.length?'→ '+O.subs.join(', ')+(O.d?` (+${pr(O.d)})`:''):'· nessuna sostituzione'}<small>${ds.length?(O.subs.length?'Si chiede al cliente: ':'Spariti dal QR: ')+ds.map(d=>NUM[d]+' '+short(nm(d))).join(', '):'Nessun piatto del menu'}${['prot','top','sal'].some(k=>BUILD[k].some(b=>matchOut(b[1][0],o)))?' · grigio in "Crea il tuo poke"':''}</small></div><button data-back="${o}">↺ Tornato</button></div>`}).join('');
+ const rows=Object.entries(outs).map(([o,O])=>{const ds=Object.keys(INGR).filter(id=>INGR[id].some(i=>matchOut(i,o)));return `<div class="outr"><div><b>${o}</b> ${O.subs.length?'→ '+O.subs.join(', ')+(O.d?` (+${pr(O.d)})`:''):'· nessuna sostituzione'}<small>${ds.length?(O.subs.length?'Si chiede al cliente: ':'Spariti dal menu: ')+ds.map(d=>NUM[d]+' '+short(nm(d))).join(', '):'Nessun piatto del menu'}${['prot','top','sal'].some(k=>BUILD[k].some(b=>matchOut(b[1][0],o)))?' · grigio in "Crea il tuo poke"':''}</small></div><button data-back="${o}">↺ Tornato</button></div>`}).join('');
  $('#outsBox').innerHTML=`<div class="numadd"><input id="outIn" list="ingList" placeholder="Scrivi l'ingrediente finito, es. tonno"><datalist id="ingList">${all.map(i=>`<option value="${i}">`).join('')}</datalist><button id="outGo">Segna finito</button></div>${rows||'<p class="hint">Nessun ingrediente finito.</p>'}`;
  $$('[data-back]').forEach(b=>b.onclick=()=>{delete outs[b.dataset.back];sv('sps_outs',outs);renderAll();toast(b.dataset.back+': di nuovo disponibile')});
  $('#outGo').onclick=()=>{const o=pul($('#outIn').value.trim().toLowerCase());if(!o)return;let pick=[],d=0;const ds=Object.keys(INGR).filter(id=>INGR[id].some(i=>matchOut(i,o)));
@@ -584,7 +586,7 @@ function renderOuts(){const all=[...new Set([...Object.values(INGR).flat(),...['
    <button class="send" id="outS" ${pick.length?'':'disabled'}>Proponi la sostituzione${pick.length?' ('+pick.length+')':''}</button>
    <button class="send" id="outN" style="background:var(--ink)!important">Nessuna sostituzione: togli i piatti</button><button class="ghost" id="outX">Annulla</button>`;
    $$('[data-pk2]').forEach(b=>b.onclick=()=>{d=+($('#dIn').value.replace(',','.'))||0;const i=b.dataset.pk2;pick=pick.includes(i)?pick.filter(z=>z!=i):[...pick,i];draw()});
-   const fin=subs=>{outs[o]={subs,d:subs.length?(+($('#dIn').value.replace(',','.'))||0):0};sv('sps_outs',outs);closeSheet();renderAll();toast(o+': '+(subs.length?'si chiede al cliente il sostituto':'piatti tolti dal QR'))};
+   const fin=subs=>{outs[o]={subs,d:subs.length?(+($('#dIn').value.replace(',','.'))||0):0};sv('sps_outs',outs);closeSheet();renderAll();toast(o+': '+(subs.length?'si chiede al cliente il sostituto':'piatti tolti dal menu'))};
    $('#outS').onclick=()=>fin(pick);$('#outN').onclick=()=>fin([]);$('#outX').onclick=closeSheet};
   openSheet('');draw()};
 }
@@ -594,16 +596,25 @@ const FASCE={mat:[7,11],pra:[11.5,14.5],ape:[17,20]};
 function slots(){const[a,b]=FASCE[clock],[h,m]=ora().split(':').map(Number),adesso=h+m/60,out=[];slots.sim=adesso+.5>b;
  for(let x=slots.sim?a:Math.max(a,Math.ceil((adesso+.5)*4)/4);x<=b;x+=.25)out.push(String(Math.floor(x)).padStart(2,'0')+':'+String(x%1*60).padStart(2,'0'));return out}
 const servito=o=>(!o.st||o.served)&&(!o.dst||o.dst=='done');
+const dico=(k,o)=>t(k).replace('{a}',o.t.slice(9)).replace('{b}',o.prop||'');
 function renderStatus(){const o=orders.find(x=>x.id==myOrder&&(!x.paid||!servito(x)));if(!o){$('#stat0').innerHTML='';return}
- const tk=o.t.startsWith('TAKE');let k=o.st||(o.dst=='done'?'served':'drink');if(o.served&&(!o.dst||o.dst=='done'))k='served';if(!o.st&&o.dst=='done')k='served';
- const m={new:['<span class="dot"></span>'+t('stNew'),t('stNewD'),'…'],acc:[t('stAcc').replace('✓ ',''),tk?t('stAccK')+o.t.slice(9)+'.':t('stAccD'),'✓'],ready:[t('stRdy').replace('✓ ',''),tk?t('stRdyK'):t('stRdyD'),'✓'],drink:['<span class="dot"></span>'+t('stDr'),t('stDrD'),'…'],served:[t('stSrv').replace('✓ ',''),t('stSrvD'),'✓']}[k];
- $('#stat0').innerHTML=`<div class="status"><div class="okw"><img src="../img/cerchio.png" alt=""><span>${m[2]}</span></div><div class="ebr">${t('yo')} · ${tk?o.t.replace('TAKEAWAY',t('pick')):o.t.replace('Tavolo',t('tavolo'))}</div><div class="s">${m[0]}</div><p>${m[1]}</p>${o.st=='new'&&!o.paid?`<button class="lk" id="editO">${t('editO')}</button>`:''}</div>`;
+ const tk=o.t.startsWith('TAKE');let k=o.st||(o.dst=='done'?'served':'drink');if(o.served&&(!o.dst||o.dst=='done'))k='served';if(!o.st&&o.dst=='done')k='served';const pp=tk&&o.st=='new'&&o.prop;if(pp)k='prop';
+ const m={prop:[dico('prT',o),dico('prD',o),'?'],new:['<span class="dot"></span>'+t('stNew'),t('stNewD'),'…'],acc:[t('stAcc').replace('✓ ',''),tk?t('stAccK')+o.t.slice(9)+'.':t('stAccD'),'✓'],ready:[t('stRdy').replace('✓ ',''),tk?t('stRdyK'):t('stRdyD'),'✓'],drink:['<span class="dot"></span>'+t('stDr'),t('stDrD'),'…'],served:[t('stSrv').replace('✓ ',''),t('stSrvD'),'✓']}[k];
+ $('#stat0').innerHTML=`<div class="status"><div class="okw"><img src="../img/cerchio.png" alt=""><span>${m[2]}</span></div><div class="ebr">${tk?o.t.replace('TAKEAWAY',t('pick')):t('yo')+' · '+o.t.replace('Tavolo',t('tavolo'))}</div><div class="s">${m[0]}</div><p>${m[1]}</p>${pp?`<button class="pill" id="prY">${t('prY')}</button>`:''}${o.st=='new'&&!o.paid?`<button class="lk" id="editO">${t(pp?'prE':'editO')}</button>`:''}${pp?`<button class="lk" id="prN">${t('prN')}</button>`:''}</div>`;
+ if(pp){$('#prY').onclick=()=>{o.t='TAKEAWAY '+o.prop;o.si=o.prop;delete o.prop;o.st='acc';o.mod=0;save();$('#sms').classList.remove('on');renderAll()};
+  $('#prN').onclick=()=>{orders=orders.filter(x=>x.id!=o.id);save();myOrder=null;sv('sps_my',null);$('#sms').classList.remove('on');renderAll();toast(t('tCan'))}}
  if($('#editO'))$('#editO').onclick=()=>{orders=orders.filter(x=>x.id!=o.id);save();o.lines.forEach(l=>pushLine(cart,l));myOrder=null;sv('sps_my',null);renderAll();openCart()};
 }
 function renderBillC(){if(mode!='tavolo'){$('#billC').innerHTML='';return}const b=bill('Tavolo '+form.tav);
  $('#billC').innerHTML=b.tot>0?`<button class="billbtn" id="bcB"><span>${t('billT').replace('🧾 ','')} ${form.tav}</span><b>${chf(b.rest)}</b></button>`:'';
  if($('#bcB'))$('#bcB').onclick=()=>{openSheet(`<div class="ebr ebr-d">${t('tavolo')} ${form.tav}</div><h2 style="margin-top:8px">${t('billT').replace('🧾 ','')}</h2><p class="sub">${t('payT')}</p>`+b.units.map(u=>`<div class="bl ${u.pd?'pd':''}"><span class="n">${ITEMS[u.l.id]?tr(ITEMS[u.l.id].n):u.l.name}</span><span>${pr(linePrice(u.l))}</span></div>`).join('')+(b.paid?`<div class="bl"><span class="n">${t('paid')}</span><span>− ${pr(b.paid)}</span></div>`:'')+`<div class="bigtot"><span>${t('total')}</span><b>${chf(b.rest)}</b></div><p class="hint">Più avanti: pagare da qui con TWINT o carta, anche solo la propria parte.</p><button class="ghost" id="bx">OK</button>`);$('#bx').onclick=closeSheet}}
-function renderClient(){if(!mom)mom=autoMom();renderTop();renderHero();renderStatus();renderBillC();renderMenu();renderCart()}
+function renderClient(){if(!mom)mom=autoMom();renderTop();renderHero();renderStatus();renderBillC();renderMenu();renderCart();sms()}
+// l'SMS compare una volta sola per ogni avviso, quando si guarda il telefono del cliente
+let smsV=ld('sps_sms','');
+function sms(){const o=orders.find(x=>x.id==myOrder),e=$('#sms');if(!o||!o.t.startsWith('TAKE')||!document.body.classList.contains('cl-on'))return;
+ const k=o.st=='new'&&o.prop?'smP':o.st=='ready'&&!o.served?'smR':'',id=k&&o.id+k+(o.prop||'');if(!k||id==smsV)return;smsV=id;sv('sps_sms',id);
+ e.innerHTML=`<i>💬</i><div><b>SMS · Spuntino 2.0<span>${t('smN')}</span></b><p>${dico(k,o)}</p></div>`;$('#toast').classList.remove('on');e.classList.add('on');if(navigator.vibrate)navigator.vibrate(120);
+ e.onclick=()=>{e.classList.remove('on');$('#stat0').scrollIntoView({behavior:'smooth',block:'center'})};clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),7000)}
 addEventListener('scroll',()=>{const q=$('#qtop');if(q)q.classList.toggle('sc',scrollY>40)},{passive:true});
 // ===================== POKE VISIVO (SVG) =====================
 function icon(id){const base=['riso','misto','insalata'].includes(id);return `<span class="ph" style="background-image:url(poke/${base?id+'.webp':pokePiece('',id)})${base?';background-size:cover':''}"></span>`}
@@ -683,7 +694,7 @@ function renderBring(){
  if(rd.length>lastReady){beep();setTimeout(beep,300);if(navigator.vibrate)navigator.vibrate([200,100,200])}lastReady=rd.length;
  const tk=o=>o.t.startsWith('TAKE');
  $('#bring').innerHTML='<h3>Da portare</h3>'+(n?rd.map(o=>`<div class="bring food"><div><b>🍽️ PRONTO · ${chi(o)}</b><small>${food(o).map(l=>l.q+'× '+short(l.name)).join(' · ')}</small></div><button data-srv="${o.id}">${tk(o)?'Consegna e incassa':'Portato ✓'}</button></div>`).join('')
-  +dr.map(o=>`<div class="bring drink"><div><b>${barista?'🍹 Pronte al bancone':'🥤 Da preparare e portare'} · ${chi(o)}</b><small>${drinks(o).map(l=>l.q+'× '+short(l.name)+(lineDesc(l).length?' ('+lineDesc(l).join(', ')+')':'')).join(' · ')}</small></div><button data-dd="${o.id}">Portato ✓</button></div>`).join(''):'<p class="hint">Qui arrivano i piatti pronti dalla cucina e le bibite da portare.</p>');
+  +dr.map(o=>`<div class="bring drink"><div><b>🥤 Da preparare e portare · ${chi(o)}</b><small>${drinks(o).map(l=>l.q+'× '+short(l.name)+(lineDesc(l).length?' ('+lineDesc(l).join(', ')+')':'')).join(' · ')}</small></div><button data-dd="${o.id}">Portato ✓</button></div>`).join(''):'<p class="hint">Qui arrivano i piatti pronti dalla cucina e le bibite da portare.</p>');
  $$('[data-srv]').forEach(b=>b.onclick=()=>{const o=orders.find(x=>x.id==b.dataset.srv);o.served=1;save();renderAll();if(tk(o))openBill(billKey(o),'Takeaway '+o.nome)});
  $$('[data-dd]').forEach(b=>b.onclick=()=>{const o=orders.find(x=>x.id==b.dataset.dd);o.dst='done';save();renderAll()});
 }
@@ -710,20 +721,12 @@ function renderWaiter(){renderBring();
  $$('[data-bill]').forEach(b=>b.onclick=()=>openBill(b.dataset.bill,b.dataset.lab));
  // carrello cameriere con instradamento
  const n=count(wcart),f=wcart.filter(l=>!isBar(l)),d=wcart.filter(isBar),nf=count(f),nd=count(d);
- const route=n?`<p class="route">${nf?`<b>${nf} ${nf==1?'piatto':'piatti'} → cucina</b>`:''}${nf&&nd?' · ':''}${nd?`<b>${d.map(l=>l.q+' '+short(l.name).toLowerCase()).join(', ')} → ${barista?'bar':'a te (Da portare)'}</b>`:''}</p>`:'';
+ const route=n?`<p class="route">${nf?`<b>${nf} ${nf==1?'piatto':'piatti'} → cucina</b>`:''}${nf&&nd?' · ':''}${nd?`<b>${d.map(l=>l.q+' '+short(l.name).toLowerCase()).join(', ')} → a te (Da portare)</b>`:''}</p>`:'';
  $('#wcart').innerHTML=(n?`<button class="cbar" id="wb"><b>Tavolo ${wtable} · ${n} · ${chf(total(wcart))}</b><span>${wopen?'Chiudi ▼':'Vedi ▲'}</span></button>`+(wopen?cartRows(wcart,'w'):''):'<p class="hint" style="margin:0 0 8px">Scegli il tavolo e tocca i prodotti.</p>')+route+`<button class="send" id="wsend" ${n?'':'disabled'}>Invia ordine</button>`;
  bindQty($('#wcart'),renderWaiter);if($('#wb'))$('#wb').onclick=()=>{wopen=!wopen;renderWaiter()};
  $('#wsend').onclick=()=>{const lines=wcart.map(l=>({...l}));wopen=false;
   const o=mk({id:Date.now(),t:'Tavolo '+wtable,lines,nome:'cameriere',via:'Cameriere',st:food({lines}).length?'acc':null,at:new Date().toTimeString().slice(0,5)});orders.unshift(o);save();wcart=[];renderAll();
-  toast(o.st&&o.dst?'Piatti in cucina · bibite '+(barista?'al bar':'in "Da portare"'):o.st?'Inviato in cucina':barista?'Inviato al bar':'Bibite in "Da portare"')};
-}
-// ===================== BAR =====================
-function renderBar(){
- $('#barSw').innerHTML=`<div class="sw"><div><b>Al bancone c'è un barista</b><small>${barista?'Caffè e bibite arrivano qui. Il barista tocca "Pronte" e il cameriere le vede in "Da portare".':'Spento: caffè e bibite vanno direttamente al telefono del cameriere, che le prepara e le porta.'}</small></div><button class="tg ${barista?'on':''}" id="tgB" aria-label="barista"></button></div>`;
- $('#tgB').onclick=()=>{barista=!barista;sv('sps_barista',barista);renderAll()};
- const L=orders.filter(o=>o.dst=='bar');$('#bbg').hidden=!L.length;$('#bbg').textContent=L.length;
- $('#barT').innerHTML=barista?(L.length?L.map(o=>`<div class="tk barT"><div class="h"><span class="w">${o.t.startsWith('TAKE')?'Takeaway '+o.t.slice(9):o.t}</span><span class="o">${o.at} · ${o.via}</span></div><ul>${drinks(o).map(l=>`<li>${l.q}× ${short(l.name)}${lineDesc(l).map(d=>'<small>'+d+'</small>').join('')}</li>`).join('')}</ul><button class="b-rdy" data-bok="${o.id}">Pronte ✓</button></div>`).join(''):'<div class="empty">Nessuna bibita da preparare.</div>'):'<div class="empty">Barista spento: le bibite le vede il cameriere.</div>';
- $$('[data-bok]').forEach(b=>b.onclick=()=>{const o=orders.find(x=>x.id==b.dataset.bok);o.dst='todo';save();renderAll()});
+  toast(o.st&&o.dst?'Piatti in cucina · bibite in "Da portare"':o.st?'Inviato in cucina':'Bibite in "Da portare"')};
 }
 // ===================== CUCINA =====================
 function beep(){if(!audio)return;const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=880;o.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(.25,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.4);o.start();o.stop(audio.currentTime+.4)}
@@ -731,32 +734,43 @@ function sound(){audio=audio||new (window.AudioContext||window.webkitAudioContex
 function renderSvc(){const now=()=>new Date().toTimeString().slice(0,5);
  $('#svcBar').innerHTML=svc.on?`<span style="font-weight:600">🟢 Servizio aperto dalle ${svc.since}</span>${audio?'<span style="color:var(--mute);font-size:14px">suono attivo ✓</span>':'<button class="ghost2" id="snd">🔔 Attiva suono</button>'}<button class="stop" id="stop">⏹ Fine servizio</button>`
   :`<span style="font-weight:600">⚪ Servizio chiuso</span><button class="start" id="go">▶ Inizia servizio</button>`;
- $('#kcBox').innerHTML=svc.on?(svc.kc?`<div class="sw"><div><b>🍳 Cucina chiusa dalle ${svc.kcAt}</b><small>Sul QR i piatti della cucina sono spariti e a pranzo si apre l'aperitivo. Bar, dolci e taglieri restano ordinabili.</small></div><button class="start" id="kcOpen">Riapri la cucina</button></div>`
-  :`<div class="sw"><div><b>🍳 Cucina aperta</b><small>Quando la cucina chiude, toccate qui: i piatti spariscono dal QR e il menu si apre sull'aperitivo (dalle 17 si apre già da solo).</small></div><button class="stop" id="kcClose">Chiudi la cucina adesso</button></div>`):'';
- if($('#kcClose'))$('#kcClose').onclick=()=>{svc.kc=true;svc.kcAt=now();sv('sps_svc',svc);if(clock=='pra'&&mom=='pra')mom='ape';renderAll();toast('Cucina chiusa: il QR passa all\'aperitivo')};
+ $('#kcBox').innerHTML=svc.on?(svc.kc?`<div class="sw"><div><b>🍳 Cucina chiusa dalle ${svc.kcAt}</b><small>Dal menu i piatti della cucina sono spariti e a pranzo si apre l'aperitivo. Bar, dolci e taglieri restano ordinabili.</small></div><button class="start" id="kcOpen">Riapri la cucina</button></div>`
+  :`<div class="sw"><div><b>🍳 Cucina aperta</b><small>Quando la cucina chiude, toccate qui: i piatti spariscono dal menu, che si apre sull'aperitivo (dalle 17 lo fa già da solo).</small></div><button class="stop" id="kcClose">Chiudi la cucina adesso</button></div>`):'';
+ if($('#kcClose'))$('#kcClose').onclick=()=>{svc.kc=true;svc.kcAt=now();sv('sps_svc',svc);if(clock=='pra'&&mom=='pra')mom='ape';renderAll();toast('Cucina chiusa: il menu passa all\'aperitivo')};
  if($('#kcOpen'))$('#kcOpen').onclick=()=>{svc.kc=false;sv('sps_svc',svc);mom=autoMom();renderAll();toast('Cucina riaperta')};
  if($('#snd'))$('#snd').onclick=()=>{sound();renderSvc()};
  if($('#go'))$('#go').onclick=()=>{sound();svc={on:true,since:now(),kc:false,da:svc.da};sv('sps_svc',svc);mom=autoMom();$('#svcSum').innerHTML='';renderAll();toast('Servizio iniziato: ordini aperti')};
  if($('#stop'))$('#stop').onclick=()=>{const P=pays.filter(p=>!svc.da||p.ts>svc.da);   // solo gli incassi dopo l'ultima chiusura
   const pos=P.filter(p=>p.m=='pos').reduce((s,p)=>s+p.amt,0),cash=P.filter(p=>p.m=='cash').reduce((s,p)=>s+p.amt,0),open=[...new Set(orders.filter(o=>!o.paid).map(billKey))];
   svc={on:false,since:svc.since,end:now(),da:Date.now()};sv('sps_svc',svc);
-  $('#svcSum').innerHTML=`<div class="card" style="margin-bottom:12px"><b>Chiusura servizio ${svc.since}–${svc.end}</b><div class="kpis" style="margin-top:10px"><div class="kpi"><div class="v">${chf(pos+cash)}</div><div class="l">incassato</div></div><div class="kpi"><div class="v">${chf(pos)}</div><div class="l">carta / TWINT (deve tornare col POS)</div></div><div class="kpi"><div class="v">${chf(cash)}</div><div class="l">contanti: tanti devono esserci nel cassetto</div></div></div><p class="hint" style="margin:10px 0 0">${open.length?'⚠️ Conti ancora aperti: '+open.map(k=>k.startsWith('tk:')?'takeaway':k).join(', ')+'. ':''}Gli ordini dal QR restano chiusi fino al prossimo servizio.</p></div>`;
+  $('#svcSum').innerHTML=`<div class="card" style="margin-bottom:12px"><b>Chiusura servizio ${svc.since}–${svc.end}</b><div class="kpis" style="margin-top:10px"><div class="kpi"><div class="v">${chf(pos+cash)}</div><div class="l">incassato</div></div><div class="kpi"><div class="v">${chf(pos)}</div><div class="l">carta / TWINT (deve tornare col POS)</div></div><div class="kpi"><div class="v">${chf(cash)}</div><div class="l">contanti: tanti devono esserci nel cassetto</div></div></div><p class="hint" style="margin:10px 0 0">${open.length?'⚠️ Conti ancora aperti: '+open.map(k=>k.startsWith('tk:')?'takeaway':k).join(', ')+'. ':''}Gli ordini dal telefono restano chiusi fino al prossimo servizio.</p></div>`;
   renderAll();toast('Servizio chiuso')};
 }
+let alt=null;   // ordine per cui la cucina sta scegliendo un altro orario
+const piu=(h,m)=>{const[a,b]=h.split(':').map(Number),x=a*60+b+m;return String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
 function renderKitchen(){renderSvc();renderOuts();
- const act=orders.filter(o=>o.st&&(o.st!='ready'||!o.served)).slice(0,24),nw=orders.filter(o=>o.st=='new').length;
+ const act=orders.filter(o=>o.st&&(o.st!='ready'||!o.served)).slice(0,24),nw=orders.filter(o=>o.st=='new'&&!o.prop).length;
+ // cosa può fare chi cucina: accettare, proporre un altro orario (solo asporto), segnare pronto
+ const tk=o=>o.t.startsWith('TAKE'),h=o=>o.t.slice(9);
+ const azioni=o=>o.st=='new'?(o.prop?`<div class="who">⏳ Hai proposto le <b>${o.prop}</b>. Aspetti la risposta di ${o.nome}.</div><button class="b-alt" data-acc="${o.id}">Accetto comunque le ${h(o)}</button>`
+   :`<button class="b-acc" data-acc="${o.id}">Accetto</button>`+(!tk(o)?'':alt==o.id?`<div class="alt"><span>Per le ${h(o)} non ce la fate? Proponi:</span>${[15,30,45].map(m=>piu(h(o),m)).map(x=>`<button data-pp="${o.id}|${x}">${x}</button>`).join('')}</div>`:`<button class="b-alt" data-alt="${o.id}">Altro orario</button>`))
+  :o.st=='acc'?(o.si?`<div class="who">✓ ${o.nome} ha detto sì alle ${o.si}</div>`:'')+`<button class="b-rdy" data-rdy="${o.id}">Pronto ✓</button>`
+  :`<div class="who">✓ Pronto · ${tk(o)?'SMS a '+o.nome:'in attesa del cameriere'}</div>`;
  $('#nb').hidden=!nw;$('#nb').textContent=nw;
- $('#tickets').innerHTML=act.length?act.map(o=>`<div class="tk ${o.st}"><div class="h"><span class="w">${o.t}</span><span class="o">${o.at} · ${o.via}</span></div>${o.mod?'<span class="mod">MODIFICATO</span>':''}<ul>${food(o).map(l=>`<li>${NUM[l.id]?'<span class="wn">'+NUM[l.id]+'</span> ':''}${l.q}× ${short(l.name)}${lineDesc(l).map(d=>'<small>'+d+'</small>').join('')}</li>`).join('')}</ul><div class="who">${o.nome}${o.tel?' · 📞 '+o.tel:''}</div>${o.st=='new'?`<button class="b-acc" data-acc="${o.id}">Accetto</button>`:o.st=='acc'?`<button class="b-rdy" data-rdy="${o.id}">Pronto ✓</button>`:'<div class="who">✓ Pronto · in attesa del cameriere</div>'}</div>`).join(''):'<div class="empty">Nessun piatto da preparare. Invia un ordine dalla scheda Cliente o Cameriere.</div>';
+ $('#tickets').innerHTML=act.length?act.map(o=>`<div class="tk ${o.prop?'prop':o.st}"><div class="h"><span class="w">${o.t}</span><span class="o">${o.at} · ${o.via}</span></div>${o.mod?'<span class="mod">MODIFICATO</span>':''}<ul>${food(o).map(l=>`<li>${NUM[l.id]?'<span class="wn">'+NUM[l.id]+'</span> ':''}${l.q}× ${short(l.name)}${lineDesc(l).map(d=>'<small>'+d+'</small>').join('')}</li>`).join('')}</ul><div class="who">${o.nome}${o.tel?' · 📞 '+o.tel:''}</div>${azioni(o)}</div>`).join(''):'<div class="empty">Nessun piatto da preparare. Invia un ordine dalla scheda Cliente o Cameriere.</div>';
  $$('[data-acc]').forEach(b=>b.onclick=()=>setSt(b.dataset.acc,'acc'));$$('[data-rdy]').forEach(b=>b.onclick=()=>setSt(b.dataset.rdy,'ready'));
+ $$('[data-alt]').forEach(b=>b.onclick=()=>{alt=b.dataset.alt;renderKitchen()});
+ $$('[data-pp]').forEach(b=>b.onclick=()=>{const[id,x]=b.dataset.pp.split('|'),o=orders.find(z=>z.id==id);if(!o||o.st!='new')return;o.prop=x;alt=null;save();renderAll();toast('Proposto '+x+' a '+o.nome)});
  const S=[...Object.keys(ITEMS).filter(k=>!ITEMS[k].bar).map(k=>[k,short(nm(k))]),['poke','Crea il tuo poke']].sort((a,b)=>NUM[a[0]]-NUM[b[0]]);
  $('#sold').innerHTML=S.map(([k,n])=>`<button class="${sold.includes(k)?'x':''}" data-s="${k}"><b>${NUM[k]}</b> · ${n}</button>`).join('');
  $$('#sold button').forEach(b=>b.onclick=()=>{const i=b.dataset.s;sold=sold.includes(i)?sold.filter(x=>x!=i):[...sold,i];sv('sps_sold',sold);renderAll();toast(sold.includes(i)?'Esaurito: sparito dal menu':'Di nuovo disponibile')});
  clearInterval(ring);if(nw)ring=setInterval(beep,2500);
 }
-function setSt(id,st){const o=orders.find(x=>x.id==id);if(o){o.st=st;if(st=='acc')o.mod=0;save();renderAll()}}
+function setSt(id,st){const o=orders.find(x=>x.id==id);if(o){o.st=st;delete o.prop;if(st=='acc')o.mod=0;save();renderAll()}}
 function openSheet(h){$('#sh').innerHTML=h;$('#sh').dataset.k='';$('#sheet').classList.add('on');$('#sh').scrollTop=0}function closeSheet(){$('#sheet').classList.remove('on','pk')}
 $('#sheet').onclick=e=>{if(e.target.id=='sheet')closeSheet()};
-function renderAll(){renderClient();renderWaiter();renderBar();renderKitchen()}
-window.addEventListener('storage',()=>{outs=ld('sps_outs',{});orders=ld('sps_orders',[]);sold=ld('sps_sold',[]);pays=ld('sps_pays',[]);svc=ld('sps_svc',svc);barista=ld('sps_barista',false);renderAll()});
+function renderAll(){renderClient();renderWaiter();renderKitchen()}
+window.addEventListener('storage',()=>{const attese=orders.filter(o=>o.prop);outs=ld('sps_outs',{});orders=leggi();sold=ld('sps_sold',[]);pays=ld('sps_pays',[]);svc=ld('sps_svc',svc);renderAll();
+ if($('#v-cucina').classList.contains('on'))attese.forEach(p=>{const o=orders.find(x=>x.id==p.id);if(!o)toast(p.nome+' ha tolto l\'ordine delle '+p.t.slice(9));else if(o.st=='acc'&&o.si){toast(p.nome+': va bene alle '+o.si);beep()}})});
 renderAll();
 </script></body></html>
