@@ -129,13 +129,7 @@ nav.menu a:hover::after{right:0}
 .card h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(34px,3vw,48px);line-height:1;margin:0 0 14px}
 .card ul{list-style:none;margin:0;padding:0}
 .card li{padding:10px 0;border-top:1px solid var(--line);font-size:15.5px}
-.card.laser{background:var(--ink);color:#EFE8E1}
-.card.laser li{border-top-color:rgba(255,255,255,.14)}
-.laser-stage{aspect-ratio:4/5;position:relative;overflow:hidden;display:grid;place-items:center;background:
- radial-gradient(circle at 50% 50%,rgba(176,16,28,.14),transparent 60%)}
-.laser-stage .w{font-family:var(--serif);font-size:clamp(70px,8vw,128px);font-style:italic;letter-spacing:-.02em;color:#EFE8E1}
-.laser-stage .beam{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#ff3b45 30%,#fff 50%,#ff3b45 70%,transparent);box-shadow:0 0 14px 2px rgba(255,59,69,.65);animation:beam 4.6s cubic-bezier(.6,0,.4,1) infinite}
-@keyframes beam{0%{top:12%;opacity:0}10%{opacity:1}50%{top:88%}90%{opacity:1}100%{top:12%;opacity:0}}
+.fig-legs{background:#F1E1D7}.fig-legs img{mix-blend-mode:multiply}
 .lb-nav{display:flex;gap:10px}
 .lb-nav button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;cursor:pointer;font-size:18px;transition:background .25s,color .25s}
 .lb-nav button:hover{background:#fff;color:var(--ink)}
@@ -249,8 +243,7 @@ footer.ft{background:var(--ink);color:#CFC6BF;padding:clamp(56px,7vw,110px) 0 cl
   .salon,.book{grid-template-columns:1fr}
   .salon figure{position:relative;top:0}
   .cards3{grid-template-columns:1fr 1fr}
-  .cards3 .card.laser{grid-column:1/-1}
-  .card.laser .laser-stage{aspect-ratio:16/9}
+  .cards3 .card:last-child{grid-column:1/-1}.cards3 .card:last-child figure{aspect-ratio:16/9}
 }
 @media (max-width:760px){
   :root{--hh:58px}
@@ -261,7 +254,6 @@ footer.ft{background:var(--ink);color:#CFC6BF;padding:clamp(56px,7vw,110px) 0 cl
   .d-only{display:none}
   .cards3{grid-template-columns:1fr}
   .card figure{aspect-ratio:4/3}
-  .card.laser .laser-stage{aspect-ratio:4/3}
   .rev-grid{grid-template-columns:1fr}
   .row2{grid-template-columns:1fr}
   .map{min-height:340px}
@@ -276,7 +268,6 @@ footer.ft{background:var(--ink);color:#CFC6BF;padding:clamp(56px,7vw,110px) 0 cl
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .rv{opacity:1;transform:none;transition:none}
-  .laser-stage .beam{animation:none}
 }
 /* ===== 3D hero ===== */
 .g3{--hd:64px;position:relative;height:230vh;background:var(--bg)}
@@ -339,7 +330,7 @@ footer.ft{background:var(--ink);color:#CFC6BF;padding:clamp(56px,7vw,110px) 0 cl
 .lash3 .cta{margin-top:18px;gap:14px 18px}.lash3 .cta .mono{color:#7d6a60}
 .eye-slot{align-self:stretch;min-height:420px}
 /* cards, looks */
-.card figure,.laser-stage{aspect-ratio:1/1}
+.card figure{aspect-ratio:1/1}
 .lb-side{display:flex;flex-direction:column;gap:18px;align-items:flex-start}.lb-side .sec-lead{padding:0}
 .look .ask,.score a{padding:8px 0 4px}
 /* evenings */
@@ -378,8 +369,8 @@ footer.ft{background:var(--ink);color:#CFC6BF;padding:clamp(56px,7vw,110px) 0 cl
  .lash3 .tab{flex-direction:column;gap:2px;border:1px solid rgba(23,19,20,.22);border-radius:14px;padding:11px 14px 12px;background:rgba(251,249,246,.5)}
  .lash3 .tab.on{background:var(--ink);border-color:var(--ink)}.lash3 .tab.on b{color:#fff;padding:0}.lash3 .tab.on span{color:#CFC6BF}.lash3 .tab:hover b{padding:0}
  .lash3 .lash-desc{order:4;min-height:6.4em}.lash3 .cta{order:5;justify-content:center}
- .cards3{gap:12px}.card,.card.laser{display:grid;grid-template-columns:38% minmax(0,1fr)}
- .card figure,.card.laser .laser-stage{aspect-ratio:auto;height:100%;min-height:172px}.card .in{padding:18px 18px 14px}.card h3{font-size:31px;margin-bottom:8px}.card li{padding:7px 0;font-size:14.5px;line-height:1.4}.laser-stage .w{font-size:40px}
+ .cards3{gap:12px}.card{display:grid;grid-template-columns:38% minmax(0,1fr)}
+ .card figure,.cards3 .card:last-child figure{aspect-ratio:auto;height:100%;min-height:172px}.card .in{padding:18px 18px 14px}.card h3{font-size:31px;margin-bottom:8px}.card li{padding:7px 0;font-size:14.5px;line-height:1.4}
  .salon{gap:26px}.salon .sec-title{font-size:clamp(46px,14.6vw,66px);margin:12px 0 18px}
  .score{align-items:center}.score .v{font-size:84px;margin-top:12px}
  .revs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);scrollbar-width:none}
@@ -421,7 +412,7 @@ footer.ft{background:var(--ink);color:#CFC6BF;padding:clamp(56px,7vw,110px) 0 cl
 .g-head{grid-area:h}.g-head .sec-title{margin:18px 0 20px}.g-head .sec-lead{padding:0}.g-stage{grid-area:s}.g-form{grid-area:f;display:grid;gap:30px;margin:0}
 .gstage{perspective:1500px;display:grid;place-items:center;width:min(560px,100%);container-type:inline-size;margin:0 auto}
 .g-tip{color:#9B918B;text-align:center;margin:26px 0 0;letter-spacing:.06em;text-transform:none}
-.gcard{width:100%;aspect-ratio:1.586;position:relative;cursor:pointer;transform-style:preserve-3d;outline:none;border-radius:18px}
+.gcard{width:100%;aspect-ratio:3/2;position:relative;cursor:pointer;transform-style:preserve-3d;outline:none;border-radius:18px}
 .gcard:focus-visible{box-shadow:0 0 0 3px #ff6b73}
 .gc-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
 .gcard.flip .gc-in{transform:rotateY(180deg)}
@@ -431,8 +422,8 @@ footer.ft{background:var(--ink);color:#CFC6BF;padding:clamp(56px,7vw,110px) 0 cl
 .gc-glare{position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.20) 49%,rgba(255,255,255,.05) 56%,transparent 63%);transform:translateX(var(--gx,0%));pointer-events:none}
 .gc-mark{position:absolute;left:6.6%;top:10%;width:14%;aspect-ratio:455.5/238.2;background:currentColor;-webkit-mask:url(img/jba-mark-bianco.svg) center/contain no-repeat;mask:url(img/jba-mark-bianco.svg) center/contain no-repeat}
 .gc-title{position:absolute;left:6.6%;bottom:9%;width:44%;font:italic 400 34px/1 var(--serif);font-size:8.4cqw;letter-spacing:-.01em;text-wrap:balance}
-.gc-front.inkd{color:var(--ink)}.gc-front.alto .gc-title{bottom:auto;top:9%;left:auto;right:6.6%;width:60%;text-align:right}
-.gc-front.solo .gc-mark,.gc-front.solo .gc-title{display:none}
+.gc-front.inkd{color:var(--ink)}
+.gc-front.lungo .gc-title{font-size:7.3cqw}.gc-front.solo .gc-mark,.gc-front.solo .gc-title{display:none}
 .gc-back{transform:rotateY(180deg);background:linear-gradient(to top,var(--gc,#A50C1A) 3.6%,transparent 3.6%),linear-gradient(150deg,#FFFDFA,#F1E8DF);color:var(--ink)}
 .gc-back .gc-mark{color:var(--gc,#A50C1A)}
 .gc-val{position:absolute;right:6.6%;top:9.5%;max-width:62%;text-align:right;font:400 26px/1.05 var(--serif);font-size:5.4cqw}
@@ -443,7 +434,7 @@ footer.ft{background:var(--ink);color:#CFC6BF;padding:clamp(56px,7vw,110px) 0 cl
 .g-form .fl>.mono{color:#A99E97}.g-form .opt{border-color:rgba(255,255,255,.26);color:#EFE8E1}.g-form .opt:hover{border-color:#fff}.g-form .opt.on{background:#EFE8E1;color:var(--ink);border-color:#EFE8E1}
 .g-arts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}
 .g-art{background:none;border:0;padding:0;cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:#A99E97;text-align:left}
-.g-art img{width:100%;height:auto;aspect-ratio:1.586;object-fit:cover;border-radius:8px;margin-bottom:8px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.g-art img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px;margin-bottom:8px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
 .g-art:hover img{transform:translateY(-3px)}.g-art.on{color:#fff}.g-art.on img{box-shadow:0 0 0 2px var(--ink),0 0 0 4px #EFE8E1}
 .g-form .inp{border-bottom-color:rgba(255,255,255,.35);color:#fff}.g-form .inp::placeholder{color:#8f857f}.g-form .inp:focus{border-bottom-color:#ff6b73}
 .g-form textarea.inp{resize:none;line-height:1.45;display:block}.g-form .cta{margin:0}.g-form .note{margin:0;letter-spacing:0;line-height:1.6;max-width:44em}
@@ -456,7 +447,7 @@ footer.ft{background:var(--ink);color:#CFC6BF;padding:clamp(56px,7vw,110px) 0 cl
  .g-form .cta .btn{width:100%}
 }
 /* the envelope: how the card arrives */
-.gift-ov{position:fixed;inset:0;z-index:200;display:grid;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);justify-items:center;gap:26px;padding:22px 20px;overflow:hidden;color:#FBF4EE;background:radial-gradient(110% 80% at 26% 8%,#C4131F,#980B17 58%,#6C0711);transition:transform .95s cubic-bezier(.7,0,.2,1);--cw:min(540px,86vw,calc((100svh - 330px)*1.586))}
+.gift-ov{position:fixed;inset:0;z-index:200;display:grid;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);justify-items:center;gap:26px;padding:22px 20px;overflow:hidden;color:#FBF4EE;background:radial-gradient(110% 80% at 26% 8%,#C4131F,#980B17 58%,#6C0711);transition:transform .95s cubic-bezier(.7,0,.2,1);--cw:min(540px,86vw,calc((100svh - 330px)*1.5))}
 .gift-ov:focus{outline:none}.gift-ov[hidden]{display:none}html.gift-in .gift-ov[hidden]{display:grid}html.gift-in,html.gift-open{overflow:hidden}
 .gift-ov.away{transform:translateY(-103%)}
 .ov-x{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:22px;line-height:1;cursor:pointer;z-index:9}
@@ -599,8 +590,8 @@ footer.ft{background:var(--ink);color:#CFC6BF;padding:clamp(56px,7vw,110px) 0 cl
         <figure class="x" data-x><img src="img/corpo.jpg" width="1100" height="1375" loading="lazy" decoding="async" alt="Massaggio alla schiena con luce morbida"></figure>
         <div class="in"><h3>Corpo</h3><ul><li>Rituali corpo Vagheggi</li><li>Massaggi</li></ul></div>
       </article>
-      <article class="card laser rv">
-        <div class="laser-stage" aria-hidden="true"><span class="beam"></span><span class="w">Laser</span></div>
+      <article class="card rv">
+        <figure class="x fig-legs" data-x><img src="https://images.unsplash.com/photo-1587179790059-5f5d937fb87d?auto=format&amp;q=80&amp;w=1000" width="1000" height="751" loading="lazy" decoding="async" alt="Gambe lisce su fondo chiaro"></figure>
         <div class="in"><h3>Epilazione</h3><ul><li>Laser a diodo</li><li>Per dire addio ai peli superflui</li></ul></div>
       </article>
     </div>
@@ -899,16 +890,16 @@ $('#bk').addEventListener('submit',function(e){e.preventDefault();
 /* ---------- gift card ---------- */
 var ARTS={
  fiore:{n:'Fiore',t:'Per te',m:'Un’ora tutta per te.',c:'#A50C1A',cls:''},
- candeline:{n:'Compleanno',t:'Buon compleanno',m:'Esprimi un desiderio. Al resto pensa JBA.',c:'#A85F48',cls:'inkd alto'},
- cuore:{n:'Cuore',t:'Con amore',m:'Per le mani che amo tenere.',c:'#B80A1B',cls:'inkd'},
- albero:{n:'Feste',t:'Buone feste',m:'Sotto l’albero, un po’ di tempo per te.',c:'#4A0D1C',cls:''},
+ candeline:{n:'Compleanno',t:'Buon compleanno',m:'Esprimi un desiderio. Al resto pensa JBA.',c:'#8E1424',cls:'inkd lungo'},
+ cuore:{n:'Cuore',t:'Con amore',m:'Per le mani che amo tenere.',c:'#A30A14',cls:'inkd'},
+ albero:{n:'Feste',t:'Buone feste',m:'Sotto l’albero, un po’ di tempo per te.',c:'#6B0A1A',cls:''},
  sguardo:{n:'Sguardo',t:'Per i tuoi occhi',m:'Chiudili un’ora: pensiamo a tutto noi.',c:'#96604F',cls:'inkd'},
  marchio:{n:'JBA',t:'',m:'Un’ora tutta per te.',c:'#B80A1B',cls:'solo'}
 },VALS=['CHF 50','CHF 100','CHF 150','CHF 200','Manicure','Extension ciglia','Trattamento viso','Massaggio'];
 var gift={g:'fiore',v:'CHF 100',per:'',da:'',m:''};
-function cardHTML(){return '<div class="gcard" tabindex="0" role="button" aria-label="Carta regalo: tocca per girarla"><div class="gc-in"><div class="gc-face gc-front"><img class="gc-art" alt="" width="1200" height="757" decoding="async"><i class="gc-mark"></i><span class="gc-title"></span><span class="gc-glare"></span></div><div class="gc-face gc-back"><i class="gc-mark"></i><span class="gc-val"></span><p class="gc-msg"><span class="gc-per"></span><span class="gc-text"></span></p><span class="gc-da"></span><span class="gc-addr">Via Besso 45, Lugano<br>091 967 63 30</span></div></div></div>'}
+function cardHTML(){return '<div class="gcard" tabindex="0" role="button" aria-label="Carta regalo: tocca per girarla"><div class="gc-in"><div class="gc-face gc-front"><img class="gc-art" alt="" width="1200" height="800" decoding="async"><i class="gc-mark"></i><span class="gc-title"></span><span class="gc-glare"></span></div><div class="gc-face gc-back"><i class="gc-mark"></i><span class="gc-val"></span><p class="gc-msg"><span class="gc-per"></span><span class="gc-text"></span></p><span class="gc-da"></span><span class="gc-addr">Via Besso 45, Lugano<br>091 967 63 30</span></div></div></div>'}
 function fillCard(c,g){var a=ARTS[g.g]||ARTS.fiore;c.style.setProperty('--gc',a.c);$('.gc-front',c).className='gc-face gc-front '+a.cls;
-  var im=$('.gc-art',c),src='img/regali/'+g.g+'.webp';if(im.getAttribute('src')!==src)im.src=src;
+  var im=$('.gc-art',c),src='img/regali/'+g.g+'.webp?v=2';if(im.getAttribute('src')!==src)im.src=src;
   $('.gc-title',c).textContent=a.t;$('.gc-val',c).textContent=g.v;$('.gc-per',c).textContent=g.per?g.per+',':'';$('.gc-text',c).textContent=g.m||a.m;$('.gc-da',c).textContent=g.da?'da '+g.da:'';return c}
 /* a card in the hand: follows the pointer, breathes when idle, turns on tap */
 function alive(stage){var card=$('.gcard',stage),tx=0,ty=0,cx=0,cy=0,active=false,t0=performance.now()+Math.random()*3000,vis=false,raf=0,gl=$('.gc-glare',card);
@@ -924,7 +915,7 @@ function alive(stage){var card=$('.gcard',stage),tx=0,ty=0,cx=0,cy=0,active=fals
   return card}
 var gStage=$('#gStage');gStage.innerHTML=cardHTML();var gCard=alive(gStage);
 function gDraw(back){fillCard(gCard,gift);if(back!=null)gCard.classList.toggle('flip',back);$('#gMsg').placeholder=(ARTS[gift.g]||ARTS.fiore).m}
-radio($('#gArts'),Object.keys(ARTS).map(function(k){return [k,ARTS[k].n]}),'g-art',gift.g,function(x){return '<img src="img/regali/'+x[0]+'-s.webp" alt="" width="300" height="189" loading="lazy" decoding="async">'+x[1]},function(v){gift.g=v;gDraw(false)});
+radio($('#gArts'),Object.keys(ARTS).map(function(k){return [k,ARTS[k].n]}),'g-art',gift.g,function(x){return '<img src="img/regali/'+x[0]+'-s.webp?v=2" alt="" width="330" height="220" loading="lazy" decoding="async">'+x[1]},function(v){gift.g=v;gDraw(false)});
 radio($('#gVals'),VALS.map(function(v){return [v,v]}),'opt',gift.v,function(x){return x[1]},function(v){gift.v=v;gDraw(true)});
 [['#gPer','per'],['#gDa','da'],['#gMsg','m']].forEach(function(f){var el=$(f[0]),box=$('#gStageBox');
   el.addEventListener('input',function(){gift[f[1]]=el.value.replace(/\s+/g,' ').trim();gDraw(true)});
