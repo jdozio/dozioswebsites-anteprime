@@ -424,7 +424,8 @@ footer.ft{background:var(--ink);color:#CFC6BF;padding:clamp(56px,7vw,110px) 0 cl
 .gc-title{position:absolute;left:6.6%;bottom:9%;width:44%;font:italic 400 34px/1 var(--serif);font-size:8.4cqw;letter-spacing:-.01em;text-wrap:balance}
 .gc-front.inkd{color:var(--ink)}
 .gc-front.lungo .gc-title{font-size:7.3cqw}.gc-front.solo .gc-mark,.gc-front.solo .gc-title{display:none}
-.gc-back{transform:rotateY(180deg);background:linear-gradient(to top,var(--gc,#A50C1A) 3.6%,transparent 3.6%),linear-gradient(150deg,#FFFDFA,#F1E8DF);color:var(--ink)}
+.gc-back{transform:rotateY(180deg);background:linear-gradient(150deg,#FFFDFA,#F1E8DF);color:var(--ink)}
+.gc-back::before{content:"";position:absolute;left:6.6%;right:6.6%;top:75.4%;height:1px;background:var(--gc,#A50C1A);opacity:.42}
 .gc-back .gc-mark{color:var(--gc,#A50C1A)}
 .gc-val{position:absolute;right:6.6%;top:9.5%;max-width:62%;text-align:right;font:400 26px/1.05 var(--serif);font-size:5.4cqw}
 .gc-msg{position:absolute;left:6.6%;right:6.6%;top:33%;margin:0;font-family:var(--serif);font-size:20px;font-size:4.7cqw;line-height:1.22;overflow-wrap:anywhere}
@@ -447,7 +448,7 @@ footer.ft{background:var(--ink);color:#CFC6BF;padding:clamp(56px,7vw,110px) 0 cl
  .g-form .cta .btn{width:100%}
 }
 /* the envelope: how the card arrives */
-.gift-ov{position:fixed;inset:0;z-index:200;display:grid;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);justify-items:center;gap:26px;padding:22px 20px;overflow:hidden;color:#FBF4EE;background:radial-gradient(110% 80% at 26% 8%,#C4131F,#980B17 58%,#6C0711);transition:transform .95s cubic-bezier(.7,0,.2,1);--cw:min(540px,86vw,calc((100svh - 330px)*1.5))}
+.gift-ov{position:fixed;inset:0;z-index:200;display:grid;grid-template:minmax(0,1fr) auto minmax(0,1fr)/minmax(0,1fr);justify-items:center;gap:26px;padding:22px 20px;overflow:hidden;color:#FBF4EE;background:radial-gradient(110% 80% at 26% 8%,#C4131F,#980B17 58%,#6C0711);transition:transform .95s cubic-bezier(.7,0,.2,1);--cw:min(540px,86vw,calc((100svh - 330px)*1.5))}
 .gift-ov:focus{outline:none}.gift-ov[hidden]{display:none}html.gift-in .gift-ov[hidden]{display:grid}html.gift-in,html.gift-open{overflow:hidden}
 .gift-ov.away{transform:translateY(-103%)}
 .ov-x{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:22px;line-height:1;cursor:pointer;z-index:9}
@@ -469,6 +470,8 @@ footer.ft{background:var(--ink);color:#CFC6BF;padding:clamp(56px,7vw,110px) 0 cl
 .ov-end{display:none;justify-items:center;gap:18px}.s3 .ov-end{display:grid;animation:up .8s .7s both cubic-bezier(.2,.8,.2,1)}.s3 .ov-tip{display:none}.ov-end p{margin:0;max-width:27em;font-size:16px;line-height:1.5}
 .ov-end .btn{border-color:#fff;color:#fff}.ov-end .btn:hover{background:#fff;color:var(--red)}
 @keyframes up{from{opacity:0;transform:translateY(14px)}}
+/* phone held sideways: envelope on the left, words on the right */
+@media (max-height:480px) and (orientation:landscape){.gift-ov{grid-template:minmax(0,1fr) auto auto minmax(0,1fr)/minmax(0,1.1fr) minmax(0,.9fr);gap:14px 34px;padding:16px 26px;--cw:min(43vw,calc((100svh - 70px)*1.4))}.gift-ov .env{grid-area:1/1/5/2;align-self:center}.gift-ov .ov-hi{grid-area:2/2;font-size:32px}.gift-ov .ov-foot{grid-area:3/2}.s2 .ov-hi{display:none}}
 @media (prefers-reduced-motion:reduce){.gift-ov,.gift-ov *{transition:none!important;animation:none!important}}
 .g3-r p.mono{min-height:1.6em}
 </style>
@@ -900,7 +903,7 @@ var gift={g:'fiore',v:'CHF 100',per:'',da:'',m:''};
 function cardHTML(){return '<div class="gcard" tabindex="0" role="button" aria-label="Carta regalo: tocca per girarla"><div class="gc-in"><div class="gc-face gc-front"><img class="gc-art" alt="" width="1200" height="800" decoding="async"><i class="gc-mark"></i><span class="gc-title"></span><span class="gc-glare"></span></div><div class="gc-face gc-back"><i class="gc-mark"></i><span class="gc-val"></span><p class="gc-msg"><span class="gc-per"></span><span class="gc-text"></span></p><span class="gc-da"></span><span class="gc-addr">Via Besso 45, Lugano<br>091 967 63 30</span></div></div></div>'}
 function fillCard(c,g){var a=ARTS[g.g]||ARTS.fiore;c.style.setProperty('--gc',a.c);$('.gc-front',c).className='gc-face gc-front '+a.cls;
   var im=$('.gc-art',c),src='img/regali/'+g.g+'.webp?v=2';if(im.getAttribute('src')!==src)im.src=src;
-  $('.gc-title',c).textContent=a.t;$('.gc-val',c).textContent=g.v;$('.gc-per',c).textContent=g.per?g.per+',':'';$('.gc-text',c).textContent=g.m||a.m;$('.gc-da',c).textContent=g.da?'da '+g.da:'';return c}
+  $('.gc-title',c).textContent=a.t;$('.gc-val',c).textContent=g.v;$('.gc-per',c).textContent=g.per?g.per+',':'';$('.gc-text',c).textContent=g.m||a.m;$('.gc-da',c).textContent=g.da?'da '+g.da:'';$('.gc-da',c).style.fontSize=(g.da||'').length>15?'3.8cqw':'';return c}
 /* a card in the hand: follows the pointer, breathes when idle, turns on tap */
 function alive(stage){var card=$('.gcard',stage),tx=0,ty=0,cx=0,cy=0,active=false,t0=performance.now()+Math.random()*3000,vis=false,raf=0,gl=$('.gc-glare',card);
   function flip(){card.classList.toggle('flip')}
