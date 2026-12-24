@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://jdozio.github.io/dozioswebsites-anteprime/jba-nails-lash-lugano/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="JBA Nails &amp; Lash Bar, Lugano: mani con smalto rosso">
+<meta property="og:image:alt" content="La scritta JBA dipinta con lo smalto rosso">
 <meta name="twitter:card" content="summary_large_image">
 <!-- /anteprima link -->
 <meta name="theme-color" content="#F3EFEA">
@@ -77,8 +77,6 @@ nav.menu a:hover::after{right:0}
 .drawer nav a{font-family:var(--serif);font-size:44px;line-height:1.15;text-decoration:none;border-bottom:1px solid var(--line);padding:10px 0;font-style:italic}
 .drawer .mono{margin-top:auto;color:var(--muted)}
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:calc(100svh - var(--hh) - 34px);border-bottom:1px solid var(--line)}
-.hero-txt{display:flex;flex-direction:column;justify-content:center;padding:clamp(36px,5vw,84px) var(--pad) clamp(36px,4vw,64px)}
 .kicker{display:flex;align-items:center;gap:14px;color:var(--muted)}
 .kicker::before{content:"";width:34px;height:1px;background:var(--red)}
 .swap{display:inline-block;position:relative;vertical-align:top;height:1.02em;line-height:1.02;overflow:hidden;padding-right:.08em;margin-top:-.04em}
@@ -86,9 +84,6 @@ nav.menu a:hover::after{right:0}
 .swap span.out{position:absolute;left:0;top:0;transform:translateY(-105%);opacity:0}
 .swap span.pre{transform:translateY(105%);opacity:0}
 .lead{font-size:clamp(17px,1.35vw,20px);line-height:1.55;max-width:34em;color:var(--ink2);margin:0}
-.try{margin-top:34px}
-.try .mono{color:var(--muted);display:flex;gap:12px;align-items:center}
-.try .mono em{font-style:normal;color:var(--ink)}
 .swatches{display:flex;flex-wrap:wrap;gap:14px 18px;margin-top:16px}
 .sw{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:0;cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);min-width:46px}
 .sw i{width:44px;height:44px;border-radius:50%;display:block;position:relative;background:
@@ -100,12 +95,6 @@ nav.menu a:hover::after{right:0}
 .sw.on{color:var(--ink)}
 .sw.on i::after{border-color:var(--ink)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
-.hero-fig{position:relative;margin:0;overflow:hidden;background:#d9d7d6;min-height:520px}
-.hero-fig img,.hero-fig canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 40%}
-.hero-fig figcaption{position:absolute;left:16px;bottom:14px;z-index:3;color:#fff;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:10px;background:rgba(23,19,20,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:8px 14px 8px 10px;border-radius:999px}
-.hero-fig figcaption i{width:10px;height:10px;border-radius:50%;background:var(--polish);box-shadow:0 0 0 1px rgba(255,255,255,.7);transition:background .6s}
-.paint-hint{position:absolute;left:18px;top:18px;z-index:3;background:rgba(251,249,246,.9);padding:8px 12px;border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:0;transform:translateY(-6px);transition:.5s}
-.paint-hint.on{opacity:1;transform:none}
 /* sections */
 .sec{padding:clamp(72px,9vw,140px) 0;border-bottom:1px solid var(--line)}
 .sec.paper{background:var(--paper)}
@@ -234,62 +223,16 @@ footer.ft{background:var(--ink);color:#CFC6BF;padding:clamp(56px,7vw,110px) 0 cl
 .ft .cols .mono{display:block;color:#8D837D;margin-bottom:8px}
 .ft .cols a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}
 .ft .legal{margin-top:40px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:#8D837D;line-height:1.7}
-/* club hero */
-.club{background:#120D0E;color:#F3ECE6;position:relative;overflow:hidden;border-bottom:1px solid #000}
-.club::before{content:"";position:absolute;width:900px;height:900px;right:-200px;top:-200px;background:radial-gradient(circle,rgba(176,16,28,.38),transparent 62%);pointer-events:none}
-.club .kicker{color:#A99E97}
-.join{font-family:var(--serif);font-weight:400;font-size:clamp(88px,13vw,224px);line-height:.8;letter-spacing:-.02em;margin:26px 0 30px}
-.join em{color:#E0293A}
-.club .lead{color:#D8CEC7;max-width:30em}
-.engrave{display:block;margin-top:30px;max-width:420px}
-.engrave .mono{color:#A99E97;display:block;margin-bottom:6px}
-.engrave input{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.35);color:#fff;font:italic 30px var(--serif);padding:8px 0;border-radius:0}
-.engrave input:focus{outline:none;border-bottom-color:#E0293A}
-.engrave input::placeholder{color:rgba(255,255,255,.35)}
-.club .cta{margin-top:30px}
-.card-stage{perspective:1500px;display:grid;place-items:center;min-height:320px}
-.jcard{width:min(460px,86vw);aspect-ratio:1.586;position:relative;cursor:pointer;transform-style:preserve-3d;will-change:transform;outline:none}
-.jc-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
-.jcard.flip .jc-in{transform:rotateY(180deg)}
-.jc-face{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;color:#fff}
-.jc-front{background:radial-gradient(120% 95% at 18% 8%,#F0414F 0%,#C2121F 30%,#8A0914 66%,#4A040A 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,210,200,.35),0 50px 90px -30px rgba(0,0,0,.85),0 14px 40px rgba(176,16,28,.35)}
-.jc-front::after,.jc-back::after{content:"";position:absolute;inset:11px;border-radius:16px;border:1px solid rgba(255,236,228,.42);pointer-events:none}
-.jc-back{transform:rotateY(180deg);background:linear-gradient(150deg,#241B1C,#0B0809);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 50px 90px -30px rgba(0,0,0,.85)}
-.jc-glare{position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.34) 48%,rgba(255,255,255,.08) 55%,transparent 63%);transform:translateX(var(--gx,0%));pointer-events:none;mix-blend-mode:screen}
-.jc-top,.jc-no{position:absolute;top:26px;font-size:10.5px;letter-spacing:.2em;opacity:.85}
-.jc-top{left:30px}.jc-no{right:30px}
-.jc-logo{position:absolute;left:30px;top:50%;width:46%;aspect-ratio:455.5/238.2;transform:translateY(-62%);background:linear-gradient(178deg,#fff 0%,#EDE7E3 38%,#9A928F 52%,#FBF7F4 66%,#C8C0BC 100%);-webkit-mask:url(img/jba-mark-bianco.svg) center/contain no-repeat;mask:url(img/jba-mark-bianco.svg) center/contain no-repeat;filter:drop-shadow(0 2px 1px rgba(60,0,6,.55))}
-.jc-sub{position:absolute;left:32px;bottom:62px;font-size:10px;letter-spacing:.18em;opacity:.8}
-.jc-name{position:absolute;left:30px;right:30px;bottom:22px;font:italic 26px var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:text-shadow .4s}
-.jc-name.ink{text-shadow:0 0 18px rgba(255,255,255,.8)}
-.jc-strip{position:absolute;left:0;right:0;top:34px;height:46px;background:#000}
-.jc-tag{position:absolute;left:30px;top:50%;font:italic 44px var(--serif);color:#F3ECE6}
-.jc-addr{position:absolute;left:30px;bottom:26px;font-size:10px;letter-spacing:.14em;color:#BDB2AB}
 /* voice */
 .voice{background:var(--bg);padding:clamp(60px,8vw,120px) 0;overflow:hidden;border-bottom:1px solid var(--line)}
 .v-row{display:flex;align-items:center;gap:clamp(24px,3vw,48px);white-space:nowrap;font-family:var(--serif);font-size:clamp(48px,7.4vw,124px);line-height:1.12;width:max-content;will-change:transform}
 .v-row em{color:var(--red)}
 .v-row img{width:clamp(70px,8vw,128px);height:clamp(70px,8vw,128px);border-radius:999px;object-fit:cover;flex:0 0 auto}
 .v-cap{color:var(--muted);text-align:center;margin:30px 0 0}
-/* club section */
-.clubwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,96px);align-items:center}
-.btn.wallet{background:#000;color:#fff;border-color:#000}.btn.wallet:hover{background:#fff;color:#000}
 .opts .hint{color:var(--muted);font-size:14.5px}
-@media (max-width:980px){
-  .clubwrap{grid-template-columns:1fr}
-  .card-stage{order:-1}
-}
-@media (max-width:760px){
-  .join{font-size:clamp(84px,27vw,128px);margin:16px 0 20px}
-  .engrave input{font-size:26px}
-}
 .ft .flogo{width:clamp(220px,26vw,360px);height:auto;margin:0 0 48px}
-.clubwrap .join{margin:18px 0 22px;font-size:clamp(80px,9vw,160px)}
-.clubwrap .engrave{margin-top:26px}
-@media (max-width:760px){#colore .kicker{display:none}#colore .hero-fig{height:max(380px,calc(100svh - 360px))}}
 /* mobile bar */
 .mbar{display:none}
-.fig-try,.m-cta{display:none}
 /* reveal */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -301,9 +244,6 @@ footer.ft{background:var(--ink);color:#CFC6BF;padding:clamp(56px,7vw,110px) 0 cl
 @media (max-width:980px){
   nav.menu,.top .btn{display:none}
   .burger{display:grid}
-  .hero{grid-template-columns:1fr;min-height:0}
-  .hero-txt{padding-bottom:28px}
-  .hero-fig{min-height:0;aspect-ratio:4/5;max-height:78svh}
   .sec-head,.sec-head.solo{grid-template-columns:1fr;gap:14px}
   .sec-head .num{padding-top:0}
   .salon,.book{grid-template-columns:1fr}
@@ -317,21 +257,7 @@ footer.ft{background:var(--ink);color:#CFC6BF;padding:clamp(56px,7vw,110px) 0 cl
   body{font-size:15.5px;padding-bottom:70px}
   .banner{font-size:12px;padding:8px 14px}
   .logo .w{height:26px}
-  .hero-txt{padding-top:20px;padding-bottom:18px}
-  .hero{display:flex;flex-direction:column}
   .kicker{font-size:12px}
-  .hero-txt .lead,.hero-txt .try,.hero-txt .cta{display:none}
-  .hero-fig{order:2;aspect-ratio:auto;height:max(390px,calc(100svh - 318px));max-height:640px}
-  .hero-fig img,.hero-fig canvas{object-position:50% 36%}
-  .hero-fig figcaption{display:none}
-  .paint-hint{left:12px;top:12px}
-  .fig-try{display:block;position:absolute;left:10px;right:10px;bottom:10px;z-index:4;background:rgba(251,249,246,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:18px;padding:10px 10px 8px}
-  .fig-try .mono{margin:0 0 8px 4px;font-size:12px;color:var(--muted)}
-  .fig-try .swatches{margin:0;gap:0;justify-content:space-between;flex-wrap:nowrap}
-  .fig-try .sw{flex:1 1 0;min-width:0;font-size:12px;letter-spacing:.06em;gap:6px}
-  .fig-try .sw i{width:34px;height:34px}
-  .m-cta{display:flex!important;order:3;padding:22px var(--pad) 30px;gap:10px;flex-wrap:wrap}
-  .m-cta .lead{margin:0 0 10px;font-size:16.5px}
   .d-only{display:none}
   .cards3{grid-template-columns:1fr}
   .card figure{aspect-ratio:4/3}
@@ -342,9 +268,9 @@ footer.ft{background:var(--ink);color:#CFC6BF;padding:clamp(56px,7vw,110px) 0 cl
   .ft .cols{grid-template-columns:1fr}
   .lb-nav{display:none}
   .look{flex-basis:78vw}
-  .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--ink);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px;transform:translateY(110%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  .mbar{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--ink);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px;transform:translateY(110%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
   .mbar.on{transform:none}
-  .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.35)}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.35)}
   .mbar a.red{background:var(--red);border-color:var(--red)}
 }
 @media (prefers-reduced-motion:reduce){
@@ -376,7 +302,6 @@ footer.ft{background:var(--ink);color:#CFC6BF;padding:clamp(56px,7vw,110px) 0 cl
  .g3{--hd:58px;height:210vh}
  .g3-flat{top:28%;width:78vw}
  .voice{margin-top:-50vh;min-height:64vh}
- .fig-try .sw{font-size:0;gap:0}.fig-try .swatches{padding-bottom:4px}
  .g3-ui{flex-direction:column;align-items:stretch;gap:16px;bottom:70px}
  .g3 h1{font-size:clamp(33px,9.4vw,42px);margin-top:0}.g3-l .kicker{display:none}
  .g3 .swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:12px}
@@ -398,8 +323,7 @@ footer.ft{background:var(--ink);color:#CFC6BF;padding:clamp(56px,7vw,110px) 0 cl
 .list li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:11px 0;border-bottom:1px solid var(--line)}
 .list h3{font-family:var(--serif);font-weight:400;font-size:clamp(22px,1.9vw,28px);line-height:1.15;margin:0}
 .list span{font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
-.hero-txt{padding-top:clamp(36px,4vw,60px);padding-bottom:clamp(36px,4vw,60px)}
-.try{margin-top:28px}.cta{margin-top:28px;align-items:center}
+.cta{margin-top:28px;align-items:center}
 /* lashes: the page itself becomes porcelain */
 .lash3{position:relative;background:#ECDBCF;overflow:hidden;border-bottom:1px solid var(--line)}
 .lash3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s;touch-action:pan-y}
@@ -441,14 +365,12 @@ footer.ft{background:var(--ink);color:#CFC6BF;padding:clamp(56px,7vw,110px) 0 cl
 @media (max-width:1180px){.revs{grid-template-columns:1fr 1fr}.revs .rev:last-child{grid-column:1/-1}.rev-grid{grid-template-columns:1fr}.score{flex-direction:row;align-items:flex-end}}
 @media (max-width:980px){
  .sec-head{grid-template-columns:1fr}.salon{grid-template-columns:1fr}.salon figure{aspect-ratio:4/3}
- .hero-txt{padding-bottom:28px}
 }
 @media (max-width:760px){
  .sec-title{font-size:clamp(56px,17vw,78px)}
  .n-head{align-items:center;margin-bottom:14px}.n-head .sec-title{margin-top:12px}.badge{width:92px}
- .hero-txt .lead{display:block}.list{margin-top:20px}.list li{padding:10px 0}
- .hero-fig{height:min(122vw,540px);max-height:none}
- .m-cta{padding:18px var(--pad) 34px}.m-cta .btn,.lash3 .cta .btn{width:100%}
+ .nail-txt .list{margin-top:26px}.list li{padding:10px 0}
+ .lash3 .cta .btn{width:100%}
  .lash-in{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0;padding-top:46px;padding-bottom:46px}
  .lash-txt{display:contents}.l-head{order:1}.l-head .sec-title{margin:12px 0 14px}
  .eye-slot{order:2;min-height:0;height:74vw;margin:8px 0 10px}
@@ -459,7 +381,6 @@ footer.ft{background:var(--ink);color:#CFC6BF;padding:clamp(56px,7vw,110px) 0 cl
  .cards3{gap:12px}.card,.card.laser{display:grid;grid-template-columns:38% minmax(0,1fr)}
  .card figure,.card.laser .laser-stage{aspect-ratio:auto;height:100%;min-height:172px}.card .in{padding:18px 18px 14px}.card h3{font-size:31px;margin-bottom:8px}.card li{padding:7px 0;font-size:14.5px;line-height:1.4}.laser-stage .w{font-size:40px}
  .salon{gap:26px}.salon .sec-title{font-size:clamp(46px,14.6vw,66px);margin:12px 0 18px}
- .clubwrap .join{margin:14px 0 16px}
  .score{align-items:center}.score .v{font-size:84px;margin-top:12px}
  .revs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);scrollbar-width:none}
  .revs::-webkit-scrollbar{display:none}.rev{flex:0 0 82%;scroll-snap-align:center}
@@ -467,11 +388,102 @@ footer.ft{background:var(--ink);color:#CFC6BF;padding:clamp(56px,7vw,110px) 0 cl
 }
 /* smooth scrolling on phones: no live blur, no see-through layers over the 3D */
 @supports (color:color-mix(in srgb,red 50%,blue)){.g3-flood,.voice{opacity:1}.g3-flood{background:color-mix(in srgb,var(--flood,#B0101C) 99.7%,transparent)}.voice{background:color-mix(in srgb,var(--flood,#B0101C) 99.7%,transparent)!important}}
-.hero-fig canvas{inset:auto;object-fit:fill}
-@media (max-width:980px){header.top{-webkit-backdrop-filter:none;backdrop-filter:none;background:#F3EFEA}.fig-try,.hero-fig figcaption{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.fig-try{background:#F9F6F2}}
+@media (max-width:980px){header.top{-webkit-backdrop-filter:none;backdrop-filter:none;background:#F3EFEA}}
+/* ===== nails: five nails of lacquer, no photo ===== */
+.nail3{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.nail3 canvas{position:absolute;display:block;opacity:0;transition:opacity .5s;pointer-events:none;z-index:2}
+.nail3.live canvas{opacity:1}
+.nail-flat{position:absolute;max-width:none;height:auto;z-index:1}.nail3.live .nail-flat{opacity:0}
+.nail3.flat .c-for,.nail3.flat .c-sti{display:none}
+.nail-in{position:relative;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(28px,4.4vw,84px);min-height:min(900px,calc(100svh - var(--hh)));padding-top:clamp(44px,5vw,76px);padding-bottom:clamp(38px,4vw,60px)}
+.nail-txt{align-self:center}.nail-side{display:flex;flex-direction:column}
+.nail-slot{flex:1;min-height:360px;touch-action:pan-y}
+.nctl{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:24px 46px}
+.nctl p.mono,.g3-r p.mono{margin:0 0 14px;color:var(--muted)}.nctl .swatches{margin:0;gap:14px 16px}.nctl .sw{min-width:50px;letter-spacing:.02em;text-transform:none}
+.shapes{display:flex;gap:6px}
+.shp{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:66px;padding:0;background:none;border:0;cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--muted)}
+.shp svg{width:29px;height:44px;overflow:visible;fill:transparent;stroke:#8b817b;stroke-width:1.1;transition:fill .4s,stroke .3s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.shp:hover svg{transform:translateY(-3px)}.shp.on{color:var(--ink)}.shp.on svg{fill:var(--polish);stroke:var(--polish)}
+.c-cta{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}.c-cta .mono{color:var(--muted);letter-spacing:.04em;text-transform:none;font-size:13px}
+@media (max-width:980px){
+ .nail-in{display:flex;flex-direction:column;gap:0;min-height:0}.nail-txt,.nail-side{display:contents}
+ .n-head{order:1}.nail-txt .lead{order:2}.nail-slot{order:3;flex:none;height:min(54vw,480px);min-height:0;margin:10px 0 26px}.nctl{order:4}.nail-txt .list{order:5;margin-top:38px}
+}
+@media (max-width:760px){
+ .nail-in{padding-top:40px;padding-bottom:40px}.nail-slot{height:62vw;margin:14px 0 18px}.nctl{gap:20px;flex-direction:column}
+ .nctl p.mono{margin-bottom:10px}.nctl .swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.nctl .sw{min-width:0;gap:0;font-size:0}.nctl .sw i{width:42px;height:42px}
+ .shapes{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.shp{min-width:0}
+ .c-sti .opts{display:grid;grid-template-columns:repeat(3,1fr)}.c-sti .opt{padding:10px 2px;font-size:14px}
+ .c-cta .btn{width:100%}.c-cta .mono{width:100%;text-align:center;order:-1}
+}
+/* ===== gift card ===== */
+.giftwrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-areas:"h f" "s f";grid-template-rows:auto 1fr;gap:clamp(28px,3.4vw,52px) clamp(36px,5.4vw,104px);align-items:start}
+.g-head{grid-area:h}.g-head .sec-title{margin:18px 0 20px}.g-head .sec-lead{padding:0}.g-stage{grid-area:s}.g-form{grid-area:f;display:grid;gap:30px;margin:0}
+.gstage{perspective:1500px;display:grid;place-items:center;width:min(560px,100%);container-type:inline-size;margin:0 auto}
+.g-tip{color:#9B918B;text-align:center;margin:26px 0 0;letter-spacing:.06em;text-transform:none}
+.gcard{width:100%;aspect-ratio:1.586;position:relative;cursor:pointer;transform-style:preserve-3d;outline:none;border-radius:18px}
+.gcard:focus-visible{box-shadow:0 0 0 3px #ff6b73}
+.gc-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.gcard.flip .gc-in{transform:rotateY(180deg)}
+.gc-face{position:absolute;inset:0;border-radius:18px;border-radius:3.4cqw;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 40px 80px -34px rgba(0,0,0,.8),0 10px 26px rgba(0,0,0,.22)}
+.gc-face::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.14);pointer-events:none}
+.gc-front{background:#A50C1A;color:#fff}.gc-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gc-glare{position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.20) 49%,rgba(255,255,255,.05) 56%,transparent 63%);transform:translateX(var(--gx,0%));pointer-events:none}
+.gc-mark{position:absolute;left:6.6%;top:10%;width:14%;aspect-ratio:455.5/238.2;background:currentColor;-webkit-mask:url(img/jba-mark-bianco.svg) center/contain no-repeat;mask:url(img/jba-mark-bianco.svg) center/contain no-repeat}
+.gc-title{position:absolute;left:6.6%;bottom:9%;width:44%;font:italic 400 34px/1 var(--serif);font-size:8.4cqw;letter-spacing:-.01em;text-wrap:balance}
+.gc-front.inkd{color:var(--ink)}.gc-front.alto .gc-title{bottom:auto;top:9%;left:auto;right:6.6%;width:60%;text-align:right}
+.gc-front.solo .gc-mark,.gc-front.solo .gc-title{display:none}
+.gc-back{transform:rotateY(180deg);background:linear-gradient(to top,var(--gc,#A50C1A) 3.6%,transparent 3.6%),linear-gradient(150deg,#FFFDFA,#F1E8DF);color:var(--ink)}
+.gc-back .gc-mark{color:var(--gc,#A50C1A)}
+.gc-val{position:absolute;right:6.6%;top:9.5%;max-width:62%;text-align:right;font:400 26px/1.05 var(--serif);font-size:5.4cqw}
+.gc-msg{position:absolute;left:6.6%;right:6.6%;top:33%;margin:0;font-family:var(--serif);font-size:20px;font-size:4.7cqw;line-height:1.22;overflow-wrap:anywhere}
+.gc-per{display:block;font-style:italic;font-size:1.72em;line-height:1.05;margin-bottom:.16em;color:var(--gc,#A50C1A)}
+.gc-da{position:absolute;left:6.6%;bottom:9.5%;max-width:48%;font:italic 400 20px/1.1 var(--serif);font-size:4.7cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc-addr{position:absolute;right:6.6%;bottom:9.5%;text-align:right;font-family:var(--mono);font-size:10px;font-size:2.8cqw;line-height:1.45;letter-spacing:0;color:#6d625c}
+.g-form .fl>.mono{color:#A99E97}.g-form .opt{border-color:rgba(255,255,255,.26);color:#EFE8E1}.g-form .opt:hover{border-color:#fff}.g-form .opt.on{background:#EFE8E1;color:var(--ink);border-color:#EFE8E1}
+.g-arts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}
+.g-art{background:none;border:0;padding:0;cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:#A99E97;text-align:left}
+.g-art img{width:100%;height:auto;aspect-ratio:1.586;object-fit:cover;border-radius:8px;margin-bottom:8px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.g-art:hover img{transform:translateY(-3px)}.g-art.on{color:#fff}.g-art.on img{box-shadow:0 0 0 2px var(--ink),0 0 0 4px #EFE8E1}
+.g-form .inp{border-bottom-color:rgba(255,255,255,.35);color:#fff}.g-form .inp::placeholder{color:#8f857f}.g-form .inp:focus{border-bottom-color:#ff6b73}
+.g-form textarea.inp{resize:none;line-height:1.45;display:block}.g-form .cta{margin:0}.g-form .note{margin:0;letter-spacing:0;line-height:1.6;max-width:44em}
+@media (max-width:980px){.giftwrap{grid-template-columns:1fr;grid-template-areas:"h" "s" "f"}}
+@media (max-width:760px){
+ .giftwrap{display:block}.g-head{margin-bottom:26px}.g-form{margin-top:26px;gap:26px}
+ .g-stage{position:sticky;top:var(--hh);z-index:6;margin:0 calc(var(--pad)*-1);padding:14px var(--pad) 18px;background:linear-gradient(var(--ink) 88%,rgba(23,19,20,0))}
+ .gstage{width:min(100%,360px);transition:width .35s cubic-bezier(.2,.8,.2,1)}.g-stage.mini .gstage{width:min(62%,230px)}.g-tip{display:none}
+ .g-arts{grid-template-columns:repeat(6,96px);overflow-x:auto;scrollbar-width:none;gap:10px;margin:0 calc(var(--pad)*-1);padding:5px var(--pad)}.g-arts::-webkit-scrollbar{display:none}
+ .g-form .cta .btn{width:100%}
+}
+/* the envelope: how the card arrives */
+.gift-ov{position:fixed;inset:0;z-index:200;display:grid;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);justify-items:center;gap:26px;padding:22px 20px;overflow:hidden;color:#FBF4EE;background:radial-gradient(110% 80% at 26% 8%,#C4131F,#980B17 58%,#6C0711);transition:transform .95s cubic-bezier(.7,0,.2,1);--cw:min(540px,86vw,calc((100svh - 330px)*1.586))}
+.gift-ov:focus{outline:none}.gift-ov[hidden]{display:none}html.gift-in .gift-ov[hidden]{display:grid}html.gift-in,html.gift-open{overflow:hidden}
+.gift-ov.away{transform:translateY(-103%)}
+.ov-x{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:22px;line-height:1;cursor:pointer;z-index:9}
+.ov-hi{align-self:end;margin:0;text-align:center;font:400 34px/1.08 var(--serif);font-size:clamp(33px,5vw,60px);transition:opacity .5s;text-wrap:balance}.ov-hi b{font-weight:400;font-style:italic;display:block}
+.env{position:relative;width:calc(var(--cw)*1.075);aspect-ratio:1.5;perspective:1500px}
+.env>*{position:absolute}.env svg{display:block;width:100%;height:100%;overflow:visible}
+.env-back,.env-front{inset:0;transition:transform .9s cubic-bezier(.5,0,.6,1),opacity .55s .25s}.env-back{z-index:1}.env-front{z-index:3;filter:drop-shadow(0 26px 30px rgba(50,0,6,.42));pointer-events:none}
+.env-flap{left:0;right:0;top:0;height:62.5%;z-index:4;transform-origin:50% 0;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.5,0,.3,1),opacity .4s}
+.env-flap svg{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}.env-flap .in{transform:rotateX(180deg)}
+.env-seal{left:50%;top:56%;width:27%;z-index:5;padding:0;border:0;background:none;cursor:pointer;transform:translate(-50%,-50%);transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .35s}.env-seal img{width:100%;height:auto;animation:seal 2.6s ease-in-out infinite}.env-seal:focus{outline:none}.env-seal:focus-visible img{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 5px rgba(255,255,255,.95))}.env-seal:hover{transform:translate(-50%,-50%) scale(1.05)}
+@keyframes seal{0%,100%{transform:none}50%{transform:scale(1.045)}}
+.env-card{left:3.5%;top:4.4%;width:93%;z-index:2;perspective:1500px;container-type:inline-size;transition:transform .95s cubic-bezier(.3,.7,.2,1)}
+.env-card .gcard{pointer-events:none}.env-card .gc-face{box-shadow:none}
+.s1 .env-seal{opacity:0;transform:translate(-50%,-50%) scale(1.35);pointer-events:none}.s1 .env-flap{transform:rotateX(180deg)}
+.s2 .env-flap{z-index:0}.s2 .env-card{transform:translateY(-58%)}.s2 .ov-hi{opacity:0}
+.s3 .env-back,.s3 .env-front,.s3 .env-flap{opacity:0;pointer-events:none}.s3 .env-back,.s3 .env-front{transform:translateY(90%)}.s3 .env-flap{transition:opacity .2s}.s3 .env-card{z-index:6;transform:translateY(2%) scale(1.075)}.s3 .env-card .gcard{pointer-events:auto}
+.s3 .env-card .gc-face{box-shadow:0 40px 80px -30px rgba(40,0,5,.85),0 10px 26px rgba(40,0,5,.3);transition:box-shadow .5s}
+.ov-foot{position:relative;z-index:7;align-self:start;text-align:center;display:grid;justify-items:center;gap:16px}.ov-foot .mono{margin:0;letter-spacing:.04em;text-transform:none;font-size:14px}
+.ov-end{display:none;justify-items:center;gap:18px}.s3 .ov-end{display:grid;animation:up .8s .7s both cubic-bezier(.2,.8,.2,1)}.s3 .ov-tip{display:none}.ov-end p{margin:0;max-width:27em;font-size:16px;line-height:1.5}
+.ov-end .btn{border-color:#fff;color:#fff}.ov-end .btn:hover{background:#fff;color:var(--red)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.gift-ov,.gift-ov *{transition:none!important;animation:none!important}}
+.g3-r p.mono{min-height:1.6em}
 </style>
 </head>
 <body>
+<script>if(/[?&]per=/.test(location.search))document.documentElement.classList.add('gift-in')</script>
 
 <div class="banner">Anteprima<span class="d-only"> di sito</span> preparata per <b>JBA Nails &amp; Lash Bar</b> · foto di esempio <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg><span class="d-only">, testi da completare insieme</span></div>
 
@@ -479,7 +491,7 @@ footer.ft{background:var(--ink);color:#CFC6BF;padding:clamp(56px,7vw,110px) 0 cl
   <div class="wrap">
     <a class="logo" href="#top" aria-label="JBA Nails &amp; Lash Bar, torna su"><img class="w" src="img/jba-mark.svg" alt="JBA" width="57" height="30"><span class="s">Nails &amp; Lash Bar · Lugano</span></a>
     <nav class="menu" aria-label="Sezioni">
-      <a href="#nails">Nails</a><a href="#lashes">Lashes</a><a href="#viso">Viso &amp; corpo</a><a href="#lookbook">Collezione</a><a href="#serate">Serate</a><a href="#jbaclub">Il club</a>
+      <a href="#nails">Nails</a><a href="#lashes">Lashes</a><a href="#viso">Viso &amp; corpo</a><a href="#lookbook">Collezione</a><a href="#serate">Serate</a><a href="#regalo">Carta regalo</a>
     </nav>
     <a class="btn red sm" href="#prenota">Prenota</a>
     <button class="burger" type="button" aria-label="Apri il menu" id="openMenu"><i></i></button>
@@ -489,7 +501,7 @@ footer.ft{background:var(--ink);color:#CFC6BF;padding:clamp(56px,7vw,110px) 0 cl
 <div class="drawer" id="drawer" aria-hidden="true">
   <button class="close" type="button" aria-label="Chiudi il menu" id="closeMenu">×</button>
   <nav aria-label="Menu">
-    <a href="#nails">Nails</a><a href="#lashes">Lashes</a><a href="#viso">Viso &amp; corpo</a><a href="#lookbook">Collezione</a><a href="#serate">Serate</a><a href="#jbaclub">Il club</a><a href="#prenota">Prenota</a><a href="#contatti">Dove siamo</a>
+    <a href="#nails">Nails</a><a href="#lashes">Lashes</a><a href="#viso">Viso &amp; corpo</a><a href="#lookbook">Collezione</a><a href="#serate">Serate</a><a href="#regalo">Carta regalo</a><a href="#prenota">Prenota</a><a href="#contatti">Dove siamo</a>
   </nav>
   <p class="mono">Via Besso 45 · 6900 Lugano · <span style="white-space:nowrap">091 967 63 30</span></p>
 </div>
@@ -504,8 +516,8 @@ footer.ft{background:var(--ink);color:#CFC6BF;padding:clamp(56px,7vw,110px) 0 cl
     <canvas id="g3" aria-hidden="true"></canvas>
     <div class="g3-ui">
       <div class="g3-l"><p class="kicker mono">Via Besso 45 · Lugano</p>
-      <h1>Il <span class="swap" id="swap"><span>rosso</span></span> è sempre la scelta giusta.</h1></div>
-      <div class="g3-r"><p class="mono">Scegli lo smalto</p><div class="swatches" role="radiogroup" aria-label="Colori dello smalto"></div>
+      <h1>Il <span class="swap" id="swap"><span style="color:#B0101C">rosso</span></span> è sempre la scelta giusta.</h1></div>
+      <div class="g3-r"><p class="mono" id="g3say" aria-live="polite">Scegli lo smalto</p><div class="swatches" role="radiogroup" aria-label="Colori dello smalto"></div>
       <div class="cta"><a class="btn red" href="#prenota">Prenota</a><a class="btn" href="tel:+41919676330">091 967 63 30</a></div></div>
     </div>
     <div class="g3-flood" aria-hidden="true"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><defs><linearGradient id="g3h"><stop offset=".02" stop-color="#fff" stop-opacity="0"/><stop offset=".125" stop-color="#fff" stop-opacity=".75"/><stop offset=".23" stop-color="#fff" stop-opacity="0"/><stop offset=".52" stop-color="#fff" stop-opacity="0"/><stop offset=".625" stop-color="#fff" stop-opacity=".75"/><stop offset=".73" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M0 60C240 0 480 0 720 60S1200 120 1440 60 1920 0 2160 60 2640 120 2880 60V121H0Z"/><path class="hl" d="M0 72C240 12 480 12 720 72S1200 132 1440 72 1920 12 2160 72 2640 132 2880 72"/></svg></div>
@@ -519,34 +531,34 @@ footer.ft{background:var(--ink);color:#CFC6BF;padding:clamp(56px,7vw,110px) 0 cl
 </section>
 
 <!-- 01 NAILS -->
-<section class="hero" id="nails" aria-label="Nails">
-  <div class="hero-txt">
-    <div class="n-head">
-      <div><span class="num mono"><b>01</b> — Nail bar</span><h2 class="sec-title">Nails</h2></div>
-      <img class="badge" src="img/logo-badge.webp" alt="Logo JBA Nail &amp; Lash Bar, Beauty SPA" width="800" height="800" loading="lazy" decoding="async">
+<section class="nail3" id="nails" aria-label="Nails">
+  <img class="nail-flat" id="nailFlat" src="img/unghie-rosso.webp" alt="Cinque unghie a mandorla in smalto rosso" width="1100" height="700" loading="lazy" decoding="async">
+  <canvas id="nailC" aria-hidden="true"></canvas>
+  <div class="wrap nail-in">
+    <div class="nail-txt">
+      <div class="n-head">
+        <div><span class="num mono"><b>01</b> — Nail bar</span><h2 class="sec-title">Nails</h2></div>
+        <img class="badge" src="img/logo-badge.webp" alt="Logo JBA Nail &amp; Lash Bar, Beauty SPA" width="800" height="800" loading="lazy" decoding="async">
+      </div>
+      <p class="lead">Scegli colore, forma e stile: le unghie si dipingono davanti a te. Se ti piacciono, le prenoti così come sono.</p>
+      <ul class="list">
+        <li><h3>Manicure</h3><span>CHF —</span></li>
+        <li><h3>Semipermanente</h3><span>CHF —</span></li>
+        <li><h3>Ricostruzione e refill</h3><span>CHF —</span></li>
+        <li><h3>French</h3><span>CHF —</span></li>
+        <li><h3>Nail art</h3><span>CHF —</span></li>
+      </ul>
     </div>
-    <p class="lead">Mani curate, colore pieno, forme pulite: dal rosso che non sbaglia mai alla French più sottile.</p>
-    <ul class="list">
-      <li><h3>Manicure</h3><span>CHF —</span></li>
-      <li><h3>Semipermanente</h3><span>CHF —</span></li>
-      <li><h3>Ricostruzione e refill</h3><span>CHF —</span></li>
-      <li><h3>French</h3><span>CHF —</span></li>
-      <li><h3>Nail art</h3><span>CHF —</span></li>
-    </ul>
-    <div class="try" data-try>
-      <p class="mono">Provalo sulla mano</p>
-      <div class="swatches" role="radiogroup" aria-label="Colori dello smalto"></div>
+    <div class="nail-side">
+      <div class="nail-slot" id="nailSlot"></div>
+      <div class="nctl">
+        <div class="c-col"><p class="mono">Colore</p><div class="swatches" role="radiogroup" aria-label="Colore dello smalto"></div></div>
+        <div class="c-for"><p class="mono">Forma</p><div class="shapes" id="shapes" role="radiogroup" aria-label="Forma delle unghie"></div></div>
+        <div class="c-sti"><p class="mono">Stile</p><div class="opts" id="styles" role="radiogroup" aria-label="Stile"></div></div>
+        <div class="c-cta"><button class="btn red" type="button" id="askNails">Prenota queste unghie</button><span class="mono" id="nailCap" aria-live="polite">Mandorla · Rosso</span></div>
+      </div>
     </div>
-    <div class="cta"><button class="btn red" type="button" data-area="Nails">Prenota le unghie</button></div>
   </div>
-  <figure class="hero-fig x" data-x>
-    <img src="img/hero.jpg" width="1400" height="2100" alt="Due mani con smalto semipermanente rosso, contro un muro bianco al sole" loading="lazy" decoding="async">
-    <canvas id="paint" width="526" height="1343" aria-hidden="true"></canvas>
-    <div class="paint-hint" id="hint">Smalto simulato sulla foto</div>
-    <figcaption><i></i><span id="capName">Semipermanente · Rosso</span></figcaption>
-    <div class="fig-try" data-try><p class="mono">Provalo sulla mano</p><div class="swatches" role="radiogroup" aria-label="Colori dello smalto"></div></div>
-  </figure>
-  <div class="m-cta"><button class="btn red" type="button" data-area="Nails">Prenota le unghie</button></div>
 </section>
 
 <!-- 02 LASHES -->
@@ -616,27 +628,29 @@ footer.ft{background:var(--ink);color:#CFC6BF;padding:clamp(56px,7vw,110px) 0 cl
       <h2 class="sec-title">#JBAFamily</h2>
       <p class="big-p">Molte clienti vengono da noi <em>da anni</em>. E ogni tanto il salone diventa una festa: aperitivo, musica e beauty surprises per tutta la famiglia JBA.</p>
       <article class="invite"><span class="mono">L’ultima serata · 15 dicembre</span><h3>JBA Christmas Vibes</h3><p>19:00–21:30 · aperitivo, musica, giochi e beauty surprises.</p><p class="dc">Dress code: Christmas Chic</p></article>
-      <p class="aside">Un salone di proprietà di donne, LGBTQ+ friendly, con un team che parla più lingue.</p>
+      <p class="aside">JBA nasce nel 2000 come accademia di unghie, una delle prime in Ticino. Oggi è un salone di proprietà di donne, LGBTQ+ friendly, con un team che parla più lingue.</p>
       <div class="cta"><a class="btn" href="https://www.instagram.com/jbanailandlashbar/" target="_blank" rel="noopener">Le prossime date su Instagram</a></div>
     </div>
   </div>
 </section>
 
-<!-- 07 CLUB -->
-<section class="sec dark" id="jbaclub">
-  <div class="wrap clubwrap">
-    <div class="card-stage rv" id="stage2"><div class="jcard" tabindex="0" role="button" aria-label="Tessera JBA Beauty Club: tocca per girarla"><div class="jc-in">
-      <div class="jc-face jc-front"><span class="jc-glare"></span><span class="jc-top mono">Beauty Club</span><span class="jc-no mono">N° 0001</span><span class="jc-logo" role="img" aria-label="JBA"></span><span class="jc-sub mono">Nail &amp; Lash Bar · Lugano</span><span class="jc-name c-name">Il tuo nome</span></div>
-      <div class="jc-face jc-back"><span class="jc-glare"></span><span class="jc-strip"></span><span class="jc-tag">#JBAFamily</span><span class="jc-addr mono">Via Besso 45 · 6900 Lugano · 091 967 63 30</span></div>
-    </div></div></div>
-    <div class="rv">
-      <span class="num mono" style="color:#9B918B"><b style="color:#ff6b73;font-weight:500">06</b> — Il club</span> <span class="demo-tag dk">Proposta</span>
-      <h2 class="join">JOIN<br><em>US.</em></h2>
-      <p class="sec-lead">Entra nella famiglia JBA: la tessera del club, sempre nel telefono.</p>
-      <label class="engrave"><span class="mono">Scrivi il tuo nome sulla tessera</span><input id="cardName" maxlength="16" placeholder="Il tuo nome" autocomplete="given-name"></label>
-      <div class="cta" style="margin-top:28px"><button class="btn wallet" type="button" id="walletBtn"> Aggiungi al Wallet</button></div>
-      <p class="note" id="walletNote" hidden>Dimostrazione: nella versione finale la tessera va davvero nel Wallet del telefono.</p>
+<!-- 06 CARTA REGALO -->
+<section class="sec dark" id="regalo">
+  <div class="wrap giftwrap">
+    <div class="g-head rv">
+      <span class="num mono"><b>06</b> — Carta regalo</span> <span class="demo-tag dk">Proposta</span>
+      <h2 class="sec-title">Regala JBA</h2>
+      <p class="sec-lead">Scegli la grafica, scrivi due righe e mandala: arriva sul telefono e si apre come una busta vera.</p>
     </div>
+    <div class="g-stage" id="gStageBox"><div class="gstage" id="gStage"></div><p class="mono g-tip">Tocca la carta per girarla</p></div>
+    <form class="g-form" id="gForm" novalidate>
+      <div class="fl"><span class="mono">1 · La grafica</span><div class="g-arts" id="gArts" role="radiogroup" aria-label="Grafica della carta"></div></div>
+      <div class="fl"><span class="mono">2 · Cosa regali?</span><div class="opts" id="gVals" role="radiogroup" aria-label="Valore della carta"></div></div>
+      <div class="fl"><span class="mono">3 · Per chi, da chi</span><div class="row2"><input class="inp" id="gPer" maxlength="18" placeholder="Per" aria-label="Per chi è" autocomplete="off"><input class="inp" id="gDa" maxlength="22" placeholder="Da" aria-label="Da parte di" autocomplete="off"></div></div>
+      <div class="fl"><span class="mono">4 · Due righe</span><textarea class="inp" id="gMsg" rows="2" maxlength="95" aria-label="Messaggio"></textarea></div>
+      <div class="cta"><button class="btn red" type="submit">Guarda come arriva</button></div>
+      <p class="note">Dimostrazione: qui non si paga nulla e gli importi sono un esempio. Sul sito finale si paga con TWINT o carta, e la carta regalo parte subito.</p>
+    </form>
   </div>
 </section>
 
@@ -710,7 +724,21 @@ footer.ft{background:var(--ink);color:#CFC6BF;padding:clamp(56px,7vw,110px) 0 cl
   </div>
 </footer>
 
-<div class="mbar"><a href="tel:+41919676330">Chiama</a><a class="red" href="#prenota">Prenota</a></div>
+<div class="mbar"><a href="tel:+41919676330">Chiama</a><a href="#regalo">Regala</a><a class="red" href="#prenota">Prenota</a></div>
+
+<div class="gift-ov" id="giftOv" tabindex="-1" role="dialog" aria-modal="true" aria-label="Carta regalo" hidden>
+  <button class="ov-x" type="button" id="ovX" aria-label="Chiudi">×</button>
+  <p class="ov-hi"><b id="ovName"></b><span id="ovText">C’è un regalo per te.</span></p>
+  <div class="env">
+    <div class="env-back"><svg viewBox="0 0 600 400" aria-hidden="true"><rect width="600" height="400" rx="12" fill="#D9C4B6"/><rect x="12" y="10" width="576" height="300" rx="6" fill="#C9AFA0"/></svg></div>
+    <div class="env-card" id="ovCard"></div>
+    <div class="env-front"><svg viewBox="0 0 600 400" aria-hidden="true"><defs><linearGradient id="eA" x1="0" x2="1"><stop stop-color="#F3EAE1"/><stop offset="1" stop-color="#E3D5C8"/></linearGradient><linearGradient id="eB" x1="1" x2="0"><stop stop-color="#EFE4DA"/><stop offset="1" stop-color="#DECFC1"/></linearGradient><linearGradient id="eC" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FBF5EE"/><stop offset="1" stop-color="#EFE5DB"/></linearGradient></defs>
+      <path d="M0 6 290 212 8 400Q0 400 0 392Z" fill="url(#eA)"/><path d="M600 6 310 212 592 400Q600 400 600 392Z" fill="url(#eB)"/><path d="M4 397 280 199Q300 185 320 199L596 397Q594 400 588 400H12Q6 400 4 397Z" fill="url(#eC)" stroke="#C9B6A6" stroke-width="1"/></svg></div>
+    <div class="env-flap"><svg viewBox="0 0 600 250" aria-hidden="true"><defs><linearGradient id="eD" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F2E8DE"/><stop offset="1" stop-color="#FCF7F1"/></linearGradient></defs><path d="M0 10Q0 0 12 0H588Q600 0 600 10L322 234Q300 252 278 234Z" fill="url(#eD)" stroke="#CDBBAC" stroke-width="1"/></svg><svg class="in" viewBox="0 0 600 250" aria-hidden="true"><path d="M0 240Q0 250 12 250H588Q600 250 600 240L322 16Q300-2 278 16Z" fill="#E9BCAB"/></svg></div>
+    <button class="env-seal" type="button" id="ovSeal" aria-label="Apri la busta"><img src="img/regali/sigillo.webp" alt="" width="460" height="460"></button>
+  </div>
+  <div class="ov-foot"><p class="mono ov-tip">Tocca il sigillo per aprirla</p><div class="ov-end"><p id="ovEnd">Così la vede chi la riceve. Toccala per girarla.</p><button class="btn" type="button" id="ovGo">Torna al sito</button></div></div>
+</div>
 
 <script>
 (function(){
@@ -734,25 +762,6 @@ $('#openMenu').addEventListener('click',function(){dr.classList.add('on');dr.set
 $('#closeMenu').addEventListener('click',function(){dr.classList.remove('on');dr.setAttribute('aria-hidden','true')});
 $$('#drawer a').forEach(function(a){a.addEventListener('click',function(){dr.classList.remove('on');dr.setAttribute('aria-hidden','true')})});
 
-/* the JBA card: follows the pointer, floats when idle, flips on tap */
-
-$$('.jcard').forEach(function(card){
-  var stage=card.parentNode,tx=0,ty=0,cx=0,cy=0,active=false,t0=performance.now()+Math.random()*3000;
-  stage.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=stage.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5);ty=((e.clientY-r.top)/r.height-.5);active=true});
-  stage.addEventListener('pointerleave',function(){active=false});
-  function flip(){card.classList.toggle('flip')}
-  card.addEventListener('click',flip);card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
-  if(reduce)return;
-  var vis=true;if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(stage);
-  (function loop(now){if(vis){var gx,gy;if(active){gx=tx;gy=ty}else{var k=(now-t0)/1000;gx=Math.sin(k*.7)*.32;gy=Math.cos(k*.55)*.18}
-    cx+=(gx-cx)*.07;cy+=(gy-cy)*.07;card.style.transform='rotateY('+(cx*30).toFixed(2)+'deg) rotateX('+(-cy*22).toFixed(2)+'deg)';
-    $$('.jc-glare',card).forEach(function(g){g.style.setProperty('--gx',(cx*70).toFixed(1)+'%')})}
-    requestAnimationFrame(loop)})(performance.now());
-});
-var nameIn=$('#cardName'),inkT;
-nameIn.addEventListener('input',function(){var v=nameIn.value.trim();$$('.c-name').forEach(function(n){n.textContent=v||'Il tuo nome';n.classList.add('ink')});clearTimeout(inkT);inkT=setTimeout(function(){$$('.c-name').forEach(function(n){n.classList.remove('ink')})},450);var f=$('#fName');if(f&&(!f.value||f.dataset.auto)){f.value=v;f.dataset.auto='1'}});
-$('#walletBtn').addEventListener('click',function(){$('#walletNote').hidden=false});
-
 /* voice rows move with the scroll */
 var vrows=$$('.v-row'),voice=$('.voice');
 var vW=[],vC=0;function vsize(){vC=voice.clientWidth;vW=vrows.map(function(x){return x.scrollWidth})}
@@ -762,120 +771,62 @@ if(!reduce){window.addEventListener('scroll',vmove,{passive:true});window.addEve
 
 /* ---------- polish colours ---------- */
 var COLORS=[
- {k:'rosso',name:'Rosso',word:'rosso',hex:'#B0101C',rgb:null},
- {k:'bordeaux',name:'Bordeaux',word:'bordeaux',hex:'#5E1224',rgb:[96,16,34]},
- {k:'nude',name:'Nude',word:'nude',hex:'#DDAE9C',rgb:[230,170,150]},
- {k:'bianco',name:'Bianco',word:'bianco',hex:'#EFE7DF',rgb:[240,232,224]},
- {k:'cioccolato',name:'Cioccolato',word:'cioccolato',hex:'#6A4234',rgb:[104,64,50]},
- {k:'nero',name:'Nero',word:'nero',hex:'#1C1A1C',rgb:[26,24,27]}
+ {k:'rosso',name:'Rosso',word:'rosso',hex:'#B0101C'},
+ {k:'bordeaux',name:'Bordeaux',word:'bordeaux',hex:'#5E1224'},
+ {k:'nude',name:'Nude',word:'nude',hex:'#DDAE9C'},
+ {k:'bianco',name:'Bianco',word:'bianco',hex:'#EFE7DF'},
+ {k:'cioccolato',name:'Cioccolato',word:'cioccolato',hex:'#6A4234'},
+ {k:'nero',name:'Nero',word:'nero',hex:'#1C1A1C'}
 ];
-var current='rosso';
-var booking={colore:null};
-
+var current='rosso',picked=false,booking={colore:null};
+function byKey(k){return COLORS.filter(function(x){return x.k===k})[0]}
 $$('.swatches').forEach(function(box){
   box.innerHTML=COLORS.map(function(c){return '<button type="button" class="sw'+(c.k==='rosso'?' on':'')+'" role="radio" aria-checked="'+(c.k==='rosso')+'" data-k="'+c.k+'" style="--c:'+c.hex+'"><i></i>'+c.name+'</button>'}).join('');
 });
-$$('.sw').forEach(function(b){b.addEventListener('click',function(){stopDemo();choose(b.getAttribute('data-k'),true)})});
+$$('.sw').forEach(function(b){b.addEventListener('click',function(){picked=true;choose(b.getAttribute('data-k'))})});
 
 /* headline word */
 var swap=$('#swap');
 function setWord(c){
-  var old=swap.querySelector('span:not(.out)');
+  var old=swap.querySelector('span:not(.out)');if(old&&old.textContent===c.word)return;
   var n=document.createElement('span');n.textContent=c.word;n.className='pre';
   n.style.color=c.k==='bianco'?'#B9AEA5':c.hex;
   swap.appendChild(n);
   if(old){old.classList.add('out');setTimeout(function(){old.remove()},800)}
   requestAnimationFrame(function(){requestAnimationFrame(function(){n.classList.remove('pre')})});
 }
-function choose(k,user){
+function choose(k){
   if(k===current)return;current=k;
-  var c=COLORS.filter(function(x){return x.k===k})[0];
+  var c=byKey(k),rs=document.documentElement.style,lt=k==='nude'||k==='bianco';
   $$('.sw').forEach(function(b){var on=b.getAttribute('data-k')===k;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
-  setWord(c);
-  document.documentElement.style.setProperty('--polish',c.k==='bianco'?'#CFC4BB':c.hex);
-  $('#capName').textContent='Semipermanente · '+c.name;
-  $('.hero-fig img').alt='Due mani con smalto semipermanente '+c.name.toLowerCase()+', contro un muro bianco al sole'+(c.rgb?' (colore simulato)':'');
-  paintTo(c);
-  if(!user)return;
-  var lt=k==='nude'||k==='bianco',rs=document.documentElement.style;rs.setProperty('--flood',c.hex);rs.setProperty('--onflood',lt?'#171314':'#FBF4EE');
-  document.dispatchEvent(new CustomEvent('jba:color',{detail:c}));
-  {booking.colore={label:'Smalto: '+c.name,hex:c.hex};renderPick();if(!area)setArea('Nails')}
+  rs.setProperty('--polish',k==='bianco'?'#CFC4BB':c.hex);rs.setProperty('--flood',c.hex);rs.setProperty('--onflood',lt?'#171314':'#FBF4EE');
+  /* the brush finishes the colour it is painting: the word of the title waits with it */
+  var d={k:k,wait:false};document.dispatchEvent(new CustomEvent('jba:color',{detail:d}));
+  if(!d.wait)setWord(c);
+  nailPick();
 }
+document.addEventListener('jba:go',function(e){setWord(byKey(e.detail))});
 
-/* ---------- live nail painter (canvas) ---------- */
-var BB={x:498,y:480,w:526,h:1343};
-var cv=$('#paint'),ctx=cv.getContext('2d');
-/* the canvas covers only the nails, exactly over the photo */
-function fitPaint(){var f=$('.hero-fig'),w=f.clientWidth,h=f.clientHeight,s=Math.max(w/1400,h/2100),p=getComputedStyle($('.hero-fig img')).objectPosition.split(' ').map(parseFloat);
-  cv.style.left=(w-1400*s)*p[0]/100+BB.x*s+'px';cv.style.top=(h-2100*s)*p[1]/100+BB.y*s+'px';cv.style.width=BB.w*s+'px';cv.style.height=BB.h*s+'px'}
-fitPaint();if('ResizeObserver' in window)new ResizeObserver(fitPaint).observe($('.hero-fig'));
-var ready=false,N=0,idx,shade,spec,qv,pv,Sl,Cl,cur,from,to,imgData;
-var toLin=new Float32Array(256);for(var i=0;i<256;i++){var v=i/255;toLin[i]=v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4)}
-var LUTN=4096,toS=new Uint8ClampedArray(LUTN+1);for(i=0;i<=LUTN;i++){var x=i/LUTN;toS[i]=Math.round(255*(x<=0.0031308?x*12.92:1.055*Math.pow(x,1/2.4)-0.055))}
-function enc(x){x=x<0?0:x>1?1:x;return toS[(x*LUTN)|0]}
-function soft(x){return x<0.8?x:0.8+0.2*(1-Math.exp(-(x-0.8)/0.2))}
-function loadImg(src){return new Promise(function(res,rej){var im=new Image();im.onload=function(){res(im)};im.onerror=rej;im.src=src})}
-var asked=false;window.jbaPaint=lazyPaint;
-function lazyPaint(){if(asked)return;asked=true;Promise.all([loadImg('img/hero.jpg'),loadImg('img/hero-nails.png')]).then(function(r){return Promise.all(r.map(function(i){return i.decode?i.decode().catch(function(){}):0})).then(window.jbaCalm).then(function(){return r})}).then(function(r){
-  var base=r[0],data=r[1];
-  var t=document.createElement('canvas');t.width=BB.w;t.height=BB.h*3;var tc=t.getContext('2d',{willReadFrequently:true});
-  tc.drawImage(data,0,0);var D=tc.getImageData(0,0,BB.w,BB.h*3).data;
-  var t2=document.createElement('canvas');t2.width=BB.w;t2.height=BB.h;var t2c=t2.getContext('2d',{willReadFrequently:true});
-  t2c.drawImage(base,BB.x,BB.y,BB.w,BB.h,0,0,BB.w,BB.h);var C=t2c.getImageData(0,0,BB.w,BB.h).data;
-  var n=BB.w*BB.h,off2=n*4,off3=n*8,list=[];
-  for(var j=0;j<n;j++){if(D[off3+j*4]>0)list.push(j)}
-  /* sorted in the order of the brush: each frame touches only the nail being painted */
-  var bk=[];for(j=0;j<256;j++)bk.push([]);for(j=0;j<list.length;j++)bk[D[list[j]*4+2]].push(list[j]);list=[].concat.apply([],bk);
-  N=list.length;idx=new Uint32Array(list);shade=new Float32Array(N);spec=new Float32Array(N);qv=new Float32Array(N);pv=new Float32Array(N);
-  Sl=new Float32Array(N*3);Cl=new Float32Array(N*3);cur=new Float32Array(N*3);from=new Float32Array(N*3);to=new Float32Array(N*3);
-  for(var m=0;m<N;m++){var p=idx[m],o=p*4;
-    var a=D[o]/255,b=D[o+1]/255;shade[m]=a*a;spec[m]=b*b;qv[m]=D[o+2]/255;pv[m]=D[off3+o]/255;
-    Sl[m*3]=toLin[D[off2+o]];Sl[m*3+1]=toLin[D[off2+o+1]];Sl[m*3+2]=toLin[D[off2+o+2]];
-    Cl[m*3]=toLin[C[o]];Cl[m*3+1]=toLin[C[o+1]];Cl[m*3+2]=toLin[C[o+2]];
-  }
-  cur.set(Cl);
-  imgData=ctx.createImageData(BB.w,BB.h);
-  ready=true;
-  if(pending){var pc=pending;pending=null;paintTo(pc)}
-}).catch(function(){})}
-var pending=null,anim=null;
-if('IntersectionObserver' in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();lazyPaint()}},{rootMargin:'900px 0px'}).observe($('.hero-fig'));else lazyPaint();
-function target(c,out){
-  if(!c.rgb){out.set(Cl);return}
-  var A=[toLin[c.rgb[0]],toLin[c.rgb[1]],toLin[c.rgb[2]]],K=0.55;
-  for(var m=0;m<N;m++){var irr=shade[m]/K,s=spec[m],p=pv[m],q=1-p,k=m*3;
-    out[k]=q*Sl[k]+p*soft(A[0]*irr+s);out[k+1]=q*Sl[k+1]+p*soft(A[1]*irr+s);out[k+2]=q*Sl[k+2]+p*soft(A[2]*irr+s);}
-}
-function paintTo(c){
-  if(!ready){pending=c;return}
-  from.set(cur);target(c,to);
-  if(anim)cancelAnimationFrame(anim);
-  var dur=reduce?1:2600,e=0,last=0,SOFT=0.07,done=0,d=imgData.data;
-  (function step(now){
-    e+=last?Math.min(40,now-last):16;last=now;
-    var P=Math.min(1,e/dur)*(1+SOFT),x0=1e9,y0=1e9,x1=-1,y1=-1,m=done;
-    for(;m<N&&qv[m]<P;m++){var w=(P-qv[m])/SOFT;if(w>=1){w=1;if(m===done)done++}w=w*w*(3-2*w);var k=m*3,q=idx[m],o=q*4,x=q%BB.w,y=(q/BB.w)|0;
-      cur[k]=from[k]+(to[k]-from[k])*w;cur[k+1]=from[k+1]+(to[k+1]-from[k+1])*w;cur[k+2]=from[k+2]+(to[k+2]-from[k+2])*w;
-      d[o]=enc(cur[k]);d[o+1]=enc(cur[k+1]);d[o+2]=enc(cur[k+2]);d[o+3]=255;
-      if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
-    if(x1>=0)ctx.putImageData(imgData,0,0,x0,y0,x1-x0+1,y1-y0+1);
-    if(e<dur)anim=requestAnimationFrame(step);else anim=null;
-  })(performance.now());
-}
-
-/* first-visit demo: red -> nude -> red, only if the hero is on screen */
-var demoT=[],demoDone=false;
-function stopDemo(){demoT.forEach(clearTimeout);demoT=[];demoDone=true;$('#hint').classList.remove('on')}
-if(!reduce&&'IntersectionObserver' in window){
-  var hio=new IntersectionObserver(function(es){es.forEach(function(e){
-    if(e.isIntersecting&&!demoDone){demoDone=true;
-      demoT.push(setTimeout(function(){$('#hint').classList.add('on');choose('nude')},1600));
-      demoT.push(setTimeout(function(){choose('rosso')},4700));
-      demoT.push(setTimeout(function(){$('#hint').classList.remove('on')},6600));
-      hio.disconnect();
-    }})},{threshold:.45});
-  hio.observe($('.hero-fig'));
-}
+/* ---------- nails: shape and style ---------- */
+var SHAPE=[
+ ['mandorla','Mandorla','M12 35L14.3 34.7L16.1 34L17.5 32.8L18.5 31.2L18.9 29.2L19.1 27.2L19.3 25.4L19.4 23.6L19.5 21.8L19.4 20L19 16.8L18.3 13.8L17.4 11L16.3 8.6L15.1 6.7L13.8 5.4L12.4 4.7L11.1 4.9L9.8 5.8L8.5 7.3L7.3 9.4L6.3 11.9L5.4 14.7L4.8 17.9L4.6 20.6L4.5 22.4L4.6 24.2L4.7 26L5 27.8L5.2 29.9L5.8 31.8L6.9 33.3L8.4 34.3L10.4 34.9Z'],
+ ['ovale','Ovale','M12 35L14.3 34.7L16.1 34L17.5 32.8L18.5 31.2L18.9 29.2L19.1 27.2L19.3 25.4L19.4 23.6L19.4 21.8L19.4 20L19.2 18L18.7 16.1L17.9 14.4L16.8 13L15.5 11.8L14.1 11.1L12.5 10.7L11 10.8L9.4 11.3L8 12.2L6.8 13.4L5.8 15L5.1 16.7L4.7 18.7L4.6 20.6L4.6 22.4L4.6 24.2L4.8 26L5 27.8L5.2 29.9L5.8 31.8L6.9 33.3L8.4 34.3L10.4 34.9Z'],
+ ['quadrata','Quadrata','M12 35L14.3 34.7L16.1 34L17.5 32.8L18.5 31.2L18.9 29.2L19.1 26.1L19.3 22.6L19.4 19.1L19.4 15.6L19.3 12.1L19.2 11.1L19 10.8L18.6 10.5L18 10.3L17.2 10.2L16 10.1L12 10.1L7.6 10.2L6.5 10.3L5.8 10.4L5.3 10.6L4.9 10.9L4.7 11.3L4.6 13.2L4.6 16.8L4.6 20.3L4.8 23.8L5 27.2L5.2 29.9L5.8 31.8L6.9 33.3L8.4 34.3L10.4 34.9Z'],
+ ['ballerina','Ballerina','M12 35L14.3 34.7L16.1 34L17.5 32.8L18.5 31.2L18.9 29.2L19.1 25.2L19.1 20.3L18.8 15.5L18.1 10.6L16.9 5.6L16.6 4.7L15.9 4.3L14.4 4.1L9.3 4.2L8 4.4L7.3 4.8L6.6 7.3L5.6 12.2L5 17.1L4.9 21.9L5 26.8L5.2 29.9L5.8 31.8L6.9 33.3L8.4 34.3L10.4 34.9Z']
+],STYLE=[['pieno','Colore pieno'],['french','French'],['glitter','Tocco glitter']];
+var nail={shape:'mandorla',style:'pieno'};
+function nailName(low){var s=SHAPE.filter(function(x){return x[0]===nail.shape})[0][1],c=byKey(current).name,p=[s,c].concat(nail.style==='french'?['French']:nail.style==='glitter'?['un’unghia glitter']:[]);return low?p.map(function(x){return x==='French'?x:x.toLowerCase()}).join(', '):p.join(' · ')}
+function nailSay(){$('#nailCap').textContent=nailName()}
+document.addEventListener('jba:nails',nailSay);
+function nailPick(){nailSay();booking.colore={label:'Unghie: '+nailName(true),hex:byKey(current).hex};renderPick();if(!area)setArea('Nails')}
+function radio(box,list,cls,cur,draw,go){box.innerHTML=list.map(function(x){return '<button type="button" class="'+cls+(x[0]===cur?' on':'')+'" role="radio" aria-checked="'+(x[0]===cur)+'" data-v="'+x[0]+'">'+draw(x)+'</button>'}).join('');
+  $$('button',box).forEach(function(b){b.addEventListener('click',function(){$$('button',box).forEach(function(y){var on=y===b;y.classList.toggle('on',on);y.setAttribute('aria-checked',on)});go(b.getAttribute('data-v'))})})}
+radio($('#shapes'),SHAPE,'shp',nail.shape,function(x){return '<svg viewBox="0 0 24 37" aria-hidden="true"><path d="'+x[2]+'"/></svg>'+x[1]},function(v){nail.shape=v;document.dispatchEvent(new CustomEvent('jba:shape',{detail:v}));nailPick()});
+radio($('#styles'),STYLE,'opt',nail.style,function(x){return x[1]},function(v){nail.style=v;
+  /* a French is white, unless you already chose another colour */
+  if(v==='french'&&!picked&&current==='rosso')choose('bianco');
+  document.dispatchEvent(new CustomEvent('jba:style',{detail:v}));nailPick()});
+$('#askNails').addEventListener('click',function(){nailPick();setArea('Nails');selectOpt('servizio',nail.style==='french'?'French':nail.style==='glitter'?'Nail art':'Semipermanente');goBook()});
 
 /* ---------- lashes ---------- */
 var LASH={
@@ -926,7 +877,6 @@ var area=null;
 function goBook(){$('#prenota').scrollIntoView({behavior:reduce?'auto':'smooth'})}
 function setArea(a){area=a;$$('[data-name="area"] .opt').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===a)});opts('servizio',AREAS[a]);}
 $$('[data-name="area"] .opt').forEach(function(b){b.addEventListener('click',function(){setArea(b.getAttribute('data-v'))})});
-$$('[data-area]').forEach(function(b){b.addEventListener('click',function(){if(area!==b.getAttribute('data-area'))setArea(b.getAttribute('data-area'));goBook()})});
 function selectOpt(name,v){$$('[data-name="'+name+'"] .opt').forEach(function(b){if(b.getAttribute('data-v')===v)b.classList.add('on')})}
 function renderPick(){var p=$('#pick');if(booking.colore){p.classList.add('has');p.style.setProperty('--c',booking.colore.hex);p.innerHTML='<i></i><span>'+booking.colore.label+'</span><button type="button" aria-label="Togli la scelta">×</button>';p.querySelector('button').addEventListener('click',function(){booking.colore=null;renderPick()})}else{p.classList.remove('has');p.innerHTML='<i></i><span>Nessuna scelta: decidiamo insieme in salone.</span>'}}
 var dt=$('#fDate');var today=new Date();dt.min=today.toISOString().slice(0,10);
@@ -945,6 +895,58 @@ $('#bk').addEventListener('submit',function(e){e.preventDefault();
    '<a class="btn" href="tel:+41919676330">Chiama 091 967 63 30</a>';
   r.classList.add('on');r.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
 });
+
+/* ---------- gift card ---------- */
+var ARTS={
+ fiore:{n:'Fiore',t:'Per te',m:'Un’ora tutta per te.',c:'#A50C1A',cls:''},
+ candeline:{n:'Compleanno',t:'Buon compleanno',m:'Esprimi un desiderio. Al resto pensa JBA.',c:'#A85F48',cls:'inkd alto'},
+ cuore:{n:'Cuore',t:'Con amore',m:'Per le mani che amo tenere.',c:'#B80A1B',cls:'inkd'},
+ albero:{n:'Feste',t:'Buone feste',m:'Sotto l’albero, un po’ di tempo per te.',c:'#4A0D1C',cls:''},
+ sguardo:{n:'Sguardo',t:'Per i tuoi occhi',m:'Chiudili un’ora: pensiamo a tutto noi.',c:'#96604F',cls:'inkd'},
+ marchio:{n:'JBA',t:'',m:'Un’ora tutta per te.',c:'#B80A1B',cls:'solo'}
+},VALS=['CHF 50','CHF 100','CHF 150','CHF 200','Manicure','Extension ciglia','Trattamento viso','Massaggio'];
+var gift={g:'fiore',v:'CHF 100',per:'',da:'',m:''};
+function cardHTML(){return '<div class="gcard" tabindex="0" role="button" aria-label="Carta regalo: tocca per girarla"><div class="gc-in"><div class="gc-face gc-front"><img class="gc-art" alt="" width="1200" height="757" decoding="async"><i class="gc-mark"></i><span class="gc-title"></span><span class="gc-glare"></span></div><div class="gc-face gc-back"><i class="gc-mark"></i><span class="gc-val"></span><p class="gc-msg"><span class="gc-per"></span><span class="gc-text"></span></p><span class="gc-da"></span><span class="gc-addr">Via Besso 45, Lugano<br>091 967 63 30</span></div></div></div>'}
+function fillCard(c,g){var a=ARTS[g.g]||ARTS.fiore;c.style.setProperty('--gc',a.c);$('.gc-front',c).className='gc-face gc-front '+a.cls;
+  var im=$('.gc-art',c),src='img/regali/'+g.g+'.webp';if(im.getAttribute('src')!==src)im.src=src;
+  $('.gc-title',c).textContent=a.t;$('.gc-val',c).textContent=g.v;$('.gc-per',c).textContent=g.per?g.per+',':'';$('.gc-text',c).textContent=g.m||a.m;$('.gc-da',c).textContent=g.da?'da '+g.da:'';return c}
+/* a card in the hand: follows the pointer, breathes when idle, turns on tap */
+function alive(stage){var card=$('.gcard',stage),tx=0,ty=0,cx=0,cy=0,active=false,t0=performance.now()+Math.random()*3000,vis=false,raf=0,gl=$('.gc-glare',card);
+  function flip(){card.classList.toggle('flip')}
+  card.addEventListener('click',flip);card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+  if(reduce)return card;
+  stage.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=stage.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;active=true});
+  stage.addEventListener('pointerleave',function(){active=false});
+  function loop(now){raf=0;if(!vis)return;var k=(now-t0)/1000,gx=active?tx:Math.sin(k*.7)*.24,gy=active?ty:Math.cos(k*.55)*.14;cx+=(gx-cx)*.07;cy+=(gy-cy)*.07;
+    if(!window.jbaMoving()){card.style.transform='rotateY('+(cx*26).toFixed(2)+'deg) rotateX('+(-cy*20).toFixed(2)+'deg)';gl.style.setProperty('--gx',(cx*70).toFixed(1)+'%')}
+    raf=requestAnimationFrame(loop)}
+  new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(loop)}).observe(stage);
+  return card}
+var gStage=$('#gStage');gStage.innerHTML=cardHTML();var gCard=alive(gStage);
+function gDraw(back){fillCard(gCard,gift);if(back!=null)gCard.classList.toggle('flip',back);$('#gMsg').placeholder=(ARTS[gift.g]||ARTS.fiore).m}
+radio($('#gArts'),Object.keys(ARTS).map(function(k){return [k,ARTS[k].n]}),'g-art',gift.g,function(x){return '<img src="img/regali/'+x[0]+'-s.webp" alt="" width="300" height="189" loading="lazy" decoding="async">'+x[1]},function(v){gift.g=v;gDraw(false)});
+radio($('#gVals'),VALS.map(function(v){return [v,v]}),'opt',gift.v,function(x){return x[1]},function(v){gift.v=v;gDraw(true)});
+[['#gPer','per'],['#gDa','da'],['#gMsg','m']].forEach(function(f){var el=$(f[0]),box=$('#gStageBox');
+  el.addEventListener('input',function(){gift[f[1]]=el.value.replace(/\s+/g,' ').trim();gDraw(true)});
+  el.addEventListener('focus',function(){box.classList.add('mini');gCard.classList.add('flip')});el.addEventListener('blur',function(){box.classList.remove('mini')})});
+if('IntersectionObserver' in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();gDraw()}},{rootMargin:'700px 0px'}).observe($('#regalo'));else gDraw();
+
+/* the envelope */
+var ov=$('#giftOv'),ovCard=null,ovT=[],opener=null,gateOpen;window.jbaGate=Promise.resolve();
+function ovPlay(){if(ov.classList.contains('s1'))return;function at(ms,f){ovT.push(setTimeout(f,reduce?0:ms))}
+  ov.classList.add('s1');at(620,function(){ov.classList.add('s2')});at(1560,function(){ov.classList.add('s3')});at(3300,function(){ovCard.classList.add('flip')});at(3500,function(){ov.focus({preventScroll:true})})}
+function ovShow(g,link){opener=document.activeElement;ovT.forEach(clearTimeout);ovT=[];ov.classList.remove('s1','s2','s3','away');
+  $('#ovCard').innerHTML=cardHTML();ovCard=alive($('#ovCard'));fillCard(ovCard,g);
+  $('#ovName').textContent=g.per?g.per+',':'';$('#ovText').textContent=g.per?'c’è un regalo per te.':'C’è un regalo per te.';
+  $('#ovEnd').textContent=link?'È così che una cliente riceve la carta regalo di JBA. Toccala per girarla.':'Così la vede chi la riceve. Toccala per girarla.';$('#ovGo').textContent=link?'Entra nel sito':'Torna al sito';
+  ov.hidden=false;document.documentElement.classList.add('gift-open');document.documentElement.classList.remove('gift-in');(link?ov:$('#ovSeal')).focus({preventScroll:true})}
+function ovHide(){ov.classList.add('away');document.documentElement.classList.remove('gift-open');ovT.forEach(clearTimeout);setTimeout(function(){ov.hidden=true;$('#ovCard').innerHTML=''},reduce?0:950);if(gateOpen){gateOpen();gateOpen=null}if(opener&&opener.focus)opener.focus({preventScroll:true})}
+$('#ovSeal').addEventListener('click',ovPlay);$('#ovX').addEventListener('click',ovHide);$('#ovGo').addEventListener('click',ovHide);
+document.addEventListener('keydown',function(e){if(ov.hidden)return;if(e.key==='Escape')ovHide();if(e.key==='Tab'){var f=$$('button,.gcard',ov).filter(function(x){return x.offsetParent&&getComputedStyle(x).pointerEvents!=='none'});if(!f.length)return;var i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
+$('#gForm').addEventListener('submit',function(e){e.preventDefault();ovShow(gift,false)});
+/* a link with a name opens straight on the envelope: ?per=Nome&da=Nome&g=fiore */
+(function(){var q=new URLSearchParams(location.search),per=(q.get('per')||'').trim().slice(0,18);if(!per){document.documentElement.classList.remove('gift-in');return}
+  window.jbaGate=new Promise(function(ok){gateOpen=ok});ovShow({g:ARTS[q.get('g')]?q.get('g'):'fiore',v:'Carta regalo',per:per,da:(q.get('da')||'').trim().slice(0,22),m:''},true)})();
 
 /* ---------- hours & open now (Europe/Zurich) ---------- */
 var H={1:[[540,1140]],2:[[540,1140]],3:[[540,1140]],4:[[540,1230]],5:[[540,1140]],6:[[570,930]],0:[]};
@@ -974,9 +976,11 @@ if('IntersectionObserver' in window&&!reduce){
 const sec=document.getElementById('goccia'),cv=document.getElementById('g3'),flood=sec.querySelector('.g3-flood');
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const HEX={rosso:'#B80A1B',bordeaux:'#560D20',nude:'#D99F8B',bianco:'#F1E9E1',cioccolato:'#5E3728',nero:'#141214'};
-let api=null,want='rosso',user=false;
+const HEXN={rosso:'#B80A1B',bordeaux:'#560D20',nude:'#E6B5A3',bianco:'#FFFAF4',cioccolato:'#5E3728',nero:'#0F0E10'};
+const THE={rosso:'il rosso',bordeaux:'il bordeaux',nude:'il nude',bianco:'il bianco',cioccolato:'il cioccolato',nero:'il nero'};
+let api=null,want='rosso';
 /* the 3D code, asked again if the first try fails */
-const code=()=>import('./3d/jba3d.js?v=3').catch(()=>new Promise(r=>setTimeout(r,900)).then(()=>import('./3d/jba3d.js?v=3b')));
+const code=()=>import('./3d/jba3d.js?v=4').catch(()=>new Promise(r=>setTimeout(r,900)).then(()=>import('./3d/jba3d.js?v=4b')));
 const ui=sec.querySelector('.g3-ui'),flat=sec.querySelector('.g3-flat'),T=2*Math.tan(24*Math.PI/360);
 /* the logo fills the space above the text, whatever the screen */
 function fit(w,h){
@@ -994,22 +998,55 @@ function onScroll(){const v=Math.max(0,Math.min(1,(scrollY-top0)/range)),f=Math.
   if(u!==lastU){lastU=u;ui.style.opacity=u;ui.style.visibility=u<.02?'hidden':''}
   if(api)api.scroll(v)}
 addEventListener('scroll',onScroll,{passive:true});
-document.addEventListener('jba:color',e=>{want=e.detail.k;user=true;if(api)api.paint(HEX[want],5200)});
+const say=document.getElementById('g3say');
+document.addEventListener('jba:color',e=>{want=e.detail.k;if(!api)return;const w=api.paint(HEX[want],4000)==='wait';e.detail.wait=w;say.textContent=w?'Finisco questa mano, poi '+THE[want]:'Scegli lo smalto'});
 try{
   const {start}=await code();
-  api=await start({canvas:cv,base:'3d/',color:HEX[want],reduce,fit});
+  api=await start({canvas:cv,base:'3d/',color:HEX[want],reduce,fit,onstart(h){say.textContent='Scegli lo smalto';document.dispatchEvent(new CustomEvent('jba:go',{detail:Object.keys(HEX).find(k=>HEX[k]===h)}))}});
   window.__jba=api;sec.classList.add('live');onScroll();
   cv.addEventListener('webglcontextlost',()=>sec.classList.remove('live'));
   if(document.fonts){await document.fonts.ready;api.size();survey()}
   new IntersectionObserver(e=>api.show(e[0].isIntersecting)).observe(sec);
   if(matchMedia('(hover:hover)').matches)sec.addEventListener('pointermove',e=>api.pointer(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1));
   /* the brush starts when the page has settled */
-  setTimeout(()=>{api.paint(HEX[want],7600);setTimeout(warm,10500)},700);
+  await window.jbaGate;setTimeout(()=>{api.paint(HEX[want],5900);setTimeout(warm,8200)},700);
 }catch(e){console.warn('3D non disponibile',e)}
+
+/* nails: shape, style and colour are live */
+const ns=document.getElementById('nails'),nc=document.getElementById('nailC'),nslot=document.getElementById('nailSlot'),nf=document.getElementById('nailFlat');
+let N=null,nasked=false,nshown=false,nflat=false,nbox={x:0,y:0,w:1,h:1},nshape='mandorla',nstyle='pieno';
+/* on phones the canvas climbs over the title, so the brush can come in from above */
+function nplace(){
+  const r=nslot.getBoundingClientRect(),s=ns.getBoundingClientRect(),m=innerWidth<=980,x0=m?0:Math.max(0,r.left-s.left-40),y0=m?Math.max(0,r.top-s.top-170):0,h=r.bottom-s.top-y0+(m?44:110);
+  nbox={x:r.left-s.left-x0,y:r.top-s.top-y0,w:r.width,h:r.height};nc.style.cssText=`left:${x0}px;top:${y0}px;width:${s.width-x0}px;height:${h}px`;
+  const w=Math.min(r.width,r.height*1100/700);nf.style.cssText=`left:${r.left-s.left+(r.width-w)/2}px;top:${r.top-s.top+(r.height-w*700/1100)/2}px;width:${w}px`;return nbox}
+nplace();new ResizeObserver(()=>{nplace();if(N)N.size()}).observe(nslot);if(document.fonts)document.fonts.ready.then(()=>{nplace();if(N)N.size()});
+const nsay=(w,t)=>{if(w)document.getElementById('nailCap').textContent='Finisco questa mano, poi '+t;else document.dispatchEvent(new Event('jba:nails'))};
+const npaint=t=>{if(nflat){nf.src='img/unghie-'+want+'.webp';return}if(N&&nshown){const w=N.paint({color:HEXN[want],style:nstyle})==='wait';setTimeout(()=>nsay(w,t),0)}};
+document.addEventListener('jba:color',()=>npaint(THE[want]));
+document.addEventListener('jba:style',e=>{nstyle=e.detail;npaint({pieno:'il colore pieno',french:'la French',glitter:'il glitter'}[nstyle])});
+document.addEventListener('jba:shape',e=>{nshape=e.detail;if(N)N.shape(nshape)});
+const nstill=()=>{nflat=true;ns.classList.add('flat');nf.src='img/unghie-'+want+'.webp'};
+async function nails(){
+  if(nasked)return;nasked=true;
+  try{
+    const {startNails}=await code();
+    N=await startNails({canvas:nc,reduce,color:HEXN[want],shape:nshape,style:nstyle,place:()=>nbox,calm:jbaCalm,moving:()=>innerWidth<=980&&jbaMoving(),onstart:()=>nsay(false)});window.__nails=N;
+    if(reduce){nshown=true;N.paint({color:HEXN[want],style:nstyle})}
+    N.show(true);ns.classList.add('live');nc.addEventListener('webglcontextlost',()=>{ns.classList.remove('live');N=null;nstill()});
+    new IntersectionObserver(e=>N&&N.show(e[0].isIntersecting)).observe(ns);
+    const pt=e=>{const r=nslot.getBoundingClientRect();N&&N.pointer(Math.max(-1.3,Math.min(1.3,(e.clientX-r.left)/r.width*2-1)),Math.max(-1.3,Math.min(1.3,(e.clientY-r.top)/r.height*2-1)))};
+    if(matchMedia('(hover:hover)').matches)ns.addEventListener('pointermove',pt);
+    else{nslot.addEventListener('pointermove',pt);for(const v of ['pointerup','pointercancel','pointerleave'])nslot.addEventListener(v,()=>N&&N.pointer(0,0))}
+    /* bare nails first, then the brush, when they are really on screen */
+    if(!reduce)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();jbaCalm().then(()=>{nshown=true;N&&N.paint({color:HEXN[want],style:nstyle})})}},{threshold:.6}).observe(nslot);
+  }catch(e){console.warn('3D non disponibile',e);nstill()}
+}
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();nails()}},{rootMargin:'700px 0px'}).observe(ns);
 
 /* lashes: starts only when the section is getting close */
 /* prepared in advance, while the opening is still on screen */
-function warm(){jbaCalm().then(()=>{window.jbaPaint&&jbaPaint();lashes()})}
+function warm(){jbaCalm().then(nails).then(jbaCalm).then(lashes)}
 const ls=document.getElementById('lashes'),ec=document.getElementById('eye3'),slot=document.getElementById('eyeSlot'),ef=document.getElementById('eyeFlat');
 const TINT={rosso:'#E3B9AD',bordeaux:'#C99AA0',nude:'#EBCDBF',bianco:'#FFFFFF',cioccolato:'#CFAF9F',nero:'#B9AFAE'};
 let L=null,style='classic',shown=false,flatMode=false;
