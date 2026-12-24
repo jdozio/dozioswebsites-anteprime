@@ -980,7 +980,7 @@ const HEXN={rosso:'#B80A1B',bordeaux:'#560D20',nude:'#E6B5A3',bianco:'#FFFAF4',c
 const THE={rosso:'il rosso',bordeaux:'il bordeaux',nude:'il nude',bianco:'il bianco',cioccolato:'il cioccolato',nero:'il nero'};
 let api=null,want='rosso';
 /* the 3D code, asked again if the first try fails */
-const code=()=>import('./3d/jba3d.js?v=4').catch(()=>new Promise(r=>setTimeout(r,900)).then(()=>import('./3d/jba3d.js?v=4b')));
+const code=()=>import('./3d/jba3d.js?v=5').catch(()=>new Promise(r=>setTimeout(r,900)).then(()=>import('./3d/jba3d.js?v=5b')));
 const ui=sec.querySelector('.g3-ui'),flat=sec.querySelector('.g3-flat'),T=2*Math.tan(24*Math.PI/360);
 /* the logo fills the space above the text, whatever the screen */
 function fit(w,h){
