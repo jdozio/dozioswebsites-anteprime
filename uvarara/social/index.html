@@ -1,6 +1,121 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Uvarara · Modulo Instagram</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<style>body{margin:0;background:#14100e;color:#f3ede3;font:400 16px/1.5 Jost,sans-serif}main{max-width:1100px;margin:auto;padding:40px 20px}h1{font:500 48px/1 'Cormorant Garamond'}h1 em{color:#e0bf8f}h2{font:500 30px/1 'Cormorant Garamond';margin:0}section{border-top:1px solid rgba(243,237,227,.15);padding:28px 0}section p{opacity:.7;margin:6px 0 16px}.row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}.po{width:340px;max-width:100%}.st{width:240px;max-width:60%}img{border-radius:8px;display:block}.pal{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.pal span{padding:10px 14px;border-radius:8px;font-size:13px}</style></head><body><main>
-<h1>Uvarara · <em>modulo Instagram</em></h1><p style="opacity:.75">Bozza. Post 1080×1350, storie 1080×1920 (spazio libero sopra e sotto per le barre di Instagram). Font: Cormorant Garamond + Jost, come il sito. Clic su un'immagine per scaricarla. <a href="profilo.html" style="color:#e0bf8f">Vedi l'anteprima del profilo →</a></p>
-<div class="pal"><span style="background:#14100e;border:1px solid #444">Notte #14100e</span><span style="background:#faf7f1;color:#231d1a">Carta #faf7f1</span><span style="background:#a50d3b">Uva #a50d3b</span><span style="background:#d9b98a;color:#231d1a">Oro #d9b98a</span></div>
-<section><h2>Racconti di Vigna</h2><p>post mensile + storia del giovedì</p><div class="row"><a href="01-racconti-post.jpg"><img src="01-racconti-post.jpg" class="po"></a><a href="01-racconti-storia.jpg"><img src="01-racconti-storia.jpg" class="st"></a></div></section><section><h2>Appena arrivato</h2><p>storia del lunedì · fondo pietra generato, bottiglia vera scontornata</p><div class="row"><a href="02-appena-arrivato-post.jpg"><img src="02-appena-arrivato-post.jpg" class="po"></a><a href="02-appena-arrivato-storia.jpg"><img src="02-appena-arrivato-storia.jpg" class="st"></a></div></section><section><h2>Appena arrivato · versione chiara</h2><p>alternativa su fondo carta, con la foto prodotto originale</p><div class="row"><a href="02b-appena-arrivato-chiaro-post.jpg"><img src="02b-appena-arrivato-chiaro-post.jpg" class="po"></a><a href="02b-appena-arrivato-chiaro-storia.jpg"><img src="02b-appena-arrivato-chiaro-storia.jpg" class="st"></a></div></section><section><h2>Promozione</h2><p>post mensile: rifacimento del loro "Fine Stock"</p><div class="row"><a href="03-promozione-post.jpg"><img src="03-promozione-post.jpg" class="po"></a><a href="03-promozione-storia.jpg"><img src="03-promozione-storia.jpg" class="st"></a></div></section><section><h2>Evento / degustazione</h2><p>post o storia extra (dati di esempio)</p><div class="row"><a href="04-evento-post.jpg"><img src="04-evento-post.jpg" class="po"></a><a href="04-evento-storia.jpg"><img src="04-evento-storia.jpg" class="st"></a></div></section><section><h2>Il consiglio di Romolo</h2><p>storia del martedì</p><div class="row"><a href="05-romolo-post.jpg"><img src="05-romolo-post.jpg" class="po"></a><a href="05-romolo-storia.jpg"><img src="05-romolo-storia.jpg" class="st"></a></div></section><section><h2>Christmas Box</h2><p>promozione stagionale</p><div class="row"><a href="06-christmas-box-post.jpg"><img src="06-christmas-box-post.jpg" class="po"></a><a href="06-christmas-box-storia.jpg"><img src="06-christmas-box-storia.jpg" class="st"></a></div></section></main></body></html>
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Uvarara · Modulo Instagram</title>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+body{background:var(--paper)}
+.mh{padding:34px 0 0}
+.mh .brand{display:inline-flex}
+.intro{padding:clamp(56px,8vw,112px) 0 clamp(48px,6vw,88px);display:grid;grid-template-columns:1fr auto;gap:28px 60px;align-items:end}
+.intro h1{font-size:clamp(42px,6.4vw,88px);color:var(--night)}
+.intro p{max-width:46ch;margin-top:22px}
+.sez{display:grid;grid-template-columns:minmax(230px,300px) 1fr;gap:clamp(32px,5vw,84px);padding:clamp(48px,6vw,88px) 0;border-top:1px solid var(--line)}
+.sez .tx{position:sticky;top:44px;align-self:start}
+.sez h2{font-size:clamp(30px,3vw,42px);color:var(--night)}
+.sez .tx p{margin-top:16px;color:#5b524b}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.8vw,26px)}
+.gr figure{min-width:0}
+.gr button{display:block;position:relative;width:100%;border-radius:10px;overflow:hidden;background:var(--card);box-shadow:0 10px 28px rgba(60,40,25,.13);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.gr button:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(60,40,25,.19)}
+.gr img{width:100%;height:auto}
+.gr .pl{position:absolute;left:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:rgba(252,249,242,.94);display:grid;place-items:center;color:var(--grape)}
+.gr .pl svg{width:18px;margin-left:3px}
+.gr figcaption{font-size:16px;line-height:1.35;color:#5b524b;margin-top:12px}
+.pie{border-top:1px solid var(--line);padding:36px 0 64px;color:#5b524b;font-size:16px}
+.pie p{max-width:70ch}
+dialog{border:0;padding:0;background:none;margin:auto;max-width:none;max-height:none;width:100vw;height:100dvh;overflow:hidden}
+dialog::backdrop{background:rgba(42,10,20,.93)}
+.lb{height:100%;display:grid;grid-template-columns:72px 1fr 72px;grid-template-rows:1fr auto;align-items:center;padding:22px 10px 14px}
+.lb .me{grid-column:2;display:grid;place-items:center;height:calc(100dvh - 112px);min-width:0}
+.lb img,.lb video{max-width:100%;max-height:calc(100dvh - 112px);width:auto;height:auto;border-radius:8px;display:block}
+.lb video{height:min(calc(100dvh - 112px),calc((100vw - 92px)*16/9));aspect-ratio:9/16}
+.lb .fr{color:#f3eee3;height:64px;display:grid;place-items:center;border-radius:10px}
+.lb .fr svg{width:26px}
+.lb .sotto{grid-column:1/-1;display:flex;justify-content:center;gap:34px;padding-top:14px;color:#f3eee3;font-size:17px}
+.lb .sotto a,.lb .sotto button{border-bottom:1px solid rgba(243,238,227,.5);padding:8px 0 3px}
+@media (max-width:800px){
+ .mh{padding-top:24px}
+ .intro{grid-template-columns:1fr;align-items:start}
+ .sez{grid-template-columns:1fr;gap:24px;padding:44px 0}
+ .sez .tx{position:static}
+ .gr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc((100vw - 100%)/-2);padding:4px calc((100vw - 100%)/2) 30px;scroll-padding-inline:calc((100vw - 100%)/2);scrollbar-width:none}
+ .gr::-webkit-scrollbar{display:none}
+ .gr figure{flex:0 0 min(66vw,300px);scroll-snap-align:start}
+ .gr.v figure{flex-basis:min(56vw,260px)}
+ .lb{grid-template-columns:44px 1fr 44px;padding-inline:2px}
+}
+@media (prefers-reduced-motion:reduce){.gr button{transition:none}}
+</style>
+</head>
+<body>
+<header class="mh wrap"><a class="brand" href="../index.html" aria-label="Uvarara, torna al sito"><svg class="face" viewBox="0 0 100 168" aria-hidden="true"><rect x="2" y="2" width="96" height="164" rx="48" fill="#e4e0d8" stroke="#b9b2a6" stroke-width="1.5"/><path d="M22 52h17M61 52h17M50 61v40" stroke="#8f8a84" stroke-width="4" stroke-linecap="round"/><g fill="#b5123d"><circle cx="25.5" cy="116.0" r="7.6"/><circle cx="41.8" cy="116.0" r="7.6"/><circle cx="58.2" cy="116.0" r="7.6"/><circle cx="74.5" cy="116.0" r="7.6"/><circle cx="33.7" cy="131.0" r="7.6"/><circle cx="50.0" cy="131.0" r="7.6"/><circle cx="66.3" cy="131.0" r="7.6"/><circle cx="41.8" cy="146.1" r="7.6"/><circle cx="58.2" cy="146.1" r="7.6"/><circle cx="50.0" cy="161.1" r="7.6"/></g></svg><span class="wm"><b>UVARARA</b><small>VINI RARI</small></span></a></header>
+<main class="wrap">
+<section class="intro">
+ <div><h1>Modulo Instagram</h1><p class="lead">Tre tipi di immagine, sempre gli stessi, più i Reel e le storie. Chi passa da Instagram al sito riconosce lo stesso negozio.</p></div>
+ <a class="btn btn-grape" href="profilo.html">Guarda il profilo</a>
+</section>
+<section class="sez"><div class="tx"><h2>I Reel</h2><p>Video verticali di 10–30 secondi. Sono quelli che fanno scoprire Uvarara a chi non la conosce. L’immagine è solo la copertina: toccala e parte il video.</p></div>
+ <div class="gr v">
+  <figure><button data-f="mare-reel.jpg" data-v="mare.mp4"><img src="m/mare-reel.webp" width="600" height="1067" loading="lazy" alt="Copertina del Reel: Qui c’era il mare"><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l15 9-15 9z"/></svg></span></button><figcaption>Qui c’era il mare</figcaption></figure>
+  <figure><button data-f="vulcano-reel.jpg" data-v="vulcano.mp4"><img src="m/vulcano-reel.webp" width="600" height="1067" loading="lazy" alt="Copertina del Reel: Qui sotto c’è un vulcano"><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l15 9-15 9z"/></svg></span></button><figcaption>Qui sotto c’è un vulcano</figcaption></figure>
+  <figure><button data-f="romolo-reel.jpg"><img src="m/romolo-reel.webp" width="600" height="1067" loading="lazy" alt="Copertina del Reel: Romolo racconta un vino in trenta secondi"></button><figcaption>Romolo, da girare insieme</figcaption></figure>
+ </div></section>
+<section class="sez"><div class="tx"><h2>La bottiglia</h2><p>Un vino che avete in catalogo, con la sua etichetta. Accanto c’è qualcosa del posto da cui viene, oppure la sua nicchia, come sul sito.</p></div>
+ <div class="gr">
+  <figure><button data-f="mare-post.jpg"><img src="m/mare-post.webp" width="600" height="750" loading="lazy" alt="Vernaccia Cesani nella sabbia con le conchiglie"></button></figure>
+  <figure><button data-f="vulcano-post.jpg"><img src="m/vulcano-post.webp" width="600" height="750" loading="lazy" alt="Rosato Nervi tra le rocce rosse"></button></figure>
+  <figure><button data-f="rosso-post.jpg"><img src="m/rosso-post.webp" width="600" height="750" loading="lazy" alt="Chambolle-Musigny nella nicchia rossa"></button></figure>
+  <figure><button data-f="bianco-post.jpg"><img src="m/bianco-post.webp" width="600" height="750" loading="lazy" alt="Meursault-Charmes nella nicchia verde"></button></figure>
+  <figure><button data-f="champagne-post.jpg"><img src="m/champagne-post.webp" width="600" height="750" loading="lazy" alt="Due Champagne in promozione"></button></figure>
+  <figure><button data-f="cassa-post.jpg"><img src="m/cassa-post.webp" width="600" height="750" loading="lazy" alt="Cassa di legno con sei bottiglie"></button></figure>
+ </div></section>
+<section class="sez"><div class="tx"><h2>Le persone</h2><p>Romolo e i produttori, in foto vere e intere. È la parte che nessun altro può copiare.</p></div>
+ <div class="gr">
+  <figure><button data-f="romolo-post.jpg"><img src="m/romolo-post.webp" width="600" height="750" loading="lazy" alt="Romolo nella cantina di Uvarara"></button></figure>
+  <figure><button data-f="sorentberg-post.jpg"><img src="m/sorentberg-post.webp" width="600" height="750" loading="lazy" alt="I produttori di Sorentberg, Mosella"></button></figure>
+  <figure><button data-f="luisin-post.jpg"><img src="m/luisin-post.webp" width="600" height="750" loading="lazy" alt="Cascina Luisin, Barbaresco"></button></figure>
+  <figure><button data-f="coche-post.jpg"><img src="m/coche-post.webp" width="600" height="750" loading="lazy" alt="Fabien Coche, Meursault"></button></figure>
+  <figure><button data-f="cesani-post.jpg"><img src="m/cesani-post.webp" width="600" height="750" loading="lazy" alt="La famiglia Cesani, San Gimignano"></button></figure>
+  <figure><button data-f="racconto-post.jpg"><img src="m/racconto-post.webp" width="600" height="750" loading="lazy" alt="Le vigne di Nicolas Maillart"></button></figure>
+ </div></section>
+<section class="sez"><div class="tx"><h2>Il cartellino</h2><p>Una domanda o un consiglio, in poche parole. È lo stesso cartellino dei vini sul sito.</p></div>
+ <div class="gr">
+  <figure><button data-f="prima-post.jpg"><img src="m/prima-post.webp" width="600" height="750" loading="lazy" alt="Cartellino: La prima bottiglia"></button></figure>
+  <figure><button data-f="pizza-post.jpg"><img src="m/pizza-post.webp" width="600" height="750" loading="lazy" alt="Cartellino: Con la pizza, cosa bevi?"></button></figure>
+  <figure><button data-f="prezzo-post.jpg"><img src="m/prezzo-post.webp" width="600" height="750" loading="lazy" alt="Cartellino: Quanto costa un buon vino?"></button></figure>
+ </div></section>
+<section class="sez"><div class="tx"><h2>Le storie</h2><p>Durano un giorno. Le migliori si salvano nei cerchi del profilo, così chi arriva dopo le trova ancora.</p></div>
+ <div class="gr v">
+  <figure><button data-f="arrivato-storia.jpg"><img src="m/arrivato-storia.webp" width="600" height="1067" loading="lazy" alt="Storia: Appena arrivato, Chambolle-Musigny"></button></figure>
+  <figure><button data-f="sondaggio-storia.jpg"><img src="m/sondaggio-storia.webp" width="600" height="1067" loading="lazy" alt="Storia: Bianco o rosso, stasera?"></button></figure>
+  <figure><button data-f="romolo-storia.jpg"><img src="m/romolo-storia.webp" width="600" height="1067" loading="lazy" alt="Storia: una frase di Romolo"></button></figure>
+  <figure><button data-f="prima-storia.jpg"><img src="m/prima-storia.webp" width="600" height="1067" loading="lazy" alt="Storia: La prima bottiglia"></button></figure>
+  <figure><button data-f="serata-storia.jpg"><img src="m/serata-storia.webp" width="600" height="1067" loading="lazy" alt="Storia: Una sera al mese, a Cadempino"></button></figure>
+  <figure><button data-f="cassa-storia.jpg"><img src="m/cassa-storia.webp" width="600" height="1067" loading="lazy" alt="Storia: A chi la regali?"></button></figure>
+ </div></section>
+</main>
+<footer class="pie wrap"><p>È una bozza: testi, prezzi e serate sono esempi. Etichette e persone sono vere. Le scene con le conchiglie e con il vulcano sono ricostruite al computer.</p></footer>
+<dialog id="lb" aria-label="Immagine ingrandita"><div class="lb">
+ <button class="fr" id="ind" aria-label="Precedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 4l-8 8 8 8"/></svg></button>
+ <div class="me" id="me"></div>
+ <button class="fr" id="ava" aria-label="Successiva"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 4l8 8-8 8"/></svg></button>
+ <div class="sotto"><a id="sca" download>Scarica</a><button id="chi">Chiudi</button></div>
+</div></dialog>
+<script>
+const B=[...document.querySelectorAll('.gr button')],lb=document.getElementById('lb'),me=document.getElementById('me'),sca=document.getElementById('sca');let k=0;
+function apri(i){k=(i+B.length)%B.length;const b=B[k],f=b.dataset.f,v=b.dataset.v,im=b.querySelector('img');
+ if(v){me.innerHTML='<video src="'+v+'" poster="'+f+'" controls playsinline loop></video>';const x=me.firstChild;x.play().catch(()=>{x.muted=true;x.play().catch(()=>{})})}
+ else{me.innerHTML='';const x=new Image();x.src=f;x.alt=im.alt;me.append(x)}
+ sca.href=v||f;if(!lb.open)lb.showModal()}
+function chiudi(){me.innerHTML='';if(lb.open)lb.close()}
+B.forEach((b,i)=>b.onclick=()=>apri(i));
+document.getElementById('ind').onclick=()=>apri(k-1);document.getElementById('ava').onclick=()=>apri(k+1);document.getElementById('chi').onclick=chiudi;
+lb.addEventListener('close',()=>me.innerHTML='');me.onclick=e=>{if(e.target===me)chiudi()};
+addEventListener('keydown',e=>{if(!lb.open)return;if(e.key==='ArrowLeft')apri(k-1);if(e.key==='ArrowRight')apri(k+1)});
+</script>
+</body>
+</html>

@@ -6,209 +6,253 @@
 <meta name="robots" content="noindex">
 <title>Uvarara · anteprima profilo Instagram</title>
 <style>
+@font-face{font-family:'UV Serif';font-weight:400 700;font-display:swap;src:url(../assets/fonts/uv-serif-latin-normal.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-weight:300 400;font-display:swap;src:url(../assets/fonts/jost-latin-400-normal.woff2) format('woff2')}
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#000;--tx:#f5f5f5;--mu:#a8a8a8;--ln:#262626;--bl:#0095f6}
+:root{--bg:#fff;--tx:#0c1014;--mu:#6a7178;--ln:#dfe2e6;--gr:#eff1f3;--bl:#4a5df9;--uva:#b5123d}
 html,body{height:100%}
-body{overflow:hidden;background:#1b1714;font:400 14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--tx);display:flex;align-items:center;justify-content:center;gap:48px;-webkit-font-smoothing:antialiased}
-.note{max-width:300px;color:#d9cfc2;font:400 15px/1.55 Georgia,serif}
-.note h1{font:500 30px/1.1 Georgia,serif;color:#f3ede3;margin-bottom:14px}
-.note h1 em{color:#e0bf8f}
-.note p{margin-bottom:12px}
-.note small{display:block;color:#8c8178;font:400 12px/1.5 -apple-system,sans-serif;margin-top:18px}
-.phone{transform:scale(var(--s,1));transform-origin:center;width:390px;height:844px;background:var(--bg);border-radius:52px;border:10px solid #2a2522;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden;position:relative;flex:none}
+body{overflow:hidden;background:#e6e0d0;font:400 14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--tx);display:flex;align-items:center;justify-content:center;gap:clamp(40px,7vw,110px);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid var(--uva);outline-offset:2px}
+.note{max-width:340px;color:#4e4038;font:400 18px/1.55 Jost,sans-serif}
+.note h1{font:400 44px/1.12 'UV Serif',Georgia,serif;letter-spacing:-.015em;color:#2a0a14;margin-bottom:20px}
+.note p{margin-bottom:10px}
+.note a{display:inline-block;margin-top:14px;color:var(--uva);text-decoration:none;border-bottom:1px solid currentColor}
+.note small{display:block;color:#6b5d53;font-size:16px;margin-top:26px}
+.phone{transform:scale(var(--s,1));transform-origin:center;width:390px;height:844px;background:var(--bg);border-radius:54px;border:10px solid #231d1a;box-shadow:0 40px 90px rgba(66,40,24,.34);overflow:hidden;position:relative;flex:none}
 .scr{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none}
 .scr::-webkit-scrollbar{display:none}
 .sb{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;font-weight:600;font-size:15px}
 .sb i{display:inline-flex;gap:5px;align-items:center}
 .top{display:flex;align-items:center;justify-content:space-between;padding:4px 16px 10px}
 .top b{font-size:20px;font-weight:700;display:flex;align-items:center;gap:6px}
-.top b svg{width:14px}
-.top .ic{display:flex;gap:22px}
+.top b svg{width:12px}
+.ic{display:flex;gap:22px}
 .ic svg{width:24px;height:24px;stroke:var(--tx);fill:none;stroke-width:1.8}
 .hd{display:flex;align-items:center;gap:22px;padding:4px 16px 0}
-.av{width:86px;height:86px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#feda75,#fa7e1e,#d62976,#962fbf,#feda75);flex:none;cursor:pointer}
-.av>div{width:100%;height:100%;border-radius:50%;border:3px solid #000;background:#14100e;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.av svg{height:56px}
+.av{width:88px;height:88px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#feda75,#fa7e1e,#d62976,#962fbf,#feda75);flex:none}
+.av>span{width:100%;height:100%;border-radius:50%;border:3px solid var(--bg);background:#f3eee3;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.av svg{height:54px}
 .stats{display:flex;flex:1;justify-content:space-around;text-align:center}
 .stats b{display:block;font-size:17px;font-weight:700}
 .stats span{font-size:13px}
-.bio{padding:10px 16px 0;font-size:14px}
+.bio{padding:11px 16px 0}
 .bio .nm{font-weight:600}
 .bio .cat{color:var(--mu)}
-.bio a{color:#e0f1ff;font-weight:600}
-.btns{display:flex;gap:6px;padding:12px 16px 0}
-.btns button{flex:1;height:34px;border-radius:8px;border:0;background:#363636;color:var(--tx);font:600 14px/1 inherit;font-family:inherit}
-.btns .fo{background:var(--bl)}
+.bio .li{color:#1f3fa6;font-weight:600}
+.btns{display:flex;gap:6px;padding:13px 16px 0}
+.btns span{flex:1;height:34px;border-radius:9px;background:var(--gr);font-weight:600;display:grid;place-items:center}
+.btns .fo{background:var(--bl);color:#fff}
 .btns .sm{flex:none;width:34px}
-.hl{display:flex;gap:14px;padding:16px 16px 6px;overflow-x:auto;scrollbar-width:none}
+.hl{display:flex;justify-content:space-between;gap:3px;padding:17px 11px 6px;overflow-x:auto;scrollbar-width:none}
 .hl::-webkit-scrollbar{display:none}
-.hl div{flex:none;width:66px;text-align:center;font-size:12px;cursor:pointer}
-.hl .c{width:66px;height:66px;border-radius:50%;border:1px solid #3a3a3a;padding:3px;margin-bottom:5px}
-.hl .c span{display:flex;width:100%;height:100%;border-radius:50%;background:#14100e;align-items:center;justify-content:center;border:1px solid #3a2f28}
-.hl .c svg{width:26px;height:26px}
-.tabs{display:flex;border-bottom:1px solid var(--ln);margin-top:10px}
-.tabs div{flex:1;display:flex;justify-content:center;padding:10px 0}
-.tabs div.on{border-bottom:1.5px solid var(--tx)}
-.tabs svg{width:24px;height:24px;stroke:var(--mu);fill:none;stroke-width:1.8}
+.hl button{flex:none;width:67px;text-align:center;font-size:11.8px;letter-spacing:-.01em;white-space:nowrap}
+.hl img{display:block;width:62px;height:62px;margin:0 auto 6px;border-radius:50%;border:1px solid #d3d6da;padding:3px;background:var(--bg)}
+.tabs{display:flex;border-bottom:1px solid var(--ln);margin-top:9px}
+.tabs>*{flex:1;display:flex;justify-content:center;padding:10px 0;border-bottom:1.5px solid transparent;margin-bottom:-1px}
+.tabs .on{border-color:var(--tx)}
+.tabs svg{width:24px;height:24px;stroke:#8e949a;fill:none;stroke-width:1.8}
 .tabs .on svg{stroke:var(--tx)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding-bottom:70px}
-.grid a{position:relative;aspect-ratio:3/4;overflow:hidden;cursor:pointer;display:block}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px 0 70px}
+.grid button{position:relative;aspect-ratio:3/4;overflow:hidden;display:block;background:#efe9dc}
+.grid.re button{aspect-ratio:9/16}
 .grid img{width:100%;height:100%;object-fit:cover;display:block}
-.grid .rl{position:absolute;top:7px;right:7px;width:18px;height:18px;filter:drop-shadow(0 0 2px rgba(0,0,0,.6))}
-.nav{position:absolute;left:0;right:0;bottom:0;height:62px;background:#000;border-top:1px solid var(--ln);display:flex;justify-content:space-around;align-items:flex-start;padding-top:12px}
+.rl{position:absolute;top:7px;right:7px;width:18px;height:18px;filter:drop-shadow(0 1px 2px rgba(40,20,10,.75))}
+.nav{position:absolute;left:0;right:0;bottom:0;height:62px;background:var(--bg);border-top:1px solid var(--ln);display:flex;justify-content:space-around;align-items:flex-start;padding-top:12px}
 .nav svg{width:26px;height:26px;stroke:var(--tx);fill:none;stroke-width:1.8}
-.nav .me{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--tx);background:#14100e;display:flex;align-items:center;justify-content:center}
-.nav .me svg{height:17px;width:auto;stroke:none}
-/* story viewer */
-.sv{position:absolute;inset:0;background:#000;display:none;z-index:20}
-.sv.on{display:block}
-.sv img{position:absolute;left:0;top:48px;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px}
-.sv .bars{position:absolute;top:56px;left:8px;right:8px;display:flex;gap:3px;z-index:2}
-.sv .bars i{flex:1;height:2.5px;background:rgba(255,255,255,.35);border-radius:2px;overflow:hidden}
-.sv .bars i b{display:block;height:100%;width:0;background:#fff}
-.sv .who{position:absolute;top:68px;left:12px;right:12px;display:flex;align-items:center;gap:9px;z-index:2;font-weight:600;font-size:14px;text-shadow:0 1px 3px rgba(0,0,0,.5)}
-.sv .who .m{width:32px;height:32px;border-radius:50%;background:#14100e;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.3)}
-.sv .who .m svg{height:21px}
+.nav .me{width:27px;height:27px;border-radius:50%;border:1.5px solid var(--tx);background:#f3eee3;display:flex;align-items:center;justify-content:center}
+.nav .me svg{height:16px;width:auto;stroke:none}
+.m{width:32px;height:32px;border-radius:50%;background:#f3eee3;display:flex;align-items:center;justify-content:center;flex:none}
+.m svg{height:20px}
+/* storie */
+.vw{position:absolute;inset:0;display:none;z-index:20}
+.vw.on{display:block}
+.sv,.rv{background:#000;color:#fff}
+.sv .q{position:absolute;top:48px;left:0;right:0;aspect-ratio:9/16;max-height:calc(100% - 132px);margin:auto;border-radius:10px;overflow:hidden;bottom:auto}
+.sv .q>img{width:100%;height:100%;object-fit:contain;display:block}
+.sv .bars{position:absolute;top:56px;left:8px;right:8px;display:flex;gap:3px;z-index:3}
+.sv .bars i{flex:1;height:2.5px;background:rgba(60,40,30,.28);border-radius:2px;overflow:hidden}
+.sv .bars b{display:block;height:100%;width:0;background:#fff;box-shadow:0 0 0 .5px rgba(60,40,30,.25)}
+.sv .who{position:absolute;top:68px;left:12px;right:12px;display:flex;align-items:center;gap:9px;z-index:3;font-weight:600;color:#2a1410}
+.sv .who .m{border:1px solid rgba(60,40,30,.25)}
 .sv .who span{font-weight:400;opacity:.75}
-.sv .who .x{margin-left:auto;font-size:28px;font-weight:300;cursor:pointer;line-height:1}
-.sv .tapL,.sv .tapR{position:absolute;top:110px;bottom:90px;z-index:1;cursor:pointer}
-.sv .tapL{left:0;width:35%}.sv .tapR{right:0;width:65%}
-.sv .rep{position:absolute;left:12px;right:12px;bottom:28px;display:flex;align-items:center;gap:12px;z-index:2}
-.sv .rep div{flex:1;height:44px;border:1px solid rgba(255,255,255,.6);border-radius:22px;display:flex;align-items:center;padding:0 16px;font-size:14px;color:rgba(255,255,255,.85)}
-.sv .rep svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.8}
-/* post viewer */
-.pv{position:absolute;inset:0;background:#000;display:none;z-index:20;overflow-y:auto}
-.pv.on{display:block}
-.pv .ph{height:96px;display:flex;align-items:flex-end;padding:0 14px 12px;gap:14px;font-weight:700;font-size:16px}
-.pv .ph span{cursor:pointer;font-size:24px;font-weight:300;line-height:1}
+.x{margin-left:auto;font-size:28px;font-weight:300;line-height:1;width:36px;height:36px;text-align:center}
+.tapL,.tapR{position:absolute;top:112px;bottom:90px;z-index:1}
+.tapL{left:0;width:35%}.tapR{right:0;width:65%}
+.rep{position:absolute;left:12px;right:12px;bottom:26px;display:flex;align-items:center;gap:14px;z-index:2}
+.rep div{flex:1;height:44px;border:1px solid rgba(255,255,255,.55);border-radius:22px;display:flex;align-items:center;padding:0 16px;color:rgba(255,255,255,.85)}
+.rep svg,.rv .az svg{width:27px;height:27px;stroke:#fff;fill:none;stroke-width:1.8}
+.son{position:absolute;left:15%;right:15%;top:81.5%;z-index:3;display:none;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 6px 22px rgba(60,40,25,.24)}
+.son.on{display:flex}
+.son button{flex:1;padding:14px 0;text-align:center;font-weight:700;font-size:17px;color:#2a0a14;transition:background .25s,color .25s}
+.son button+button{border-left:1px solid #e6e2da}
+.son button.si{background:#b5123d;color:#fff}
+/* post */
+.pv{background:var(--bg);overflow-y:auto}
+.pv .ph{height:92px;display:flex;align-items:flex-end;padding:0 8px 8px;gap:6px;font-weight:700;font-size:17px;line-height:36px}
+.ind{width:36px;height:36px;display:grid;place-items:center}
+.ind svg{width:22px;stroke:currentColor;fill:none;stroke-width:2}
 .pv .u{display:flex;align-items:center;gap:10px;padding:8px 12px;font-weight:600}
-.pv .u .m{width:32px;height:32px;border-radius:50%;background:#14100e;display:flex;align-items:center;justify-content:center;border:1px solid #333}
-.pv .u .m svg{height:21px}
-.pv img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover}
-.pv .ac{display:flex;gap:16px;padding:10px 12px 6px}
-.pv .ac svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.8}
+.pv .u .m{border:1px solid var(--ln)}
+.pv .fo{width:100%;display:block;aspect-ratio:4/5;object-fit:cover}
+.pv .ac{display:flex;gap:16px;padding:11px 12px 7px}
+.pv .ac svg{width:25px;height:25px;stroke:var(--tx);fill:none;stroke-width:1.8}
 .pv .ac .bm{margin-left:auto}
-.pv .tx{padding:0 12px 30px;font-size:14px}
+.pv .tx{padding:0 12px 34px;font-size:14.5px;line-height:1.42}
 .pv .tx b{font-weight:600}
-.pv .tx .d{color:var(--mu);font-size:12px;margin-top:8px}
-.pv .tx .tg{color:#e0f1ff}
-@media (max-width:700px){
- body{display:block;background:#000}
+.pv .tx .d{color:var(--mu);font-size:12.5px;margin-top:8px}
+/* reel */
+.rv .q{position:absolute;inset:0 0 62px;overflow:hidden}
+.rv video,.rv .fermo{width:100%;height:100%;object-fit:contain;object-position:50% 0;display:block}
+.rv .sb{position:absolute;top:0;left:0;right:0;z-index:3;color:#2a1410}
+.rv .ind{position:absolute;top:50px;left:8px;z-index:4;color:#2a1410}
+.rv .vol{position:absolute;top:50px;right:10px;z-index:4;width:36px;height:36px;border-radius:50%;background:rgba(30,18,14,.5);display:grid;place-items:center}
+.rv .vol svg{width:18px;stroke:#fff;fill:none;stroke-width:1.8}
+.rv .az{position:absolute;right:12px;bottom:74px;z-index:3;display:grid;gap:20px;justify-items:center;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}
+.rv .di{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:120px 62px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.5) 40%,#000 70%);font-size:14px;line-height:1.38}
+.rv .di>div{display:flex;align-items:center;gap:9px;font-weight:600;margin-bottom:9px}
+.rv .di em{font-style:normal;border:1px solid rgba(255,255,255,.75);border-radius:8px;padding:4px 11px;font-size:13px}
+.rv .pa{position:absolute;inset:100px 0 180px;z-index:1;display:grid;place-items:center}
+.rv .pa span{width:70px;height:70px;border-radius:50%;background:rgba(30,18,14,.45);display:none;place-items:center}
+.rv .pa svg{width:28px;margin-left:5px}
+.rv.fe .pa span{display:grid}
+@media (max-width:760px){
+ body{display:block;overflow:auto;background:var(--bg)}
  .note{display:none}
  .phone{width:100vw;height:100dvh;border:0;border-radius:0;box-shadow:none;transform:none}
- body{overflow:auto}
+ .sb{display:none}.top{padding-top:14px}
+ .sv .q{top:8px;max-height:calc(100% - 92px)}.sv .bars{top:16px}.sv .who{top:28px}.rep{bottom:18px}
+ .pv .ph{height:54px}
+ .rv .ind{top:12px}.rv .vol{top:12px}
 }
 </style>
 </head>
 <body>
 <aside class="note">
- <h1>Uvarara su <em>Instagram</em></h1>
- <p>Anteprima di come apparirebbe il profilo con il nuovo piano: 4 post al mese, storie ogni giorno, storie in evidenza ordinate.</p>
- <p>Tocca il logo per vedere le storie di oggi, i cerchi sotto la bio per le storie in evidenza, una foto per aprire il post.</p>
- <small>Bozza a scopo di presentazione. Testi, date ed eventi sono esempi.</small>
+ <h1>Uvarara su Instagram</h1>
+ <p>Il profilo, con lo stesso stile del sito.</p>
+ <p>Tocca il logo per le storie di oggi e un cerchio per quelle in evidenza. Tocca «Qui c’era il mare»: parte il Reel.</p>
+ <a href="index.html">Tutte le immagini</a>
+ <small>È una bozza: testi, prezzi e serate sono esempi.</small>
 </aside>
 
-<div class="phone">
+<main class="phone">
  <div class="scr" id="scr">
-  <div class="sb"><span>9:41</span><i><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#fff"/><rect x="10" y="2" width="3" height="10" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#fff"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" stroke="#fff" fill="none" opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="2" fill="#fff"/></svg></i></div>
+  <div class="sb" aria-hidden="true"><span>9:41</span><i><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" width="3" height="12" rx="1"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" stroke="currentColor" fill="none" opacity=".45"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/></svg></i></div>
   <div class="top">
-   <b>uvarara_sa <svg viewBox="0 0 12 8"><path d="M1 1.5l5 5 5-5" stroke="#fff" stroke-width="1.8" fill="none"/></svg></b>
-   <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></div>
+   <b>uvarara_sa <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></b>
+   <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5a6 6 0 016 6v4.2l1.8 3.3H4.2L6 13.7V9.5a6 6 0 016-6zM9.7 19.5a2.4 2.4 0 004.6 0"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3" stroke-linecap="round"/></svg></div>
   </div>
   <div class="hd">
-   <div class="av" id="avatar"><div class="face"></div></div>
-   <div class="stats"><div><b>14</b><span>post</span></div><div><b>2.004</b><span>follower</span></div><div><b>318</b><span>seguiti</span></div></div>
+   <button class="av" id="avatar" aria-label="Guarda le storie di oggi"><span class="face"></span></button>
+   <div class="stats"><div><b>12</b><span>post</span></div><div><b>2.004</b><span>follower</span></div><div><b>318</b><span>seguiti</span></div></div>
   </div>
   <div class="bio">
    <div class="nm">Uvarara · Vini rari</div>
    <div class="cat">Negozio di vini</div>
-   <div>Vini rari di piccoli produttori: Italia, Francia, Svizzera.</div>
-   <div>Racconti di Vigna ogni mese · degustazioni in cantina</div>
-   <div>Via Ponteggia 21, Cadempino · spedizioni in tutta la Svizzera</div>
-   <a>uvarara.ch</a>
+   <div>Vini rari di piccoli produttori, scelti da Romolo.</div>
+   <div>Non sai da dove partire? Guarda «Comincia qui».</div>
+   <div>Cadempino, spedizioni in tutta la Svizzera</div>
+   <div class="li">uvarara.ch</div>
   </div>
-  <div class="btns"><button class="fo">Segui</button><button>Messaggio</button><button class="sm">⌄</button></div>
+  <div class="btns" aria-hidden="true"><span class="fo">Segui</span><span>Messaggio</span><span class="sm"><svg width="12" viewBox="0 0 12 8"><path d="M1 1.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></span></div>
   <div class="hl" id="hl"></div>
-  <div class="tabs"><div class="on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></div><div><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8 3l3 5M14 3l3 5M10 11.5v6l5-3z"/></svg></div><div><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1-2.5 3-3.5 5-3.5s4 1 5 3.5"/></svg></div></div>
+  <div class="tabs"><button class="on" id="tG" aria-label="Tutti i post"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></button><button id="tR" aria-label="Solo i Reel"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8 3l3 5M14 3l3 5M10 11.5v6l5-3z"/></svg></button><span aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1-2.5 3-3.5 5-3.5s4 1 5 3.5"/></svg></span></div>
   <div class="grid" id="grid"></div>
  </div>
- <div class="nav"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/></svg><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 9v6l5-3z"/></svg><span class="me face"></span></div>
+ <div class="nav" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/></svg><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 9v6l5-3z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3L3 10l7 3 3 7z"/></svg><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg><span class="me face"></span></div>
 
- <div class="sv" id="sv">
-  <img id="svImg" alt="">
+ <section class="vw sv" id="sv" aria-label="Storie">
+  <div class="q"><img id="svImg" alt=""><div class="son" id="son"><button>Bianco</button><button>Rosso</button></div></div>
   <div class="bars" id="bars"></div>
-  <div class="who"><span class="m face"></span>uvarara_sa <span id="svLbl"></span><b class="x" id="svX">×</b></div>
-  <div class="tapL" id="tapL"></div><div class="tapR" id="tapR"></div>
-  <div class="rep"><div>Invia messaggio</div><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3L3 10l7 3 3 7z"/></svg></div>
- </div>
+  <div class="who"><span class="m face"></span>uvarara_sa <span id="svLbl"></span><button class="x" id="svX" aria-label="Chiudi">×</button></div>
+  <button class="tapL" id="tapL" aria-label="Storia precedente"></button><button class="tapR" id="tapR" aria-label="Storia successiva"></button>
+  <div class="rep" aria-hidden="true"><div>Invia messaggio</div><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3L3 10l7 3 3 7z"/></svg></div>
+ </section>
 
- <div class="pv" id="pv">
-  <div class="ph"><span id="pvX">‹</span>Post</div>
+ <section class="vw pv" id="pv" aria-label="Post">
+  <div class="ph"><button class="ind" id="pvX" aria-label="Indietro"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>Post</div>
   <div class="u"><span class="m face"></span>uvarara_sa</div>
-  <img id="pvImg" alt="">
-  <div class="ac"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M4 18l1.5-3.5A8 8 0 1112 20a8 8 0 01-4-1z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3L3 10l7 3 3 7z"/></svg><svg class="bm" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></div>
+  <img class="fo" id="pvImg" alt="">
+  <div class="ac" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M4 18l1.5-3.5A8 8 0 1112 20a8 8 0 01-4-1z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3L3 10l7 3 3 7z"/></svg><svg class="bm" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></div>
   <div class="tx" id="pvTx"></div>
- </div>
-</div>
+ </section>
+
+ <section class="vw rv" id="rv" aria-label="Reel">
+  <div class="sb" aria-hidden="true"><span>9:41</span><i><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" width="3" height="12" rx="1"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" stroke="currentColor" fill="none" opacity=".45"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/></svg></i></div>
+  <button class="ind" id="rvX" aria-label="Indietro"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <button class="vol" id="vol" aria-label="Audio"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 010 6M18 6.5a8 8 0 010 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+  <div class="q" id="rvQ"></div>
+  <button class="pa" id="pa" aria-label="Ferma o riparti"><span><svg viewBox="0 0 24 24"><path d="M5 3l15 9-15 9z" fill="#fff"/></svg></span></button>
+  <div class="az" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M4 18l1.5-3.5A8 8 0 1112 20a8 8 0 01-4-1z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3L3 10l7 3 3 7z"/></svg></div>
+  <div class="di"><div><span class="m face"></span>uvarara_sa <em>Segui</em></div><p id="rvTx"></p></div>
+ </section>
+</main>
 
 <script>
-const fit=()=>document.documentElement.style.setProperty('--s',Math.min(1,(innerHeight-24)/864).toFixed(3));fit();addEventListener('resize',fit);
-const dots=(cx,top,r)=>{let s='',y=top;const g=r*2.15;[4,3,2,1].forEach(n=>{for(let i=0;i<n;i++)s+=`<circle cx="${(cx-(n-1)*g/2+i*g).toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>`;y+=g*.92});return s};
-const FACE=`<svg viewBox="0 0 100 168"><rect x="2" y="2" width="96" height="164" rx="48" fill="#e9e7e4"/><path d="M22 52h17M61 52h17M50 61v40" stroke="#9c9a98" stroke-width="4" stroke-linecap="round"/><g fill="#a50d3b">${dots(50,116,7.6)}</g></svg>`;
-const GRAPE=`<svg viewBox="0 0 40 40"><g fill="#d9b98a">${dots(20,8,3.6)}</g></svg>`;
-document.querySelectorAll('.face').forEach(e=>e.innerHTML=FACE);
-document.querySelector('#avatar>div').innerHTML=FACE;
+const $=i=>document.getElementById(i);
+const fit=()=>document.documentElement.style.setProperty('--s',Math.min(1,(innerHeight-24)/844).toFixed(3));fit();addEventListener('resize',fit);
+document.querySelectorAll('.face').forEach(e=>e.innerHTML=`<svg class="face" viewBox="0 0 100 168" aria-hidden="true"><rect x="2" y="2" width="96" height="164" rx="48" fill="#e4e0d8" stroke="#b9b2a6" stroke-width="1.5"/><path d="M22 52h17M61 52h17M50 61v40" stroke="#8f8a84" stroke-width="4" stroke-linecap="round"/><g fill="#b5123d"><circle cx="25.5" cy="116.0" r="7.6"/><circle cx="41.8" cy="116.0" r="7.6"/><circle cx="58.2" cy="116.0" r="7.6"/><circle cx="74.5" cy="116.0" r="7.6"/><circle cx="33.7" cy="131.0" r="7.6"/><circle cx="50.0" cy="131.0" r="7.6"/><circle cx="66.3" cy="131.0" r="7.6"/><circle cx="41.8" cy="146.1" r="7.6"/><circle cx="58.2" cy="146.1" r="7.6"/><circle cx="50.0" cy="161.1" r="7.6"/></g></svg>`);
 
-// grid: newest first (dicembre, novembre, ottobre)
+// post, dal più recente. r = Reel, v = video pronto
 const P=[
- ['06-christmas-box',0,'Lucky Christmas Box 2026. Tre vini scelti da noi: una bollicina, un bianco e un rosso. In 3 delle 99 box si nasconde uno dei grandi premi. Ordina entro il 16 dicembre, link in bio.','3 dicembre'],
- ['07-selezione',1,'La selezione di dicembre: tre Champagne di piccoli vignaioli, per brindare a qualcosa di diverso. Tutti su uvarara.ch.','28 novembre'],
- ['01-racconti',0,'Racconti di Vigna · N° 08. Nicolas Maillart, nona generazione a Écueil. Scorri per la sua storia.','21 novembre'],
- ['08-dietro-le-quinte',1,'Dietro le quinte. Il tempo, il legno, la pazienza: da dove arrivano i vini che scegliamo.','14 novembre'],
- ['04-evento',0,'Degustazione in cantina: sei Champagne di piccoli vignaioli. Posti limitati, prenota su uvarara.ch.','7 novembre'],
- ['02-appena-arrivato',0,'Appena arrivato: Chambolle-Musigny Vieilles Vignes 2022, Marchand Frères. CHF 60.–','31 ottobre'],
- ['09-racconti-guiborat',0,'Racconti di Vigna · N° 07. Guiborat, Cramant: lo Chardonnay dei Grand Cru di gesso.','24 ottobre'],
- ['05-romolo',1,'Il consiglio di Romolo: un Pinot Noir che non stanca mai.','17 ottobre'],
- ['03-promozione',0,'Vendita di fine stock: sconti fino al 40% l\'8, 9 e 10 ottobre in Via Ponteggia 21, Cadempino.','1 ottobre'],
- ['10-weekend',0,'Per il weekend: brasato e Barolo. Il nostro consiglio su uvarara.ch.','26 settembre'],
- ['11-novita',0,'Novità in cantina: sono arrivate le nuove etichette d\'autunno.','19 settembre'],
- ['02b-appena-arrivato-chiaro',0,'Appena arrivato: Chambolle-Musigny Vieilles Vignes 2022.','12 settembre'],
+ {n:'vulcano',r:1,v:'vulcano.mp4',t:'Le vigne di Nervi, a Gattinara, crescono sul porfido: la roccia di un vulcano spento da quasi 300 milioni di anni. Il Rosato costa 24 franchi.',d:'2 giorni fa',a:'Bottiglia di rosato Nervi tra le rocce rosse: Qui sotto c’è un vulcano'},
+ {n:'romolo',r:1,t:'Romolo racconta un vino in trenta secondi. (Questo video si gira con lui, basta il telefono.)',d:'5 giorni fa',a:'Romolo nella cantina di Uvarara'},
+ {n:'mare',r:1,v:'mare.mp4',t:'Nella terra delle vigne di Cesani, a San Gimignano, si trovano ancora le conchiglie. Qui, molto tempo fa, c’era il mare. La Vernaccia costa 15 franchi.',d:'1 settimana fa',a:'Bottiglia di Vernaccia Cesani nella sabbia con le conchiglie: Qui c’era il mare'},
+ {n:'rosso',t:'Tutto comincia con un matrimonio, nel 1813. Oggi a fare il vino, da Marchand Frères, c’è la settima generazione. Chambolle-Musigny, 60 franchi.',d:'1 settimana fa',a:'Chambolle-Musigny nella sua nicchia rossa'},
+ {n:'prima',t:'Vuoi cominciare e non sai da dove? Abbiamo scelto dodici vini sotto i 25 franchi. Per ognuno, due righe sul perché partire da lì.',d:'2 settimane fa',a:'Cartellino: La prima bottiglia'},
+ {n:'luisin',t:'Cascina Luisin, a Barbaresco, in Piemonte. È uno dei produttori che trovi su uvarara.ch.',d:'2 settimane fa',a:'Cascina Luisin, Barbaresco'},
+ {n:'champagne',t:'Due piccoli produttori di Champagne, Guiborat e Nicolas Maillart. In questi giorni fino al 13% in meno.',d:'3 settimane fa',a:'Due Champagne in promozione'},
+ {n:'racconto',t:'Nicolas Maillart, a Écueil, nella Montagna di Reims. La storia di famiglia comincia nel 1703, lui è la nona generazione. Il racconto intero è su uvarara.ch.',d:'4 settimane fa',a:'Le vigne di Nicolas Maillart'},
+ {n:'pizza',t:'Con la pizza, cosa bevi? Noi un Dolcetto: quello di Giacomo Fenocchio, 18 franchi. E tu?',d:'5 settimane fa',a:'Cartellino: Con la pizza, cosa bevi?'},
+ {n:'coche',t:'Fabien Coche, a Meursault, in Borgogna. Dal 2020 l’azienda è certificata biologica.',d:'6 settimane fa',a:'Fabien Coche, Meursault'},
+ {n:'bianco',t:'Meursault-Charmes Premier Cru di Fabien Coche. 137.50 franchi. Per quale sera lo terresti?',d:'7 settimane fa',a:'Meursault-Charmes nella sua nicchia verde'},
+ {n:'cassa',t:'Sei bottiglie in una cassa di legno, scelte da noi. A chi la regali?',d:'8 settimane fa',a:'Cassa di legno Uvarara con sei bottiglie'},
 ];
-const RL=`<svg class="rl" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="M10 11.5v6l5-3z" fill="#fff"/></svg>`;
-document.getElementById('grid').innerHTML=P.map((p,i)=>`<a data-i="${i}"><img src="${p[0]}-post.jpg" loading="lazy" alt="">${p[1]?RL:''}</a>`).join('');
+const RL='<svg class="rl" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="M10 11.5v6l5-3z" fill="#fff"/></svg>';
+let soloR=false;
+function griglia(){$('grid').className='grid'+(soloR?' re':'');$('grid').innerHTML=P.map((p,i)=>soloR&&!p.r?'':`<button data-i="${i}"><img src="m/${p.n}-${soloR?'reel':'post'}.webp" alt="${p.a}">${p.r?RL:''}</button>`).join('');$('tG').classList.toggle('on',!soloR);$('tR').classList.toggle('on',soloR)}
+griglia();$('tG').onclick=()=>{soloR=false;griglia()};$('tR').onclick=()=>{soloR=true;griglia()};
 
-// highlights
+// storie in evidenza
 const H=[
- ['Novità',['02-appena-arrivato','11-novita','02b-appena-arrivato-chiaro']],
- ['Racconti',['01-racconti','09-racconti-guiborat']],
- ['Eventi',['04-evento']],
- ['Offerte',['03-promozione','06-christmas-box']],
- ['Selezioni',['07-selezione','10-weekend']],
- ['Chi siamo',['05-romolo','08-dietro-le-quinte']],
+ ['Comincia qui','comincia',['prima-storia','pizza-storia']],
+ ['Romolo','romolo',['romolo-storia']],
+ ['Racconti','racconti',['mare-reel','vulcano-reel','racconto-storia']],
+ ['Serate','serate',['serata-storia']],
+ ['Regali','regali',['cassa-storia']],
 ];
-const TODAY=['02-appena-arrivato','06-christmas-box','05-romolo'];
-document.getElementById('hl').innerHTML=H.map((h,i)=>`<div data-h="${i}"><div class="c"><span>${GRAPE}</span></div>${h[0]}</div>`).join('');
+const OGGI=['arrivato-storia','sondaggio-storia','romolo-storia'];
+$('hl').innerHTML=H.map((h,i)=>`<button data-h="${i}"><img src="m/c-${h[1]}.webp" alt="">${h[0]}</button>`).join('');
 
-// story viewer
-const sv=document.getElementById('sv'),svImg=document.getElementById('svImg'),bars=document.getElementById('bars'),lbl=document.getElementById('svLbl');
-let list=[],k=0,t0=0,raf=0;const DUR=5000;
-function openS(l,label){list=l;k=0;lbl.textContent=label;bars.innerHTML=l.map(()=>'<i><b></b></i>').join('');sv.classList.add('on');show()}
-function show(){svImg.src=list[k]+'-storia.jpg';[...bars.children].forEach((b,i)=>b.firstChild.style.width=i<k?'100%':'0');t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
-function tick(t){const p=Math.min(1,(t-t0)/DUR);bars.children[k].firstChild.style.width=(p*100)+'%';if(p>=1)next();else raf=requestAnimationFrame(tick)}
-function next(){if(k<list.length-1){k++;show()}else closeS()}
-function prev(){if(k>0)k--;show()}
-function closeS(){cancelAnimationFrame(raf);sv.classList.remove('on')}
-document.getElementById('tapR').onclick=next;document.getElementById('tapL').onclick=prev;document.getElementById('svX').onclick=closeS;
-document.getElementById('avatar').onclick=()=>openS(TODAY,'oggi');
-document.getElementById('hl').onclick=e=>{const d=e.target.closest('[data-h]');if(d){const h=H[d.dataset.h];openS(h[1],h[0])}};
+// chi guarda le storie
+const sv=$('sv'),svImg=$('svImg'),bars=$('bars'),son=$('son');let list=[],k=0,fatto=0,ult=0,raf=0;const DUR=5000;
+function apriS(l,label){list=l;k=0;$('svLbl').textContent=label;bars.innerHTML=l.map(()=>'<i><b></b></i>').join('');sv.classList.add('on');mostra();l.forEach(n=>{new Image().src=n+'.jpg'})}
+function mostra(){svImg.src=list[k]+'.jpg';son.classList.toggle('on',list[k]==='sondaggio-storia');[...bars.children].forEach((b,i)=>b.firstChild.style.width=i<k?'100%':'0');fatto=0;ult=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(passo)}
+function passo(t){fatto+=Math.min(100,t-ult);ult=t;const p=Math.min(1,fatto/DUR);bars.children[k].firstChild.style.width=(p*100)+'%';if(p>=1)avanti();else raf=requestAnimationFrame(passo)}
+function avanti(){if(k<list.length-1){k++;mostra()}else chiudiS()}
+function dietro(){if(k>0)k--;mostra()}
+function chiudiS(){cancelAnimationFrame(raf);sv.classList.remove('on')}
+$('tapR').onclick=avanti;$('tapL').onclick=dietro;$('svX').onclick=chiudiS;
+son.onclick=e=>{const b=e.target.closest('button');if(!b)return;[...son.children].forEach(x=>x.classList.toggle('si',x===b));fatto=Math.min(fatto,DUR*.6)};
+$('avatar').onclick=()=>apriS(OGGI,'oggi');
+$('hl').onclick=e=>{const d=e.target.closest('[data-h]');if(d){const h=H[d.dataset.h];apriS(h[2],h[0])}};
 
-// post viewer
-const pv=document.getElementById('pv');
-document.getElementById('grid').onclick=e=>{const a=e.target.closest('a');if(!a)return;const p=P[a.dataset.i];
- document.getElementById('pvImg').src=p[0]+'-post.jpg';
- document.getElementById('pvTx').innerHTML=`<b>uvarara_sa</b> ${p[2]} <span class="tg">#uvarara #vinirari #ticino</span><div class="d">${p[3]}</div>`;
- pv.scrollTop=0;pv.classList.add('on')};
-document.getElementById('pvX').onclick=()=>pv.classList.remove('on');
+// post e Reel
+const pv=$('pv'),rv=$('rv'),rq=$('rvQ');let vid=null,muto=false;
+function apriP(p){$('pvImg').src=p.n+'-post.jpg';$('pvImg').alt=p.a;$('pvTx').innerHTML='<b>uvarara_sa</b> <span></span><div class="d"></div>';$('pvTx').children[1].textContent=p.t;$('pvTx').lastChild.textContent=p.d;pv.scrollTop=0;pv.classList.add('on')}
+function icona(){$('vol').hidden=!vid;$('vol').querySelector('.on').style.display=muto?'none':'';$('vol').querySelector('.off').style.display=muto?'':'none'}
+function apriR(p){rq.innerHTML='';vid=null;rv.classList.remove('fe');$('rvTx').textContent=p.t;rv.classList.add('on');
+ if(p.v){vid=document.createElement('video');Object.assign(vid,{src:p.v,poster:p.n+'-reel.jpg',loop:true,playsInline:true,muted:muto});rq.append(vid);vid.play().catch(()=>{if(!vid)return;muto=true;vid.muted=true;icona();vid.play().catch(()=>rv.classList.add('fe'))})}
+ else{const x=new Image();x.className='fermo';x.src=p.n+'-reel.jpg';x.alt=p.a;rq.append(x)}
+ $('pa').hidden=!vid;icona()}
+function chiudiR(){if(vid)vid.pause();vid=null;rq.innerHTML='';rv.classList.remove('on')}
+$('grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=P[b.dataset.i];p.r?apriR(p):apriP(p)};
+$('pvX').onclick=()=>pv.classList.remove('on');$('rvX').onclick=chiudiR;
+$('pa').onclick=()=>{if(!vid)return;if(vid.paused){vid.play();rv.classList.remove('fe')}else{vid.pause();rv.classList.add('fe')}};
+$('vol').onclick=()=>{muto=!muto;if(vid)vid.muted=muto;icona()};
+addEventListener('keydown',e=>{if(e.key==='Escape'){chiudiS();chiudiR();pv.classList.remove('on')}if(sv.classList.contains('on')){if(e.key==='ArrowRight')avanti();if(e.key==='ArrowLeft')dietro()}});
+const diretto=P.find(p=>p.r&&location.hash==='#'+p.n);if(diretto){muto=true;apriR(diretto)}
 </script>
 </body>
 </html>
