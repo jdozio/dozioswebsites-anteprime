@@ -525,7 +525,7 @@ footer.ft{background:var(--ink);color:#CFC6BF;padding:clamp(56px,7vw,110px) 0 cl
 </section>
 
 <section class="voice" aria-label="Frasi dal nostro Instagram">
-  <div class="v-row" data-dir="1"><span>NAILS NAILS NAILS.</span><img src="img/look-rosso.jpg" alt="" loading="lazy" decoding="async"><span><em>Just call it perfection.</em></span><img src="img/look-french.jpg" alt="" loading="lazy" decoding="async"><span>December looks better in red.</span><img src="img/look-bordeaux.jpg" alt="" loading="lazy" decoding="async"><span>NAILS NAILS NAILS.</span><img src="img/look-nude.jpg" alt="" loading="lazy" decoding="async"><span><em>Just call it perfection.</em></span></div>
+  <div class="v-row" data-dir="1"><span>NAILS NAILS NAILS.</span><img src="https://images.unsplash.com/photo-1794265474123-00a156207e83?fit=crop&amp;crop=focalpoint&amp;auto=format&amp;q=80&amp;w=300&amp;h=300&amp;fp-x=.60&amp;fp-y=.64&amp;fp-z=2.2" alt="" loading="lazy" decoding="async"><span><em>Just call it perfection.</em></span><img src="img/look-french.jpg" alt="" loading="lazy" decoding="async"><span>December looks better in red.</span><img src="img/look-bordeaux.jpg" alt="" loading="lazy" decoding="async"><span>NAILS NAILS NAILS.</span><img src="img/look-nude.jpg" alt="" loading="lazy" decoding="async"><span><em>Just call it perfection.</em></span></div>
   <div class="v-row" data-dir="-1"><span><em>A little more volume,</em> a lot more confidence.</span><img src="img/lash-volume.jpg" alt="" loading="lazy" decoding="async"><span>Clean, classy and always elegant.</span><img src="img/eventi.jpg" alt="" loading="lazy" decoding="async"><span><em>Red nails, always in style.</em></span><img src="img/lash-wispy.jpg" alt="" loading="lazy" decoding="async"><span><em>A little more volume,</em> a lot more confidence.</span></div>
   <p class="mono v-cap">Frasi dal nostro Instagram · #JBAFamily · foto ✦ di esempio</p>
 </section>
@@ -848,7 +848,7 @@ $('#askLash').addEventListener('click',function(){setArea('Lashes');selectOpt('s
 
 /* ---------- lookbook ---------- */
 var LOOKS=[
- {img:'look-rosso.jpg',t:'Red, always in style',d:'Il rosso è sempre la scelta giusta, soprattutto quando è firmato JBA.',alt:'Unghie lunghe a mandorla rosso lucido su fondo nero',hex:'#B0101C'},
+ {img:'https://images.unsplash.com/photo-1794265474123-00a156207e83?fit=crop&crop=focalpoint&auto=format&q=80&w=1000&h=1250&fp-x=.50&fp-y=.50&fp-z=1.25',t:'Red, always in style',d:'Il rosso è sempre la scelta giusta, soprattutto quando è firmato JBA.',alt:'Donna di spalle, unghie rosse e gioielli dorati',hex:'#B0101C'},
  {img:'look-bordeaux.jpg',t:'December looks better in red',d:'Rosso scuro e lucido, per le sere di dicembre.',alt:'Mano con smalto rosso scuro su sfondo chiaro',hex:'#6E0F1E'},
  {img:'look-french.jpg',t:'Just call it perfection',d:'La French classica: base rosata, linea bianca sottile.',alt:'French manicure classica con una margherita',hex:'#F1E4DF'},
  {img:'look-nude.jpg',t:'Clean, classy and always elegant',d:'Nude rosato e forma a mandorla, per ogni giorno.',alt:'Unghie a mandorla rosa nude su tessuto bianco',hex:'#E4B9BD'},
@@ -856,7 +856,7 @@ var LOOKS=[
  {img:'look-milky.jpg',t:'Milky white',d:'Bianco latte con un tocco di glitter.',alt:'Unghie bianco latte con glitter su fondo bordeaux',hex:'#EEE8E6'}
 ];
 var lb=$('#lbTrack');
-lb.innerHTML=LOOKS.map(function(l,i){return '<article class="look"><figure class="x" data-x><img src="img/'+l.img+'" width="1000" height="1250" loading="lazy" decoding="async" alt="'+l.alt+'"></figure><div class="meta mono"><span>Look 0'+(i+1)+'</span><span>Nails</span></div><h3>'+l.t+'</h3><p>'+l.d+'</p><button class="ask" type="button" data-i="'+i+'">Prenota questo look →</button></article>'}).join('');
+lb.innerHTML=LOOKS.map(function(l,i){return '<article class="look"><figure class="x" data-x><img src="'+(/^https/.test(l.img)?l.img:'img/'+l.img)+'" width="1000" height="1250" loading="lazy" decoding="async" alt="'+l.alt+'"></figure><div class="meta mono"><span>Look 0'+(i+1)+'</span><span>Nails</span></div><h3>'+l.t+'</h3><p>'+l.d+'</p><button class="ask" type="button" data-i="'+i+'">Prenota questo look →</button></article>'}).join('');
 $$('[data-x]',lb).forEach(function(el){var s=document.createElement('span');s.className='stella';s.innerHTML=STAR;s.title='Foto di esempio, da sostituire';el.appendChild(s)});
 $$('.lb-nav button').forEach(function(b){b.addEventListener('click',function(){var card=lb.querySelector('.look');var step=card?card.getBoundingClientRect().width+24:320;lb.scrollBy({left:step*parseInt(b.getAttribute('data-dir'),10),behavior:'smooth'})})});
 (function(){var down=false,sx=0,sl=0,moved=false;
